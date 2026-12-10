@@ -1,27 +1,14 @@
-# Navigation Links
-#   To link a homepage widget, specify the URL as a hash `#` followed by the filename of the
-  #     desired widget in your `content/home/` folder.
-  #   The weight parameter defines the order that the links will appear in.
-
+# Navigation Links - math teaching first for now
 main:
-  - name: Bio
+  - name: 首頁
     url: /
     weight: 10
-  - name: Papers
-    url: /#papers
-    weight: 11
-  - name: Talks
-    url: /#talks
-    weight: 12
-  - name: News
-    url: /#news
-    weight: 13
-  - name: Experience
-    url: experience/
-    weight: 20
-  - name: Projects
-    url: projects/
-    weight: 30
-  - name: Courses
+  - name: 數學教學
     url: courses/
+    weight: 20
+  - name: 國一數學
+    url: courses/g7-math/
+    weight: 30
+  - name: 經歷
+    url: experience/
     weight: 40
