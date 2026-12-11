@@ -2,9 +2,9 @@
 {{ $page := .wcPage }}
 {{ $c := .wcBlock.content }}
 <div class="zz-wrap">
-  <div class="zz-grid zz-grid--2">
+  <div class="zz-grid zz-more">
     {{ range $c.items }}
-      <div class="zz-panel">
+      <div class="zz-panel{{ if .photos }} zz-panel--about{{ end }}">
         {{ with .photos }}
           <div class="zz-photos">
             {{ range . }}{{ $it := . }}{{ with resources.Get $it.src }}{{ $img := .Resize "640x webp q82" }}
@@ -12,6 +12,7 @@
             {{ end }}{{ end }}
           </div>
         {{ end }}
+        <div class="zz-panel__body">
         <h2 class="zz-h3">{{ .title }}</h2>
         <div class="zz-panel__text">{{ .text | $page.RenderString }}</div>
         {{ with .links }}
@@ -19,6 +20,7 @@
             {{ range . }}<a href="{{ if hasPrefix .url "http" }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}">{{ .text }}</a>{{ end }}
           </p>
         {{ end }}
+        </div>
       </div>
     {{ end }}
   </div>
