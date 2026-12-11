@@ -176,3 +176,19 @@ html.dark .zz-btn--primary { color: #042f2e !important; }
 .zz-photo { margin: 0; }
 .zz-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: 12px; }
 .zz-photo figcaption { margin-top: 0.35rem; font-size: 0.85rem; color: var(--zz-muted); text-align: center; }
+
+/* ===== 第二輪微調：斷行、間距、關於我版面、導覽列 ===== */
+/* 中文只在標點和空白處換行，不把「回程」「公里」拆開 */
+.zz-card__hook, .zz-hook__title, .zz-hero__slogan, .zz-hero__byline, .zz-h2, .zz-h3, .zz-callout__title, .zz-sub { word-break: keep-all; overflow-wrap: anywhere; }
+.blox-zz-zones, .blox-zz-more { padding-top: 0 !important; padding-bottom: 0 !important; }
+.blox-zz-zones .zz-wrap { padding-bottom: 1.5rem; }
+.zz-more { grid-template-columns: 1fr; }
+.zz-panel__body > :first-child { margin-top: 0; }
+@media (min-width: 768px) {
+  .zz-panel--about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.75rem; align-items: center; }
+  .zz-panel--about .zz-photos { margin: 0; }
+}
+@media (min-width: 1024px) {
+  #nav-menu { column-gap: 2rem; }
+  #nav-menu > li { margin-left: 0 !important; margin-right: 0 !important; }
+}
