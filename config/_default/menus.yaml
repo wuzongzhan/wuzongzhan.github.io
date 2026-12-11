@@ -9,6 +9,9 @@ main:
   - name: 國一數學
     url: courses/g7-math/
     weight: 30
+  - name: 段考樣卷
+    url: courses/exam-notes/
+    weight: 35
   - name: 教學影片
     url: https://www.youtube.com/@ZONG-JHANWu
     weight: 40

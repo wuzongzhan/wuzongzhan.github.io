@@ -28,7 +28,9 @@ sections:
       text: |
         我教數學的方式是先講清楚觀念，再用段考常考的題型練熟，最後用錯題提醒避開陷阱。
 
-        目前先從國一開始整理，其他年級會陸續上架。教學影片放在 YouTube 頻道[數學腦開發中](https://www.youtube.com/@ZONG-JHANWu)。
+        國一到國三，每學期每次段考都有一份小考樣卷，第 2 頁示範「一題多解」：[看 18 份段考樣卷](courses/exam-notes/)。
+
+        重點整理先從國一開始，其他年級會陸續上架。教學影片放在 YouTube 頻道[數學腦開發中](https://www.youtube.com/@ZONG-JHANWu)。
     design:
       columns: '1'
   - block: collection
