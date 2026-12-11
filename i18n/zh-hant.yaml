@@ -1,0 +1,5 @@
+# Site-specific label tweaks on top of the theme's Traditional Chinese labels
+- id: experience
+  translation: 經歷
+- id: education
+  translation: 學歷

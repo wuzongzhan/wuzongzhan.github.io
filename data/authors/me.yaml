@@ -13,7 +13,7 @@ status:
   icon: "⚗️"
 role: Ph.D. Candidate in Semiconductor Engineering & Math Educator
 bio: |
-  Ph.D. candidate at NCKU specializing in semiconductor device physics and SEM.
+  Ph.D. candidate at NCKU working on semiconductor devices and processes.
   With 5+ years of industry experience at TSMC and Camtek, I bridge advanced
   semiconductor research with hands-on engineering. I also teach elementary and
   middle school mathematics, combining technical rigor with a passion for education.
@@ -28,16 +28,17 @@ links:
     label: E-mail Me
   - icon: brands/github
     url: https://github.com/wuzongzhan
+  - icon: brands/youtube
+    url: https://www.youtube.com/@ZONG-JHANWu
+    label: YouTube 數學腦開發中
   - icon: academicons/cv
     url: /uploads/resume.pdf
     label: Resume
 
 interests:
-  - Semiconductor Device Physics
-  - Scanning Electron Microscopy (SEM)
-  - Ion Implantation & ALD Processes
-  - Applied Mathematics
-  - Math Education
+  - 半導體元件與製程
+  - 應用數學
+  - 數學教育
 
 education:
   - degree: Ph.D. in Semiconductor Engineering
@@ -45,7 +46,7 @@ education:
     start: 2025-09-01
     end: ""
     summary: |
-      Specializing in semiconductor device physics and electron microscopy.
+      Semiconductor devices and processes.
   - degree: M.S. in Biomedical Engineering
     institution: National Cheng Kung University
     start: 2016-09-01
@@ -60,7 +61,7 @@ experience:
     org: National Cheng Kung University
     start: 2025-09-01
     summary: |
-      Pursuing doctoral research in semiconductor device physics and SEM at NCKU.
+      Doctoral research on semiconductor devices and processes at NCKU.
   - role: Math Educator
     org: Elementary & Middle School
     start: 2022-10-01
