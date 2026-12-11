@@ -1,4 +1,4 @@
-{{/* 首頁「今日一題多解」：小五、小六、國一、國二、國三、AMC 各自每天（台灣時間）換一題，可以按「換一題」 */}}
+{{/* 首頁「今日一題多解」：小五、小六、國一、國二、國三、AMC 各自每天（台灣時間）換一題，最新一天加的題目優先顯示，可以按「換一題」 */}}
 {{ $page := .wcPage }}
 {{ $c := .wcBlock.content }}
 {{ $groups := slice
@@ -26,7 +26,7 @@
     <div class="zz-daily__grp" data-g="{{ $gr.id }}"{{ if ne $k 0 }} hidden{{ end }}>
       {{ $n := 0 }}
       {{ range $gr.data }}{{ if eq .grade $gr.grade }}{{ $set := . }}{{ range .problems }}
-      <article class="zz-daily__item" data-i="{{ $n }}"{{ if ne $n 0 }} hidden{{ end }}>
+      <article class="zz-daily__item" data-i="{{ $n }}"{{ with .date }} data-date="{{ . }}"{{ end }}{{ if ne $n 0 }} hidden{{ end }}>
         <p class="zz-daily__label"><span>{{ $gr.label }}</span>{{ $set.title }}・第 {{ .no }} 題</p>
         <div class="zz-daily__q">{{ $page.RenderString (dict "display" "block") .q }}</div>
         {{ range .figs }}<figure class="zz-fig"><img src="{{ . | relURL }}" alt="題目附圖" loading="lazy" decoding="async"></figure>{{ end }}
@@ -55,6 +55,8 @@
     var id = g.getAttribute('data-g'), items = g.querySelectorAll('.zz-daily__item'), n = items.length;
     grps[id] = items;
     cur[id] = n ? ((day % n) + n) % n : 0;
+    /* 每日新題優先：預設顯示最新一天加的題目（有 date 的題目裡最後一題），沒有每日新題才照日期輪播 */
+    items.forEach(function (it, k) { if (it.getAttribute('data-date')) cur[id] = k; });
     if (n) { var a = items[cur[id]].querySelector('.zz-ans'); todayKey[id] = a && a.getAttribute('data-key'); }
   });
   function showItem(id) { grps[id].forEach(function (el, k) { el.hidden = k !== cur[id]; }); }
