@@ -343,3 +343,124 @@ html.dark .zz-ans__msg.is-wrong { color: #fb923c; }
 .zz-daily__streak.is-done strong { color: #fff; }
 html.dark .zz-daily__streak.is-done, html.dark .zz-daily__streak.is-done strong { color: #042f2e; }
 .zz-daily__sol { border: 1px solid var(--zz-primary); color: var(--zz-primary) !important; background: var(--zz-card); }
+
+/* ===== 題庫一次一題 ===== */
+.zz-yiti__hint { margin: 0.5rem 0 1rem !important; color: var(--zz-muted); font-size: 0.95rem; }
+.zz-setnav a.is-active { border-color: var(--zz-primary); background: var(--zz-primary); color: #fff !important; }
+html.dark .zz-setnav a.is-active { color: #042f2e !important; }
+.zz-yiti.is-js .zz-set { display: none; margin-top: 0.5rem; }
+.zz-yiti.is-js .zz-set.is-active { display: block; }
+.zz-yiti.is-js .zz-prob { display: none; margin-top: 0.5rem; }
+.zz-yiti.is-js .zz-prob.is-active { display: block; }
+.zz-step { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin: 0.25rem 0 0; }
+.zz-step__count { font-weight: 800; color: var(--zz-ink); }
+.zz-step__dots { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.zz-step__dot { width: 0.9rem; height: 0.9rem; padding: 0; border: 2px solid var(--zz-line); border-radius: 50%; background: var(--zz-card); cursor: pointer; }
+.zz-step__dot.is-solved { border-color: var(--zz-primary); background: var(--zz-primary-soft); }
+.zz-step__dot.is-active { border-color: var(--zz-primary); background: var(--zz-primary); transform: scale(1.15); }
+.zz-step__foot { display: flex; justify-content: space-between; gap: 0.75rem; margin: 0 0 1.5rem; }
+.zz-step__foot button { border: 1px solid var(--zz-primary); cursor: pointer; }
+.zz-step__prev { color: var(--zz-primary) !important; background: var(--zz-card); }
+.zz-step__prev:disabled { opacity: 0.35; cursor: default; }
+.zz-step__next { margin-left: auto; }
+
+/* 五選一 */
+.zz-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 0.5rem; }
+.zz-choice { display: flex; align-items: center; gap: 0.4rem; padding: 0.55rem 0.75rem; border: 1px solid var(--zz-line); border-radius: 10px; background: var(--zz-soft); color: var(--zz-ink); font-size: 1rem; text-align: left; cursor: pointer; }
+.zz-choice b { color: var(--zz-primary); }
+.zz-choice:hover { border-color: var(--zz-primary); }
+.zz-choice.is-right { border-color: #15803d; background: #dcfce7; }
+.zz-choice.is-wrong { border-color: #c2410c; background: #ffedd5; opacity: 0.7; }
+html.dark .zz-choice.is-right { background: #14532d; border-color: #4ade80; }
+html.dark .zz-choice.is-wrong { background: #431407; border-color: #fb923c; }
+
+/* 今日一題：年級分頁 */
+.zz-daily__tabs { display: flex; gap: 0.4rem; margin: 0 0 0.85rem; overflow-x: auto; scrollbar-width: none; }
+.zz-daily__tabs::-webkit-scrollbar { display: none; }
+.zz-daily__tab { flex: none; padding: 0.4rem 0.9rem; border: 1px solid var(--zz-primary); border-radius: 999px; background: var(--zz-card); color: var(--zz-primary); font-weight: 700; font-size: 0.92rem; cursor: pointer; }
+.zz-daily__tab[aria-selected="true"] { background: var(--zz-primary); color: #fff; }
+html.dark .zz-daily__tab[aria-selected="true"] { color: #042f2e; }
+.zz-daily__tab.is-done::after { content: " ✓"; }
+
+/* 國小三版本單元 */
+.zz-units__tabs { display: flex; gap: 0.5rem; margin: 1.25rem 0 1rem; }
+.zz-units__tab { flex: 1; max-width: 9rem; padding: 0.55rem 0.5rem; border: 2px solid var(--zz-primary); border-radius: 12px; background: var(--zz-card); color: var(--zz-primary); font-size: 1.05rem; font-weight: 800; cursor: pointer; }
+.zz-units__tab[aria-selected="true"] { background: var(--zz-primary); color: #fff; }
+html.dark .zz-units__tab[aria-selected="true"] { color: #042f2e; }
+.zz-units__ver:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+.zz-units__sem { padding: 0.9rem 1rem 0.6rem; border: 1px solid var(--zz-line); border-radius: var(--zz-radius); background: var(--zz-card); }
+.prose .zz-units__semname, .zz-units__semname { margin: 0 0 0.5rem; font-size: 1.1rem; font-weight: 800; color: var(--zz-primary); }
+.prose .zz-units__list, .zz-units__list { margin: 0; padding-left: 1.4rem; }
+.zz-units__list li { margin: 0.35rem 0; line-height: 1.5; }
+.zz-units__name { font-weight: 600; color: var(--zz-ink); margin-right: 0.35rem; }
+.zz-units__tags { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; vertical-align: middle; }
+.zz-tag { padding: 0.05rem 0.5rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; text-decoration: none !important; white-space: nowrap; }
+.zz-tag--yiti { background: var(--zz-primary-soft); color: var(--zz-primary) !important; }
+.zz-tag--dojo { background: #fef3c7; color: #92400e !important; }
+html.dark .zz-tag--dojo { background: #422006; color: #fcd34d !important; }
+
+/* ===== 國小基礎練功房 ===== */
+.zz-dojo { margin: 1.25rem 0 2rem; }
+.zz-dj__hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 1rem 1.25rem; border-radius: var(--zz-radius); background: linear-gradient(135deg, #0f766e, #0d9488 60%, #f59e0b); color: #fff; }
+.prose .zz-dj__title, .zz-dj__title { margin: 0 !important; font-size: 1.5rem; font-weight: 900; color: #fff; }
+.prose .zz-dj__sub, .zz-dj__sub { margin: 0.15rem 0 0 !important; color: #ecfeff; }
+.zz-dj__sub strong { color: #fff; }
+.zz-dj__bar { flex: 1 1 12rem; max-width: 22rem; height: 0.7rem; border-radius: 999px; background: rgba(255,255,255,0.3); overflow: hidden; }
+.zz-dj__bar span { display: block; height: 100%; background: #fde68a; border-radius: 999px; }
+.zz-dj__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1rem; margin: 1rem 0; }
+.zz-dj__skill { padding: 0.9rem 1rem 1rem; border: 1px solid var(--zz-line); border-radius: var(--zz-radius); background: var(--zz-card); scroll-margin-top: 6rem; }
+.zz-dj__skill.is-flash { border-color: var(--zz-primary); box-shadow: 0 0 0 3px var(--zz-primary-soft); }
+.zz-dj__skhead { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.7rem; }
+.zz-dj__icon { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 12px; background: var(--zz-primary-soft); color: var(--zz-primary); font-size: 1.3rem; font-weight: 900; }
+.prose .zz-dj__skhead h3, .zz-dj__skhead h3 { margin: 0 !important; font-size: 1.15rem; }
+.prose .zz-dj__skhead p, .zz-dj__skhead p { margin: 0 !important; font-size: 0.85rem; color: var(--zz-muted); }
+.zz-dj__lvs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.35rem; }
+.zz-dj__lv { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; padding: 0.45rem 0.15rem; border: 1px solid var(--zz-primary); border-radius: 10px; background: var(--zz-card); color: var(--zz-ink); cursor: pointer; font-size: 0.8rem; line-height: 1.2; }
+.zz-dj__lv b { font-size: 0.82rem; color: var(--zz-primary); }
+.zz-dj__lv span { color: #d97706; letter-spacing: -0.05em; }
+.zz-dj__lv small { display: none; }
+.zz-dj__lv:hover { background: var(--zz-primary-soft); }
+.zz-dj__lv.is-passed { background: var(--zz-primary-soft); }
+.zz-dj__lv.is-locked { border-color: var(--zz-line); color: var(--zz-muted); background: var(--zz-soft); cursor: not-allowed; }
+.zz-dj__lv.is-locked b, .zz-dj__lv.is-locked span { color: var(--zz-muted); }
+.prose .zz-dj__h, .zz-dj__h { margin: 1.5rem 0 0.6rem; font-size: 1.2rem; font-weight: 800; }
+.zz-dj__badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.6rem; }
+.zz-dj__badge { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; padding: 0.7rem 0.4rem; border: 1px dashed var(--zz-line); border-radius: 12px; text-align: center; color: var(--zz-muted); }
+.zz-dj__badge b { font-size: 0.9rem; }
+.zz-dj__badge small { font-size: 0.75rem; }
+.zz-dj__medal { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--zz-soft); font-size: 1.2rem; font-weight: 900; }
+.zz-dj__badge.is-got { border-style: solid; border-color: #f59e0b; color: var(--zz-ink); background: #fffbeb; }
+html.dark .zz-dj__badge.is-got { background: #422006; }
+.zz-dj__badge.is-got .zz-dj__medal { background: linear-gradient(135deg, #fde68a, #f59e0b); color: #fff; }
+.zz-dj__badge.is-new { animation: zz-pop 0.6s ease 2; }
+@keyframes zz-pop { 50% { transform: scale(1.1); } }
+.prose .zz-dj__note, .zz-dj__note { margin-top: 1rem !important; font-size: 0.85rem; color: var(--zz-muted); }
+.zz-dj__play, .zz-dj__result { max-width: 34rem; margin: 0 auto; padding: 1.1rem 1.25rem 1.3rem; border: 1px solid var(--zz-primary); border-radius: var(--zz-radius); background: var(--zz-card); }
+.zz-dj__top { display: flex; align-items: center; gap: 0.75rem; }
+.zz-dj__top .zz-btn { border: 1px solid var(--zz-line); background: var(--zz-soft); color: var(--zz-ink) !important; cursor: pointer; }
+.zz-dj__lvname { font-weight: 800; color: var(--zz-primary); }
+.zz-dj__time { margin-left: auto; color: var(--zz-muted); font-variant-numeric: tabular-nums; }
+.zz-dj__prog { height: 0.5rem; margin: 0.8rem 0 0.4rem; border-radius: 999px; background: var(--zz-soft); overflow: hidden; }
+.zz-dj__prog span { display: block; height: 100%; background: var(--zz-primary); transition: width 0.3s; }
+.prose .zz-dj__count, .zz-dj__count { margin: 0 !important; font-size: 0.88rem; color: var(--zz-muted); }
+.zz-dj__q { margin: 1rem 0; font-size: 2rem; font-weight: 800; text-align: center; color: var(--zz-ink); font-variant-numeric: tabular-nums; line-height: 1.6; }
+.zz-dj__form { display: flex; gap: 0.5rem; justify-content: center; margin: 0; }
+.zz-dj__form input { width: 10rem; padding: 0.55rem 0.7rem; border: 2px solid var(--zz-line); border-radius: 10px; background: var(--zz-soft); color: var(--zz-ink); font-size: 1.3rem; text-align: center; }
+.zz-dj__form input:focus { outline: none; border-color: var(--zz-primary); }
+.zz-dj__form button { border: 0; cursor: pointer; }
+.prose .zz-dj__tip, .zz-dj__tip { margin: 0.6rem 0 0 !important; text-align: center; font-size: 0.82rem; color: var(--zz-muted); }
+.prose .zz-dj__fb, .zz-dj__fb { min-height: 1.4em; margin: 0.6rem 0 0 !important; text-align: center; font-weight: 800; }
+.zz-dj__fb.is-right { color: #15803d; }
+.zz-dj__fb.is-wrong { color: #c2410c; }
+html.dark .zz-dj__fb.is-right { color: #4ade80; }
+html.dark .zz-dj__fb.is-wrong { color: #fb923c; }
+.zz-dj__result { text-align: center; }
+.prose .zz-dj__big, .zz-dj__big { margin: 0 !important; font-size: 1.8rem; font-weight: 900; color: var(--zz-primary); }
+.prose .zz-dj__stars, .zz-dj__stars { margin: 0.2rem 0 0.6rem !important; font-size: 2.2rem; color: #f59e0b; letter-spacing: 0.1em; }
+.prose .zz-dj__newb, .zz-dj__newb { font-weight: 800; color: #b45309; }
+.zz-dj__acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 0.8rem; }
+.zz-dj__acts .zz-btn { border: 1px solid var(--zz-primary); cursor: pointer; }
+.zz-dj__acts .zz-btn:not(.zz-btn--primary) { background: var(--zz-card); color: var(--zz-primary) !important; }
+.zz-fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.1em; font-size: 0.7em; line-height: 1.15; }
+.zz-fr span:first-child { border-bottom: 2px solid currentColor; padding: 0 0.15em; }
+@media (max-width: 480px) { .zz-dj__q { font-size: 1.6rem; } .zz-dj__lvs { gap: 0.25rem; } .zz-dj__lv { font-size: 0.72rem; } }

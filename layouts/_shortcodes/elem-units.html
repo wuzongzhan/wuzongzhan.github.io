@@ -1,0 +1,32 @@
+{{/* 國小三版本單元對照。用法 {{< elem-units >}}；資料在 data/elem_units.json */}}
+<div class="zz-units" id="zz-units">
+  <div class="zz-units__tabs" role="tablist" aria-label="教科書版本">
+    {{ range $i, $v := site.Data.elem_units }}<button type="button" class="zz-units__tab" role="tab" data-v="{{ $v.id }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}">{{ $v.name }}</button>{{ end }}
+  </div>
+  {{ range $i, $v := site.Data.elem_units }}
+  <div class="zz-units__ver" data-v="{{ $v.id }}" role="tabpanel"{{ if ne $i 0 }} hidden{{ end }}>
+    {{ range $v.sems }}
+    <section class="zz-units__sem">
+      <h3 class="zz-units__semname">{{ $v.name }}・{{ .name }}</h3>
+      <ol class="zz-units__list">
+        {{ range .units }}<li><span class="zz-units__name">{{ .n }}</span>{{ with .tags }}<span class="zz-units__tags">{{ range . }}<a class="zz-tag zz-tag--{{ .k }}" href="{{ .u | relURL }}">{{ .t }}</a>{{ end }}</span>{{ end }}</li>{{ end }}
+      </ol>
+    </section>
+    {{ end }}
+  </div>
+  {{ end }}
+</div>
+<script>
+(function () {
+  var box = document.getElementById('zz-units'); if (!box) return;
+  var tabs = box.querySelectorAll('.zz-units__tab'), vers = box.querySelectorAll('.zz-units__ver');
+  function pick(id) {
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-v') === id ? 'true' : 'false'); });
+    vers.forEach(function (v) { v.hidden = v.getAttribute('data-v') !== id; });
+    try { localStorage.setItem('zz-elem-ver', id); } catch (e) {}
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { pick(t.getAttribute('data-v')); }); });
+  var saved = null; try { saved = localStorage.getItem('zz-elem-ver'); } catch (e) {}
+  if (saved && box.querySelector('.zz-units__ver[data-v="' + saved + '"]')) pick(saved);
+})();
+</script>
