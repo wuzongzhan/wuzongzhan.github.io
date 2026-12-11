@@ -4,7 +4,7 @@
 <div class="zz-wrap">
   <div class="zz-grid zz-more">
     {{ range $c.items }}
-      <div class="zz-panel{{ if .photos }} zz-panel--about{{ end }}">
+      <div class="zz-panel{{ if .photos }} zz-panel--about{{ end }}"{{ with .id }} id="{{ . }}"{{ end }}>
         {{ with .photos }}
           <div class="zz-photos">
             {{ range . }}{{ $it := . }}{{ with resources.Get $it.src }}{{ $img := .Resize "640x webp q82" }}

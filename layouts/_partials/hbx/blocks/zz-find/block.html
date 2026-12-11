@@ -1,0 +1,54 @@
+{{/* 快速找：輸入關鍵字直接跳到對應頁面（不用 AI，純關鍵字對照） */}}
+{{ $c := .wcBlock.content }}
+{{ $routes := slice }}
+{{ range $c.routes }}
+  {{ $u := .url }}
+  {{ if not (or (hasPrefix $u "http") (hasPrefix $u "#") (hasPrefix $u "mailto:")) }}{{ $u = $u | relURL }}{{ end }}
+  {{ $routes = $routes | append (dict "k" .keys "u" $u) }}
+{{ end }}
+<div class="zz-wrap zz-find">
+  <form class="zz-find__form" role="search" action="#" autocomplete="off">
+    <label class="zz-find__label" for="zz-find-input">{{ $c.title }}</label>
+    <div class="zz-find__row">
+      <input id="zz-find-input" class="zz-find__input" type="search" placeholder="{{ $c.placeholder }}" enterkeyhint="go">
+      <button class="zz-btn zz-btn--primary zz-btn--sm" type="submit">前往</button>
+    </div>
+    <p class="zz-find__msg" aria-live="polite"></p>
+  </form>
+  <p class="zz-find__chips">
+    {{ range $c.chips }}<a href="#" data-q="{{ . }}">{{ . }}</a>{{ end }}
+  </p>
+</div>
+<script>
+(function () {
+  var routes = {{ $routes | jsonify | safeJS }};
+  var form = document.querySelector('.zz-find__form');
+  if (!form) return;
+  var input = form.querySelector('.zz-find__input');
+  var msg = form.querySelector('.zz-find__msg');
+  function go(q) {
+    q = (q || '').trim().toLowerCase().replace(/\s+/g, '');
+    if (!q) { input.focus(); return; }
+    for (var i = 0; i < routes.length; i++) {
+      var keys = routes[i].k;
+      for (var j = 0; j < keys.length; j++) {
+        var k = String(keys[j]).toLowerCase();
+        if (q.indexOf(k) !== -1 || k.indexOf(q) !== -1) {
+          var u = routes[i].u;
+          if (u.charAt(0) === '#') {
+            var el = document.querySelector(u);
+            if (el) { el.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', u); msg.textContent = ''; return; }
+          }
+          if (/^https?:/.test(u)) { window.open(u, '_blank', 'noopener'); } else { location.href = u; }
+          return;
+        }
+      }
+    }
+    msg.textContent = '找不到「' + input.value.trim() + '」，試試：國一、樣卷、期末考、上課。';
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); go(input.value); });
+  document.querySelectorAll('.zz-find__chips a').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); input.value = a.dataset.q; go(a.dataset.q); });
+  });
+})();
+</script>
