@@ -17,11 +17,11 @@ sections:
       text: |
         目前帶 7 個班：國小 5 年級、國小 6 年級、國一、國二、國三、高二各一班，再加國小 3、5、6 年級混班一班。
 
-        先從國一開始做，重點整理、段考題和 AI 教學影片會陸續上架。其他年級之後再補。
+        依年級分專區：[國小](elementary/)、[國一](g7-math/)、[國二](g8-math/)、[國三](g9-math/)。國一到國三每次段考都有一份一題多解樣卷，[全部 18 份一起看](exam-notes/)。
   - block: collection
     id: courses
     content:
-      title: 課程
+      title: 國一最新內容
       filters:
         folders:
           - courses

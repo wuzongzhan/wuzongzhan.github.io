@@ -3,15 +3,18 @@ main:
   - name: 首頁
     url: /
     weight: 10
-  - name: 數學教學
-    url: courses/
+  - name: 國小
+    url: courses/elementary/
     weight: 20
-  - name: 國一數學
+  - name: 國一
     url: courses/g7-math/
     weight: 30
-  - name: 段考樣卷
-    url: courses/exam-notes/
-    weight: 35
+  - name: 國二
+    url: courses/g8-math/
+    weight: 32
+  - name: 國三
+    url: courses/g9-math/
+    weight: 34
   - name: 教學影片
     url: https://www.youtube.com/@ZONG-JHANWu
     weight: 40
