@@ -320,3 +320,26 @@ a[data-hbx="poweredby_cta"] { display: none !important; }
 html.dark .zz-daily__label span { color: #042f2e; }
 .zz-daily__q { font-size: 1.1rem; line-height: 1.85; color: var(--zz-ink); margin-bottom: 1rem; }
 .zz-daily__q p { margin: 0; }
+
+/* 作答框與每日打卡 */
+.zz-ans { margin: 0.6rem 0 0.9rem; padding: 0.85rem 1rem; border: 1px dashed var(--zz-primary); border-radius: 12px; background: var(--zz-card); }
+.zz-ans form { margin: 0; }
+.zz-ans__title { margin: 0 0 0.5rem !important; font-weight: 800; font-size: 0.92rem; color: var(--zz-primary); }
+.zz-ans.is-solved .zz-ans__title::after { content: "・你答對過"; margin-left: 0.35rem; color: var(--zz-muted); font-weight: 600; }
+.zz-ans__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+.zz-ans__part { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; font-weight: 600; color: var(--zz-ink); }
+.zz-ans__part input { width: 8.5rem; max-width: 60vw; padding: 0.45rem 0.6rem; border: 1px solid var(--zz-line); border-radius: 8px; background: var(--zz-soft); color: var(--zz-ink); font-size: 1rem; }
+.zz-ans__part input:focus { outline: none; border-color: var(--zz-primary); box-shadow: 0 0 0 3px var(--zz-primary-soft); }
+.zz-ans__go { border: 0; cursor: pointer; }
+.zz-ans__tip { margin: 0.45rem 0 0 !important; font-size: 0.82rem; color: var(--zz-muted); }
+.zz-ans__msg { margin: 0.45rem 0 0 !important; min-height: 1.2em; font-weight: 700; font-size: 0.95rem; }
+.zz-ans__msg.is-right { color: #15803d; }
+.zz-ans__msg.is-wrong { color: #c2410c; }
+html.dark .zz-ans__msg.is-right { color: #4ade80; }
+html.dark .zz-ans__msg.is-wrong { color: #fb923c; }
+.zz-daily__streak { margin: 0 0 0.85rem; padding: 0.45rem 0.8rem; border-radius: 999px; display: inline-block; background: var(--zz-card); color: var(--zz-ink); font-size: 0.9rem; font-weight: 600; }
+.zz-daily__streak strong { color: var(--zz-primary); font-size: 1.05rem; }
+.zz-daily__streak.is-done { background: var(--zz-primary); color: #fff; }
+.zz-daily__streak.is-done strong { color: #fff; }
+html.dark .zz-daily__streak.is-done, html.dark .zz-daily__streak.is-done strong { color: #042f2e; }
+.zz-daily__sol { border: 1px solid var(--zz-primary); color: var(--zz-primary) !important; background: var(--zz-card); }

@@ -9,6 +9,7 @@
   {{ range $sets }}<a href="#{{ .id }}">{{ .title }}</a>{{ end }}
 </nav>
 {{ end }}
+{{ if not ($p.Store.Get "zzans") }}{{ $p.Store.Set "zzans" true }}{{ with resources.Get "js/zz-answer.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}{{ end }}
 {{ range $sets }}
 {{ $sid := .id }}
 <section class="zz-set" id="{{ $sid }}">
@@ -19,7 +20,8 @@
     <p class="zz-prob__no">第 {{ .no }} 題<span>{{ len .methods }} 種解法</span></p>
     <div class="zz-prob__q">{{ $p.RenderString (dict "display" "block") .q }}</div>
     {{ range .figs }}<figure class="zz-fig"><img src="{{ . | relURL }}" alt="題目附圖" loading="lazy" decoding="async"></figure>{{ end }}
-    <p class="zz-prob__hint">先自己想想看，再點開下面的解法。</p>
+    <p class="zz-prob__hint">先自己算算看，寫下答案對一對，再點開下面的解法。</p>
+    {{ partial "zz-ans.html" (dict "key" (printf "%s-q%v" $sid .no)) }}
     {{ with .setup }}<details class="zz-sol"><summary>先整理已知</summary><div class="zz-sol__body">{{ $p.RenderString (dict "display" "block") . }}</div></details>{{ end }}
     {{ range .methods }}<details class="zz-sol"><summary>{{ $p.RenderString .title }}</summary><div class="zz-sol__body">{{ $p.RenderString (dict "display" "block") .body }}</div></details>{{ end }}
     <details class="zz-sol zz-sol--ans"><summary>看答案、驗算和想一想</summary><div class="zz-sol__body">
