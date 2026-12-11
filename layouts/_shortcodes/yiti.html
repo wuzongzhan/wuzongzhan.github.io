@@ -1,7 +1,8 @@
 {{/* 一題多解題庫。用法 {{< yiti data="yiti" grade="g8" >}}；data 是 data/ 底下的檔名（yiti、elem、comp），grade 可省略。
      有 JavaScript 時一次只顯示一份題組、一題一題翻；沒有時全部列出。 */}}
 {{ $p := .Page }}
-{{ $d := index site.Data (.Get "data" | default "yiti") }}
+{{ $data := .Get "data" | default "yiti" }}
+{{ $d := index site.Data $data }}
 {{ $g := .Get "grade" }}
 {{ $sets := slice }}
 {{ range $d }}{{ if or (not $g) (eq .grade $g) }}{{ $sets = $sets | append . }}{{ end }}{{ end }}
@@ -20,7 +21,7 @@
   <p class="zz-set__meta">{{ with .range }}<span>{{ $p.RenderString . }}</span>{{ end }}{{ with .pdf }}<a class="zz-set__pdf" href="{{ . | relURL }}" download>下載這份樣卷</a>{{ end }}</p>
   {{ range .problems }}
   <article class="zz-prob" id="{{ $sid }}-q{{ .no }}" data-key="{{ $sid }}-q{{ .no }}">
-    <p class="zz-prob__no">第 {{ .no }} 題<span>{{ len .methods }} 種解法</span></p>
+    <p class="zz-prob__no">{{ if eq $data "yiti" }}原卷第 {{ .no }} 題{{ else }}第 {{ .no }} 題{{ end }}<span>{{ len .methods }} 種解法</span></p>
     <div class="zz-prob__q">{{ $p.RenderString (dict "display" "block") .q }}</div>
     {{ range .figs }}<figure class="zz-fig"><img src="{{ . | relURL }}" alt="題目附圖" loading="lazy" decoding="async"></figure>{{ end }}
     {{ partial "zz-ans.html" (dict "key" (printf "%s-q%v" $sid .no) "page" $p "choices" .choices) }}
