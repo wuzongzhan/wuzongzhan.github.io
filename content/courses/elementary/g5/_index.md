@@ -4,8 +4,12 @@ title: 小五數學
 date: 2026-12-11
 weight: 2
 type: docs
+math: true
 tags:
   - 國小
+  - 小五
 ---
 
-小五的教材準備中。
+小五常考的因數與倍數、梯形面積、分數，每題都有兩三種解法。先自己想，再點開解法對照。
+
+{{< yiti data="elem" grade="g5" >}}

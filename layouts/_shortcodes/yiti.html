@@ -1,0 +1,35 @@
+{{/* 一題多解題庫。用法 {{< yiti data="yiti" grade="g8" >}}；data 是 data/ 底下的檔名（yiti、elem、comp），grade 可省略 */}}
+{{ $p := .Page }}
+{{ $d := index site.Data (.Get "data" | default "yiti") }}
+{{ $g := .Get "grade" }}
+{{ $sets := slice }}
+{{ range $d }}{{ if or (not $g) (eq .grade $g) }}{{ $sets = $sets | append . }}{{ end }}{{ end }}
+{{ if gt (len $sets) 1 }}
+<nav class="zz-setnav" aria-label="題組">
+  {{ range $sets }}<a href="#{{ .id }}">{{ .title }}</a>{{ end }}
+</nav>
+{{ end }}
+{{ if not ($p.Store.Get "zzans") }}{{ $p.Store.Set "zzans" true }}{{ with resources.Get "js/zz-answer.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}{{ end }}
+{{ range $sets }}
+{{ $sid := .id }}
+<section class="zz-set" id="{{ $sid }}">
+  <h3 class="zz-set__title">{{ .title }}</h3>
+  <p class="zz-set__meta">{{ with .range }}<span>{{ $p.RenderString . }}</span>{{ end }}{{ with .pdf }}<a class="zz-set__pdf" href="{{ . | relURL }}" download>下載這份樣卷</a>{{ end }}</p>
+  {{ range .problems }}
+  <article class="zz-prob" id="{{ $sid }}-q{{ .no }}">
+    <p class="zz-prob__no">第 {{ .no }} 題<span>{{ len .methods }} 種解法</span></p>
+    <div class="zz-prob__q">{{ $p.RenderString (dict "display" "block") .q }}</div>
+    {{ range .figs }}<figure class="zz-fig"><img src="{{ . | relURL }}" alt="題目附圖" loading="lazy" decoding="async"></figure>{{ end }}
+    <p class="zz-prob__hint">先自己算算看，寫下答案對一對，再點開下面的解法。</p>
+    {{ partial "zz-ans.html" (dict "key" (printf "%s-q%v" $sid .no)) }}
+    {{ with .setup }}<details class="zz-sol"><summary>先整理已知</summary><div class="zz-sol__body">{{ $p.RenderString (dict "display" "block") . }}</div></details>{{ end }}
+    {{ range .methods }}<details class="zz-sol"><summary>{{ $p.RenderString .title }}</summary><div class="zz-sol__body">{{ $p.RenderString (dict "display" "block") .body }}</div></details>{{ end }}
+    <details class="zz-sol zz-sol--ans"><summary>看答案、驗算和想一想</summary><div class="zz-sol__body">
+      <p><strong>答案：</strong>{{ $p.RenderString .answer }}</p>
+      {{ with .check }}<p><strong>驗算：</strong>{{ $p.RenderString . }}</p>{{ end }}
+      {{ with .think }}<div class="zz-callout zz-callout--note"><p class="zz-callout__title">想一想</p><div>{{ $p.RenderString (dict "display" "block") . }}</div></div>{{ end }}
+    </div></details>
+  </article>
+  {{ end }}
+</section>
+{{ end }}

@@ -1,0 +1,17 @@
+{{/* 作答框。傳入 dict "key" 題目代號（題組id-q題號）"daily" 是否為首頁每日一題 */}}
+{{ $spec := index site.Data.answers .key }}
+{{ with $spec }}
+<div class="zz-ans" data-key="{{ $.key }}" data-ans="{{ . | jsonify }}"{{ if $.daily }} data-daily{{ end }}>
+  <form novalidate>
+    <p class="zz-ans__title">寫下你的答案</p>
+    <div class="zz-ans__row">
+      {{ range $k, $p := .parts }}
+      <label class="zz-ans__part">{{ with $p.label }}<span>{{ . }}</span>{{ end }}<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="答案{{ with $p.label }}（{{ . }}）{{ end }}">{{ with $p.unit }}<span>{{ . }}</span>{{ end }}</label>
+      {{ end }}
+      <button type="submit" class="zz-btn zz-btn--sm zz-btn--primary zz-ans__go">對答案</button>
+    </div>
+    {{ with .tip }}<p class="zz-ans__tip">{{ . }}</p>{{ end }}
+    <p class="zz-ans__msg" aria-live="polite"></p>
+  </form>
+</div>
+{{ end }}

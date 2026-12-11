@@ -3,10 +3,6 @@ main:
   - name: 國小
     identifier: elementary
     weight: 10
-  - name: 小三
-    parent: elementary
-    url: courses/elementary/g3/
-    weight: 1
   - name: 小五
     parent: elementary
     url: courses/elementary/g5/
@@ -15,10 +11,6 @@ main:
     parent: elementary
     url: courses/elementary/g6/
     weight: 3
-  - name: 混班
-    parent: elementary
-    url: courses/elementary/mixed/
-    weight: 4
   - name: 國中
     identifier: junior
     weight: 20
@@ -34,12 +26,12 @@ main:
     parent: junior
     url: courses/g9-math/
     weight: 3
+  - name: 資優競賽
+    url: courses/competition/
+    weight: 30
   - name: 教學影片
     url: https://www.youtube.com/@ZONG-JHANWu
     weight: 40
-  - name: 半導體科普
-    url: science/
-    weight: 50
   - name: 經歷
     url: experience/
     weight: 60
