@@ -1,0 +1,26 @@
+{{/* 首頁第二屏：國一、國二、國三專區卡片，每張卡片先放一題多解鉤子 */}}
+{{ $page := .wcPage }}
+{{ $c := .wcBlock.content }}
+<div class="zz-wrap">
+  <div class="zz-section-head">
+    <h2 class="zz-h2">{{ $c.title }}</h2>
+    {{ with $c.text }}<p class="zz-lead">{{ . }}</p>{{ end }}
+  </div>
+  <div class="zz-grid">
+    {{ range $c.cards }}
+      <a class="zz-card{{ if .coming }} zz-card--coming{{ end }}" href="{{ .url | relURL }}">
+        <div class="zz-card__top">
+          <span class="zz-card__grade">{{ .grade }}</span>
+          <span class="zz-card__topic">{{ .topic }}</span>
+        </div>
+        <p class="zz-card__tag">{{ if .coming }}一題多解・即將推出{{ else }}一題多解{{ end }}</p>
+        <p class="zz-card__hook">{{ .hook }}</p>
+        <div class="zz-card__foot">
+          <span class="zz-chip">{{ .samples }}</span>
+          <span class="zz-card__go">{{ .cta }} →</span>
+        </div>
+      </a>
+    {{ end }}
+  </div>
+  {{ with $c.note }}<p class="zz-note">{{ . }}</p>{{ end }}
+</div>

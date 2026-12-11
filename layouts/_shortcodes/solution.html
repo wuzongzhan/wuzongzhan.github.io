@@ -1,0 +1,5 @@
+{{/* 可展開的解法。用法 {{< solution title="解法一：設距離" >}}...{{< /solution >}} */}}
+<details class="zz-sol"{{ with .Get "open" }} open{{ end }}>
+  <summary>{{ .Get "title" }}</summary>
+  <div class="zz-sol__body">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>
+</details>

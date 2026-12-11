@@ -1,0 +1,18 @@
+{{/* 首頁下方：國小專區、關於我等並排小卡 */}}
+{{ $page := .wcPage }}
+{{ $c := .wcBlock.content }}
+<div class="zz-wrap">
+  <div class="zz-grid zz-grid--2">
+    {{ range $c.items }}
+      <div class="zz-panel">
+        <h2 class="zz-h3">{{ .title }}</h2>
+        <div class="zz-panel__text">{{ .text | $page.RenderString }}</div>
+        {{ with .links }}
+          <p class="zz-panel__links">
+            {{ range . }}<a href="{{ if hasPrefix .url "http" }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}">{{ .text }}</a>{{ end }}
+          </p>
+        {{ end }}
+      </div>
+    {{ end }}
+  </div>
+</div>
