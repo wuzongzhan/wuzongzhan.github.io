@@ -14,6 +14,7 @@
   <p class="zz-note__meta"><span>{{ index $names .grade }}</span>{{ .unit }}{{ with .date }}<em>{{ . }}</em>{{ end }}</p>
   <h3 class="zz-note__title">{{ .title }}</h3>
   {{ with .intro }}<div class="zz-note__intro">{{ $p.RenderString (dict "display" "block") . }}</div>{{ end }}
+  {{ with .pic }}{{ partial "zz-pic.html" . }}{{ end }}
   {{ range .points }}<section class="zz-note__pt"><p class="zz-note__h">{{ $p.RenderString .h }}</p><div>{{ $p.RenderString (dict "display" "block") .b }}</div></section>{{ end }}
   {{ with .example }}<div class="zz-callout zz-callout--note"><p class="zz-callout__title">小例子</p><div>{{ $p.RenderString (dict "display" "block") . }}</div></div>{{ end }}
   {{ with .trap }}<div class="zz-callout zz-callout--trap"><p class="zz-callout__title">常見陷阱</p><div>{{ $p.RenderString (dict "display" "block") . }}</div></div>{{ end }}
