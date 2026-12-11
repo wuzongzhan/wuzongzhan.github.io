@@ -5,6 +5,13 @@
   <div class="zz-grid zz-grid--2">
     {{ range $c.items }}
       <div class="zz-panel">
+        {{ with .photos }}
+          <div class="zz-photos">
+            {{ range . }}{{ $it := . }}{{ with resources.Get $it.src }}{{ $img := .Resize "640x webp q82" }}
+              <figure class="zz-photo"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $it.alt }}" loading="lazy" decoding="async">{{ with $it.caption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+            {{ end }}{{ end }}
+          </div>
+        {{ end }}
         <h2 class="zz-h3">{{ .title }}</h2>
         <div class="zz-panel__text">{{ .text | $page.RenderString }}</div>
         {{ with .links }}

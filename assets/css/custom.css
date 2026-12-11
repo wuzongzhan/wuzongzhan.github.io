@@ -170,3 +170,9 @@ html.dark .zz-btn--primary { color: #042f2e !important; }
 @media (min-width: 640px) { .zz-hook__chibi { width: 112px; } }
 .zz-callout { overflow: hidden; }
 .zz-callout__chibi { float: right; width: 72px; height: auto; margin: -0.25rem -0.25rem 0.25rem 0.75rem; }
+
+/* ===== 關於我照片 ===== */
+.zz-photos { display: grid; grid-template-columns: 3fr 2fr; gap: 0.75rem; margin: 0 0 1rem; align-items: end; }
+.zz-photo { margin: 0; }
+.zz-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: 12px; }
+.zz-photo figcaption { margin-top: 0.35rem; font-size: 0.85rem; color: var(--zz-muted); text-align: center; }

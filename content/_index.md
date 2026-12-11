@@ -54,7 +54,13 @@ sections:
             - text: 進入國小
               url: courses/elementary/
         - title: 關於我
-          text: 我是吳宗展，在成大讀半導體博士，晚上教國小到高中數學。之前在台積電做過離子佈植設備工程師。
+          text: 我是吳宗展，在成大讀半導體博士，晚上教國小到高中數學。之前在台積電做過離子佈植設備工程師。課餘玩鐵人三項，相信數學跟耐力一樣，是練出來的。
+          photos:
+            - src: media/photos/suit.jpg
+              alt: 吳宗展
+            - src: media/photos/triathlon.jpg
+              alt: 吳宗展鐵人三項完賽
+              caption: 鐵人三項完賽
           links:
             - text: 經歷
               url: experience/
