@@ -192,3 +192,8 @@ html.dark .zz-btn--primary { color: #042f2e !important; }
   #nav-menu { column-gap: 2rem; }
   #nav-menu > li { margin-left: 0 !important; margin-right: 0 !important; }
 }
+/* 內頁在手機上不要貼齊螢幕邊緣 */
+.page-body > .max-w-prose { padding-inline: 1.25rem; }
+.page-body > .max-w-prose > article.prose { width: 100%; min-width: 0; }
+/* 題目、解法、提示框也只在標點和空白處換行 */
+.zz-hook__q, .zz-callout, .zz-sol { word-break: keep-all; overflow-wrap: anywhere; }
