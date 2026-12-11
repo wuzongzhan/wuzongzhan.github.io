@@ -8,7 +8,10 @@ sections:
       kicker: 吳宗展的數學頻道
       channel: 數學腦開發中
       slogan: 一題多解，練出數學腦。
-      byline: 成大半導體博士候選人，國小到高中數學老師
+      tags:
+        - 成大半導體博士候選人
+        - 前台積電設備工程師
+        - 國小到高中數學
       buttons:
         - text: 看國中專區
           url: '#zones'
@@ -23,27 +26,30 @@ sections:
     content:
       title: 國中專區
       text: 每個專區的第一題都是「一題多解」：同一題，三種想法。
-      note: 115 學年度上學期期末考：國中約 2027-01-11～01-19，實際日期依學校而定。
+      countdown:
+        date: '2027-01-11'
+        label: 離期末考還有
+        note: 國中約 1/11～1/19 考，依學校而定
       cards:
         - grade: 國一
           topic: 一元一次方程式
           hook: 來回共 50 分鐘，去程時速 18 公里，回程時速 12 公里，單程多遠？
-          samples: 6 份段考樣卷
           cta: 看三種解法
           url: courses/g7-math/
+          pdf: /uploads/quiz-samples/g7/g7a-3.pdf
         - grade: 國二
           topic: 二元一次聯立方程式
-          hook: 聯立方程式的一題多解，整理中。
-          samples: 6 份段考樣卷
+          hook: 一題多解還在整理，期末考樣卷可以先下載來練。
           cta: 進入國二
           url: courses/g8-math/
+          pdf: /uploads/quiz-samples/g8/g8a-3.pdf
           coming: true
         - grade: 國三
           topic: 一元二次方程式
-          hook: 一元二次方程式的一題多解，整理中。
-          samples: 6 份段考樣卷
+          hook: 一題多解還在整理，期末考樣卷可以先下載來練。
           cta: 進入國三
           url: courses/g9-math/
+          pdf: /uploads/quiz-samples/g9/g9a-3.pdf
           coming: true
   - block: zz-more
     content:

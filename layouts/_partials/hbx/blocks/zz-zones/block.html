@@ -1,26 +1,50 @@
-{{/* 首頁第二屏：國一、國二、國三專區卡片，每張卡片先放一題多解鉤子 */}}
+{{/* 首頁第二屏：國一、國二、國三專區卡片，每張卡片先放一題多解鉤子，並能直接下載期末考樣卷 */}}
 {{ $page := .wcPage }}
 {{ $c := .wcBlock.content }}
 <div class="zz-wrap">
-  <div class="zz-section-head">
-    <h2 class="zz-h2">{{ $c.title }}</h2>
-    {{ with $c.text }}<p class="zz-lead">{{ . }}</p>{{ end }}
+  <div class="zz-zones-head">
+    <div class="zz-section-head">
+      <h2 class="zz-h2">{{ $c.title }}</h2>
+      {{ with $c.text }}<p class="zz-lead">{{ . }}</p>{{ end }}
+    </div>
+    {{ with $c.countdown }}
+      <div class="zz-countdown" data-date="{{ .date }}">
+        <p class="zz-countdown__label">{{ .label }}</p>
+        <p class="zz-countdown__num"><span class="zz-countdown__days">－</span> 天</p>
+        <p class="zz-countdown__note">{{ .note }}</p>
+      </div>
+    {{ end }}
   </div>
   <div class="zz-grid">
     {{ range $c.cards }}
-      <a class="zz-card{{ if .coming }} zz-card--coming{{ end }}" href="{{ .url | relURL }}">
+      <article class="zz-card{{ if .coming }} zz-card--coming{{ end }}">
         <div class="zz-card__top">
-          <span class="zz-card__grade">{{ .grade }}</span>
+          <a class="zz-card__grade" href="{{ .url | relURL }}">{{ .grade }}</a>
           <span class="zz-card__topic">{{ .topic }}</span>
         </div>
-        <p class="zz-card__tag">{{ if .coming }}一題多解・即將推出{{ else }}一題多解{{ end }}</p>
+        <p class="zz-card__tag">{{ if .coming }}一題多解 整理中{{ else }}一題多解{{ end }}</p>
         <p class="zz-card__hook">{{ .hook }}</p>
         <div class="zz-card__foot">
-          <span class="zz-chip">{{ .samples }}</span>
-          <span class="zz-card__go">{{ .cta }} →</span>
+          {{ with .pdf }}<a class="zz-btn zz-btn--sm zz-btn--primary" href="{{ . | relURL }}" download>下載期末考樣卷</a>{{ end }}
+          <a class="zz-card__go" href="{{ .url | relURL }}">{{ .cta }}</a>
         </div>
-      </a>
+      </article>
     {{ end }}
   </div>
   {{ with $c.note }}<p class="zz-note">{{ . }}</p>{{ end }}
 </div>
+{{ with $c.countdown }}
+<script>
+(function () {
+  var box = document.querySelector('.zz-countdown');
+  if (!box) return;
+  var p = box.getAttribute('data-date').split('-');
+  var exam = new Date(+p[0], +p[1] - 1, +p[2]);
+  var now = new Date(); now.setHours(0, 0, 0, 0);
+  var days = Math.round((exam - now) / 86400000);
+  var el = box.querySelector('.zz-countdown__days');
+  if (days > 0) { el.textContent = days; }
+  else { box.hidden = true; }
+})();
+</script>
+{{ end }}
