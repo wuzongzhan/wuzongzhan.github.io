@@ -1,6 +1,7 @@
 ---
 title: 吳宗展的國中小數學教學
 type: landing
+math: true
 sections:
   # 第一屏：頻道名＋標語（標語可以改）
   - block: zz-hero
@@ -11,7 +12,7 @@ sections:
       tags:
         - 成大半導體博士生
         - 前台積電設備工程師
-        - 國小到高中數學
+        - 小五到國三數學
       buttons:
         - text: 看國中專區
           url: '#zones'
@@ -24,7 +25,7 @@ sections:
     content:
       title: 想找什麼？輸入關鍵字直接過去
       placeholder: 例如：國一、樣卷、期末考、上課
-      chips: [國一, 國二, 國三, 期末考樣卷, 國小, 上課與聯絡]
+      chips: [小五, 小六, 國一, 國二, 國三, 資優競賽, 期末考樣卷, 上課與聯絡]
       routes:
         - keys: [國一, 七年級, 7年級, 一元一次, 一題多解]
           url: courses/g7-math/
@@ -34,22 +35,18 @@ sections:
           url: courses/g9-math/
         - keys: [樣卷, 段考, 期末, 期中, 考卷, 考古題, 月考]
           url: courses/exam-notes/
-        - keys: [小三, 三年級]
-          url: courses/elementary/g3/
         - keys: [小五, 五年級]
           url: courses/elementary/g5/
         - keys: [小六, 六年級]
           url: courses/elementary/g6/
-        - keys: [混班]
-          url: courses/elementary/mixed/
+        - keys: [競賽, 資優, 挑戰, 奧林匹亞]
+          url: courses/competition/
         - keys: [國小, 小學]
           url: courses/elementary/
         - keys: [上課, 聯絡, line, email, 信箱, 補習, 家教, 報名, 時間, 費用, 學費, 試聽]
           url: '#contact'
         - keys: [影片, youtube, 頻道]
           url: https://www.youtube.com/@ZONG-JHANWu
-        - keys: [半導體, 科普, 晶片]
-          url: science/
         - keys: [經歷, 履歷, 台積電, 學歷]
           url: experience/
         - keys: [關於, 老師, 吳宗展, 鐵人]
@@ -57,12 +54,19 @@ sections:
     design:
       spacing:
         padding: ['0', '0', '0', '0']
+  # 今日一題多解：小五到國三和競賽題輪流，每天自動換
+  - block: zz-daily
+    id: daily
+    content:
+      kicker: 今日一題多解
+      title: 每天一題，練出數學腦
+      start: '2026-12-12'
   # 第二屏：國一、國二、國三三張專區卡片
   - block: zz-zones
     id: zones
     content:
       title: 國中專區
-      text: 每個專區的第一題都是「一題多解」：同一題，三種想法。
+      text: 每個年級都有段考一題多解：同一題，兩三種想法。
       countdown:
         date: '2027-01-11'
         label: 離期末考還有
@@ -75,30 +79,35 @@ sections:
           url: courses/g7-math/
           pdf: /uploads/quiz-samples/g7/g7a-3.pdf
         - grade: 國二
-          topic: 二元一次聯立方程式
-          hook: 一題多解還在整理，期末考樣卷可以先下載來練。
-          cta: 進入國二
-          url: courses/g8-math/
+          topic: 梯形
+          hook: 等腰梯形三邊都是 6 公分，底角 60°，面積是多少？
+          cta: 看三種解法
+          url: courses/g8-math/#g8b-3-q7
           pdf: /uploads/quiz-samples/g8/g8a-3.pdf
-          coming: true
         - grade: 國三
-          topic: 一元二次方程式
-          hook: 一題多解還在整理，期末考樣卷可以先下載來練。
-          cta: 進入國三
-          url: courses/g9-math/
+          topic: 相似形
+          hook: 身高 1.6 公尺的人走近路燈 2 公尺，影子從 2.4 公尺變成 1.6 公尺，路燈多高？
+          cta: 看兩種解法
+          url: courses/g9-math/#g9a-1-q7
           pdf: /uploads/quiz-samples/g9/g9a-3.pdf
-          coming: true
   - block: zz-more
     content:
       items:
         - title: 國小專區
-          text: 小三、小五、小六和混班的教材準備中。
+          text: 小五、小六常考的因數倍數、分數、雞兔同籠、圓面積，每題兩三種解法。
           links:
-            - text: 進入國小
-              url: courses/elementary/
+            - text: 小五
+              url: courses/elementary/g5/
+            - text: 小六
+              url: courses/elementary/g6/
+        - title: 資優競賽
+          text: 課本以外的挑戰題，先用自己的方法算，再看最漂亮的解法省在哪裡。
+          links:
+            - text: 進入資優競賽
+              url: courses/competition/
         - title: 關於我
           id: about
-          text: 我是吳宗展，在成大讀半導體博士，晚上教國小到高中數學。之前在台積電做過離子佈植設備工程師。課餘玩鐵人三項，相信數學跟耐力一樣，是練出來的。
+          text: 我是吳宗展，在成大讀半導體博士，晚上教數學，主要帶小五到國三。之前在台積電做過離子佈植設備工程師。課餘玩鐵人三項，相信數學跟耐力一樣，是練出來的。
           photos:
             - src: media/photos/suit.jpg
               alt: 吳宗展
@@ -108,8 +117,6 @@ sections:
           links:
             - text: 經歷
               url: experience/
-            - text: 半導體科普
-              url: science/
             - text: 全部段考樣卷
               url: courses/exam-notes/
         - title: 聯絡我

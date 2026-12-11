@@ -2,6 +2,7 @@
 title: 半導體科普
 summary: 給國高中生和家長看的半導體入門文章
 type: landing
+draft: true
 
 sections:
   - block: markdown

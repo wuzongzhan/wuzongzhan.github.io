@@ -288,3 +288,35 @@ a[data-hbx="poweredby_cta"] { display: none !important; }
 }
 .zz-find__chips a:hover { background: var(--zz-primary-soft); }
 .zz-panel { scroll-margin-top: 5rem; }
+
+/* ===== 一題多解題庫（各年級頁）與今日一題 ===== */
+.zz-setnav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+.zz-setnav a { padding: 0.35rem 0.85rem; border: 1px solid var(--zz-line); border-radius: 999px; font-size: 0.9rem; font-weight: 600; color: var(--zz-primary) !important; text-decoration: none !important; background: var(--zz-card); }
+.zz-setnav a:hover { border-color: var(--zz-primary); background: var(--zz-primary-soft); }
+.zz-set { margin: 2.25rem 0 0; scroll-margin-top: 5rem; }
+.prose .zz-set__title, .zz-set__title { margin: 0 0 0.35rem; font-size: 1.3rem; font-weight: 800; color: var(--zz-ink); }
+.zz-set__meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin: 0 0 1rem !important; color: var(--zz-muted); font-size: 0.92rem; }
+.zz-set__meta p { display: inline; margin: 0; }
+.zz-set__pdf { font-weight: 700; color: var(--zz-primary) !important; }
+.zz-prob { margin: 1rem 0 1.5rem; padding: 1.1rem 1.25rem 0.6rem; border: 1px solid var(--zz-line); border-radius: var(--zz-radius); background: var(--zz-card); scroll-margin-top: 5rem; }
+.zz-prob:target { border-color: var(--zz-primary); box-shadow: 0 0 0 3px var(--zz-primary-soft); }
+.zz-prob__no { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.5rem !important; font-weight: 800; color: var(--zz-primary); }
+.zz-prob__no span { padding: 0.1rem 0.55rem; border-radius: 999px; background: var(--zz-primary-soft); font-size: 0.8rem; font-weight: 700; }
+.zz-prob__q { font-size: 1.05rem; line-height: 1.85; color: var(--zz-ink); }
+.zz-prob__q p { margin: 0.25rem 0; }
+.zz-prob__hint { margin: 0.5rem 0 0.25rem !important; font-size: 0.9rem; color: var(--zz-muted); }
+.zz-sol > summary p { display: inline; margin: 0; }
+.zz-sol--ans > summary { color: var(--zz-primary); }
+.zz-fig { margin: 0.75rem 0; }
+.zz-fig img { display: block; max-width: min(100%, 420px); height: auto; margin: 0 auto; padding: 0.5rem; border-radius: 10px; background: #fff; }
+.zz-daily { margin: 1.5rem 0 0.5rem; padding: 1.25rem 1.25rem 1.4rem; border: 1px solid var(--zz-primary); border-radius: var(--zz-radius); background: var(--zz-primary-soft); }
+.zz-daily__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.zz-daily__kicker { margin: 0; color: var(--zz-primary); font-weight: 800; font-size: 0.95rem; letter-spacing: 0.04em; }
+.zz-daily__date { margin-left: 0.35rem; color: var(--zz-muted); font-weight: 600; }
+.zz-daily .zz-h2 { margin: 0.2rem 0 0.75rem; }
+.zz-daily__next { flex: none; border: 1px solid var(--zz-primary); color: var(--zz-primary) !important; background: var(--zz-card); }
+.zz-daily__label { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 0.5rem; color: var(--zz-muted); font-size: 0.9rem; font-weight: 600; }
+.zz-daily__label span { padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--zz-primary); color: #fff; font-weight: 800; }
+html.dark .zz-daily__label span { color: #042f2e; }
+.zz-daily__q { font-size: 1.1rem; line-height: 1.85; color: var(--zz-ink); margin-bottom: 1rem; }
+.zz-daily__q p { margin: 0; }
