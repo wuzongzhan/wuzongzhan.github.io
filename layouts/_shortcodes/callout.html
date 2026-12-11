@@ -1,0 +1,6 @@
+{{/* 陷阱或重點提示框。用法 {{< callout kind="trap" title="..." >}}...{{< /callout >}} */}}
+<div class="zz-callout zz-callout--{{ .Get "kind" | default "note" }}">
+  {{ with .Get "chibi" }}{{ with resources.Get (printf "media/chibi/%s.png" .) }}{{ with .Resize "200x webp q85" }}<img class="zz-callout__chibi" src="{{ .RelPermalink }}" width="{{ div .Width 2 }}" height="{{ div .Height 2 }}" alt="" loading="lazy" decoding="async">{{ end }}{{ end }}{{ end }}
+  {{ with .Get "title" }}<p class="zz-callout__title">{{ . }}</p>{{ end }}
+  <div>{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>
+</div>

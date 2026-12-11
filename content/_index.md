@@ -1,55 +1,71 @@
 ---
-title: 吳宗展
+title: 吳宗展的國中小數學教學
 type: landing
 sections:
-  - block: resume-biography-3
+  # 第一屏：頻道名＋標語（標語可以改）
+  - block: zz-hero
     content:
-      username: me
-      text: 成大半導體博士候選人，晚上教國小、國中、高中數學。目前帶 7 個班，國小 5、6 年級、國一、國二、國三、高二，正在做重點整理、段考題和 AI 教學影片。
-      button:
-        text: 看國一數學
-        url: courses/g7-math/
+      kicker: 吳宗展的數學頻道
+      channel: 數學腦開發中
+      slogan: 一題多解，練出數學腦。
+      byline: 成大半導體博士候選人，國小到高中數學老師
+      buttons:
+        - text: 看國中專區
+          url: '#zones'
+        - text: YouTube 頻道
+          url: https://www.youtube.com/@ZONG-JHANWu
     design:
-      avatar:
-        shape: circle
-  - block: cta-card
-    id: exam
+      spacing:
+        padding: ['0', '0', '0', '0']
+  # 第二屏：國一、國二、國三三張專區卡片
+  - block: zz-zones
+    id: zones
     content:
-      title: 這次段考看這裡：115 學年度上學期期末考
-      text: 國小約 2027-01-11～01-13，國中約 2027-01-11～01-19，高二約 2027-01-14～01-20，實際日期依學校而定。國一可以先看 3-1～3-3 一元一次方程式重點整理。
-      button:
-        text: 看 3-1～3-3 重點整理
-        url: courses/g7-math/g7-final-3/
-  - block: markdown
-    id: math
+      title: 國中專區
+      text: 每個專區的第一題都是「一題多解」：同一題，三種想法。
+      note: 115 學年度上學期期末考：國中約 2027-01-11～01-19，實際日期依學校而定。
+      cards:
+        - grade: 國一
+          topic: 一元一次方程式
+          hook: 來回共 50 分鐘，去程時速 18 公里，回程時速 12 公里，單程多遠？
+          samples: 6 份段考樣卷
+          cta: 看三種解法
+          url: courses/g7-math/
+        - grade: 國二
+          topic: 二元一次聯立方程式
+          hook: 聯立方程式的一題多解，整理中。
+          samples: 6 份段考樣卷
+          cta: 進入國二
+          url: courses/g8-math/
+          coming: true
+        - grade: 國三
+          topic: 一元二次方程式
+          hook: 一元二次方程式的一題多解，整理中。
+          samples: 6 份段考樣卷
+          cta: 進入國三
+          url: courses/g9-math/
+          coming: true
+  - block: zz-more
     content:
-      title: 數學教學
-      subtitle: 國小到高中數學，講義、段考題、教學影片
-      text: |
-        我教數學的方式是先講清楚觀念，再用段考常考的題型練熟，最後用錯題提醒避開陷阱。
-
-        國一到國三，每學期每次段考都有一份小考樣卷，第 2 頁示範「一題多解」：[看 18 份段考樣卷](courses/exam-notes/)。重點整理先從國一開始，其他年級會陸續上架。教學影片放在 YouTube 頻道[數學腦開發中](https://www.youtube.com/@ZONG-JHANWu)。
-    design:
-      columns: '1'
-  - block: markdown
-    id: courses
-    content:
-      title: 年級專區
-      text: |
-        - [國小](courses/elementary/)：教材準備中
-        - [國一](courses/g7-math/)：6 份段考樣卷、3-1～3-3 重點整理、例題
-        - [國二](courses/g8-math/)：6 份段考樣卷
-        - [國三](courses/g9-math/)：6 份段考樣卷（含會考模擬）
-    design:
-      columns: '1'
-  - block: markdown
-    id: science
-    content:
-      title: 半導體科普
-      text: |
-        我在成大讀半導體博士，之前在台積電做過離子佈植設備工程師。這裡會寫給國高中生和家長看的半導體入門文章，第一篇準備中。
-
-        [前往半導體科普](science/)
-    design:
-      columns: '1'
+      items:
+        - title: 國小專區
+          text: 小三、小五、小六和混班的教材準備中。
+          links:
+            - text: 進入國小
+              url: courses/elementary/
+        - title: 關於我
+          text: 我是吳宗展，在成大讀半導體博士，晚上教國小到高中數學。之前在台積電做過離子佈植設備工程師。課餘玩鐵人三項，相信數學跟耐力一樣，是練出來的。
+          photos:
+            - src: media/photos/suit.jpg
+              alt: 吳宗展
+            - src: media/photos/triathlon.jpg
+              alt: 吳宗展鐵人三項完賽
+              caption: 鐵人三項完賽
+          links:
+            - text: 經歷
+              url: experience/
+            - text: 半導體科普
+              url: science/
+            - text: 全部段考樣卷
+              url: courses/exam-notes/
 ---

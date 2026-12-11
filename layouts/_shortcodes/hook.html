@@ -1,0 +1,10 @@
+{{/* 一題多解鉤子：題目卡。用法 {{< hook title="..." source="..." >}}題目{{< /hook >}}；加 coming="true" 表示即將推出 */}}
+{{ $coming := .Get "coming" }}
+<section class="zz-hook{{ if $coming }} zz-hook--coming{{ end }}">
+  {{ with resources.Get (cond (ne $coming "") "media/chibi/fight.png" "media/chibi/question.png") }}{{ with .Resize "240x webp q85" }}<img class="zz-hook__chibi" src="{{ .RelPermalink }}" width="{{ div .Width 2 }}" height="{{ div .Height 2 }}" alt="" loading="lazy" decoding="async">{{ end }}{{ end }}
+  <p class="zz-hook__tag">{{ if $coming }}一題多解・即將推出{{ else }}一題多解{{ end }}</p>
+  <h2 class="zz-hook__title">{{ .Get "title" }}</h2>
+  <div class="zz-hook__q">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>
+  {{ with .Get "source" }}<p class="zz-hook__src">{{ . }}</p>{{ end }}
+  {{ if not $coming }}<p class="zz-hook__hint">先自己想想看，再點開下面的解法。</p>{{ end }}
+</section>
