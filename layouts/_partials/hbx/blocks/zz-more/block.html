@@ -17,7 +17,7 @@
         <div class="zz-panel__text">{{ .text | $page.RenderString }}</div>
         {{ with .links }}
           <p class="zz-panel__links">
-            {{ range . }}<a href="{{ if hasPrefix .url "http" }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}">{{ .text }}</a>{{ end }}
+            {{ range . }}<a href="{{ if or (hasPrefix .url "http") (hasPrefix .url "mailto:") }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}">{{ .text }}</a>{{ end }}
           </p>
         {{ end }}
         </div>

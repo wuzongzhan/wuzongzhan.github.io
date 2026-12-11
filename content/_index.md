@@ -9,7 +9,7 @@ sections:
       channel: 數學腦開發中
       slogan: 一題多解，練出數學腦。
       tags:
-        - 成大半導體博士候選人
+        - 成大半導體博士生
         - 前台積電設備工程師
         - 國小到高中數學
       buttons:
@@ -74,4 +74,9 @@ sections:
               url: science/
             - text: 全部段考樣卷
               url: courses/exam-notes/
+        - title: 聯絡我
+          text: 想問上課時間、孩子的程度或教材，用 LINE 或 Email 找我都可以。<br>LINE：0988766027<br>Email：wzongzhan@gmail.com
+          links:
+            - text: 寄 Email 給我
+              url: mailto:wzongzhan@gmail.com
 ---
