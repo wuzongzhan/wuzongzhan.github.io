@@ -1,15 +1,20 @@
-{{/* 首頁第一屏：頻道名＋標語＋照片 */}}
+{{/* 首頁第一屏：頻道名＋標語＋信任標籤，右邊放本人照片，Q 版當角落小貼紙 */}}
 {{ $page := .wcPage }}
 {{ $c := .wcBlock.content }}
 {{ $photo := "" }}
-{{/* Q 版形象（揮手打招呼） */}}
-{{ with resources.Get "media/chibi/hi.png" }}{{ $photo = .Resize "560x webp q85" }}{{ end }}
+{{ $sticker := "" }}
+{{ with resources.Get "media/photos/suit.jpg" }}{{ $photo = .Fill "720x900 Top webp q82" }}{{ end }}
+{{ with resources.Get "media/chibi/hi.png" }}{{ $sticker = .Resize "240x webp q85" }}{{ end }}
 <div class="zz-hero">
   <div class="zz-hero__text">
     {{ with $c.kicker }}<p class="zz-kicker">{{ . }}</p>{{ end }}
     <h1 class="zz-hero__title">{{ $c.channel }}</h1>
     <p class="zz-hero__slogan">{{ $c.slogan }}</p>
-    {{ with $c.byline }}<p class="zz-hero__byline">{{ . | $page.RenderString }}</p>{{ end }}
+    {{ with $c.tags }}
+      <ul class="zz-tags" aria-label="老師簡介">
+        {{ range . }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    {{ end }}
     <div class="zz-hero__actions">
       {{ range $i, $b := $c.buttons }}
         {{ $ext := hasPrefix $b.url "http" }}
@@ -17,11 +22,12 @@
       {{ end }}
     </div>
   </div>
-  <div class="zz-hero__photo zz-hero__photo--chibi">
+  <div class="zz-hero__media">
     {{ with $photo }}
-      <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="吳宗展老師的 Q 版形象，揮手打招呼" fetchpriority="high" decoding="async">
-    {{ else }}
-      <div class="zz-hero__photo-empty">照片</div>
+      <img class="zz-hero__portrait" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="吳宗展老師" fetchpriority="high" decoding="async">
+    {{ end }}
+    {{ with $sticker }}
+      <img class="zz-hero__sticker" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" decoding="async">
     {{ end }}
   </div>
 </div>

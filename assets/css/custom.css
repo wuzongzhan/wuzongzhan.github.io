@@ -200,3 +200,91 @@ html.dark .zz-btn--primary { color: #042f2e !important; }
 
 /* ===== Logo：數學晶片＋進度條，深色模式換亮綠 ===== */
 html.dark .navbar-brand svg.zz-logo .zz-logo__acc { color: #2dd4bf; }
+
+/* ===== 關於我：兩張照片一樣高，說明文字疊在照片下緣 ===== */
+.zz-photos { grid-template-columns: 1fr 1fr; align-items: stretch; }
+.zz-photo { position: relative; }
+.zz-photo img { aspect-ratio: 4 / 5; height: 100%; }
+.zz-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 1.5rem 0.5rem 0.5rem; color: #fff; font-size: 0.8rem; border-radius: 0 0 12px 12px; background: linear-gradient(to top, rgba(28,25,23,.7), rgba(28,25,23,0)); }
+
+/* ===== 改版：本人照片當主角、信任標籤、白色導覽列、統一卡片 ===== */
+/* 第一屏：不再撐滿整個螢幕，國中專區在第一屏就看得到開頭 */
+.zz-hero { padding: 2rem 1.25rem 2.5rem; gap: 1.75rem; min-height: 0; }
+.zz-hero__media { position: relative; justify-self: center; width: min(15rem, 62vw); }
+.zz-hero__portrait {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top;
+  border-radius: 20px; border: 1px solid var(--zz-line); background: var(--zz-soft);
+}
+.zz-hero__sticker {
+  position: absolute; left: -1.75rem; bottom: -1rem; width: 5.5rem; height: auto;
+  filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.15)); pointer-events: none;
+}
+.zz-tags { list-style: none; margin: 1.1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+.zz-tags li {
+  margin: 0; padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600;
+  color: var(--zz-ink); background: var(--zz-card); border: 1px solid var(--zz-line); white-space: nowrap;
+}
+@media (min-width: 768px) {
+  .zz-hero { grid-template-columns: 1.5fr 1fr; padding: 3.5rem 1.5rem 3rem; min-height: 0; }
+  .zz-hero__media { order: 0; width: min(21rem, 100%); justify-self: end; }
+  .zz-hero__sticker { width: 7.5rem; left: -3rem; bottom: -1.25rem; }
+  .zz-tags { justify-content: flex-start; }
+}
+@media (max-width: 767px) { .zz-hero__media { order: -1; } }
+
+/* 導覽列：白底細線，只留 logo */
+.navbar-brand { gap: 0; }
+#site-header, #site-header .navbar { background: #ffffff !important; }
+#site-header { border-bottom: 1px solid var(--zz-line); box-shadow: none !important; }
+html.dark #site-header, html.dark #site-header .navbar { background: #1c1917 !important; }
+
+/* 卡片：白底細框；「整理中」的卡片不再整張變灰 */
+.zz-card { background: var(--zz-card); border: 1px solid var(--zz-line); box-shadow: none; }
+.zz-card:hover { transform: none; box-shadow: none; border-color: color-mix(in srgb, var(--zz-primary) 55%, var(--zz-line)); }
+a.zz-card__grade { text-decoration: none !important; }
+a.zz-card__grade:hover { text-decoration: underline !important; text-underline-offset: 0.2em; }
+.zz-card--coming .zz-card__hook { color: var(--zz-ink); font-weight: 500; font-size: 1rem; }
+.zz-card--coming .zz-card__tag { background: transparent; color: var(--zz-muted); border: 1px dashed var(--zz-line); }
+.zz-card__foot { border-top: 1px solid var(--zz-line); }
+a.zz-card__go { text-decoration: none !important; }
+a.zz-card__go:hover { text-decoration: underline !important; text-underline-offset: 0.2em; }
+.zz-btn--sm { min-height: 2.5rem; padding: 0 1rem; font-size: 0.95rem; }
+.zz-panel { background: var(--zz-card); border: 1px solid var(--zz-line); }
+
+/* 期末考倒數小卡 */
+.zz-zones-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.5rem; }
+.zz-zones-head .zz-section-head { margin-bottom: 0; }
+.zz-countdown {
+  padding: 0.85rem 1.25rem; border-radius: 14px; background: var(--zz-primary-soft);
+  border: 1px solid color-mix(in srgb, var(--zz-primary) 35%, transparent); min-width: 12rem;
+}
+.zz-countdown p { margin: 0; }
+.zz-countdown__label { font-size: 0.85rem; font-weight: 700; color: var(--zz-primary); }
+.zz-countdown__num { font-size: 1.1rem; font-weight: 700; color: var(--zz-ink); line-height: 1.2; }
+.zz-countdown__days { font-size: 2.25rem; font-weight: 800; color: var(--zz-primary); font-variant-numeric: tabular-nums; }
+.zz-countdown__note { font-size: 0.8rem; color: var(--zz-muted); }
+
+/* 頁尾：留下小小的製作者標示，拿掉「建立網站」按鈕 */
+a[data-hbx="poweredby_cta"] { display: none !important; }
+
+/* 看得到鍵盤焦點 */
+.zz-btn:focus-visible, .zz-card a:focus-visible, .zz-panel__links a:focus-visible { outline: 3px solid var(--zz-primary); outline-offset: 2px; }
+
+/* 快速找：關鍵字直接跳頁 */
+.zz-find { padding-top: 0; padding-bottom: 2rem; }
+.zz-find__form { max-width: 40rem; }
+.zz-find__label { display: block; margin-bottom: 0.5rem; font-weight: 700; color: var(--zz-ink); }
+.zz-find__row { display: flex; gap: 0.5rem; }
+.zz-find__input {
+  flex: 1; min-width: 0; min-height: 2.75rem; padding: 0 1rem; border-radius: 999px; font-size: 1rem;
+  border: 1px solid var(--zz-line); background: var(--zz-card); color: var(--zz-ink);
+}
+.zz-find__input:focus { outline: 3px solid color-mix(in srgb, var(--zz-primary) 40%, transparent); border-color: var(--zz-primary); }
+.zz-find__msg { margin: 0.4rem 0 0; min-height: 1.2em; font-size: 0.9rem; color: var(--zz-trap); }
+.zz-find__chips { margin: 0.25rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.zz-find__chips a {
+  padding: 0.25rem 0.8rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600; text-decoration: none !important;
+  color: var(--zz-primary) !important; border: 1px solid color-mix(in srgb, var(--zz-primary) 35%, transparent); background: var(--zz-card);
+}
+.zz-find__chips a:hover { background: var(--zz-primary-soft); }
+.zz-panel { scroll-margin-top: 5rem; }
