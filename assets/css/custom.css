@@ -200,3 +200,9 @@ html.dark .zz-btn--primary { color: #042f2e !important; }
 
 /* ===== Logo：數學晶片＋進度條，深色模式換亮綠 ===== */
 html.dark .navbar-brand svg.zz-logo .zz-logo__acc { color: #2dd4bf; }
+
+/* ===== 關於我：兩張照片一樣高，說明文字疊在照片下緣 ===== */
+.zz-photos { grid-template-columns: 1fr 1fr; align-items: stretch; }
+.zz-photo { position: relative; }
+.zz-photo img { aspect-ratio: 4 / 5; height: 100%; }
+.zz-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 1.5rem 0.5rem 0.5rem; color: #fff; font-size: 0.8rem; border-radius: 0 0 12px 12px; background: linear-gradient(to top, rgba(28,25,23,.7), rgba(28,25,23,0)); }
