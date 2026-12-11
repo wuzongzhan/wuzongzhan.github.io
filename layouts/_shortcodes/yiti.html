@@ -15,13 +15,13 @@
 {{ end }}
 <p class="zz-yiti__hint">先自己算，寫下答案對一對，再點開解法看別的想法。</p>
 {{ range $sets }}
-{{ $sid := .id }}
+{{ $sid := .id }}{{ $hasPdf := .pdf }}
 <section class="zz-set" id="{{ $sid }}">
   <h3 class="zz-set__title">{{ .title }}</h3>
   <p class="zz-set__meta">{{ with .range }}<span>{{ $p.RenderString . }}</span>{{ end }}{{ with .pdf }}<a class="zz-set__pdf" href="{{ . | relURL }}" download>下載這份樣卷</a>{{ end }}</p>
   {{ range .problems }}
   <article class="zz-prob" id="{{ $sid }}-q{{ .no }}" data-key="{{ $sid }}-q{{ .no }}">
-    <p class="zz-prob__no">{{ if eq $data "yiti" }}原卷第 {{ .no }} 題{{ else }}第 {{ .no }} 題{{ end }}<span>{{ len .methods }} 種解法</span></p>
+    <p class="zz-prob__no">{{ if .date }}{{ .date }} 新題{{ else if and (eq $data "yiti") $hasPdf }}原卷第 {{ .no }} 題{{ else }}第 {{ .no }} 題{{ end }}<span>{{ len .methods }} 種解法</span></p>
     <div class="zz-prob__q">{{ $p.RenderString (dict "display" "block") .q }}</div>
     {{ range .figs }}<figure class="zz-fig"><img src="{{ . | relURL }}" alt="題目附圖" loading="lazy" decoding="async"></figure>{{ end }}
     {{ partial "zz-ans.html" (dict "key" (printf "%s-q%v" $sid .no) "page" $p "choices" .choices) }}
@@ -30,6 +30,7 @@
     <details class="zz-sol zz-sol--ans"><summary>看答案、驗算和想一想</summary><div class="zz-sol__body">
       <p><strong>答案：</strong>{{ $p.RenderString .answer }}</p>
       {{ with .check }}<p><strong>驗算：</strong>{{ $p.RenderString . }}</p>{{ end }}
+      {{ with .trap }}<div class="zz-callout zz-callout--trap"><p class="zz-callout__title">常見陷阱</p><div>{{ $p.RenderString (dict "display" "block") . }}</div></div>{{ end }}
       {{ with .think }}<div class="zz-callout zz-callout--note"><p class="zz-callout__title">想一想</p><div>{{ $p.RenderString (dict "display" "block") . }}</div></div>{{ end }}
     </div></details>
   </article>
