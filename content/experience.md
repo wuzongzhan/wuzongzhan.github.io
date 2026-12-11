@@ -26,6 +26,8 @@ sections:
     content:
       title: 證照與獎項
       username: me
+    design:
+      date_format: '2006 年 1 月'
   - block: resume-languages
     content:
       title: 語言
