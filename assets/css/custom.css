@@ -464,3 +464,19 @@ html.dark .zz-dj__fb.is-wrong { color: #fb923c; }
 .zz-fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.1em; font-size: 0.7em; line-height: 1.15; }
 .zz-fr span:first-child { border-bottom: 2px solid currentColor; padding: 0 0.15em; }
 @media (max-width: 480px) { .zz-dj__q { font-size: 1.6rem; } .zz-dj__lvs { gap: 0.25rem; } .zz-dj__lv { font-size: 0.72rem; } }
+
+/* 每日重點整理卡 */
+.zz-notes { display: grid; gap: 1.25rem; margin: 1rem 0 2rem; }
+.zz-note { padding: 1.2rem 1.3rem 0.8rem; border: 1px solid var(--zz-line); border-top: 4px solid var(--zz-primary); border-radius: var(--zz-radius); background: var(--zz-card); scroll-margin-top: 5rem; }
+.zz-note:target { box-shadow: 0 0 0 3px var(--zz-primary-soft); }
+.zz-note__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 !important; color: var(--zz-muted); font-size: 0.9rem; }
+.zz-note__meta span { padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--zz-primary-soft); color: var(--zz-primary); font-weight: 700; }
+.zz-note__meta em { margin-left: auto; font-style: normal; }
+.zz-note__title { margin: 0.4rem 0 0.6rem !important; color: var(--zz-ink); font-weight: 800; font-size: 1.3rem; }
+.zz-note__intro p { margin: 0.25rem 0; line-height: 1.85; }
+.zz-note__pt { margin: 0.75rem 0; padding: 0.7rem 0.9rem; border-radius: 12px; background: var(--zz-soft); }
+.zz-note__h { margin: 0 0 0.3rem !important; font-weight: 800; color: var(--zz-primary); }
+.zz-note__pt ul, .zz-note__pt ol { margin: 0.2rem 0 0; padding-left: 1.25rem; }
+.zz-note__pt li, .zz-note__pt p { margin: 0.25rem 0; line-height: 1.8; }
+.zz-note__more { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 0.4rem !important; }
+.zz-note__title, .zz-note__h, .zz-note__pt li { word-break: keep-all; overflow-wrap: anywhere; }

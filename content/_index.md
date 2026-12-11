@@ -33,6 +33,8 @@ sections:
           url: courses/g8-math/
         - keys: [國三, 九年級, 9年級, 會考, 一元二次]
           url: courses/g9-math/
+        - keys: [重點, 重點整理, 整理, 公式, 三心, 外心, 內心, 重心]
+          url: courses/exam-notes/#notes
         - keys: [樣卷, 段考, 期末, 期中, 考卷, 考古題, 月考]
           url: courses/exam-notes/
         - keys: [小五, 五年級]

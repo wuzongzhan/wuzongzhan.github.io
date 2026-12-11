@@ -1,0 +1,24 @@
+{{/* 每日重點整理卡。用法 {{< notes grade="g9" >}}；不給 grade 就列出全部年級。資料在 data/notes.json，最新的排最前面。
+     沒有卡片時什麼都不輸出。 */}}
+{{ $p := .Page }}
+{{ $g := .Get "grade" }}
+{{ $title := .Get "title" | default "單元重點整理" }}
+{{ $cards := slice }}
+{{ range site.Data.notes }}{{ if or (not $g) (eq .grade $g) }}{{ $cards = $cards | append . }}{{ end }}{{ end }}
+{{ $names := dict "g5" "小五" "g6" "小六" "g7" "國一" "g8" "國二" "g9" "國三" }}
+{{ with $cards }}
+<h2 id="notes">{{ $title }}</h2>
+<div class="zz-notes">
+{{ range sort . "date" "desc" }}
+<article class="zz-note" id="{{ .id }}">
+  <p class="zz-note__meta"><span>{{ index $names .grade }}</span>{{ .unit }}{{ with .date }}<em>{{ . }}</em>{{ end }}</p>
+  <h3 class="zz-note__title">{{ .title }}</h3>
+  {{ with .intro }}<div class="zz-note__intro">{{ $p.RenderString (dict "display" "block") . }}</div>{{ end }}
+  {{ range .points }}<section class="zz-note__pt"><p class="zz-note__h">{{ $p.RenderString .h }}</p><div>{{ $p.RenderString (dict "display" "block") .b }}</div></section>{{ end }}
+  {{ with .example }}<div class="zz-callout zz-callout--note"><p class="zz-callout__title">小例子</p><div>{{ $p.RenderString (dict "display" "block") . }}</div></div>{{ end }}
+  {{ with .trap }}<div class="zz-callout zz-callout--trap"><p class="zz-callout__title">常見陷阱</p><div>{{ $p.RenderString (dict "display" "block") . }}</div></div>{{ end }}
+  {{ with .practice }}<p class="zz-note__more">{{ range . }}<a class="zz-btn zz-btn--sm" href="{{ .u | relURL }}">{{ .t }}</a>{{ end }}</p>{{ end }}
+</article>
+{{ end }}
+</div>
+{{ end }}

@@ -86,6 +86,11 @@
         "t": "練功房・四則運算",
         "u": "courses/elementary/dojo/#mix",
         "k": "dojo"
+       },
+       {
+        "t": "每日新題",
+        "u": "courses/elementary/g5/#g5-2026-12-q1",
+        "k": "yiti"
        }
       ]
      },
@@ -322,12 +327,23 @@
         "t": "一題多解 2",
         "u": "courses/elementary/g6/#g6-set2-q4",
         "k": "yiti"
+       },
+       {
+        "t": "每日新題",
+        "u": "courses/elementary/g6/#g6-2026-12-q1",
+        "k": "yiti"
        }
       ]
      },
      {
       "n": "放大圖縮圖與比例尺",
-      "tags": []
+      "tags": [
+       {
+        "t": "每日新題",
+        "u": "courses/elementary/g6/#g6-2026-12-q1",
+        "k": "yiti"
+       }
+      ]
      }
     ]
    },
@@ -476,6 +492,11 @@
         "t": "練功房・四則運算",
         "u": "courses/elementary/dojo/#mix",
         "k": "dojo"
+       },
+       {
+        "t": "每日新題",
+        "u": "courses/elementary/g5/#g5-2026-12-q1",
+        "k": "yiti"
        }
       ]
      },
@@ -695,6 +716,11 @@
         "t": "一題多解 2",
         "u": "courses/elementary/g6/#g6-set2-q4",
         "k": "yiti"
+       },
+       {
+        "t": "每日新題",
+        "u": "courses/elementary/g6/#g6-2026-12-q1",
+        "k": "yiti"
        }
       ]
      },
@@ -829,6 +855,11 @@
         "t": "練功房・四則運算",
         "u": "courses/elementary/dojo/#mix",
         "k": "dojo"
+       },
+       {
+        "t": "每日新題",
+        "u": "courses/elementary/g5/#g5-2026-12-q1",
+        "k": "yiti"
        }
       ]
      },
@@ -1054,7 +1085,13 @@
      },
      {
       "n": "放大縮小與比例尺",
-      "tags": []
+      "tags": [
+       {
+        "t": "每日新題",
+        "u": "courses/elementary/g6/#g6-2026-12-q1",
+        "k": "yiti"
+       }
+      ]
      },
      {
       "n": "怎樣解題",
