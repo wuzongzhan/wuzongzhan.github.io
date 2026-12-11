@@ -12,7 +12,7 @@ baseURL: 'https://wuzongzhan.github.io/'
 ## LANGUAGE
 ############################
 
-defaultContentLanguage: en
+defaultContentLanguage: zh-hant
 hasCJKLanguage: true
 defaultContentLanguageInSubdir: false
 removePathAccents: true

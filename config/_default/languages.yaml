@@ -1,23 +1,7 @@
 # Languages
-#   Create a section for each of your site's languages.
 #   Documentation: https://docs.hugoblox.com/reference/language/
+#   The site is in Traditional Chinese, so the interface uses the theme's zh-Hant labels.
 
-# Default language
-en:
+zh-hant:
   languageCode: zh-Hant-TW
   title: 吳宗展 (wuzongzhan)
-  # Uncomment for multi-lingual sites, and move English content into `en` sub-folder.
-  #contentDir: content/en
-
-# Uncomment the lines below to configure your website in a second language.
-#zh:
-#  languageCode: zh-Hans
-#  contentDir: content/zh
-#  title: 吳宗展 (wuzongzhan)
-#  params:
-#    description: Site description in Chinese...
-#  menu:
-#    main:
-#      - name: 传
-#        url: "https://wuzongzhan.github.io"
-#        weight: 1
