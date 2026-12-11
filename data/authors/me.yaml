@@ -7,25 +7,24 @@ name:
   family: Wu
   alternate: '吳宗展'
   pronunciation: ''
-  pronouns: he/him
+  pronouns: ''
 postnominals: []
 status:
   icon: "⚗️"
-role: Ph.D. Candidate in Semiconductor Engineering & Math Educator
+role: 成大半導體博士候選人 × 國小到高中數學老師
 bio: |
-  Ph.D. candidate at NCKU working on semiconductor devices and processes.
-  With 5+ years of industry experience at TSMC and Camtek, I bridge advanced
-  semiconductor research with hands-on engineering. I also teach elementary and
-  middle school mathematics, combining technical rigor with a passion for education.
+  成大半導體工程博士候選人，研究半導體元件與製程。
+  在台積電和 Camtek 累積五年以上業界經驗，把半導體研究和第一線工程實務結合在一起。
+  同時教國小、國中、高中數學，把理工的嚴謹帶進教學。
 
 affiliations:
-  - name: National Cheng Kung University (NCKU)
+  - name: 國立成功大學（成大）
     url: https://www.ncku.edu.tw/
 
 links:
   - icon: at-symbol
     url: mailto:wzongzhan@gmail.com
-    label: E-mail Me
+    label: 寄信給我
   - icon: brands/github
     url: https://github.com/wuzongzhan
   - icon: brands/youtube
@@ -33,7 +32,7 @@ links:
     label: YouTube 數學腦開發中
   - icon: academicons/cv
     url: /uploads/resume.pdf
-    label: Resume
+    label: 履歷
 
 interests:
   - 半導體元件與製程
@@ -41,90 +40,85 @@ interests:
   - 數學教育
 
 education:
-  - degree: Ph.D. in Semiconductor Engineering
-    institution: National Cheng Kung University
+  - degree: 半導體工程 博士
+    institution: 國立成功大學
     start: 2025-09-01
     end: ""
     summary: |
-      Semiconductor devices and processes.
-  - degree: M.S. in Biomedical Engineering
-    institution: National Cheng Kung University
+      研究半導體元件與製程。
+  - degree: 生物醫學工程 碩士
+    institution: 國立成功大學
     start: 2016-09-01
     end: 2019-03-31
-  - degree: B.S. in Applied Mathematics
-    institution: National Chiao Tung University
+  - degree: 應用數學 學士
+    institution: 國立交通大學
     start: 2012-09-01
     end: 2016-06-30
 
 experience:
-  - role: Ph.D. Candidate
-    org: National Cheng Kung University
+  - role: 博士候選人
+    org: 國立成功大學
     start: 2025-09-01
     summary: |
-      Doctoral research on semiconductor devices and processes at NCKU.
-  - role: Math Educator
-    org: Elementary & Middle School
+      在成大做半導體元件與製程的博士研究。
+  - role: 數學老師
+    org: 國小、國中、高中
     start: 2022-10-01
     summary: |
-      Teaching mathematics to elementary and middle school students, developing
-      engaging curriculum and problem-solving skills.
-  - role: Customer Service Engineer
-    org: Camtek AOI Equipment
+      教國小到高中數學，設計好懂的教材，培養學生的解題能力。
+  - role: 客服工程師
+    org: Camtek（AOI 光學檢測設備）
     start: 2025-03-01
     end: 2025-09-01
     summary: |
-      AP8 Installation Progress Sponsor — coordinated hook-up & move-in of 15
-      AOI tools and completed 3 buy-offs within 6 months.
-      Mastered 2D/3D measurement calibration and resolved robot controller
-      connection issues to ensure production accuracy.
-  - role: Process Integration Engineer
-    org: Core Facility Center, National Cheng Kung University
+      擔任 AP8 裝機進度負責人，6 個月內協調 15 台 AOI 機台的配管配線與進機，完成 3 次驗收。
+      熟悉 2D/3D 量測校正，排除機械手臂控制器的連線問題，確保產線量測準確。
+  - role: 製程整合工程師
+    org: 國立成功大學 核心設施中心
     start: 2024-01-01
     end: 2025-03-01
     summary: |
-      Specialized in surface modification, selective wet etching, ALD deposition,
-      and AFM surface roughness analysis. Researched silicon etching inhibitors
-      and failure mode analysis.
-  - role: Ion Implanter Equipment Engineer
-    org: TSMC, Fab 12B
+      專長表面改質、選擇性濕蝕刻、ALD 原子層沉積和 AFM 表面粗糙度分析。
+      研究矽蝕刻抑制劑和失效模式分析。
+  - role: 離子佈植設備工程師
+    org: 台積電 Fab 12B
     start: 2019-09-01
     end: 2022-09-01
     summary: |
-      Managed ion implanter equipment for 3 years. Improved particle performance
-      from 20 to 5 in germanium implant process, raising tool availability from
-      80% to 85%. Led safety protocols during PH₃ gas leakage incidents.
+      負責離子佈植機台 3 年。把鍺佈植製程的微粒數從 20 顆降到 5 顆，機台可用率從 80% 提升到 85%。
+      在 PH₃ 氣體洩漏事件中主導安全應變。
 
 skills:
-  - name: Semiconductor & Equipment
+  - name: 半導體與設備
     items:
-      - label: Ion Implantation
+      - label: 離子佈植
         level: 5
-      - label: ALD Deposition
+      - label: ALD 原子層沉積
         level: 4
-      - label: Vacuum Systems
+      - label: 真空系統
         level: 5
-      - label: Plasma & RF Troubleshooting
+      - label: 電漿與射頻除錯
         level: 4
-      - label: AFM Analysis
+      - label: AFM 分析
         level: 4
-      - label: 2D/3D AOI Calibration
+      - label: 2D/3D AOI 校正
         level: 4
-  - name: Education & Software
+  - name: 教學與軟體
     items:
-      - label: Mathematics Teaching
+      - label: 數學教學
         level: 5
-      - label: Python / Data Analysis
+      - label: Python 資料分析
         level: 3
-      - label: Equipment Hook-up & Buy-offs
+      - label: 機台裝機與驗收
         level: 5
-      - label: Client Coordination
+      - label: 客戶協調
         level: 4
 
 languages:
-  - name: Chinese (Mandarin)
+  - name: 中文
     level: 5
-    label: Native
-  - name: English
+    label: 母語
+  - name: 英文
     level: 3
     label: TOEIC 740
 
@@ -132,15 +126,15 @@ awards:
   - title: TOEIC 740
     awarder: ETS
     date: "2023-06-01"
-    summary: English proficiency certification.
+    summary: 英語能力證明。
     icon: hero/academic-cap
   - title: 丙級工業配線技術士
     awarder: 勞動部
     date: "2024-09-01"
-    summary: Industrial wiring technician certification.
+    summary: 工業配線技術士證照。
     icon: hero/bolt
   - title: 丙級自來水配管技術士
     awarder: 勞動部
     date: "2024-11-01"
-    summary: Water supply piping technician certification.
+    summary: 自來水配管技術士證照。
     icon: hero/wrench-screwdriver
