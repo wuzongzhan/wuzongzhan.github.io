@@ -25,7 +25,7 @@ sections:
     content:
       title: 想找什麼？輸入關鍵字直接過去
       placeholder: 例如：國一、樣卷、期末考、上課
-      chips: [小五, 小六, 國一, 國二, 國三, 資優競賽, 期末考樣卷, 上課與聯絡]
+      chips: [小五, 小六, 練功房, 國一, 國二, 國三, AMC 8, 期末考樣卷, 上課與聯絡]
       routes:
         - keys: [國一, 七年級, 7年級, 一元一次, 一題多解]
           url: courses/g7-math/
@@ -39,7 +39,11 @@ sections:
           url: courses/elementary/g5/
         - keys: [小六, 六年級]
           url: courses/elementary/g6/
-        - keys: [競賽, 資優, 挑戰, 奧林匹亞]
+        - keys: [練功房, 計算, 加減乘除, 四則, 徽章, 練功]
+          url: courses/elementary/dojo/
+        - keys: [康軒, 南一, 翰林, 版本, 單元]
+          url: courses/elementary/
+        - keys: [競賽, 資優, 挑戰, 奧林匹亞, amc, amc8, amc 8]
           url: courses/competition/
         - keys: [國小, 小學]
           url: courses/elementary/
@@ -54,7 +58,7 @@ sections:
     design:
       spacing:
         padding: ['0', '0', '0', '0']
-  # 今日一題多解：小五到國三和競賽題輪流，每天自動換
+  # 今日一題：小五、小六、國一、國二、國三、AMC 各有一題，每天自動換
   - block: zz-daily
     id: daily
     content:
@@ -94,16 +98,20 @@ sections:
     content:
       items:
         - title: 國小專區
-          text: 小五、小六常考的因數倍數、分數、雞兔同籠、圓面積，每題兩三種解法。
+          text: 依康軒、南一、翰林的單元順序找題目；計算不熟的，去練功房闖關拿徽章。
           links:
+            - text: 依版本找單元
+              url: courses/elementary/
+            - text: 基礎練功房
+              url: courses/elementary/dojo/
             - text: 小五
               url: courses/elementary/g5/
             - text: 小六
               url: courses/elementary/g6/
         - title: 資優競賽
-          text: 課本以外的挑戰題，先用自己的方法算，再看最漂亮的解法省在哪裡。
+          text: 從 AMC 8 開始：五選一，數論、計數、代數、幾何都有，先用自己的方法算，再看最漂亮的解法。
           links:
-            - text: 進入資優競賽
+            - text: AMC 8 入門
               url: courses/competition/
         - title: 關於我
           id: about

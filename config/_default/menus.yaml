@@ -3,6 +3,10 @@ main:
   - name: 國小
     identifier: elementary
     weight: 10
+  - name: 依版本找單元
+    parent: elementary
+    url: courses/elementary/
+    weight: 1
   - name: 小五
     parent: elementary
     url: courses/elementary/g5/
@@ -11,6 +15,10 @@ main:
     parent: elementary
     url: courses/elementary/g6/
     weight: 3
+  - name: 基礎練功房
+    parent: elementary
+    url: courses/elementary/dojo/
+    weight: 4
   - name: 國中
     identifier: junior
     weight: 20

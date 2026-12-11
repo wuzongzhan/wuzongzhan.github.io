@@ -111,32 +111,130 @@
   function solved() { return store('zz-solved') || {}; }
   function markSolved(key) { var s = solved(); s[key] = today(); store('zz-solved', s); }
   var WRONG = ['再想想，差一點點。', '還不對，可以先看一種解法再回來。', '別急，先檢查一下計算。'];
+  function done(box, key, tries, onRight) {
+    markSolved(key);
+    box.classList.add('is-solved');
+    var msg = box.querySelector('.zz-ans__msg');
+    msg.className = 'zz-ans__msg is-right';
+    msg.textContent = tries === 0 ? '答對了！一次就中。看看別的解法有沒有更快的？' : '答對了！看看別的解法，下次會更快。';
+    box.dispatchEvent(new CustomEvent('zz:solved', { bubbles: true, detail: key }));
+    if (onRight) onRight(key);
+  }
+  function miss(box, tries) {
+    var msg = box.querySelector('.zz-ans__msg');
+    msg.className = 'zz-ans__msg is-wrong';
+    msg.textContent = WRONG[tries % WRONG.length];
+  }
   function wire(box, onRight) {
     if (box.dataset.ready) return;
     box.dataset.ready = '1';
     var spec; try { spec = JSON.parse(box.getAttribute('data-ans')); } catch (e) { return; }
     var key = box.getAttribute('data-key');
+    var tries = 0;
+    if (solved()[key]) box.classList.add('is-solved');
+    if (spec.choice) {
+      box.querySelectorAll('.zz-choice').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (b.getAttribute('data-c') === spec.choice) {
+            box.querySelectorAll('.zz-choice').forEach(function (o) { o.classList.remove('is-wrong'); });
+            b.classList.add('is-right');
+            done(box, key, tries, onRight);
+          } else {
+            b.classList.add('is-wrong');
+            miss(box, tries); tries++;
+          }
+        });
+      });
+      return;
+    }
     var form = box.querySelector('form');
     var inputs = box.querySelectorAll('input');
     var msg = box.querySelector('.zz-ans__msg');
-    var tries = 0;
-    if (solved()[key]) box.classList.add('is-solved');
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var vals = Array.prototype.map.call(inputs, function (el) { return el.value.trim(); });
       if (!vals.some(Boolean)) { msg.textContent = '先寫下你的答案。'; msg.className = 'zz-ans__msg'; return; }
-      if (check(spec, vals)) {
-        markSolved(key);
-        box.classList.add('is-solved');
-        msg.className = 'zz-ans__msg is-right';
-        msg.textContent = tries === 0 ? '答對了！一次就中。看看別的解法有沒有更快的？' : '答對了！看看別的解法，下次會更快。';
-        if (onRight) onRight(key);
-      } else {
-        msg.className = 'zz-ans__msg is-wrong';
-        msg.textContent = WRONG[tries % WRONG.length];
-        tries++;
-      }
+      if (check(spec, vals)) done(box, key, tries, onRight);
+      else { miss(box, tries); tries++; }
     });
+  }
+  /* 題庫：一次一份題組、一題一題翻 */
+  function initYiti(root) {
+    if (root.classList.contains('is-js')) return;
+    var sets = Array.prototype.slice.call(root.querySelectorAll('.zz-set'));
+    if (!sets.length) return;
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('.zz-setnav a'));
+    root.classList.add('is-js');
+    var sv = solved();
+    sets.forEach(function (set, si) {
+      var probs = Array.prototype.slice.call(set.querySelectorAll('.zz-prob'));
+      var bar = document.createElement('div');
+      bar.className = 'zz-step';
+      var count = document.createElement('span'); count.className = 'zz-step__count';
+      var dots = document.createElement('span'); dots.className = 'zz-step__dots';
+      probs.forEach(function (pr, k) {
+        var d = document.createElement('button');
+        d.type = 'button'; d.className = 'zz-step__dot' + (sv[pr.getAttribute('data-key')] ? ' is-solved' : '');
+        d.setAttribute('aria-label', '第 ' + (k + 1) + ' 題');
+        d.addEventListener('click', function () { show(si, k, true); });
+        dots.appendChild(d);
+      });
+      bar.appendChild(count); bar.appendChild(dots);
+      if (probs[0]) probs[0].parentNode.insertBefore(bar, probs[0]);
+      var foot = document.createElement('div');
+      foot.className = 'zz-step__foot';
+      var prev = document.createElement('button'); prev.type = 'button'; prev.className = 'zz-btn zz-btn--sm zz-step__prev'; prev.textContent = '‹ 上一題';
+      var next = document.createElement('button'); next.type = 'button'; next.className = 'zz-btn zz-btn--sm zz-btn--primary zz-step__next';
+      prev.addEventListener('click', function () { show(si, set._cur - 1, true); });
+      next.addEventListener('click', function () {
+        if (set._cur < probs.length - 1) show(si, set._cur + 1, true);
+        else if (si < sets.length - 1) show(si + 1, 0, true);
+      });
+      foot.appendChild(prev); foot.appendChild(next);
+      set.appendChild(foot);
+      set._probs = probs; set._count = count; set._dots = dots; set._prev = prev; set._next = next; set._cur = 0;
+    });
+    function show(si, k, scroll) {
+      var set = sets[si];
+      sets.forEach(function (s, j) { s.classList.toggle('is-active', j === si); });
+      tabs.forEach(function (t) { t.classList.toggle('is-active', t.getAttribute('href') === '#' + set.id); });
+      var probs = set._probs;
+      k = Math.max(0, Math.min(k, probs.length - 1));
+      set._cur = k;
+      probs.forEach(function (pr, j) { pr.classList.toggle('is-active', j === k); });
+      Array.prototype.forEach.call(set._dots.children, function (d, j) { d.classList.toggle('is-active', j === k); });
+      set._count.textContent = '第 ' + (k + 1) + '／' + probs.length + ' 題';
+      set._prev.disabled = k === 0;
+      var last = k === probs.length - 1;
+      set._next.hidden = last && si === sets.length - 1;
+      set._next.textContent = last ? '下一份 ›' : '下一題 ›';
+      if (scroll && probs[k]) {
+        history.replaceState(null, '', '#' + probs[k].id);
+        var top = set.getBoundingClientRect().top;
+        if (top < 0 || top > window.innerHeight * 0.6) set.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        var id = t.getAttribute('href').slice(1);
+        sets.forEach(function (s, j) { if (s.id === id) show(j, s._cur, true); });
+      });
+    });
+    root.addEventListener('zz:solved', function (ev) {
+      sets.forEach(function (s) { s._probs.forEach(function (pr, j) { if (pr.getAttribute('data-key') === ev.detail) s._dots.children[j].classList.add('is-solved'); }); });
+    });
+    function fromHash() {
+      var h = decodeURIComponent(location.hash.slice(1));
+      for (var j = 0; j < sets.length; j++) {
+        if (sets[j].id === h) { show(j, 0, false); return true; }
+        for (var k = 0; k < sets[j]._probs.length; k++) if (sets[j]._probs[k].id === h) { show(j, k, false); return true; }
+      }
+      return false;
+    }
+    if (!fromHash()) show(0, 0, false);
+    else setTimeout(function () { var a = root.querySelector('.zz-set.is-active'); if (a) a.scrollIntoView({ block: 'start' }); }, 50);
+    window.addEventListener('hashchange', fromHash);
   }
   function streak() {
     var s = store('zz-streak') || { last: '', count: 0, best: 0 };
@@ -154,6 +252,10 @@
     store('zz-streak', s);
     return s;
   }
-  window.ZZAns = { wire: wire, check: check, streak: streak, addStreak: addStreak, today: today };
-  document.querySelectorAll('.zz-ans[data-ans]:not([data-daily])').forEach(function (b) { wire(b); });
+  window.ZZAns = { wire: wire, check: check, streak: streak, addStreak: addStreak, today: today, solved: solved };
+  function boot() {
+    document.querySelectorAll('.zz-ans[data-ans]:not([data-daily])').forEach(function (b) { wire(b); });
+    document.querySelectorAll('.zz-yiti').forEach(initYiti);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
