@@ -197,3 +197,6 @@ html.dark .zz-btn--primary { color: #042f2e !important; }
 .page-body > .max-w-prose > article.prose { width: 100%; min-width: 0; }
 /* 題目、解法、提示框也只在標點和空白處換行 */
 .zz-hook__q, .zz-callout, .zz-sol { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* ===== Logo：數學晶片＋進度條，深色模式換亮綠 ===== */
+html.dark .navbar-brand svg.zz-logo .zz-logo__acc { color: #2dd4bf; }
