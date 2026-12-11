@@ -5,6 +5,8 @@
     <div class="order-0 h-full">
       <!-- Brand -->
       <a class="navbar-brand" href="{{ site.Home.RelPermalink }}" title="{{ $branding.site_title }}">
+        {{/* Q 版頭像（個人特色），放在 logo 左邊 */}}
+        {{ with resources.Get "media/chibi/avatar.png" }}{{ with .Resize "96x webp q85" }}<img class="zz-avatar" src="{{ .RelPermalink }}" width="48" height="48" alt="" decoding="async">{{ end }}{{ end }}
         {{/* Auto-detect logo from assets/media/logo.{svg,png} */}}
         {{ with $logo.resource }}
           {{ if $logo.is_svg }}

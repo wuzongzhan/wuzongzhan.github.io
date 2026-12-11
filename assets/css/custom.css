@@ -38,8 +38,8 @@ p, li, dd, td { text-wrap: pretty; line-break: strict; }
 
 /* 導覽列 logo */
 .navbar-brand { display: inline-flex; align-items: center; }
-.navbar-brand svg.zz-logo { height: 32px; width: auto; color: var(--zz-ink); }
-@media (max-width: 400px) { .navbar-brand svg.zz-logo { height: 28px; } }
+.navbar-brand svg.zz-logo { height: 40px; width: auto; color: var(--zz-ink); }
+@media (max-width: 400px) { .navbar-brand svg.zz-logo { height: 34px; } }
 
 /* ===== 首頁第一屏 ===== */
 .zz-hero {
@@ -158,3 +158,15 @@ html.dark .zz-btn--primary { color: #042f2e !important; }
 
 /* 頁尾：版權與製作資訊小一點 */
 .powered-by { font-size: 0.75rem !important; opacity: 0.6; }
+
+/* ===== Q 版形象 ===== */
+.navbar-brand { display: inline-flex; align-items: center; gap: 0.5rem; }
+.zz-avatar { width: 40px; height: 40px; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px var(--zz-primary); }
+@media (max-width: 400px) { .zz-avatar { width: 34px; height: 34px; } }
+.zz-hero__photo--chibi img { width: 11rem; height: auto; border: 0; border-radius: 0; box-shadow: none; object-fit: contain; filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.12)); }
+@media (min-width: 768px) { .zz-hero__photo--chibi img { width: 19rem; height: auto; } }
+.zz-hook { position: relative; }
+.zz-hook__chibi { float: right; width: 84px; height: auto; margin: -0.5rem -0.25rem 0.25rem 0.75rem; shape-outside: margin-box; }
+@media (min-width: 640px) { .zz-hook__chibi { width: 112px; } }
+.zz-callout { overflow: hidden; }
+.zz-callout__chibi { float: right; width: 72px; height: auto; margin: -0.25rem -0.25rem 0.25rem 0.75rem; }

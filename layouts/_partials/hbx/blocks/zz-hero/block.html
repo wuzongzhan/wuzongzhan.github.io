@@ -2,7 +2,8 @@
 {{ $page := .wcPage }}
 {{ $c := .wcBlock.content }}
 {{ $photo := "" }}
-{{ with site.GetPage "authors/admin" }}{{ with .Resources.GetMatch "avatar*" }}{{ $photo = .Fill "480x480 Center webp q85" }}{{ end }}{{ end }}
+{{/* Q 版形象（揮手打招呼） */}}
+{{ with resources.Get "media/chibi/hi.png" }}{{ $photo = .Resize "560x webp q85" }}{{ end }}
 <div class="zz-hero">
   <div class="zz-hero__text">
     {{ with $c.kicker }}<p class="zz-kicker">{{ . }}</p>{{ end }}
@@ -16,9 +17,9 @@
       {{ end }}
     </div>
   </div>
-  <div class="zz-hero__photo">
+  <div class="zz-hero__photo zz-hero__photo--chibi">
     {{ with $photo }}
-      <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="吳宗展" fetchpriority="high" decoding="async">
+      <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="吳宗展老師的 Q 版形象，揮手打招呼" fetchpriority="high" decoding="async">
     {{ else }}
       <div class="zz-hero__photo-empty">照片</div>
     {{ end }}
