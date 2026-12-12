@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 145" class="zf" role="img" aria-label="三角形 ABC，D 把 BC 分成 1:2，E 是 AD 中點，BE 延長交 AC 於 F">
+<polygon points="60,20 20,130 200,130" class="zf-ln zf-bg"/>
+<line x1="60" y1="20" x2="80" y2="130" class="zf-ln"/>
+<line x1="20" y1="130" x2="95" y2="47.5" class="zf-ln"/>
+<polygon points="60,20 70,75 95,47.5" class="zf-ln zf-fill"/>
+<text x="54" y="15" class="zf-s">A</text><text x="8" y="142" class="zf-s">B</text>
+<text x="204" y="142" class="zf-s">C</text><text x="76" y="144" class="zf-s">D</text>
+<text x="60" y="84" class="zf-s zf-a">E</text><text x="99" y="44" class="zf-s zf-a">F</text>
+</svg>
