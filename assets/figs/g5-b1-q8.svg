@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 120" class="zf" role="img" aria-label="線段圖：全長 15 格，第一次用 5 格，第二次用 6 格，剩 4 格是 16 公分">
+<rect x="40" y="40" width="360" height="28" class="zf-ln zf-bg"/>
+<rect x="40" y="40" width="120" height="28" class="zf-ln zf-fill"/>
+<rect x="160" y="40" width="144" height="28" class="zf-ln zf-fill2"/>
+<line x1="304" y1="40" x2="304" y2="68" class="zf-ln"/>
+<text x="100" y="30" text-anchor="middle" class="zf-s">第一次 1/3</text>
+<text x="232" y="30" text-anchor="middle" class="zf-s">第二次 2/5</text>
+<text x="352" y="30" text-anchor="middle" class="zf-s zf-a">剩下</text>
+<text x="352" y="92" text-anchor="middle" class="zf-b zf-a">16 公分</text>
+<text x="220" y="112" text-anchor="middle" class="zf-s">全長 = ？</text>
+</svg>
