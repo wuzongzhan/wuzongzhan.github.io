@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>約分碰碰（試玩版）｜數學腦開發中</title>
+<meta name="claude:search" content="約分碰碰是一個數字滑塊益智遊戲，玩法像 2048 和 Threes：滑動整個 4×4 盤面，有公因數的方塊相撞會一起除以最大公因數，變成 1 就消失，互質的方塊會卡住盤面。方塊下的彩色點點是質因數，適合國小高年級到國中練因數與質因數分解。">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('wc-color-theme');}catch(e){}
+var dark=t?t==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+if(dark)document.documentElement.classList.add('dark');
+var R=document.documentElement;function sync(){var v=R.getAttribute('data-theme');if(v==='dark')R.classList.add('dark');else if(v==='light')R.classList.remove('dark');}sync();new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['data-theme']});})();
+</script>
+<style>
+:root{--bg:#fbf8f0;--grid:rgba(30,64,175,.07);--card:#fff;--soft:#f3eee2;--line:#e2dac8;--ink:#1e2a4a;--muted:#56607a;
+--primary:#1d4ed8;--on-primary:#fff;--hl:#fde68a;--cell:#efe8d8;--tile:#fff;--shadow:0 2px 0 rgba(30,42,74,.18);
+--p2:#2563eb;--p3:#dc2626;--p5:#16a34a;--p7:#9333ea;--p11:#ea580c;--p13:#0d9488}
+html.dark{--bg:#0e1322;--grid:rgba(148,170,230,.05);--card:#161d30;--soft:#1c2439;--line:#2b3550;--ink:#e9edf6;--muted:#a3aec6;
+--primary:#9db4ff;--on-primary:#0b1020;--hl:#ffd66b;--cell:#1a2236;--tile:#232c45;--shadow:0 2px 0 rgba(0,0,0,.45);
+--p2:#7aa2ff;--p3:#ff7b7b;--p5:#5bd38a;--p7:#c79bff;--p11:#ffa45c;--p13:#45d4c4}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;min-height:100vh}
+.wrap{max-width:460px;margin:0 auto;padding:12px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.45rem;margin:4px 0}
+h1 small{font-size:.75rem;color:var(--muted);font-weight:400;margin-left:6px}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:.85rem;cursor:pointer}
+a{color:var(--primary)}
+.hud{display:grid;grid-template-columns:repeat(3,1fr) 1.25fr;gap:8px;margin:10px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 8px;text-align:center}
+.box b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.box span{font-size:.72rem;color:var(--muted)}
+.queue{display:flex;gap:6px;align-items:stretch;justify-content:center}
+.slot{flex:1;background:var(--soft);border:1px dashed var(--line);border-radius:10px;padding:3px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px}
+.slot .mini{font-weight:800;font-size:1.15rem}
+.slot span{font-size:.66rem;color:var(--muted)}
+.slot.hold{cursor:pointer}
+.slot.hold.used{opacity:.5}
+.board{position:relative;width:100%;aspect-ratio:1;background:var(--soft);border:1px solid var(--line);border-radius:16px;touch-action:none;user-select:none;-webkit-user-select:none;--n:4;--gap:8px;padding:var(--gap)}
+.cells{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:var(--gap);width:100%;height:100%}
+.cells div{background:var(--cell);border-radius:12px}
+.tile{position:absolute;left:var(--gap);top:var(--gap);border-radius:12px;background:var(--tile);box-shadow:var(--shadow);border:2px solid var(--line);
+display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .12s ease;will-change:transform}
+.tile .v{font-weight:800;font-size:clamp(1.3rem,7vw,2rem);line-height:1;font-variant-numeric:tabular-nums}
+.tile .dots{display:flex;gap:3px;margin-top:6px;flex-wrap:wrap;justify-content:center;max-width:80%}
+.tile .dots i{width:9px;height:9px;border-radius:50%;display:block}
+.nodots .tile .dots{display:none}
+.tile.prime{border-color:var(--pc)}
+.tile.born{animation:born .18s ease-out}
+.tile.pop .v{animation:pop .22s ease-out}
+.tile.gone{animation:gone .2s ease-in forwards}
+@keyframes born{from{transform:var(--xy) scale(.2);opacity:0}to{transform:var(--xy) scale(1);opacity:1}}
+@keyframes pop{50%{transform:scale(1.35)}}
+@keyframes gone{to{transform:var(--xy) scale(0);opacity:0}}
+.float{position:absolute;pointer-events:none;font-weight:800;color:var(--primary);background:var(--hl);color:#1e2a4a;border-radius:8px;padding:1px 7px;font-size:.95rem;animation:up .8s ease-out forwards;z-index:5;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile.born,.tile.pop .v,.tile.gone,.float{animation-duration:.01s}}
+@keyframes up{from{opacity:1;translate:-50% -30%}to{opacity:0;translate:-50% -150%}}
+.toast{min-height:44px;margin:10px 0 6px;padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.92rem;line-height:1.45}
+.toast b{background:var(--hl);color:#1e2a4a;padding:0 4px;border-radius:4px}
+.pad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,44px);gap:6px;justify-content:center;margin-top:10px}
+.pad button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:1.1rem;cursor:pointer}
+.pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;font-size:.85rem;color:var(--muted)}
+.row label{display:flex;gap:4px;align-items:center;cursor:pointer}
+.overlay{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 82%,transparent);display:flex;align-items:center;justify-content:center;z-index:10;padding:14px;overflow:auto}
+.overlay[hidden]{display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;max-width:360px;max-height:calc(100vh - 28px);overflow:auto;margin:auto;box-shadow:0 6px 24px rgba(0,0,0,.12);font-size:.93rem;line-height:1.55}
+.panel h2{margin:0 0 6px;font-size:1.15rem;font-family:"Noto Serif TC",serif}
+.panel ol{padding-left:1.2em;margin:6px 0}
+.big{display:block;width:100%;margin-top:10px;padding:10px;border:0;border-radius:12px;background:var(--primary);color:var(--on-primary);font-size:1rem;font-weight:700;cursor:pointer}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;vertical-align:middle}
+.note{font-size:.8rem;color:var(--muted);margin-top:14px;line-height:1.5}
+.stuck{color:var(--p3);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>約分碰碰<small>試玩版</small></h1>
+    <div><button class="iconbtn" id="themeBtn" type="button">切換深淺</button></div>
+  </header>
+  <div class="hud">
+    <div class="box"><b id="score">0</b><span>分數</span></div>
+    <div class="box"><b id="best">0</b><span>最佳</span></div>
+    <div class="box"><b id="level">1</b><span>層數</span></div>
+    <div class="queue">
+      <div class="slot"><div class="mini" id="nextV">–</div><span>下一塊</span></div>
+      <div class="slot hold" id="holdBtn" role="button" tabindex="0" title="把下一塊收起來，之後再換回來（每走一步能用一次）"><div class="mini" id="holdV">＋</div><span>暫存</span></div>
+    </div>
+  </div>
+  <div class="board" id="board">
+    <div class="cells" id="cells"></div>
+    <div class="overlay" id="start">
+      <div class="panel">
+        <h2>約分碰碰</h2>
+        <div>手機用手指滑，電腦用方向鍵，整個盤面一起滑。</div>
+        <ol>
+          <li>兩塊撞在一起時，<b>共同的質因數會互相抵消</b>，畫面會顯示 ÷幾。</li>
+          <li>變成 1 的方塊會消失。一樣大的兩塊，一撞就一起消失。</li>
+          <li>沒有共同質因數的兩塊撞不動，會卡在盤面上。每滑一次會進來新方塊，盤面塞滿就結束。</li>
+        </ol>
+        <div>方塊下面的彩色點點就是它的質因數。新方塊從你滑走的那一邊進來，右上角先看得到下一塊。</div>
+        <div class="legend"><span><i style="background:var(--p2)"></i>2</span><span><i style="background:var(--p3)"></i>3</span><span><i style="background:var(--p5)"></i>5</span><span><i style="background:var(--p7)"></i>7</span><span><i style="background:var(--p11)"></i>11</span><span><i style="background:var(--p13)"></i>13</span></div>
+        <button class="big" id="go" type="button">開始</button>
+      </div>
+    </div>
+    <div class="overlay" id="over" hidden>
+      <div class="panel" id="overPanel"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast">滑一下試試看。</div>
+  <div class="pad" aria-label="方向鍵">
+    <button class="u" data-d="2" type="button" aria-label="上">▲</button>
+    <button class="l" data-d="0" type="button" aria-label="左">◀</button>
+    <button class="d" data-d="3" type="button" aria-label="下">▼</button>
+    <button class="r" data-d="1" type="button" aria-label="右">▶</button>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="dotsChk" checked> 顯示質因數點點</label>
+    <button class="iconbtn" id="restart" type="button">重來</button>
+  </div>
+  <p class="note">這是試玩原型，還沒放進網站選單。分數只存在這台裝置的瀏覽器，不會傳到任何地方。<a href="https://wuzongzhan.github.io/">回到數學腦開發中</a></p>
+</div>
+<script>
+/* 約分碰碰：遊戲規則（網頁和模擬器共用） */
+(function (root) {
+  function gcd(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
+  var POOLS = [
+    [2, 3, 4, 6, 8, 9, 12],
+    [2, 3, 4, 6, 8, 9, 12, 5, 10, 15, 18, 20],
+    [2, 3, 4, 6, 9, 12, 5, 10, 15, 18, 7, 14, 21, 30, 25],
+    [4, 6, 9, 12, 5, 10, 15, 7, 14, 21, 30, 35, 11, 22, 33, 36, 42],
+    [6, 9, 10, 15, 7, 14, 21, 35, 11, 22, 33, 13, 26, 39, 42, 45, 49, 55],
+    [7, 11, 13, 14, 15, 21, 22, 25, 26, 33, 35, 39, 49, 55, 65, 77, 91]
+  ];
+  var LEVEL_MOVES = 20;
+  function levelOf(moves) { return Math.min(POOLS.length - 1, Math.floor(moves / LEVEL_MOVES)); }
+  function spawnCount(moves) {
+    var L = levelOf(moves);
+    if (L === 0) return 1; if (L === 1) return moves % 3 === 0 ? 2 : 1;
+    if (L === 2) return moves % 2 === 0 ? 2 : 1; if (L < 5) return 2;
+    return moves % 2 === 0 ? 3 : 2;
+  }
+  // grid: N*N 數字（0 表示空格）；ids: 同位置的方塊編號（畫面動畫用，可省略）
+  function slide(grid, N, dir, ids) {
+    var g = grid.slice(), I = ids ? ids.slice() : grid.map(function () { return 0; });
+    var events = [], changed = false, done = {};
+    function mv(a, b) { g[b] = g[a]; I[b] = I[a]; g[a] = 0; I[a] = 0; if (done[a]) { done[b] = 1; delete done[a]; } }
+    for (var line = 0; line < N; line++) {
+      var idx = [];
+      for (var k = 0; k < N; k++) {
+        var r, c;
+        if (dir === 0) { r = line; c = k; } else if (dir === 1) { r = line; c = N - 1 - k; }
+        else if (dir === 2) { r = k; c = line; } else { r = N - 1 - k; c = line; }
+        idx.push(r * N + c);
+      }
+      for (var k2 = 1; k2 < N; k2++) {
+        var from = idx[k2]; if (!g[from]) continue;
+        var p = k2;
+        while (p > 0 && !g[idx[p - 1]]) p--;
+        var cur = idx[p];
+        if (p !== k2) { mv(from, cur); changed = true; }
+        if (p === 0) continue;
+        var front = idx[p - 1], a = g[cur], b = g[front], d = gcd(a, b);
+        if (done[cur] || done[front]) continue;
+        if (d > 1) {
+          var na = a / d, nb = b / d;
+          events.push({ t: 'hit', a: cur, b: front, ida: I[cur], idb: I[front], va: a, vb: b, d: d, na: na, nb: nb });
+          changed = true;
+          if (nb === 1) { g[front] = 0; I[front] = 0; } else g[front] = nb;
+          if (na === 1) { g[cur] = 0; I[cur] = 0; } else g[cur] = na;
+          if (!g[front] && g[cur]) { mv(cur, front); done[front] = 1; }
+          else { if (g[front]) done[front] = 1; if (g[cur]) done[cur] = 1; }
+        } else if (p !== k2) {
+          events.push({ t: 'block', a: cur, b: front, va: a, vb: b });
+        }
+      }
+    }
+    return { grid: g, ids: I, events: events, changed: changed };
+  }
+  function scoreEvents(events) {
+    var hits = events.filter(function (e) { return e.t === 'hit'; });
+    var s = 0, cleared = 0;
+    hits.forEach(function (h) {
+      var c = (h.na === 1 ? 1 : 0) + (h.nb === 1 ? 1 : 0);
+      cleared += c;
+      s += h.d + 5 * c + (h.va === h.vb ? 10 : 0);
+    });
+    return { points: s * Math.max(1, hits.length), hits: hits.length, cleared: cleared, combo: hits.length };
+  }
+  function trailingCells(N, dir) {
+    var out = [];
+    for (var i = 0; i < N; i++) {
+      if (dir === 0) out.push(i * N + N - 1); else if (dir === 1) out.push(i * N);
+      else if (dir === 2) out.push((N - 1) * N + i); else out.push(i);
+    }
+    return out;
+  }
+  // 新方塊從滑走的那一邊進場（跟 Threes 一樣），玩家可以控制它大概落在哪
+  function spawnCell(grid, N, dir, rnd) {
+    var cand = (dir == null ? [] : trailingCells(N, dir)).filter(function (i) { return !grid[i]; });
+    if (!cand.length) cand = grid.map(function (v, i) { return v ? -1 : i; }).filter(function (i) { return i >= 0; });
+    if (!cand.length) return -1;
+    return cand[Math.floor(rnd() * cand.length)];
+  }
+  function pick(moves, rnd) { var p = POOLS[levelOf(moves)]; return p[Math.floor(rnd() * p.length)]; }
+  function canMove(grid, N) { for (var d = 0; d < 4; d++) if (slide(grid, N, d).changed) return true; return false; }
+  function factors(n) { var f = [], p = 2; while (n > 1) { while (n % p === 0) { f.push(p); n /= p; } p++; } return f; }
+  var api = { gcd: gcd, slide: slide, scoreEvents: scoreEvents, spawnCell: spawnCell, pick: pick, canMove: canMove,
+    spawnCount: spawnCount, levelOf: levelOf, factors: factors, POOLS: POOLS, LEVEL_MOVES: LEVEL_MOVES };
+  if (typeof module !== 'undefined') module.exports = api; else root.YF = api;
+})(this);
+
+</script>
+<script>
+(function () {
+  var N = 4, $ = function (id) { return document.getElementById(id); };
+  var board = $('board'), cellsEl = $('cells');
+  var PC = { 2: '--p2', 3: '--p3', 5: '--p5', 7: '--p7', 11: '--p11', 13: '--p13' };
+  var S, uid = 1, busy = false, seen = {}, best = 0;
+  try { best = +localStorage.getItem('zz-lab-yuefen-best') || 0; } catch (e) {}
+  for (var i = 0; i < N * N; i++) cellsEl.appendChild(document.createElement('div'));
+
+  function geo() {
+    var cs = getComputedStyle(board), gap = parseFloat(cs.getPropertyValue('--gap')) || 8;
+    var inner = board.clientWidth - 2 * gap, cell = (inner - (N - 1) * gap) / N;
+    return { gap: gap, cell: cell, step: cell + gap };
+  }
+  function xy(pos) { var g = geo(); return 'translate(' + (pos % N) * g.step + 'px,' + Math.floor(pos / N) * g.step + 'px)'; }
+  function place(t, pos) { var v = xy(pos); t.el.style.setProperty('--xy', v); t.el.style.transform = v; t.pos = pos; }
+  function paint(t) {
+    var f = YF.factors(t.v), dots = f.map(function (p) { return '<i style="background:var(' + (PC[p] || '--muted') + ')"></i>'; }).join('');
+    t.el.innerHTML = '<div class="v">' + t.v + '</div><div class="dots">' + dots + '</div>';
+    var prime = f.length === 1;
+    t.el.classList.toggle('prime', prime);
+    t.el.style.setProperty('--pc', prime ? 'var(' + (PC[t.v] || '--muted') + ')' : 'var(--line)');
+  }
+  function size() {
+    var g = geo();
+    Object.keys(S ? S.tiles : {}).forEach(function (id) { var t = S.tiles[id]; t.el.style.width = t.el.style.height = g.cell + 'px'; place(t, t.pos); });
+  }
+  function addTile(pos, v) {
+    var el = document.createElement('div'); el.className = 'tile born';
+    var t = { id: uid++, v: v, el: el, pos: pos }; S.tiles[t.id] = t; S.grid[pos] = v; S.ids[pos] = t.id;
+    var g = geo(); el.style.width = el.style.height = g.cell + 'px';
+    paint(t); place(t, pos); board.appendChild(el);
+    setTimeout(function () { el.classList.remove('born'); }, 200);
+  }
+  function rnd() { return Math.random(); }
+  function say(html) { $('toast').innerHTML = html; }
+  function hud() {
+    $('score').textContent = S.score; $('best').textContent = Math.max(best, S.score);
+    $('level').textContent = YF.levelOf(S.moves) + 1; $('nextV').textContent = S.next;
+    $('holdV').textContent = S.hold || '＋'; $('holdBtn').classList.toggle('used', S.holdUsed);
+  }
+  function floatAt(pos, text) {
+    var g = geo(), d = document.createElement('div'); d.className = 'float'; d.textContent = text;
+    d.style.left = (g.gap + (pos % N) * g.step + g.cell / 2) + 'px';
+    d.style.top = (g.gap + Math.floor(pos / N) * g.step + g.cell / 2) + 'px';
+    board.appendChild(d); setTimeout(function () { d.remove(); }, 820);
+  }
+  function newGame() {
+    board.querySelectorAll('.tile,.float').forEach(function (e) { e.remove(); });
+    S = { grid: Array(N * N).fill(0), ids: Array(N * N).fill(0), tiles: {}, moves: 0, score: 0, next: 0, hold: 0, holdUsed: false,
+      over: false, divs: {}, cleared: 0, maxCombo: 0, primesSeen: {} };
+    for (var k = 0; k < 4; k++) { var c = YF.spawnCell(S.grid, N, null, rnd); addTile(c, YF.pick(0, rnd)); }
+    S.next = YF.pick(0, rnd); $('over').hidden = true; hud();
+    say('滑一下試試看。看看哪兩塊撞得動、哪兩塊撞不動。');
+  }
+  var NEWP = { 1: '5 進場了。5 只跟 5 的倍數撞得動。', 2: '7 進場了，它很難約掉。想好要把它放在哪一邊。', 3: '11 來了。現在每次會進來兩塊。', 4: '13 也來了，盤面會越來越擠。', 5: '這是最後一層，大數字和質數會一直來，撐越久越好。' };
+  function move(dir) {
+    if (!S || S.over || busy) return;
+    var r = YF.slide(S.grid, N, dir, S.ids);
+    if (!r.changed) return;
+    busy = true;
+    var alive = {}; r.ids.forEach(function (id, pos) { if (id) alive[id] = pos; });
+    var lastPos = {};
+    r.events.forEach(function (e) { if (e.t === 'hit') { lastPos[e.ida] = e.a; lastPos[e.idb] = e.b; } });
+    Object.keys(S.tiles).forEach(function (id) {
+      var t = S.tiles[id];
+      if (alive[id] != null) place(t, alive[id]);
+      else { if (lastPos[id] != null) place(t, lastPos[id]); }
+    });
+    var sc = YF.scoreEvents(r.events), msg = null;
+    r.events.forEach(function (e) {
+      if (e.t !== 'hit') return;
+      S.divs[e.d] = (S.divs[e.d] || 0) + 1;
+      floatAt(e.b, '÷' + e.d);
+      if (!seen.hit) { seen.hit = 1; msg = '<b>' + e.vb + '</b> 和 <b>' + e.va + '</b> 共同有 ' + YF.factors(e.d).join('×') + '，所以兩塊都 ÷' + e.d + '，變成 ' + e.nb + ' 和 ' + e.na + (e.na === 1 || e.nb === 1 ? '，變成 1 的就消失。' : '。'); }
+      else if (e.va === e.vb && !seen.same) { seen.same = 1; msg = '一樣大的兩塊一撞就一起消失，加分最多。'; }
+    });
+    if (!msg) r.events.forEach(function (e) {
+      if (e.t === 'block' && !seen.block) { seen.block = 1; msg = '<b>' + e.va + '</b> 和 <b>' + e.vb + '</b> 沒有共同的質因數（互質），撞不動。這種組合會慢慢塞住盤面。'; }
+    });
+    if (sc.combo >= 2) { S.maxCombo = Math.max(S.maxCombo, sc.combo); if (!seen.combo) { seen.combo = 1; msg = '一次滑出 ' + sc.combo + ' 組碰撞，分數 ×' + sc.combo + '。先排好再一口氣滑，分數最高。'; } }
+    S.score += sc.points; S.cleared += sc.cleared;
+    var oldL = YF.levelOf(S.moves);
+    setTimeout(function () {
+      Object.keys(S.tiles).forEach(function (id) {
+        var t = S.tiles[id];
+        if (alive[id] == null) { t.el.classList.add('gone'); setTimeout(function () { t.el.remove(); }, 210); delete S.tiles[id]; }
+        else if (t.v !== r.grid[alive[id]]) { t.v = r.grid[alive[id]]; paint(t); t.el.classList.remove('pop'); void t.el.offsetWidth; t.el.classList.add('pop'); }
+      });
+      S.grid = r.grid; S.ids = r.ids; S.moves++;
+      var n = YF.spawnCount(S.moves);
+      for (var k = 0; k < n; k++) { var c = YF.spawnCell(S.grid, N, dir, rnd); if (c < 0) break; addTile(c, S.next); S.next = YF.pick(S.moves, rnd); }
+      S.holdUsed = false;
+      var L = YF.levelOf(S.moves);
+      if (L > oldL && NEWP[L]) msg = '第 ' + (L + 1) + ' 層：' + NEWP[L];
+      if (sc.combo >= 3) floatAt(r.events.filter(function (e) { return e.t === 'hit'; })[0].b, '連鎖 ×' + sc.combo);
+      if (msg) say(msg);
+      hud(); busy = false;
+      if (!YF.canMove(S.grid, N)) gameOver();
+    }, 130);
+  }
+  function stuckNumbers() {
+    var out = [];
+    for (var p = 0; p < N * N; p++) {
+      var v = S.grid[p]; if (!v) continue;
+      var r = Math.floor(p / N), c = p % N, nb = [];
+      if (r > 0) nb.push(S.grid[p - N]); if (r < N - 1) nb.push(S.grid[p + N]);
+      if (c > 0) nb.push(S.grid[p - 1]); if (c < N - 1) nb.push(S.grid[p + 1]);
+      if (nb.every(function (x) { return x && YF.gcd(x, v) === 1; })) out.push(v);
+    }
+    return out.filter(function (v, i) { return out.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
+  }
+  function gameOver() {
+    S.over = true;
+    if (S.score > best) { best = S.score; try { localStorage.setItem('zz-lab-yuefen-best', best); } catch (e) {} }
+    var divs = Object.keys(S.divs).sort(function (a, b) { return S.divs[b] - S.divs[a]; }).slice(0, 3)
+      .map(function (d) { return '÷' + d + '（' + S.divs[d] + ' 次）'; }).join('、') || '還沒有';
+    var stuck = stuckNumbers(), stuckP = {};
+    stuck.forEach(function (v) { YF.factors(v).forEach(function (p) { stuckP[p] = 1; }); });
+    var tip = Object.keys(stuckP).length
+      ? '下一局試試：' + Object.keys(stuckP).map(Number).sort(function (a, b) { return b - a; })[0] + ' 的倍數出現時，把它們滑到同一排，讓它們互相碰到。'
+      : '下一局試試：先看「下一塊」，決定往哪邊滑，讓它進場時剛好貼著能約掉它的方塊。';
+    $('overPanel').innerHTML = '<h2>盤面塞滿了</h2>' +
+      '<div>分數 <b>' + S.score + '</b>（最佳 ' + best + '），撐了 ' + S.moves + ' 步，到第 ' + (YF.levelOf(S.moves) + 1) + ' 層，消掉 ' + S.cleared + ' 塊。</div>' +
+      '<div>你最常約掉：' + divs + '</div>' +
+      (stuck.length ? '<div>最後卡住你的：<span class="stuck">' + stuck.join('、') + '</span>，它們跟旁邊每一塊都互質。</div>' : '') +
+      '<div style="margin-top:6px">' + tip + '</div>' +
+      '<button class="big" id="again" type="button">再一局</button>';
+    $('over').hidden = false; $('again').onclick = newGame; $('again').focus();
+  }
+  function hold() {
+    if (!S || S.over || S.holdUsed) return;
+    if (!S.hold) { S.hold = S.next; S.next = YF.pick(S.moves, rnd); } else { var t = S.hold; S.hold = S.next; S.next = t; }
+    S.holdUsed = true; hud();
+    if (!seen.hold) { seen.hold = 1; say('收起來了。之後再按一次暫存，就能把它換回來（每走一步能換一次）。'); }
+  }
+  // 操作
+  document.addEventListener('keydown', function (e) {
+    var m = { ArrowLeft: 0, ArrowRight: 1, ArrowUp: 2, ArrowDown: 3, a: 0, d: 1, w: 2, s: 3 }[e.key];
+    if (m != null && $('start').hidden) { e.preventDefault(); move(m); }
+    if (e.key === ' ' && $('start').hidden) { e.preventDefault(); hold(); }
+  });
+  var sx = null, sy = null;
+  board.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; });
+  board.addEventListener('pointerup', function (e) {
+    if (sx == null) return; var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+    move(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 0 : 1) : (dy < 0 ? 2 : 3));
+  });
+  board.addEventListener('pointercancel', function () { sx = null; });
+  document.querySelectorAll('.pad button').forEach(function (b) { b.onclick = function () { move(+b.getAttribute('data-d')); }; });
+  $('holdBtn').onclick = hold;
+  $('holdBtn').onkeydown = function (e) { if (e.key === 'Enter') hold(); };
+  $('restart').onclick = function () { $('start').hidden = true; newGame(); };
+  $('go').onclick = function () { $('start').hidden = true; newGame(); };
+  $('dotsChk').onchange = function () { board.classList.toggle('nodots', !this.checked); };
+  $('themeBtn').onclick = function () {
+    var d = !document.documentElement.classList.contains('dark');
+    document.documentElement.classList.toggle('dark', d);
+    try { localStorage.setItem('wc-color-theme', d ? 'dark' : 'light'); } catch (e) {}
+  };
+  window.addEventListener('resize', size);
+  S = null; hud = (function (h) { return function () { if (S) h(); }; })(hud);
+})();
+</script>
+</body>
+</html>
