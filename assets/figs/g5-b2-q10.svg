@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" class="zf" role="img" aria-label="長條圖：全班 40 人最喜歡的運動，籃球 14 人、羽球 10 人、跑步 6 人，游泳的長條沒有畫出來">
+<line x1="50" y1="185" x2="285" y2="185" class="zf-ln"/>
+<line x1="50" y1="185" x2="50" y2="20" class="zf-ln"/>
+<text x="42" y="190" text-anchor="end" class="zf-s">0</text>
+<line x1="46" y1="165" x2="285" y2="165" class="zf-thin"/>
+<text x="42" y="170" text-anchor="end" class="zf-s">2</text>
+<line x1="46" y1="145" x2="285" y2="145" class="zf-thin"/>
+<text x="42" y="150" text-anchor="end" class="zf-s">4</text>
+<line x1="46" y1="125" x2="285" y2="125" class="zf-thin"/>
+<text x="42" y="130" text-anchor="end" class="zf-s">6</text>
+<line x1="46" y1="105" x2="285" y2="105" class="zf-thin"/>
+<text x="42" y="110" text-anchor="end" class="zf-s">8</text>
+<line x1="46" y1="85" x2="285" y2="85" class="zf-thin"/>
+<text x="42" y="90" text-anchor="end" class="zf-s">10</text>
+<line x1="46" y1="65" x2="285" y2="65" class="zf-thin"/>
+<text x="42" y="70" text-anchor="end" class="zf-s">12</text>
+<line x1="46" y1="45" x2="285" y2="45" class="zf-thin"/>
+<text x="42" y="50" text-anchor="end" class="zf-s">14</text>
+<line x1="46" y1="25" x2="285" y2="25" class="zf-thin"/>
+<text x="42" y="30" text-anchor="end" class="zf-s">16</text>
+<rect x="61" y="45" width="36" height="140" class="zf-ln zf-fill"/>
+<text x="79" y="205" text-anchor="middle" class="zf-s">籃球</text>
+<rect x="120" y="85" width="36" height="100" class="zf-ln zf-fill2"/>
+<text x="138" y="205" text-anchor="middle" class="zf-s">羽球</text>
+<rect x="179" y="125" width="36" height="60" class="zf-ln zf-fill"/>
+<text x="197" y="205" text-anchor="middle" class="zf-s">跑步</text>
+<rect x="238" y="185" width="36" height="0" class="zf-ln zf-fill2"/>
+<text x="256" y="205" text-anchor="middle" class="zf-s">游泳</text>
+<text x="18" y="16" text-anchor="start" class="zf-s">人</text><text x="256" y="175" text-anchor="middle" class="zf-t">?</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 170" class="zf" role="img" aria-label="長方體骨架，長 8、寬 5、高 3">
+<rect x="30" y="80" width="160" height="60" class="zf-ln zf-fill"/>
+<polyline points="30,80 70,50 230,50 190,80" class="zf-ln" fill="none"/>
+<polyline points="230,50 230,110 190,140" class="zf-ln" fill="none"/>
+<polyline points="30,140 70,110 230,110" class="zf-ln zf-dash" fill="none"/>
+<line x1="70" y1="50" x2="70" y2="110" class="zf-ln zf-dash"/>
+<text x="110" y="158" text-anchor="middle" class="zf-s">8</text>
+<text x="222" y="136" text-anchor="start" class="zf-s">5</text>
+<text x="22" y="114" text-anchor="end" class="zf-s">3</text>
+</svg>

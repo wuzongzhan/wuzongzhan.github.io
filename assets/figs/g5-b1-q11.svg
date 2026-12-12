@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 80" class="zf" role="img" aria-label="水果每公斤的價錢：蘋果 85 元、香蕉 42 元、芭樂 62 元">
+<rect x="10" y="10" width="80" height="30" class="zf-ln zf-fill2" fill="none"/>
+<text x="50" y="30" text-anchor="middle" class="zf-s">水果</text>
+<rect x="90" y="10" width="80" height="30" class="zf-ln zf-fill2" fill="none"/>
+<text x="130" y="30" text-anchor="middle" class="zf-s">蘋果</text>
+<rect x="170" y="10" width="80" height="30" class="zf-ln zf-fill2" fill="none"/>
+<text x="210" y="30" text-anchor="middle" class="zf-s">香蕉</text>
+<rect x="250" y="10" width="80" height="30" class="zf-ln zf-fill2" fill="none"/>
+<text x="290" y="30" text-anchor="middle" class="zf-s">芭樂</text>
+<rect x="10" y="40" width="80" height="30" class="zf-ln" fill="none"/>
+<text x="50" y="60" text-anchor="middle" class="zf-s">每公斤</text>
+<rect x="90" y="40" width="80" height="30" class="zf-ln" fill="none"/>
+<text x="130" y="60" text-anchor="middle" class="zf-s">85 元</text>
+<rect x="170" y="40" width="80" height="30" class="zf-ln" fill="none"/>
+<text x="210" y="60" text-anchor="middle" class="zf-s">42 元</text>
+<rect x="250" y="40" width="80" height="30" class="zf-ln" fill="none"/>
+<text x="290" y="60" text-anchor="middle" class="zf-s">62 元</text>
+</svg>
