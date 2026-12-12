@@ -313,7 +313,7 @@ a.zz-gnav__g:hover, a.zz-gsheet__g:hover { border-color: var(--zz-primary); colo
 .hbb-section[class*="blox-zz-"] { padding-top: 0; padding-bottom: 0; }
 .blox-zz-paths .zz-wrap, .blox-zz-zones .zz-wrap, .blox-zz-more .zz-wrap { padding-top: 1.5rem; padding-bottom: 1.5rem; }
 .blox-zz-parents .zz-wrap { padding-top: 2rem; }
-.zz-today .zz-ans__msg:empty { display: none; }
+.zz-ans__msg:empty { display: none; }
 .zz-today .zz-ans { margin-bottom: 0.75rem; }
 .zz-today__head { margin-bottom: 0.85rem; }
 .zz-today__lead { margin-top: 0.5rem; }
@@ -403,7 +403,7 @@ html.dark #site-header {
 }
 /* 大標題：跟筆記本一樣有螢光筆線，夜裡用半透明的黃 */
 html.dark .zz-today__title, html.dark .zz-page__title {
-  background-image: linear-gradient(transparent 70%, rgb(255 214 107 / 0.28) 70%, rgb(255 214 107 / 0.28) 92%, transparent 92%);
+  background-image: linear-gradient(transparent 86%, rgb(255 214 107 / 0.85) 86%, rgb(255 214 107 / 0.85) 94%, transparent 94%);
   display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone;
 }
 html.dark .zz-mark { background-image: linear-gradient(transparent 62%, rgb(255 214 107 / 0.3) 62%); padding: 0 0.15em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
