@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 140" class="zf" role="img" aria-label="地切成 5 直條 3 橫條共 15 格，種菜 9 格，其中 6 格種高麗菜">
+<rect x="40" y="20" width="220" height="102" class="zf-ln zf-bg"/>
+<rect x="40" y="20" width="132" height="102" class="zf-fill2"/>
+<rect x="40" y="20" width="132" height="68" class="zf-fill"/>
+<line x1="84" y1="20" x2="84" y2="122" class="zf-thin"/>
+<line x1="128" y1="20" x2="128" y2="122" class="zf-thin"/>
+<line x1="172" y1="20" x2="172" y2="122" class="zf-ln"/>
+<line x1="216" y1="20" x2="216" y2="122" class="zf-thin"/>
+<line x1="40" y1="54" x2="260" y2="54" class="zf-thin"/>
+<line x1="40" y1="88" x2="260" y2="88" class="zf-thin"/>
+<text x="106" y="14" text-anchor="middle" class="zf-s">種菜 3/5</text>
+<text x="106" y="137" text-anchor="middle" class="zf-s zf-a">深色是高麗菜</text>
+</svg>
