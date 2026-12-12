@@ -9,7 +9,7 @@
 {{ $s = replaceRE `√\((\w+)\)` "√$1" $s }}
 {{ $s = replaceRE `\\begin\{cases\}(.*?)\\end\{cases\}` "{$1}" $s }}
 {{ $s = replace $s `\\` "，" }}
-{{ $r := slice `\left` "" `\right` "" `^\circ` "°" `\circ` "°" `\times` "×" `\div` "÷" `\cdot` "·" `\parallel` "∥" `\angle` "∠" `\triangle` "△" `\leq` "≤" `\geq` "≥" `\le` "≤" `\ge` "≥" `\ne` "≠" `\pi` "π" `\sim` "～" `\Rightarrow` "⇒" `\%` "%" `\,` " " }}
+{{ $r := slice `\left` "" `\right` "" `^\circ` "°" `\circ` "°" `\times` "×" `\div` "÷" `\cdots` "⋯" `\dots` "…" `\cdot` "·" `\perp` "⊥" `\cong` "≅" `\pm` "±" `\approx` "≈" `\parallel` "∥" `\angle` "∠" `\triangle` "△" `\leq` "≤" `\geq` "≥" `\le` "≤" `\ge` "≥" `\ne` "≠" `\pi` "π" `\sim` "～" `\Rightarrow` "⇒" `\%` "%" `\,` " " }}
 {{ range $i, $k := $r }}{{ if modBool $i 2 }}{{ $s = replace $s $k (index $r (add $i 1)) }}{{ end }}{{ end }}
 {{ $s = replaceRE `\\[a-zA-Z]+` "" $s }}
 {{ $s = replaceRE `[\$\{\}]` "" $s }}
