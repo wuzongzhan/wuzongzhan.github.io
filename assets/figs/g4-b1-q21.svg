@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 80" class="zf" role="img" aria-label="雞蛋盒裝價格表：6 顆裝 40 元、10 顆裝 62 元、12 顆裝 70 元">
+<rect x="10" y="10" width="70" height="30" class="zf-ln zf-fill2" fill="none"/>
+<text x="45" y="30" text-anchor="middle" class="zf-s">包裝</text>
+<rect x="80" y="10" width="80" height="30" class="zf-ln zf-fill2" fill="none"/>
+<text x="120" y="30" text-anchor="middle" class="zf-s">6 顆裝</text>
+<rect x="160" y="10" width="80" height="30" class="zf-ln zf-fill2" fill="none"/>
+<text x="200" y="30" text-anchor="middle" class="zf-s">10 顆裝</text>
+<rect x="240" y="10" width="80" height="30" class="zf-ln zf-fill2" fill="none"/>
+<text x="280" y="30" text-anchor="middle" class="zf-s">12 顆裝</text>
+<rect x="10" y="40" width="70" height="30" class="zf-ln" fill="none"/>
+<text x="45" y="60" text-anchor="middle" class="zf-s">價錢</text>
+<rect x="80" y="40" width="80" height="30" class="zf-ln" fill="none"/>
+<text x="120" y="60" text-anchor="middle" class="zf-s">40 元</text>
+<rect x="160" y="40" width="80" height="30" class="zf-ln" fill="none"/>
+<text x="200" y="60" text-anchor="middle" class="zf-s">62 元</text>
+<rect x="240" y="40" width="80" height="30" class="zf-ln" fill="none"/>
+<text x="280" y="60" text-anchor="middle" class="zf-s">70 元</text>
+</svg>
