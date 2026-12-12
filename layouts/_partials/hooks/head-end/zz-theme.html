@@ -1,0 +1,52 @@
+{{/* 兩套外觀：把 config/_default/params.yaml 的 zz.themes 變成 CSS 變數。
+     light＝淺色模式（筆記本），dark＝深色模式（黑板）。改顏色、字型只要改設定檔，不用動這個檔。 */}}
+{{- $zz := site.Params.zz | default dict -}}
+{{- with $zz.fonts_url }}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="{{ . }}" />
+{{- end }}
+{{- $themes := $zz.themes | default dict -}}
+{{- $css := "" -}}
+{{- range $mode := slice "light" "dark" -}}
+  {{- with index $themes $mode -}}
+    {{- $c := .colors | default dict -}}
+    {{- $sel := cond (eq $mode "dark") "html.dark" ":root" -}}
+    {{- $v := "" -}}
+    {{- range $k, $val := $c -}}
+      {{- $v = printf "%s--zz-%s:%s;" $v (replace $k "_" "-") $val -}}
+    {{- end -}}
+    {{- with .heading_font }}{{ $v = printf "%s--zz-heading-font:%s;" $v . }}{{ end -}}
+    {{- /* 讓主題本身的背景、導覽列、頁尾、主色也跟著換 */ -}}
+    {{- with $c.background }}{{ $v = printf "%s--color-background:%s;" $v . }}{{ end -}}
+    {{- with $c.ink }}{{ $v = printf "%s--color-foreground:%s;--color-header-fg:%s;--color-footer-fg:%s;" $v . . . }}{{ end -}}
+    {{- with $c.header }}{{ $v = printf "%s--color-header-bg:%s;" $v . }}{{ end -}}
+    {{- with $c.footer }}{{ $v = printf "%s--color-footer-bg:%s;" $v . }}{{ end -}}
+    {{- /* 主題內建元件（文件頁側欄、搜尋框…）用的色階：由中間色往白、往黑混出 50～950 */ -}}
+    {{- with .primary_scale -}}
+      {{- $base := . -}}
+      {{- range $n, $p := dict "50" 8 "100" 16 "200" 32 "300" 52 "400" 76 -}}
+        {{- $v = printf "%s--color-primary-%s:color-mix(in oklab,%s %d%%,#fff);" $v $n $base $p -}}
+      {{- end -}}
+      {{- $v = printf "%s--color-primary-500:%s;" $v $base -}}
+      {{- range $n, $p := dict "600" 84 "700" 68 "800" 52 "900" 38 "950" 26 -}}
+        {{- $v = printf "%s--color-primary-%s:color-mix(in oklab,%s %d%%,#000);" $v $n $base $p -}}
+      {{- end -}}
+    {{- end -}}
+    {{- with .gray_scale -}}
+      {{- $from := .from -}}{{- $to := .to -}}
+      {{- range $n, $p := dict "50" 96 "100" 90 "200" 78 "300" 64 "400" 48 "500" 36 "600" 27 "700" 19 "800" 12 "900" 7 "950" 3 -}}
+        {{- $v = printf "%s--color-gray-%s:color-mix(in oklab,%s %d%%,%s);--color-neutral-%s:color-mix(in oklab,%s %d%%,%s);--color-zinc-%s:color-mix(in oklab,%s %d%%,%s);" $v $n $from $p $to $n $from $p $to $n $from $p $to -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $css = printf "%s%s{%s}" $css $sel $v -}}
+    {{- if eq .paper "grid" -}}
+      {{- $bodySel := cond (eq $mode "dark") "html.dark body" "html:not(.dark) body" -}}
+      {{- $g := $c.grid | default "rgba(0,0,0,.06)" -}}
+      {{- $css = printf "%s%s{background-image:linear-gradient(%s 1px,transparent 1px),linear-gradient(90deg,%s 1px,transparent 1px);background-size:24px 24px;background-attachment:fixed}" $css $bodySel $g $g -}}
+    {{- end -}}
+  {{- end -}}
+{{- end }}
+{{- with $css }}
+  <style id="zz-theme">{{ . | safeCSS }}</style>
+{{- end }}

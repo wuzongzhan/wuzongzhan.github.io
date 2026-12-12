@@ -9,7 +9,7 @@
   <div class="zz-hero__text">
     {{ with $c.kicker }}<p class="zz-kicker">{{ . }}</p>{{ end }}
     <h1 class="zz-hero__title">{{ $c.channel }}</h1>
-    <p class="zz-hero__slogan">{{ $c.slogan }}</p>
+    <p class="zz-hero__slogan"><span class="zz-mark">{{ $c.slogan }}</span></p>
     {{ with $c.tags }}
       <ul class="zz-tags" aria-label="老師簡介">
         {{ range . }}<li>{{ . }}</li>{{ end }}
@@ -24,7 +24,7 @@
   </div>
   <div class="zz-hero__media">
     {{ with $photo }}
-      <img class="zz-hero__portrait" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="吳宗展老師" fetchpriority="high" decoding="async">
+      <img class="zz-hero__portrait" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ site.Params.zz.teacher | default site.Title }}" fetchpriority="high" decoding="async">
     {{ end }}
     {{ with $sticker }}
       <img class="zz-hero__sticker" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" decoding="async">
