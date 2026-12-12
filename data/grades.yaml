@@ -102,3 +102,12 @@
   data: comp
   grade: amc10
   topics: 代數、幾何、數論、計數
+- id: amc12
+  label: AMC 12
+  short: AMC12
+  stage: 競賽
+  status: open
+  url: courses/competition/amc12/
+  data: comp
+  grade: amc12
+  topics: 代數與函數、幾何與三角、數論、計數與機率

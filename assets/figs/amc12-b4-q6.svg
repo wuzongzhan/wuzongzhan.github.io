@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 170" class="zf" role="img" aria-label="4 乘 3 的方格，從左下角 A 經過 P 走到右上角 B">
+<line x1="20" y1="20" x2="20" y2="140" class="zf-ln zf-thin"/>
+<line x1="60" y1="20" x2="60" y2="140" class="zf-ln zf-thin"/>
+<line x1="100" y1="20" x2="100" y2="140" class="zf-ln zf-thin"/>
+<line x1="140" y1="20" x2="140" y2="140" class="zf-ln zf-thin"/>
+<line x1="180" y1="20" x2="180" y2="140" class="zf-ln zf-thin"/>
+<line x1="20" y1="20" x2="180" y2="20" class="zf-ln zf-thin"/>
+<line x1="20" y1="60" x2="180" y2="60" class="zf-ln zf-thin"/>
+<line x1="20" y1="100" x2="180" y2="100" class="zf-ln zf-thin"/>
+<line x1="20" y1="140" x2="180" y2="140" class="zf-ln zf-thin"/>
+<polyline points="20,140 60,140 100,140 100,100 140,100 140,60 180,60 180,20" class="zf-acc zf-thick" fill="none"/>
+<circle cx="100" cy="100" r="5" class="zf-b"/>
+<text x="6" y="158" class="zf-s">A</text>
+<text x="104" y="94" class="zf-s">P</text>
+<text x="186" y="16" class="zf-s">B</text>
+</svg>
