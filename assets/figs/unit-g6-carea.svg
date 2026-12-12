@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" class="zf" role="img" aria-label="正方形裡以一角為圓心的四分之一圓">
+<rect x="20" y="20" width="120" height="120" class="zf-ln zf-bg"/>
+<path d="M20,140 L20,20 A120,120 0 0,1 140,140 Z" class="zf-ln zf-fill"/>
+<text x="80" y="155" text-anchor="middle" class="zf-s">半徑 4 公分</text>
+</svg>

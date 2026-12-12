@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 130" class="zf" role="img" aria-label="梯形兩個一樣的拼成平行四邊形">
+<polygon points="20,110 120,110 95,30 45,30" class="zf-ln zf-fill"/>
+<polygon points="120,110 170,110 195,30 95,30" class="zf-ln zf-fill2"/>
+<line x1="45" y1="30" x2="45" y2="110" class="zf-acc zf-dash"/>
+<text x="120" y="126" text-anchor="middle" class="zf-s">底＝上底＋下底</text>
+</svg>
