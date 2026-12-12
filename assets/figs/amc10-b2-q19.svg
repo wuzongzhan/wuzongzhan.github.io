@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="zf" role="img" aria-label="正方形 ABCD，E 是 BC 中點，AE 和 BD 交於 F">
+<rect x="30" y="20" width="150" height="150" class="zf-ln zf-bg"/>
+<line x1="30" y1="170" x2="180" y2="95" class="zf-acc zf-thick"/>
+<line x1="180" y1="170" x2="30" y2="20" class="zf-ln"/>
+<polygon points="180,170 180,95 130,120" class="zf-acc zf-bg"/>
+<text x="16" y="185" class="zf-s">A</text>
+<text x="184" y="185" class="zf-s">B</text>
+<text x="184" y="16" class="zf-s">C</text>
+<text x="16" y="16" class="zf-s">D</text>
+<text x="186" y="99" class="zf-s">E</text>
+<text x="118" y="114" class="zf-s">F</text>
+</svg>
