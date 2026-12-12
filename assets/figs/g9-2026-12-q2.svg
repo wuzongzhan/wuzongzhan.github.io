@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 236" class="zf" role="img" aria-label="直角三角形 ABC，角 C 是直角，斜邊 AB 長 13，內切圓半徑 2，圓心 I；周長和面積是問號">
+<polygon points="58,89 358,214 58,214" class="zf-ln"/>
+<polyline points="58,204 68,204 68,214" class="zf-ln zf-thin"/>
+<text x="50" y="93" text-anchor="end" class="zf-i zf-l">A</text>
+<text x="366" y="220" text-anchor="start" class="zf-i zf-l">B</text>
+<text x="50" y="228" text-anchor="end" class="zf-i zf-l">C</text>
+<circle cx="108" cy="164" r="50" class="zf-ln zf-acc"/>
+<circle cx="108" cy="164" r="3.5" class="zf-solid zf-acc"/>
+<text x="102" y="158" text-anchor="end" class="zf-i zf-l zf-a">I</text>
+<line x1="108" y1="164" x2="108" y2="214" class="zf-ln zf-thin zf-acc"/>
+<text x="114" y="199" text-anchor="start" class="zf-s zf-b zf-a">r = 2</text>
+<text x="213.4" y="143.6" text-anchor="middle" class="zf-b">13</text>
+<text x="330" y="44" text-anchor="middle" class="zf-b zf-tr">周長 = ？</text>
+<text x="330" y="70" text-anchor="middle" class="zf-b zf-tr">面積 = ？</text>
+</svg>

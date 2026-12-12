@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 214" class="zf" role="img" aria-label="外框邊長 1 裡有 1 個正方形，邊長 2 裡有 2 個（1 正 1 斜），邊長 3 裡有 3 個（1 正 2 斜）；外框分別有 9、4、1 個位置">
+<polygon points="36,130 66,130 66,100 36,100" class="zf-ln zf-acc"/>
+<circle cx="36" cy="130" r="3" class="zf-solid zf-ink"/>
+<circle cx="36" cy="100" r="3" class="zf-solid zf-ink"/>
+<circle cx="66" cy="130" r="3" class="zf-solid zf-ink"/>
+<circle cx="66" cy="100" r="3" class="zf-solid zf-ink"/>
+<text x="51" y="166" text-anchor="middle" class="zf-s zf-b">外框邊長 1</text>
+<text x="51" y="186" text-anchor="middle" class="zf-s zf-a">1 個 × 9 處</text>
+<polygon points="132,130 192,130 192,70 132,70" class="zf-ln zf-acc"/>
+<polygon points="162,130 192,100 162,70 132,100" class="zf-ln zf-trap"/>
+<circle cx="132" cy="130" r="3" class="zf-solid zf-ink"/>
+<circle cx="132" cy="100" r="3" class="zf-solid zf-ink"/>
+<circle cx="132" cy="70" r="3" class="zf-solid zf-ink"/>
+<circle cx="162" cy="130" r="3" class="zf-solid zf-ink"/>
+<circle cx="162" cy="100" r="3" class="zf-solid zf-ink"/>
+<circle cx="162" cy="70" r="3" class="zf-solid zf-ink"/>
+<circle cx="192" cy="130" r="3" class="zf-solid zf-ink"/>
+<circle cx="192" cy="100" r="3" class="zf-solid zf-ink"/>
+<circle cx="192" cy="70" r="3" class="zf-solid zf-ink"/>
+<text x="162" y="166" text-anchor="middle" class="zf-s zf-b">外框邊長 2</text>
+<text x="162" y="186" text-anchor="middle" class="zf-s zf-a">2 個 × 4 處</text>
+<polygon points="270,130 360,130 360,40 270,40" class="zf-ln zf-acc"/>
+<polygon points="300,130 360,100 330,40 270,70" class="zf-ln zf-trap"/>
+<polygon points="330,130 360,70 300,40 270,100" class="zf-ln zf-trap zf-dash"/>
+<circle cx="270" cy="130" r="3" class="zf-solid zf-ink"/>
+<circle cx="270" cy="100" r="3" class="zf-solid zf-ink"/>
+<circle cx="270" cy="70" r="3" class="zf-solid zf-ink"/>
+<circle cx="270" cy="40" r="3" class="zf-solid zf-ink"/>
+<circle cx="300" cy="130" r="3" class="zf-solid zf-ink"/>
+<circle cx="300" cy="100" r="3" class="zf-solid zf-ink"/>
+<circle cx="300" cy="70" r="3" class="zf-solid zf-ink"/>
+<circle cx="300" cy="40" r="3" class="zf-solid zf-ink"/>
+<circle cx="330" cy="130" r="3" class="zf-solid zf-ink"/>
+<circle cx="330" cy="100" r="3" class="zf-solid zf-ink"/>
+<circle cx="330" cy="70" r="3" class="zf-solid zf-ink"/>
+<circle cx="330" cy="40" r="3" class="zf-solid zf-ink"/>
+<circle cx="360" cy="130" r="3" class="zf-solid zf-ink"/>
+<circle cx="360" cy="100" r="3" class="zf-solid zf-ink"/>
+<circle cx="360" cy="70" r="3" class="zf-solid zf-ink"/>
+<circle cx="360" cy="40" r="3" class="zf-solid zf-ink"/>
+<text x="315" y="166" text-anchor="middle" class="zf-s zf-b">外框邊長 3</text>
+<text x="315" y="186" text-anchor="middle" class="zf-s zf-a">3 個 × 1 處</text>
+<text x="220" y="210" text-anchor="middle" class="zf-b">1×9 + 2×4 + 3×1 = 20</text>
+</svg>

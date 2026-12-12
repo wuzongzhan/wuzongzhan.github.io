@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 236" class="zf" role="img" aria-label="平行四邊形 ABCD，底 AB 長 15 公分、高 8 公分，P 是裡面一點，和四個頂點連起來；三角形 PAB 面積 22，三角形 PCD 面積是問號">
+<polygon points="193.6,149.1 56,196 296,196" class="zf-nostroke zf-fill"/>
+<polygon points="193.6,149.1 360,68 120,68" class="zf-nostroke zf-fill2"/>
+<polygon points="56,196 296,196 360,68 120,68" class="zf-ln"/>
+<text x="50" y="214" text-anchor="end" class="zf-i zf-l">A</text>
+<text x="300" y="214" text-anchor="start" class="zf-i zf-l">B</text>
+<text x="366" y="64" text-anchor="start" class="zf-i zf-l">C</text>
+<text x="114" y="64" text-anchor="end" class="zf-i zf-l">D</text>
+<line x1="193.6" y1="149.1" x2="56" y2="196" class="zf-ln zf-thin"/>
+<line x1="193.6" y1="149.1" x2="296" y2="196" class="zf-ln zf-thin"/>
+<line x1="193.6" y1="149.1" x2="360" y2="68" class="zf-ln zf-thin"/>
+<line x1="193.6" y1="149.1" x2="120" y2="68" class="zf-ln zf-thin"/>
+<circle cx="193.6" cy="149.1" r="4" class="zf-solid zf-acc"/>
+<text x="201.6" y="145.1" text-anchor="start" class="zf-i zf-l zf-a">P</text>
+<text x="181.9" y="188.4" text-anchor="middle" class="zf-b zf-a">22</text>
+<text x="224.5" y="97" text-anchor="middle" class="zf-b zf-tr zf-l">？</text>
+<line x1="120" y1="68" x2="120" y2="196" class="zf-ln zf-thin zf-mut zf-dash"/>
+<polyline points="128,196 128,188 120,188" class="zf-ln zf-thin zf-mut"/>
+<text x="112" y="152" text-anchor="end" class="zf-s zf-m">8 公分</text>
+<text x="176" y="222" text-anchor="middle" class="zf-b">15 公分</text>
+</svg>

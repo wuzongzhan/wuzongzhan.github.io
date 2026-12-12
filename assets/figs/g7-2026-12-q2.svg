@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 232" class="zf" role="img" aria-label="兩種分法：每人 5 顆會多出 12 顆；每人 7 顆時，最後一人只分到 3 顆，其他人都是 7 顆；人數和糖果數是問號">
+<text x="14" y="28" text-anchor="start" class="zf-b">每人 5 顆</text>
+<circle cx="40" cy="46" r="6" class="zf-ln"/>
+<polyline points="31,70 31,61 35,55 45,55 49,61 49,70" class="zf-ln"/>
+<circle cx="27" cy="84" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="36" cy="84" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="45" cy="84" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="54" cy="84" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="27" cy="93" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="92" cy="46" r="6" class="zf-ln"/>
+<polyline points="83,70 83,61 87,55 97,55 101,61 101,70" class="zf-ln"/>
+<circle cx="79" cy="84" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="88" cy="84" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="97" cy="84" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="106" cy="84" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="79" cy="93" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="144" cy="46" r="6" class="zf-ln"/>
+<polyline points="135,70 135,61 139,55 149,55 153,61 153,70" class="zf-ln"/>
+<circle cx="131" cy="84" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="140" cy="84" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="149" cy="84" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="158" cy="84" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="131" cy="93" r="3.4" class="zf-solid zf-acc"/>
+<text x="196" y="74" text-anchor="middle" class="zf-b zf-m zf-l">…</text>
+<rect x="232" y="42" width="100" height="64" rx="10" class="zf-ln zf-fill2 zf-dash"/>
+<circle cx="248" cy="56" r="3.4" class="zf-solid zf-trap"/>
+<circle cx="257" cy="56" r="3.4" class="zf-solid zf-trap"/>
+<circle cx="266" cy="56" r="3.4" class="zf-solid zf-trap"/>
+<circle cx="275" cy="56" r="3.4" class="zf-solid zf-trap"/>
+<circle cx="248" cy="65" r="3.4" class="zf-solid zf-trap"/>
+<circle cx="257" cy="65" r="3.4" class="zf-solid zf-trap"/>
+<circle cx="266" cy="65" r="3.4" class="zf-solid zf-trap"/>
+<circle cx="275" cy="65" r="3.4" class="zf-solid zf-trap"/>
+<circle cx="248" cy="74" r="3.4" class="zf-solid zf-trap"/>
+<circle cx="257" cy="74" r="3.4" class="zf-solid zf-trap"/>
+<circle cx="266" cy="74" r="3.4" class="zf-solid zf-trap"/>
+<circle cx="275" cy="74" r="3.4" class="zf-solid zf-trap"/>
+<text x="282" y="102" text-anchor="middle" class="zf-s zf-tr zf-b">多 12 顆</text>
+<line x1="10" y1="124" x2="430" y2="124" class="zf-ln zf-thin zf-mut zf-dash"/>
+<text x="14" y="150" text-anchor="start" class="zf-b">每人 7 顆</text>
+<circle cx="40" cy="168" r="6" class="zf-ln"/>
+<polyline points="31,192 31,183 35,177 45,177 49,183 49,192" class="zf-ln"/>
+<circle cx="27" cy="206" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="36" cy="206" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="45" cy="206" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="54" cy="206" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="27" cy="215" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="36" cy="215" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="45" cy="215" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="92" cy="168" r="6" class="zf-ln"/>
+<polyline points="83,192 83,183 87,177 97,177 101,183 101,192" class="zf-ln"/>
+<circle cx="79" cy="206" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="88" cy="206" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="97" cy="206" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="106" cy="206" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="79" cy="215" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="88" cy="215" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="97" cy="215" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="144" cy="168" r="6" class="zf-ln"/>
+<polyline points="135,192 135,183 139,177 149,177 153,183 153,192" class="zf-ln"/>
+<circle cx="131" cy="206" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="140" cy="206" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="149" cy="206" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="158" cy="206" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="131" cy="215" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="140" cy="215" r="3.4" class="zf-solid zf-acc"/>
+<circle cx="149" cy="215" r="3.4" class="zf-solid zf-acc"/>
+<text x="196" y="196" text-anchor="middle" class="zf-b zf-m zf-l">…</text>
+<circle cx="246" cy="168" r="6" class="zf-ln zf-trap"/>
+<polyline points="237,192 237,183 241,177 251,177 255,183 255,192" class="zf-ln zf-trap"/>
+<circle cx="233" cy="206" r="3.4" class="zf-solid zf-trap"/>
+<circle cx="242" cy="206" r="3.4" class="zf-solid zf-trap"/>
+<circle cx="251" cy="206" r="3.4" class="zf-solid zf-trap"/>
+<text x="246" y="228" text-anchor="middle" class="zf-s zf-tr">最後一人只有 3 顆</text>
+<text x="380" y="74" text-anchor="middle" class="zf-b zf-a">幾人？</text>
+<text x="380" y="98" text-anchor="middle" class="zf-b zf-a">幾顆？</text>
+</svg>

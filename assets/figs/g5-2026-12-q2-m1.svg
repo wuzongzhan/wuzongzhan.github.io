@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 236" class="zf" role="img" aria-label="從 P 往下畫到 AB 的高、往上畫到 CD 的高，兩段加起來正好是平行四邊形的高 8 公分">
+<polygon points="193.6,149.1 56,196 296,196" class="zf-nostroke zf-fill"/>
+<polygon points="193.6,149.1 360,68 120,68" class="zf-nostroke zf-fill2"/>
+<polygon points="56,196 296,196 360,68 120,68" class="zf-ln"/>
+<text x="50" y="214" text-anchor="end" class="zf-i zf-l">A</text>
+<text x="300" y="214" text-anchor="start" class="zf-i zf-l">B</text>
+<text x="366" y="64" text-anchor="start" class="zf-i zf-l">C</text>
+<text x="114" y="64" text-anchor="end" class="zf-i zf-l">D</text>
+<line x1="193.6" y1="149.1" x2="56" y2="196" class="zf-ln zf-thin zf-mut"/>
+<line x1="193.6" y1="149.1" x2="296" y2="196" class="zf-ln zf-thin zf-mut"/>
+<line x1="193.6" y1="149.1" x2="360" y2="68" class="zf-ln zf-thin zf-mut"/>
+<line x1="193.6" y1="149.1" x2="120" y2="68" class="zf-ln zf-thin zf-mut"/>
+<line x1="193.6" y1="149.1" x2="193.6" y2="196" class="zf-ln zf-thick zf-acc"/>
+<line x1="193.6" y1="149.1" x2="193.6" y2="68" class="zf-ln zf-thick zf-trap"/>
+<polyline points="201.6,196 201.6,188 193.6,188" class="zf-ln zf-thin zf-acc"/>
+<polyline points="201.6,68 201.6,76 193.6,76" class="zf-ln zf-thin zf-trap"/>
+<circle cx="193.6" cy="149.1" r="4" class="zf-solid zf-ink"/>
+<text x="185.6" y="153.1" text-anchor="end" class="zf-i zf-l">P</text>
+<text x="201.6" y="177.5" text-anchor="start" class="zf-s zf-a zf-b">△PAB 的高</text>
+<text x="201.6" y="113.5" text-anchor="start" class="zf-s zf-tr zf-b">△PCD 的高</text>
+<text x="176" y="222" text-anchor="middle" class="zf-b">兩段高加起來 = 8 公分</text>
+</svg>

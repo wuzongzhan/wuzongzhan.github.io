@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 206" class="zf" role="img" aria-label="兩個正方形，邊長是連續的正偶數，小的邊長是問號、大的比它多 2 公分，面積和 340 平方公分">
+<rect x="60" y="56" width="120" height="120" class="zf-ln zf-fill"/>
+<rect x="230" y="36" width="140" height="140" class="zf-ln zf-fill2"/>
+<text x="120" y="122" text-anchor="middle" class="zf-s zf-m">面積 A</text>
+<text x="300" y="112" text-anchor="middle" class="zf-s zf-m">面積 B</text>
+<text x="120" y="196" text-anchor="middle" class="zf-b zf-a">邊長 ？</text>
+<text x="300" y="196" text-anchor="middle" class="zf-b zf-tr">再多 2 公分</text>
+<text x="220" y="22" text-anchor="middle" class="zf-b">A + B = 340 平方公分</text>
+</svg>
