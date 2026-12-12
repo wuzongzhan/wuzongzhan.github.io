@@ -1,6 +1,6 @@
 ---
 title: 數學腦開發中｜吳宗展的國中小數學
-summary: 小五到國三數學一題多解：國中段考題與樣卷、國小依康軒南一翰林單元找題目，每天一題附圖解，還有 AMC 8 資優競賽入門。吳宗展老師整理。
+summary: 小三到高三數學一題多解：國中段考題與樣卷、國小依康軒南一翰林單元找題目，每天一題附圖解，還有 AMC 8、AMC 10、AMC 12 資優競賽題庫。吳宗展老師整理。
 seo:
   title: 數學腦開發中｜吳宗展的國中小數學：一題多解・段考題・每日一題
 type: landing
@@ -119,10 +119,14 @@ sections:
     content:
       items:
         - title: 資優競賽
-          text: 從 AMC 8 開始：五選一，數論、計數、代數、幾何都有，先用自己的方法算，再看最漂亮的解法。
+          text: AMC 8、AMC 10、AMC 12 三個級別，各有 100 題：五選一，數論、計數、代數、幾何都有，先用自己的方法算，再看最漂亮的解法。
           links:
             - text: AMC 8 入門
               url: courses/competition/
+            - text: AMC 10
+              url: courses/competition/amc10/
+            - text: AMC 12
+              url: courses/competition/amc12/
         - title: 教學影片
           text: 一題多解的講解影片放在 YouTube 頻道「數學腦開發中」，陸續更新。
           links:
