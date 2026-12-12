@@ -207,9 +207,9 @@
     /* ---------- 站 ---------- */
     function station(k) {
       play({ qs: stationQs(k), tier: S.tier, label: tierName() + '路線・第 ' + (k + 1) + ' 站', mode: 'station', done: function (r) {
-        var all = r.right === r.n;
+        var first = stationRight(k), all = first === r.n, later = r.right - first;
         view.innerHTML = '<div class="zz-ch__result">' + (kid ? B.img(all ? 'tuantuan-jump' : 'tuantuan-cheer', 'zz-ch__big', '') : all ? B.img('tuantuan-say-brain', 'zz-ch__big', '糰糰：你很有數學腦！') : '') +
-          '<p class="zz-ch__tier">第 ' + (k + 1) + ' 站完成</p><p>' + r.n + ' 題答對 <b>' + r.right + '</b> 題，拿到 ' + r.xp + ' 經驗。</p>' +
+          '<p class="zz-ch__tier">第 ' + (k + 1) + ' 站完成</p><p>' + r.n + ' 題裡一次就答對 <b>' + first + '</b> 題' + (later > 0 ? '，再想一下又答對 ' + later + ' 題' : '') + '，拿到 ' + r.xp + ' 經驗。</p>' +
           '<div class="zz-ch__acts">' + (k === 0 ? '<button type="button" class="zz-btn zz-btn--primary zz-ch__nx">前往第 2 站</button>' : '<button type="button" class="zz-btn zz-btn--primary zz-ch__nx">去' + (D.boss.type === 'digits' ? '開寶箱' : '開石門') + '</button>') +
           '<button type="button" class="zz-btn zz-ch__map">回地圖</button></div></div>';
         top();
