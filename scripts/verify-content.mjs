@@ -1,0 +1,206 @@
+// 題庫自動檢查：答案資料、附圖、公式符號、重複題；加上 --links <資料夾> 時檢查建置後網站的站內連結。
+// 用法：node scripts/verify-content.mjs            （檢查題庫）
+//       node scripts/verify-content.mjs --links public （檢查 hugo 建置結果）
+// 有任何錯誤就以代碼 1 結束，GitHub Actions 會顯示失敗。
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const errors = [];
+const warns = [];
+const err = (m) => errors.push(m);
+const warn = (m) => warns.push(m);
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const json = (p) => JSON.parse(read(p));
+
+function finish(label) {
+  for (const w of warns) console.log('注意  ' + w);
+  for (const e of errors) console.log('錯誤  ' + e);
+  console.log(`${label}：${errors.length} 個錯誤、${warns.length} 個注意`);
+  process.exit(errors.length ? 1 : 0);
+}
+
+// ---------- 站內連結 ----------
+const li = process.argv.indexOf('--links');
+if (li > 0) {
+  const site = path.resolve(process.argv[li + 1] || 'public');
+  const files = [];
+  (function walk(d) {
+    for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, f.name);
+      if (f.isDirectory()) walk(p);
+      else if (f.name.endsWith('.html')) files.push(p);
+    }
+  })(site);
+  const seen = new Set();
+  for (const f of files) {
+    const html = fs.readFileSync(f, 'utf8');
+    for (const m of html.matchAll(/\s(?:href|src)=["']?([^"'\s>]+)/g)) {
+      let u = m[1];
+      if (!u.startsWith('/') || u.startsWith('//')) continue;
+      u = u.split('#')[0].split('?')[0];
+      if (!u || seen.has(u)) continue;
+      seen.add(u);
+      let p = path.join(site, decodeURIComponent(u));
+      const ok = fs.existsSync(p) && (fs.statSync(p).isFile() || fs.existsSync(path.join(p, 'index.html')));
+      if (!ok) err(`站內連結找不到：${u}（出現在 ${path.relative(site, f)}）`);
+    }
+  }
+  console.log(`檢查了 ${files.length} 個頁面、${seen.size} 個站內連結`);
+  finish('站內連結檢查');
+}
+
+// ---------- 用網站自己的對答案程式 ----------
+const noop = () => {};
+const doc = { addEventListener: noop, querySelectorAll: () => [], querySelector: () => null, readyState: 'complete' };
+const win = { addEventListener: noop, innerHeight: 800 };
+win.window = win; win.document = doc;
+vm.runInContext(read('assets/js/zz-answer.js'), vm.createContext({
+  window: win, document: doc, localStorage: { getItem: () => null, setItem: noop }, CustomEvent: function () {}, console,
+}));
+const check = win.ZZAns.check;
+
+const answers = json('data/answers.json');
+const FIGS = 'assets/figs';
+const usedPics = new Set();
+function needPic(name, where) {
+  usedPics.add(name);
+  if (!fs.existsSync(path.join(ROOT, FIGS, name + '.svg'))) err(`${where}：找不到附圖 ${FIGS}/${name}.svg`);
+}
+
+// 把題目文字裡的 LaTeX 換成算式，抓出所有可能的數值，用來比對答案資料
+function latexToPlain(s) {
+  let t = s.replace(/\\dfrac|\\tfrac/g, '\\frac');
+  t = t.replace(/\\frac(\d)(\d)/g, '\\frac{$1}{$2}').replace(/\\frac\{([^{}]*)\}(\d)/g, '\\frac{$1}{$2}').replace(/\\frac(\d)\{/g, '\\frac{$1}{');
+  for (let k = 0; k < 4; k++) t = t.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '(($1)/($2))');
+  t = t.replace(/\\sqrt\{([^{}]*)\}/g, 'sqrt($1)').replace(/\\sqrt(\d+)/g, 'sqrt($1)');
+  t = t.replace(/\\pi/g, 'pi').replace(/\\times|\\cdot/g, '*').replace(/\\div/g, '/');
+  t = t.replace(/\^\\circ|\\circ|°/g, '').replace(/\\,|\;|\\!|\\ /g, '').replace(/\\(left|right)/g, '');
+  t = t.replace(/\{,\}/g, '').replace(/(\d),(\d{3})(?!\d)/g, '$1$2');
+  t = t.replace(/[{}$]/g, ' ').replace(/−/g, '-').replace(/\\pm/g, '±');
+  return t;
+}
+function numsIn(text) {
+  const t = latexToPlain(text);
+  const out = [];
+  for (const m of t.matchAll(/[-+]?(?:\d+\s*)?(?:sqrt\([^)]*\)|\(\([^()]*\)\/\([^()]*\)\)|\d+(?:\.\d+)?)(?:\s*(?:sqrt\([^)]*\)|pi))?/g)) {
+    const v = m[0].replace(/\s+/g, '');
+    out.push(v);
+    if (/±\s*$/.test(t.slice(0, m.index))) out.push('-' + v.replace(/^\+/, ''));
+  }
+  return out;
+}
+
+const keys = new Set();
+const qText = new Map();
+let nProblems = 0;
+for (const fn of ['elem', 'yiti', 'comp']) {
+  const data = json(`data/${fn}.json`);
+  for (const set of data) {
+    for (const p of set.problems) {
+      nProblems++;
+      const key = `${set.id}-q${p.no}`;
+      const where = `${fn}.json ${key}`;
+      if (keys.has(key)) err(`${where}：題號重複`);
+      keys.add(key);
+      for (const f of ['q', 'answer', 'methods']) if (!p[f] || (Array.isArray(p[f]) && !p[f].length)) err(`${where}：缺少 ${f}`);
+      const norm = (p.q || '').replace(/\s+/g, '');
+      if (qText.has(norm)) err(`${where}：題目和 ${qText.get(norm)} 一模一樣`);
+      qText.set(norm, key);
+
+      // 公式符號 $ 要成對
+      const texts = [['題目', p.q], ['答案', p.answer], ['驗算', p.check], ['想一想', p.think], ['陷阱', p.trap]];
+      (p.methods || []).forEach((m, i) => { texts.push([`解法 ${i + 1} 標題`, m.title], [`解法 ${i + 1}`, m.body]); });
+      (p.choices || []).forEach((c, i) => texts.push([`選項 ${i + 1}`, typeof c === 'string' ? c : JSON.stringify(c)]));
+      for (const [lab, t] of texts) {
+        if (typeof t !== 'string') continue;
+        const n = (t.replace(/\\\$/g, '').match(/\$/g) || []).length;
+        if (n % 2) err(`${where}：${lab} 的 $ 沒有成對（${n} 個），公式會顯示錯`);
+        if ((t.match(/\{/g) || []).length !== (t.match(/\}/g) || []).length) err(`${where}：${lab} 的大括號 { } 數量不一樣`);
+      }
+
+      // 附圖
+      if (p.pic) needPic(p.pic, where);
+      for (const fg of p.figs || []) if (!fs.existsSync(path.join(ROOT, 'static', fg))) err(`${where}：找不到原卷圖 static${fg}`);
+      (p.methods || []).forEach((m, i) => { if (m.pic) needPic(m.pic, `${where} 解法 ${i + 1}`); });
+
+      // 答案資料
+      const a = answers[key];
+      if (!a) { err(`${where}：data/answers.json 沒有這題的答案`); continue; }
+      if (a.choice !== undefined) {
+        const n = (p.choices || []).length;
+        const idx = 'ABCDE'.indexOf(a.choice);
+        if (!n) err(`${where}：答案是選項 ${a.choice}，但題目沒有 choices`);
+        else if (idx < 0 || idx >= n) err(`${where}：答案選項 ${a.choice} 超出 ${n} 個選項`);
+        else {
+          const opt = String(p.choices[idx]);
+          const hit = numsIn(p.answer || '').some((c) => check({ parts: [{ acc: [opt] }] }, [c])) || (p.answer || '').includes(opt);
+          if (!hit) err(`${where}：答案選項 ${a.choice}（${opt}）和答案文字「${p.answer}」對不上`);
+        }
+        continue;
+      }
+      const parts = a.parts || [];
+      if (!parts.length) { err(`${where}：答案資料沒有 parts`); continue; }
+      if (parts.some((pt) => !(pt.acc || []).length || pt.acc.some((x) => !String(x).trim()))) { err(`${where}：有空的標準答案`); continue; }
+      // 1) 標準答案自己要能通過網站的對答案程式；同一格的每個寫法都要互相等價
+      const base = parts.map((pt) => pt.acc[0]);
+      if (!check(a, base)) err(`${where}：標準答案 ${JSON.stringify(base)} 自己就對不上（網站會判錯）`);
+      parts.forEach((pt, k) => pt.acc.forEach((alt) => {
+        const v = base.slice(); v[k] = alt;
+        if (!check(a, v)) err(`${where}：第 ${k + 1} 格的寫法「${alt}」會被判錯`);
+        if ((pt.type || 'auto') === 'auto' && !check({ parts: [{ acc: [pt.acc[0]] }] }, [alt])) err(`${where}：第 ${k + 1} 格「${alt}」和「${pt.acc[0]}」不相等`);
+      }));
+      if (a.unordered && parts.length > 1 && !check(a, base.slice().reverse())) err(`${where}：設成順序不拘，但倒過來填會被判錯`);
+      for (const w of a.whole || []) if (!check(a, [w].concat(Array(parts.length - 1).fill('')))) err(`${where}：整格寫法「${w}」會被判錯`);
+      // 2) 標準答案要跟題目的「答案」文字一致（數值答案）
+      const cands = numsIn(p.answer || '');
+      parts.forEach((pt, k) => {
+        if ((pt.type || 'auto') !== 'auto') return;
+        const acc = pt.acc[0];
+        const hit = cands.some((c) => check({ parts: [{ acc: [acc] }] }, [c])) ||
+          (acc.includes(':') && (p.answer || '').replace(/\s/g, '').includes(acc.replace(/\s/g, '')));
+        if (!hit) err(`${where}：第 ${k + 1} 格標準答案「${acc}」在答案文字「${p.answer}」裡找不到相同的數值`);
+      });
+    }
+  }
+}
+for (const k of Object.keys(answers)) if (!keys.has(k)) err(`data/answers.json 的 ${k} 沒有對應的題目`);
+
+// 重點整理卡與首頁、頁面裡用到的附圖
+for (const c of json('data/notes.json')) if (c.pic) needPic(c.pic, `notes.json ${c.id}`);
+(function walk(d) {
+  for (const f of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) {
+    const p = path.join(d, f.name);
+    if (f.isDirectory()) walk(p);
+    else if (f.name.endsWith('.md')) {
+      const t = read(p);
+      for (const m of t.matchAll(/pic="([^"]+)"/g)) needPic(m[1], p);
+      for (const m of t.matchAll(/^\s*-?\s*pic:\s*["']?([\w-]+)["']?\s*$/gm)) needPic(m[1], p);
+    }
+  }
+})('content');
+
+// SVG 要是完整的 XML（標籤有開有關）
+let nSvg = 0;
+for (const f of fs.readdirSync(path.join(ROOT, FIGS))) {
+  if (!f.endsWith('.svg')) continue;
+  nSvg++;
+  const s = read(path.join(FIGS, f)).replace(/<!--[\s\S]*?-->/g, '').replace(/<\?[\s\S]*?\?>/g, '');
+  if (!/^\s*<svg[\s>]/.test(s)) { err(`${FIGS}/${f}：不是以 <svg 開頭`); continue; }
+  const stack = [];
+  let bad = false;
+  for (const m of s.matchAll(/<(\/?)([a-zA-Z][\w:-]*)[^>]*?(\/?)>/g)) {
+    if (m[1]) { if (stack.pop() !== m[2]) { bad = true; break; } }
+    else if (!m[3]) stack.push(m[2]);
+  }
+  if (bad || stack.length) err(`${FIGS}/${f}：標籤沒有成對，圖可能壞掉`);
+  if (/<script/i.test(s)) err(`${FIGS}/${f}：SVG 裡不能有 script`);
+}
+for (const f of fs.readdirSync(path.join(ROOT, FIGS))) {
+  const n = f.replace(/\.svg$/, '');
+  if (f.endsWith('.svg') && !usedPics.has(n)) warn(`${FIGS}/${f} 沒有被任何題目用到`);
+}
+
+console.log(`檢查了 ${nProblems} 題、${Object.keys(answers).length} 筆答案、${nSvg} 張 SVG`);
+finish('題庫檢查');
