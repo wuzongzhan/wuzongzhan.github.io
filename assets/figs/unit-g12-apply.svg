@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" class="zf" role="img" aria-label="三次函數的增減：導數變號處是極值">
+<line x1="10" y1="100" x2="230" y2="100" class="zf-ln"/>
+<path d="M20 110 C 60 10, 90 10, 120 60 S 180 120, 220 20" class="zf-ln zf-thick" fill="none"/>
+<circle cx="74" cy="29" r="3" class="zf-b"/>
+<circle cx="157" cy="96" r="3" class="zf-b"/>
+<text x="62" y="18" class="zf-s">極大</text>
+<text x="146" y="116" class="zf-s">極小</text>
+</svg>
