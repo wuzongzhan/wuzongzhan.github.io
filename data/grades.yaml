@@ -93,3 +93,12 @@
   data: comp
   grade: comp
   topics: 數論、計數、代數、幾何
+- id: amc10
+  label: AMC 10
+  short: AMC10
+  stage: 競賽
+  status: open
+  url: courses/competition/amc10/
+  data: comp
+  grade: amc10
+  topics: 代數、幾何、數論、計數
