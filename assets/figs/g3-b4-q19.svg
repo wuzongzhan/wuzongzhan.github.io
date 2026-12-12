@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 90" class="zf" role="img" aria-label="長方形盒子裡並排 3 個圓">
+<rect x="20" y="15" width="240" height="60" class="zf-ln zf-bg"/>
+<circle cx="50" cy="45" r="30" class="zf-ln zf-fill"/>
+<circle cx="110" cy="45" r="30" class="zf-ln zf-fill"/>
+<circle cx="170" cy="45" r="30" class="zf-ln zf-fill"/>
+</svg>

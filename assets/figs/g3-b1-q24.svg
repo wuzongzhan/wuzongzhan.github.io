@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" class="zf" role="img" aria-label="排成一列的 3 個正方形用 10 根火柴">
+<line x1="40" y1="15" x2="110" y2="15" class="zf-ln zf-thick"/>
+<line x1="110" y1="15" x2="180" y2="15" class="zf-ln zf-thick"/>
+<line x1="180" y1="15" x2="250" y2="15" class="zf-ln zf-thick"/>
+<line x1="40" y1="70" x2="110" y2="70" class="zf-ln zf-thick"/>
+<line x1="110" y1="70" x2="180" y2="70" class="zf-ln zf-thick"/>
+<line x1="180" y1="70" x2="250" y2="70" class="zf-ln zf-thick"/>
+<line x1="40" y1="15" x2="40" y2="70" class="zf-ln zf-thick zf-acc"/>
+<line x1="110" y1="15" x2="110" y2="70" class="zf-ln zf-thick"/>
+<line x1="180" y1="15" x2="180" y2="70" class="zf-ln zf-thick"/>
+<line x1="250" y1="15" x2="250" y2="70" class="zf-ln zf-thick"/>
+</svg>

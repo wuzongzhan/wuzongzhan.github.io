@@ -5,7 +5,7 @@ summary: 國小計算線上練習：加、減、乘、除、四則運算、分�
 seo:
   title: 國小計算練習：加減乘除、分數小數、單位換算、圖形公式闖關｜基礎練功房｜{brand}
 date: 2026-12-11
-weight: 4
+weight: 5
 type: docs
 tags:
   - 國小

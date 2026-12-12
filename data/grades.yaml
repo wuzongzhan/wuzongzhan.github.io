@@ -7,7 +7,11 @@
 - id: g3
   label: 小三
   stage: 國小
-  status: soon
+  status: open
+  url: courses/elementary/g3/
+  data: elem
+  grade: g3
+  topics: 乘除、分數、周長與面積
 - id: g4
   label: 小四
   stage: 國小

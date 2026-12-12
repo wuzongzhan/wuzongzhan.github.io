@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 70" class="zf" role="img" aria-label="一條長條平分 4 份，塗 3 份">
+<rect x="20" y="15" width="180" height="36" class="zf-ln zf-bg"/>
+<rect x="20" y="15" width="135" height="36" class="zf-ln zf-fill"/>
+<line x1="65" y1="15" x2="65" y2="51" class="zf-ln"/>
+<line x1="110" y1="15" x2="110" y2="51" class="zf-ln"/>
+<line x1="155" y1="15" x2="155" y2="51" class="zf-ln"/>
+<text x="87" y="66" text-anchor="middle" class="zf-s">3 份是 30 公分</text>
+</svg>

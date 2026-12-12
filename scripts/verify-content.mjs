@@ -181,7 +181,7 @@ for (const k of Object.keys(ptags)) if (!k.startsWith('_') && !keys.has(k)) warn
 
 // 國小版本單元表：每個單元連到題庫的單元，題庫那個單元至少要有 10 題（不夠只提醒）
 const unitCount = {};
-for (const k of keys) { const t = ptags[k]; if (!t || !t.unit) continue; const g = (k.match(/^g\d/) || [''])[0]; if (g) unitCount[g + '|' + t.unit] = (unitCount[g + '|' + t.unit] || 0) + 1; }
+for (const k of keys) { const t = ptags[k]; if (!t || !t.unit) continue; const g = (k.match(/^g\d+/) || [''])[0]; if (g) unitCount[g + '|' + t.unit] = (unitCount[g + '|' + t.unit] || 0) + 1; }
 const shortUnits = new Set();
 for (const v of json('data/elem_units.json')) for (const s of v.sems) for (const u of s.units) {
   if (!u.bank || !u.bank.length) { warn(`elem_units.json ${v.name}${s.name}「${u.n}」沒有連到題庫單元`); continue; }
