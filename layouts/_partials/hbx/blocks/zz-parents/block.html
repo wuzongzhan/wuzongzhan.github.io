@@ -30,11 +30,13 @@
   <div class="zz-parents__contact" id="contact">
     <h3 class="zz-h3">{{ $c.contact_title | default "聯絡我" }}</h3>
     {{ with $c.contact_text }}<p>{{ . }}</p>{{ end }}
+    {{ if or $ct.line_url $ct.form_url $ct.line $ct.email }}
     <ul class="zz-contact">
       {{ with $ct.line_url }}<li><a class="zz-btn zz-btn--primary" href="{{ . }}" target="_blank" rel="noopener">加 LINE 好友</a></li>{{ end }}
       {{ with $ct.form_url }}<li><a class="zz-btn zz-btn--primary" href="{{ . }}" target="_blank" rel="noopener">填寫詢問表單</a></li>{{ end }}
       {{ with $ct.line }}<li><span class="zz-contact__k">LINE</span><span class="zz-contact__v">{{ . }}</span></li>{{ end }}
       {{ with $ct.email }}<li><span class="zz-contact__k">Email</span><a class="zz-contact__v" href="mailto:{{ . }}">{{ . }}</a></li>{{ end }}
     </ul>
+    {{ end }}
   </div>
 </div>

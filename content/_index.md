@@ -150,5 +150,5 @@ sections:
         - text: 國中段考樣卷
           url: courses/exam-notes/
       contact_title: 聯絡我
-      contact_text: 想問上課時間、孩子的程度或教材，用 LINE 或 Email 找我都可以。
+      contact_text: 想問上課時間、孩子的程度或教材，LINE 官方帳號和詢問表單正在準備，開放後會放在這裡。
 ---

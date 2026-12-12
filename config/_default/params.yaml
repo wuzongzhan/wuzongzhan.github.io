@@ -299,12 +299,12 @@ hugoblox:
 zz:
   brand: "數學腦開發中"
   teacher: "吳宗展老師"               # 首頁頭像、分享圖的說明文字
-  # 首頁「給家長」的聯絡方式：有填的才顯示。line_url（LINE 官方帳號加好友連結）、form_url（詢問表單）填了會變成按鈕。
+  # 首頁「給家長」的聯絡方式：有填的才顯示。不要填私人手機或私人 email（會被程式抓去發廣告），用 LINE 官方帳號連結或表單。line_url（LINE 官方帳號加好友連結）、form_url（詢問表單）填了會變成按鈕。
   contact:
-    line: "0988766027"
+    line: ""
     line_url: ""
     form_url: ""
-    email: "wzongzhan@gmail.com"
+    email: ""
   # 改這個字，所有訪客會再被重設回預設外觀（筆記本）一次
   theme_reset: "2026-12-12"
   # 導覽列「選年級」各組底下多放的連結
