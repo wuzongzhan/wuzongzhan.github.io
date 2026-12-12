@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" class="zf" role="img" aria-label="正方形 ABCD，E 是 BC 中點">
+<rect x="20" y="20" width="120" height="120" class="zf-ln zf-bg"/>
+<polygon points="20,20 140,80 140,140 20,140" class="zf-ln zf-fill"/>
+<text x="8" y="16" class="zf-l">A</text><text x="144" y="16" class="zf-l">B</text>
+<text x="144" y="152" class="zf-l">C</text><text x="6" y="152" class="zf-l">D</text>
+<text x="146" y="84" class="zf-a">E</text>
+</svg>
