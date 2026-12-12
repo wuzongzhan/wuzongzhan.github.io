@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" class="zf" role="img" aria-label="豆芽高度折線圖：第 1 到 5 天分別是 2、3.5、6、9.5、12 公分">
+<line x1="40" y1="180" x2="340" y2="180" class="zf-ln"/>
+<line x1="40" y1="180" x2="40" y2="20" class="zf-ln"/>
+<polyline points="70,156 130,138 190,108 250,66 310,36" class="zf-ln zf-acc"/>
+<text x="70" y="196" text-anchor="middle" class="zf-s">1</text>
+<text x="130" y="196" text-anchor="middle" class="zf-s">2</text>
+<text x="190" y="196" text-anchor="middle" class="zf-s">3</text>
+<text x="250" y="196" text-anchor="middle" class="zf-s">4</text>
+<text x="310" y="196" text-anchor="middle" class="zf-s">5</text>
+<text x="32" y="184" text-anchor="end" class="zf-s">0</text>
+<text x="32" y="40" text-anchor="end" class="zf-s">12</text>
+<text x="190" y="14" text-anchor="middle" class="zf-s zf-m">高度（公分）</text>
+</svg>

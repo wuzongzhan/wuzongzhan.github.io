@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" class="zf" role="img" aria-label="L 形積木：下層長 10 高 3，左上方疊一塊長 4 高 5">
+<polygon points="40,170 240,170 240,110 120,110 120,10 40,10" class="zf-ln zf-fill"/>
+<line x1="40" y1="110" x2="120" y2="110" class="zf-ln zf-dash"/>
+<text x="140" y="190" text-anchor="middle" class="zf-s">長 10</text>
+<text x="80" y="6" text-anchor="middle" class="zf-s">長 4</text>
+<text x="250" y="145" text-anchor="start" class="zf-s">高 3</text>
+<text x="128" y="65" text-anchor="start" class="zf-s">高 5</text>
+<text x="290" y="90" text-anchor="middle" class="zf-s zf-m">寬都是 4</text>
+</svg>

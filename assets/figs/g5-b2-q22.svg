@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" class="zf" role="img" aria-label="折線圖：8 時 21 度、10 時 24 度、12 時 28 度、14 時 30 度、16 時 26 度">
+<line x1="50" y1="190" x2="380" y2="190" class="zf-ln"/>
+<line x1="50" y1="190" x2="50" y2="20" class="zf-ln"/>
+<line x1="50" y1="158" x2="380" y2="158" class="zf-thin zf-dash"/>
+<line x1="50" y1="126" x2="380" y2="126" class="zf-thin zf-dash"/>
+<line x1="50" y1="94" x2="380" y2="94" class="zf-thin zf-dash"/>
+<line x1="50" y1="62" x2="380" y2="62" class="zf-thin zf-dash"/>
+<line x1="50" y1="30" x2="380" y2="30" class="zf-thin zf-dash"/>
+<text x="42" y="194" text-anchor="end" class="zf-s">20</text>
+<text x="42" y="162" text-anchor="end" class="zf-s">22</text>
+<text x="42" y="130" text-anchor="end" class="zf-s">24</text>
+<text x="42" y="98" text-anchor="end" class="zf-s">26</text>
+<text x="42" y="66" text-anchor="end" class="zf-s">28</text>
+<text x="42" y="34" text-anchor="end" class="zf-s">30</text>
+<polyline points="80,174 150,126 220,62 290,30 360,94" class="zf-ln zf-acc"/>
+<text x="80" y="210" text-anchor="middle" class="zf-s">8 時</text>
+<text x="150" y="210" text-anchor="middle" class="zf-s">10 時</text>
+<text x="220" y="210" text-anchor="middle" class="zf-s">12 時</text>
+<text x="290" y="210" text-anchor="middle" class="zf-s">14 時</text>
+<text x="360" y="210" text-anchor="middle" class="zf-s">16 時</text>
+</svg>
