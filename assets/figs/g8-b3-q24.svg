@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 170" class="zf" role="img" aria-label="三角形 ABC，AB 的中垂線交 BC 於 D">
+<polygon points="100,20 20,150 260,150" class="zf-ln zf-bg"/>
+<line x1="60" y1="85" x2="166" y2="150" class="zf-ln zf-dash"/>
+<line x1="100" y1="20" x2="166" y2="150" class="zf-ln zf-acc"/>
+<text x="96" y="14" class="zf-s">A</text><text x="8" y="164" class="zf-s">B</text><text x="262" y="164" class="zf-s">C</text>
+<text x="162" y="166" class="zf-s zf-a">D</text>
+</svg>
