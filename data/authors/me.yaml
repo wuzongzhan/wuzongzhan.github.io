@@ -22,17 +22,11 @@ affiliations:
     url: https://www.ncku.edu.tw/
 
 links:
-  - icon: at-symbol
-    url: mailto:wzongzhan@gmail.com
-    label: 寄信給我
   - icon: brands/github
     url: https://github.com/wuzongzhan
   - icon: brands/youtube
     url: https://www.youtube.com/@ZONG-JHANWu
     label: YouTube 數學腦開發中
-  - icon: academicons/cv
-    url: /uploads/resume.pdf
-    label: 履歷
 
 interests:
   - 半導體元件與製程
