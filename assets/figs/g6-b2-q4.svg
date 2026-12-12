@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" class="zf" role="img" aria-label="甲乙相距 360 公里，兩車相向而行，時速 70 和 50">
+<line x1="40" y1="50" x2="360" y2="50" class="zf-ln"/>
+<circle cx="40" cy="50" r="4" class="zf-solid"/>
+<circle cx="360" cy="50" r="4" class="zf-solid"/>
+<text x="40" y="80" text-anchor="middle" class="zf-b">甲</text>
+<text x="360" y="80" text-anchor="middle" class="zf-b">乙</text>
+<text x="200" y="80" text-anchor="middle" class="zf-s">360 公里</text>
+<text x="90" y="36" text-anchor="middle" class="zf-s zf-a">時速 70 →</text>
+<text x="310" y="36" text-anchor="middle" class="zf-s zf-a">← 時速 50</text>
+</svg>
