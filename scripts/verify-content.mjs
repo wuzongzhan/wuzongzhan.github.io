@@ -167,6 +167,17 @@ for (const fn of ['elem', 'yiti', 'comp']) {
 }
 for (const k of Object.keys(answers)) if (!keys.has(k)) err(`data/answers.json 的 ${k} 沒有對應的題目`);
 
+// 題庫標籤：每題要有單元和解法標籤，題目頁和標籤頁才會完整（缺了只提醒，不擋上線）
+const ptags = json('data/problem_tags.json');
+const vocab = new Set(ptags['_解法'] || []);
+for (const k of keys) {
+  const t = ptags[k];
+  if (!t) { warn(`${k}：data/problem_tags.json 沒有這題的單元和解法標籤（題目頁會先用題組範圍當單元）`); continue; }
+  if (!t.unit) warn(`${k}：problem_tags 沒有 unit`);
+  for (const m of t.methods || []) if (!vocab.has(m)) warn(`${k}：解法標籤「${m}」不在 _解法 清單裡`);
+}
+for (const k of Object.keys(ptags)) if (!k.startsWith('_') && !keys.has(k)) warn(`data/problem_tags.json 的 ${k} 沒有對應的題目`);
+
 // 重點整理卡與首頁、頁面裡用到的附圖
 for (const c of json('data/notes.json')) if (c.pic) needPic(c.pic, `notes.json ${c.id}`);
 (function walk(d) {

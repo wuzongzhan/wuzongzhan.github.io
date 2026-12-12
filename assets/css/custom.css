@@ -644,3 +644,39 @@ html.dark .zz-ch { border-color: color-mix(in srgb, var(--zz-line) 70%, transpar
   .zz-ch__map li > button { grid-column: 2; grid-row: auto; justify-self: start; margin-top: 0.35rem; }
 }
 @media (prefers-reduced-motion: reduce) { .zz-ch__lock.is-shake, .zz-ch__chest.is-pop { animation: none; } }
+
+/* ===== 題庫：每題一頁、標籤 ===== */
+.zz-prob__solo { margin-left: auto; font-size: 0.8rem; font-weight: 700; color: var(--zz-primary) !important; text-decoration: none !important; }
+.zz-prob__solo:hover { text-decoration: underline !important; }
+.zz-probpage__src { margin: 0 0 0.4rem !important; color: var(--zz-muted); font-size: 0.9rem; }
+.zz-probpage__hint { margin: 0.4rem 0 1rem !important; color: var(--zz-muted); font-size: 0.9rem; }
+.zz-tagrow { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0 0.8rem !important; padding: 0; }
+.zz-tagchip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.7rem; border-radius: 999px; border: 1px solid var(--zz-line); background: var(--zz-card); color: var(--zz-ink) !important; font-size: 0.85rem; font-weight: 600; text-decoration: none !important; line-height: 1.5; }
+.zz-tagchip span { font-size: 0.75rem; color: var(--zz-muted); font-weight: 500; }
+a.zz-tagchip:hover { border-color: var(--zz-primary); color: var(--zz-primary) !important; }
+.zz-tagchip--grade { background: var(--zz-primary); border-color: var(--zz-primary); color: var(--zz-on-primary) !important; }
+a.zz-tagchip--grade:hover { color: var(--zz-on-primary) !important; filter: brightness(1.08); }
+.zz-tagchip--unit { background: var(--zz-primary-soft); border-color: transparent; color: var(--zz-primary) !important; }
+.zz-probpage__more { margin-top: 1.8rem; padding: 1rem 1.2rem; border: 1px solid var(--zz-line); border-radius: var(--zz-radius); background: var(--zz-soft); }
+.zz-probpage__more h2, .zz-probpage__more h3 { margin: 0 0 0.5rem !important; font-size: 1.05rem !important; }
+.zz-problist { list-style: none; margin: 0 !important; padding: 0 !important; }
+.zz-problist li { margin: 0 !important; padding: 0.45rem 0; border-bottom: 1px dashed var(--zz-line); display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; align-items: baseline; }
+.zz-problist li:last-child { border-bottom: 0; }
+.zz-problist a { color: var(--zz-ink) !important; font-weight: 600; text-decoration: none !important; }
+.zz-problist a:hover { color: var(--zz-primary) !important; }
+.zz-problist small { color: var(--zz-muted); font-size: 0.78rem; }
+.zz-probpage__back { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 1.2rem !important; font-weight: 700; }
+.zz-probpage__back a { color: var(--zz-primary) !important; text-decoration: none !important; }
+.zz-pindex__nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 !important; }
+.zz-pindex__nav a { display: inline-flex; align-items: baseline; gap: 0.35rem; padding: 0.4rem 0.9rem; border-radius: 999px; background: var(--zz-primary); color: var(--zz-on-primary) !important; font-weight: 800; text-decoration: none !important; }
+.zz-pindex__nav a span { font-size: 0.75rem; font-weight: 600; opacity: 0.85; }
+.zz-pindex__methods { margin: 1rem 0 1.5rem; padding: 0.9rem 1.1rem; border: 1px solid var(--zz-line); border-radius: var(--zz-radius); background: var(--zz-card); }
+.zz-pindex__label { margin: 0 0 0.3rem !important; font-weight: 800; color: var(--zz-ink); }
+.zz-pindex__grade { margin-top: 2rem; scroll-margin-top: 5rem; }
+.zz-pindex__grade h2 { display: flex; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; }
+.zz-pindex__more { font-size: 0.85rem; font-weight: 700; color: var(--zz-primary) !important; text-decoration: none !important; }
+.zz-pindex__units { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.zz-pindex__unit { padding: 0.8rem 1rem; border: 1px solid var(--zz-line); border-radius: var(--zz-radius); background: var(--zz-card); }
+.zz-pindex__unit h3 { margin: 0 0 0.3rem !important; font-size: 1rem !important; display: flex; justify-content: space-between; gap: 0.5rem; }
+.zz-pindex__unit h3 a { color: var(--zz-ink) !important; text-decoration: none !important; }
+.zz-pindex__unit h3 span { font-size: 0.78rem; font-weight: 600; color: var(--zz-muted); }

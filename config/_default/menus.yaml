@@ -37,6 +37,9 @@ main:
   - name: 資優競賽
     url: courses/competition/
     weight: 30
+  - name: 題庫
+    url: problems/
+    weight: 35
   - name: 教學影片
     url: https://www.youtube.com/@ZONG-JHANWu
     weight: 40

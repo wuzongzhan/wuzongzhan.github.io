@@ -1,0 +1,19 @@
+{{/* 一道一題多解題目：題目、附圖、作答框、各種解法、答案驗算。
+     傳入 dict "set" 題組、"p" 題目、"page" 頁面、"data" data 檔名、"solo" 是否在題目自己的頁面（true 時不放「單獨一頁」連結）。 */}}
+{{ $set := .set }}{{ $pr := .p }}{{ $page := .page }}{{ $sid := $set.id }}
+{{ $key := printf "%s-q%v" $sid $pr.no }}
+<article class="zz-prob" id="{{ $key }}" data-key="{{ $key }}">
+  <p class="zz-prob__no">{{ if $pr.date }}{{ $pr.date }} 新題{{ else if and (eq .data "yiti") $set.pdf }}原卷第 {{ $pr.no }} 題{{ else }}第 {{ $pr.no }} 題{{ end }}<span>{{ len $pr.methods }} 種解法</span>{{ if not .solo }}<a class="zz-prob__solo" href="{{ printf "problems/%s/" $key | relURL }}">單獨一頁</a>{{ end }}</p>
+  <div class="zz-prob__q">{{ $page.RenderString (dict "display" "block") $pr.q }}</div>
+  {{ with $pr.pic }}{{ partial "zz-pic.html" . }}{{ end }}
+  {{ range $pr.figs }}<figure class="zz-fig"><img src="{{ . | relURL }}" alt="題目附圖" loading="lazy" decoding="async"></figure>{{ end }}
+  {{ partial "zz-ans.html" (dict "key" $key "page" $page "choices" $pr.choices) }}
+  {{ with $pr.setup }}<details class="zz-sol"><summary>先整理已知</summary><div class="zz-sol__body">{{ $page.RenderString (dict "display" "block") . }}</div></details>{{ end }}
+  {{ range $pr.methods }}<details class="zz-sol"><summary>{{ $page.RenderString .title }}</summary><div class="zz-sol__body">{{ $page.RenderString (dict "display" "block") .body }}{{ with .pic }}{{ partial "zz-pic.html" . }}{{ end }}</div></details>{{ end }}
+  <details class="zz-sol zz-sol--ans"><summary>看答案、驗算和想一想</summary><div class="zz-sol__body">
+    <p><strong>答案：</strong>{{ $page.RenderString $pr.answer }}</p>
+    {{ with $pr.check }}<p><strong>驗算：</strong>{{ $page.RenderString . }}</p>{{ end }}
+    {{ with $pr.trap }}<div class="zz-callout zz-callout--trap"><p class="zz-callout__title">常見陷阱</p><div>{{ $page.RenderString (dict "display" "block") . }}</div></div>{{ end }}
+    {{ with $pr.think }}<div class="zz-callout zz-callout--note"><p class="zz-callout__title">想一想</p><div>{{ $page.RenderString (dict "display" "block") . }}</div></div>{{ end }}
+  </div></details>
+</article>

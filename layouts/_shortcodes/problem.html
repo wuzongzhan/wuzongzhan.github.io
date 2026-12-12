@@ -1,0 +1,29 @@
+{{/* 題目頁的內容：{{< problem key="g7a-1-q1" >}}。由 content/problems/_content.gotmpl 自動產生，不用手動寫。 */}}
+{{ $p := .Page }}
+{{ $key := .Get "key" }}
+{{ $data := $p.Params.data }}
+{{ $found := false }}
+{{ range index site.Data $data }}{{ $set := . }}{{ range .problems }}{{ if eq (printf "%s-q%v" $set.id .no) $key }}{{ $found = dict "set" $set "p" . }}{{ end }}{{ end }}{{ end }}
+{{ if not $found }}{{ errorf "找不到題目 %s（data/%s.json）" $key $data }}{{ end }}
+{{ $g := dict }}{{ range partial "zz-grades.html" . }}{{ if eq .id $p.Params.grade }}{{ $g = . }}{{ end }}{{ end }}
+{{ if not ($p.Store.Get "zzans") }}{{ $p.Store.Set "zzans" true }}{{ with resources.Get "js/zz-answer.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}{{ end }}
+{{ define "_zztag" }}{{ with site.GetPage (printf "/tags/%s" .t) }}<a class="zz-tagchip{{ with $.k }} zz-tagchip--{{ . }}{{ end }}" href="{{ .RelPermalink }}">{{ $.t }}</a>{{ else }}<span class="zz-tagchip">{{ .t }}</span>{{ end }}{{ end }}
+<div class="zz-probpage">
+  <p class="zz-probpage__src">{{ $found.set.title }}・第 {{ $found.p.no }} 題{{ with $found.set.range }}<span>{{ $p.RenderString . }}</span>{{ end }}</p>
+  <p class="zz-tagrow" aria-label="標籤">
+    {{ template "_zztag" (dict "t" $g.label "k" "grade") }}
+    {{ template "_zztag" (dict "t" $p.Params.unit "k" "unit") }}
+    {{ range $p.Params.methods }}{{ template "_zztag" (dict "t" . "k" "method") }}{{ end }}
+  </p>
+  <p class="zz-yiti__hint">先自己算，寫下答案對一對，再點開解法看別的想法。</p>
+  {{ partial "zz-prob.html" (dict "set" $found.set "p" $found.p "page" $p "data" $data "solo" true) }}
+  {{ $same := where (where $p.CurrentSection.RegularPages "Params.grade" $p.Params.grade) "Params.unit" $p.Params.unit }}
+  {{ $same = where $same "Params.key" "!=" $key }}
+  {{ with $same }}
+  <section class="zz-probpage__more">
+    <h2 class="zz-probpage__h">同一個單元的其他題</h2>
+    <ul class="zz-problist">{{ range first 6 . }}<li><a href="{{ .RelPermalink }}">{{ .Params.short }}</a></li>{{ end }}</ul>
+  </section>
+  {{ end }}
+  <p class="zz-probpage__back"><a href="{{ printf "%s#%s" $g.url $key | relURL }}">回{{ $g.label }}題組</a>・<a href="{{ "problems/" | relURL }}#{{ $g.id }}">題庫所有{{ $g.label }}題目</a></p>
+</div>
