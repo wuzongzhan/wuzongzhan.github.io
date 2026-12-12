@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" class="zf" role="img" aria-label="長方形剪掉右上角變成五邊形">
+<polygon points="30,140 210,140 210,60 160,20 30,20" class="zf-ln zf-fill"/>
+<polygon points="160,20 210,20 210,60" class="zf-ln zf-dash"/>
+</svg>

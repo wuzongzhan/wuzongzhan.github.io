@@ -5,7 +5,7 @@ summary: 小六數學常考題一題多解：雞兔同籠、速率、圓、比�
 seo:
   title: 小六數學一題多解：雞兔同籠、速率、圓、比｜{brand}
 date: 2026-12-11
-weight: 3
+weight: 4
 type: docs
 math: true
 tags:

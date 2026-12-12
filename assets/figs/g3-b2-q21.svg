@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 70" class="zf" role="img" aria-label="0 到 2 的數線，每單位平分 5 格">
+<line x1="20" y1="40" x2="330" y2="40" class="zf-ln"/>
+<line x1="30" y1="32" x2="30" y2="48" class="zf-ln zf-thick"/>
+<line x1="60" y1="35" x2="60" y2="45" class="zf-ln"/>
+<line x1="90" y1="35" x2="90" y2="45" class="zf-ln"/>
+<line x1="120" y1="35" x2="120" y2="45" class="zf-ln"/>
+<line x1="150" y1="35" x2="150" y2="45" class="zf-ln"/>
+<line x1="180" y1="32" x2="180" y2="48" class="zf-ln zf-thick"/>
+<line x1="210" y1="35" x2="210" y2="45" class="zf-ln"/>
+<line x1="240" y1="35" x2="240" y2="45" class="zf-ln"/>
+<line x1="270" y1="35" x2="270" y2="45" class="zf-ln"/>
+<line x1="300" y1="35" x2="300" y2="45" class="zf-ln"/>
+<text x="30" y="64" text-anchor="middle" class="zf-s">0</text>
+<text x="180" y="64" text-anchor="middle" class="zf-s">1</text>
+<text x="240" y="28" text-anchor="middle" class="zf-s zf-a">？</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170" class="zf" role="img" aria-label="方格紙上的八邊形，8 整格加 4 個半格">
+<g class="zf-ln zf-thin">
+<line x1="30" y1="20" x2="190" y2="20"/><line x1="30" y1="60" x2="190" y2="60"/><line x1="30" y1="100" x2="190" y2="100"/><line x1="30" y1="140" x2="190" y2="140"/>
+<line x1="30" y1="20" x2="30" y2="140"/><line x1="70" y1="20" x2="70" y2="140"/><line x1="110" y1="20" x2="110" y2="140"/><line x1="150" y1="20" x2="150" y2="140"/><line x1="190" y1="20" x2="190" y2="140"/>
+</g>
+<polygon points="70,20 150,20 190,60 190,100 150,140 70,140 30,100 30,60" class="zf-ln zf-thick zf-fill"/>
+</svg>

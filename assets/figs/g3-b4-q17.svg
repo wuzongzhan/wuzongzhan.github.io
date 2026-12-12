@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150" class="zf" role="img" aria-label="長方形和兩條對角線">
+<rect x="30" y="20" width="160" height="110" class="zf-ln zf-fill"/>
+<line x1="30" y1="20" x2="190" y2="130" class="zf-ln"/>
+<line x1="190" y1="20" x2="30" y2="130" class="zf-ln"/>
+</svg>

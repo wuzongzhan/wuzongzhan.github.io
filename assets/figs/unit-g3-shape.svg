@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" class="zf" role="img" aria-label="圓的半徑和直徑">
+<circle cx="100" cy="60" r="50" class="zf-ln zf-bg"/>
+<line x1="50" y1="60" x2="150" y2="60" class="zf-ln zf-acc"/>
+<line x1="100" y1="60" x2="135" y2="25" class="zf-ln zf-dash"/>
+<text x="100" y="78" text-anchor="middle" class="zf-s zf-a">直徑</text>
+<text x="128" y="50" text-anchor="start" class="zf-s">半徑</text>
+</svg>

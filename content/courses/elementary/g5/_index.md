@@ -5,7 +5,7 @@ summary: 小五數學常考題一題多解：因數與倍數、面積、分數�
 seo:
   title: 小五數學一題多解：分數、面積、因數倍數｜{brand}
 date: 2026-12-11
-weight: 2
+weight: 3
 type: docs
 math: true
 tags:

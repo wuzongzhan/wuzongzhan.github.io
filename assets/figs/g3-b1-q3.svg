@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 70" class="zf" role="img" aria-label="數線每格 50，從 2300 往右 7 格、再往左 3 格">
+<line x1="20" y1="40" x2="320" y2="40" class="zf-ln"/>
+<line x1="30" y1="34" x2="30" y2="46" class="zf-ln"/>
+<line x1="60" y1="34" x2="60" y2="46" class="zf-ln"/>
+<line x1="90" y1="34" x2="90" y2="46" class="zf-ln"/>
+<line x1="120" y1="34" x2="120" y2="46" class="zf-ln"/>
+<line x1="150" y1="34" x2="150" y2="46" class="zf-ln"/>
+<line x1="180" y1="34" x2="180" y2="46" class="zf-ln"/>
+<line x1="210" y1="34" x2="210" y2="46" class="zf-ln"/>
+<line x1="240" y1="34" x2="240" y2="46" class="zf-ln"/>
+<line x1="270" y1="34" x2="270" y2="46" class="zf-ln"/>
+<text x="30" y="62" text-anchor="middle" class="zf-s">2300</text>
+<text x="180" y="62" text-anchor="middle" class="zf-s">2550</text>
+<path d="M30,30 Q120,0 240,30" class="zf-ln zf-acc" fill="none"/>
+<path d="M240,30 Q195,14 150,30" class="zf-ln zf-dash" fill="none"/>
+<text x="150" y="26" text-anchor="middle" class="zf-s zf-a">？</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" class="zf" role="img" aria-label="披薩平分成 8 片，塗色 5 片">
+<circle cx="80" cy="80" r="64" class="zf-ln zf-bg"/>
+<path d="M80,80 L80,16 A64,64 0 0,1 125.3,34.7 Z" class="zf-ln zf-fill"/>
+<path d="M80,80 L125.3,34.7 A64,64 0 0,1 144,80 Z" class="zf-ln zf-fill"/>
+<path d="M80,80 L144,80 A64,64 0 0,1 125.3,125.3 Z" class="zf-ln zf-fill"/>
+<path d="M80,80 L125.3,125.3 A64,64 0 0,1 80,144 Z" class="zf-ln zf-fill2"/>
+<path d="M80,80 L80,144 A64,64 0 0,1 34.7,125.3 Z" class="zf-ln zf-fill2"/>
+<line x1="80" y1="80" x2="16" y2="80" class="zf-ln"/>
+<line x1="80" y1="80" x2="34.7" y2="34.7" class="zf-ln"/>
+</svg>
