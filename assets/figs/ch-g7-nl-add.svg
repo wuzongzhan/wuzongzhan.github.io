@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 160" class="zf" role="img" aria-label="數線上從 −9 出發往右走 4 格，停在 −5，表示 (−9) + 4 = −5">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 160" class="zf" role="img" aria-label="數線上從 −8 出發往右走 3 格，停在 −5，表示 (−8) + 3 = −5">
 <line x1="16" y1="90" x2="416" y2="90" class="zf-ln"/>
 <polygon points="422,90 413,85 413,95" class="zf-solid"/>
 <line x1="30" y1="84" x2="30" y2="96" class="zf-ln zf-thin"/>
@@ -25,11 +25,11 @@
 <text x="366.364" y="114" text-anchor="middle" class="zf-s zf-b">0</text>
 <line x1="400" y1="84" x2="400" y2="96" class="zf-ln zf-thin"/>
 <text x="400" y="114" text-anchor="middle" class="zf-s">1</text>
-<circle cx="63.6364" cy="90" r="7" class="zf-solid zf-trap"/>
-<text x="63.6364" y="66" text-anchor="middle" class="zf-s zf-tr">從 −9 出發</text>
-<path d="M63.6364,76 Q130.909,26 194.182,74" class="zf-ln zf-acc"/>
+<circle cx="97.2727" cy="90" r="7" class="zf-solid zf-trap"/>
+<text x="97.2727" y="66" text-anchor="middle" class="zf-s zf-tr">從 −8 出發</text>
+<path d="M97.2727,76 Q147.727,30 194.182,74" class="zf-ln zf-acc"/>
 <polygon points="198.182,80 189.182,73 196.182,68" class="zf-solid zf-acc"/>
-<text x="130.909" y="38" text-anchor="middle" class="zf-a zf-s zf-b">往右走 4 格（＋4）</text>
+<text x="147.727" y="38" text-anchor="middle" class="zf-a zf-s zf-b">往右走 3 格（＋3）</text>
 <circle cx="198.182" cy="90" r="7" class="zf-solid zf-acc"/>
 <text x="198.182" y="146" text-anchor="middle" class="zf-a zf-b">停在 −5</text>
 </svg>
