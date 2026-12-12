@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" class="zf" role="img" aria-label="長 24 公分、寬 16 公分的長方形，切成邊長 8 公分的正方形，橫排 3 個、直排 2 個">
+<rect x="124" y="34" width="192" height="128" class="zf-ln zf-thick"/>
+<rect x="127" y="37" width="58" height="58" rx="3" class="zf-ln zf-thin zf-acc zf-fill"/>
+<rect x="127" y="101" width="58" height="58" rx="3" class="zf-ln zf-thin zf-acc zf-fill"/>
+<rect x="191" y="37" width="58" height="58" rx="3" class="zf-ln zf-thin zf-acc zf-fill"/>
+<rect x="191" y="101" width="58" height="58" rx="3" class="zf-ln zf-thin zf-acc zf-fill"/>
+<rect x="255" y="37" width="58" height="58" rx="3" class="zf-ln zf-thin zf-acc zf-fill"/>
+<rect x="255" y="101" width="58" height="58" rx="3" class="zf-ln zf-thin zf-acc zf-fill"/>
+<text x="220" y="24" text-anchor="middle" class="zf-b">24 公分</text>
+<text x="112" y="103" text-anchor="end" class="zf-b">16 公分</text>
+<text x="156" y="71" text-anchor="middle" class="zf-a zf-b">8</text>
+<text x="220" y="192" text-anchor="middle" class="zf-a">邊長 8 公分：橫排 3 個、直排 2 個，共 6 個</text>
+</svg>
