@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 90" class="zf" role="img" aria-label="火柴排成 1 個、2 個、3 個正方形">
+<rect x="15" y="20" width="30" height="30" class="zf-thick" fill="none"/>
+<rect x="70" y="20" width="30" height="30" class="zf-thick" fill="none"/>
+<rect x="100" y="20" width="30" height="30" class="zf-thick" fill="none"/>
+<rect x="160" y="20" width="30" height="30" class="zf-thick" fill="none"/>
+<rect x="190" y="20" width="30" height="30" class="zf-thick" fill="none"/>
+<rect x="220" y="20" width="30" height="30" class="zf-thick" fill="none"/>
+<text x="30" y="74" text-anchor="middle" class="zf-s">4 根</text>
+<text x="100" y="74" text-anchor="middle" class="zf-s">7 根</text>
+<text x="205" y="74" text-anchor="middle" class="zf-s">10 根</text>
+</svg>
