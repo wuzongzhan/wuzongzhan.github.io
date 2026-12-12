@@ -1,4 +1,4 @@
-// 題庫自動檢查：答案資料、附圖、公式符號、重複題；加上 --links <資料夾> 時檢查建置後網站的站內連結。
+// 題庫自動檢查：答案資料、附圖、公式符號、重複題、闖關章節的答案；加上 --links <資料夾> 時檢查建置後網站的站內連結。
 // 用法：node scripts/verify-content.mjs            （檢查題庫）
 //       node scripts/verify-content.mjs --links public （檢查 hugo 建置結果）
 // 有任何錯誤就以代碼 1 結束，GitHub Actions 會顯示失敗。
@@ -181,6 +181,71 @@ for (const c of json('data/notes.json')) if (c.pic) needPic(c.pic, `notes.json $
   }
 })('content');
 
+// 闖關章節（data/chapters/*.json）：每題的答案用 calc 算式重算一次、選項、觀念卡、附圖、密碼表
+const F = (n) => { const r = []; for (let i = 1; i <= n; i++) if (n % i === 0) r.push(i); return r; };
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+let nCh = 0, nChQ = 0;
+const chDir = path.join(ROOT, 'data/chapters');
+for (const f of fs.existsSync(chDir) ? fs.readdirSync(chDir).filter((x) => x.endsWith('.json')) : []) {
+  nCh++;
+  const C = json('data/chapters/' + f);
+  const at = (w) => `chapters/${f} ${w}`;
+  for (const k of ['id', 'unit', 'title', 'guide', 'salt', 'story', 'cards', 'placement', 'routes', 'boss']) if (!C[k]) err(at(`缺少 ${k}`));
+  if (!C.cards || !C.routes || !C.boss || !C.placement) continue;
+  for (const [k, c] of Object.entries(C.cards)) { if (!c.title || !c.body) err(at(`觀念卡 ${k} 缺少標題或內容`)); if (c.fig) needPic(c.fig, at(`觀念卡 ${k}`)); }
+  const ids = new Set();
+  const q1 = (q, w, needSol) => {
+    nChQ++;
+    if (!q.text) err(at(`${w} 沒有題目`));
+    if (q.id) { if (ids.has(q.id)) err(at(`${w} 題號 ${q.id} 重複`)); ids.add(q.id); }
+    if (q.fig) needPic(q.fig, at(w));
+    if (q.card && !C.cards[q.card]) err(at(`${w} 的觀念卡 ${q.card} 不存在`));
+    if (q.choices) {
+      if (!q.choices.includes(q.ans)) err(at(`${w} 的答案「${q.ans}」不在選項裡`));
+      if (new Set(q.choices).size !== q.choices.length) err(at(`${w} 有重複的選項`));
+    } else {
+      if (!Number.isInteger(q.ans)) err(at(`${w} 的答案 ${q.ans} 不是整數（網站只收整數）`));
+      if (!q.calc) err(at(`${w} 沒有 calc 算式，答案沒辦法自動驗算`));
+      else {
+        let v;
+        try { v = vm.runInNewContext(q.calc, { F, gcd, Math, Set, Array }); } catch (e) { err(at(`${w} 的 calc 算不出來：${e.message}`)); }
+        if (v !== undefined && v !== q.ans) err(at(`${w} 的答案寫 ${q.ans}，calc 算出來是 ${v}`));
+      }
+    }
+    if (needSol && !(q.sol || []).length) err(at(`${w} 沒有解法`));
+  };
+  for (const k of ['mid', 'hard', 'easy']) {
+    const L = C.placement[k] || [];
+    if (L.length !== 3) err(at(`起點測驗 ${k} 要剛好 3 題，現在 ${L.length} 題`));
+    L.forEach((q, i) => q1(q, `起點測驗 ${k} 第 ${i + 1} 題`, false));
+  }
+  for (const t of ['base', 'main', 'challenge']) {
+    const L = (C.routes[t] || {}).qs || [];
+    if (L.length !== 6) err(at(`路線 ${t} 要剛好 6 題（兩站各 3 題），現在 ${L.length} 題`));
+    L.forEach((q, i) => q1(q, `路線 ${t} 第 ${i + 1} 題`, true));
+  }
+  const B = C.boss, BQ = B.qs || [];
+  if (!['digits', 'cipher'].includes(B.type)) err(at(`密碼關 type 要是 digits 或 cipher`));
+  if ((B.sol || []).length !== BQ.length) err(at(`密碼關有 ${BQ.length} 題，詳解卻有 ${(B.sol || []).length} 則`));
+  BQ.forEach((q, i) => {
+    const w = `密碼關第 ${i + 1} 格`;
+    if (q.choices) err(at(`${w} 不能是選擇題`));
+    q1(q, w, false);
+    if (B.type === 'digits' && !(Number.isInteger(q.ans) && q.ans >= 0 && q.ans <= 9)) err(at(`${w} 的答案 ${q.ans} 不是 0 到 9 的數字`));
+    if (B.type === 'cipher' && !(B.table || {})[String(q.ans)]) err(at(`${w} 的答案 ${q.ans} 不在密碼表上`));
+    for (const x of q.wrong || []) {
+      if (x.val === q.ans) err(at(`${w} 的常見錯誤 ${x.val} 和答案一樣`));
+      if (!x.clue) err(at(`${w} 的常見錯誤 ${x.val} 沒有線索`));
+      if (B.type === 'cipher' && !(B.table || {})[String(x.val)]) warn(at(`${w} 的常見錯誤 ${x.val} 不在密碼表上，學生會先看到「不在密碼表上」`));
+    }
+  });
+  if (B.type === 'cipher') {
+    const vals = Object.values(B.table || {});
+    if (new Set(vals).size !== vals.length) err(at('密碼表有重複的字'));
+  }
+  if (B.bonus) q1(B.bonus, '密碼關加碼題', true);
+}
+
 // SVG 要是完整的 XML（標籤有開有關）
 let nSvg = 0;
 for (const f of fs.readdirSync(path.join(ROOT, FIGS))) {
@@ -202,5 +267,5 @@ for (const f of fs.readdirSync(path.join(ROOT, FIGS))) {
   if (f.endsWith('.svg') && !usedPics.has(n)) warn(`${FIGS}/${f} 沒有被任何題目用到`);
 }
 
-console.log(`檢查了 ${nProblems} 題、${Object.keys(answers).length} 筆答案、${nSvg} 張 SVG`);
+console.log(`檢查了 ${nProblems} 題、${Object.keys(answers).length} 筆答案、${nCh} 個闖關章節 ${nChQ} 題、${nSvg} 張 SVG`);
 finish('題庫檢查');

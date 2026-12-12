@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 164" class="zf" role="img" aria-label="數線從 −6 到 6，標出 −3 和 −1，−3 在左邊比較小；越右邊越大、越左邊越小">
+<line x1="16" y1="70" x2="416" y2="70" class="zf-ln"/>
+<polygon points="422,70 413,65 413,75" class="zf-solid"/>
+<line x1="30" y1="64" x2="30" y2="76" class="zf-ln zf-thin"/>
+<text x="30" y="94" text-anchor="middle" class="zf-s">−6</text>
+<line x1="60.8333" y1="64" x2="60.8333" y2="76" class="zf-ln zf-thin"/>
+<text x="60.8333" y="94" text-anchor="middle" class="zf-s">−5</text>
+<line x1="91.6667" y1="64" x2="91.6667" y2="76" class="zf-ln zf-thin"/>
+<text x="91.6667" y="94" text-anchor="middle" class="zf-s">−4</text>
+<line x1="122.5" y1="64" x2="122.5" y2="76" class="zf-ln zf-thin"/>
+<text x="122.5" y="94" text-anchor="middle" class="zf-s">−3</text>
+<line x1="153.333" y1="64" x2="153.333" y2="76" class="zf-ln zf-thin"/>
+<text x="153.333" y="94" text-anchor="middle" class="zf-s">−2</text>
+<line x1="184.167" y1="64" x2="184.167" y2="76" class="zf-ln zf-thin"/>
+<text x="184.167" y="94" text-anchor="middle" class="zf-s">−1</text>
+<line x1="215" y1="64" x2="215" y2="76" class="zf-ln zf-thin"/>
+<text x="215" y="94" text-anchor="middle" class="zf-s zf-b">0</text>
+<line x1="245.833" y1="64" x2="245.833" y2="76" class="zf-ln zf-thin"/>
+<text x="245.833" y="94" text-anchor="middle" class="zf-s">1</text>
+<line x1="276.667" y1="64" x2="276.667" y2="76" class="zf-ln zf-thin"/>
+<text x="276.667" y="94" text-anchor="middle" class="zf-s">2</text>
+<line x1="307.5" y1="64" x2="307.5" y2="76" class="zf-ln zf-thin"/>
+<text x="307.5" y="94" text-anchor="middle" class="zf-s">3</text>
+<line x1="338.333" y1="64" x2="338.333" y2="76" class="zf-ln zf-thin"/>
+<text x="338.333" y="94" text-anchor="middle" class="zf-s">4</text>
+<line x1="369.167" y1="64" x2="369.167" y2="76" class="zf-ln zf-thin"/>
+<text x="369.167" y="94" text-anchor="middle" class="zf-s">5</text>
+<line x1="400" y1="64" x2="400" y2="76" class="zf-ln zf-thin"/>
+<text x="400" y="94" text-anchor="middle" class="zf-s">6</text>
+<circle cx="122.5" cy="70" r="7" class="zf-solid zf-trap"/>
+<circle cx="184.167" cy="70" r="7" class="zf-solid zf-acc"/>
+<text x="122.5" y="44" text-anchor="middle" class="zf-b zf-tr">−3</text>
+<text x="184.167" y="44" text-anchor="middle" class="zf-b zf-a">−1</text>
+<line x1="245.833" y1="128" x2="369.167" y2="128" class="zf-ln zf-acc"/>
+<polygon points="375.167,128 366.167,123 366.167,133" class="zf-solid zf-acc"/>
+<text x="307.5" y="150" text-anchor="middle" class="zf-a zf-s">越右邊越大</text>
+<line x1="184.167" y1="128" x2="60.8333" y2="128" class="zf-ln zf-trap"/>
+<polygon points="54.8333,128 63.8333,123 63.8333,133" class="zf-solid zf-trap"/>
+<text x="122.5" y="150" text-anchor="middle" class="zf-tr zf-s">越左邊越小</text>
+</svg>
