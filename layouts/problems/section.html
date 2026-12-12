@@ -1,0 +1,9 @@
+{{/* 題庫首頁：只顯示索引（problem-index），不在下面再列一長串文章卡片 */}}
+{{ define "main" }}
+<div class="max-w-5xl mx-auto px-4 py-10">
+  <article class="prose prose-slate lg:prose-lg dark:prose-invert max-w-none">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </article>
+</div>
+{{ end }}

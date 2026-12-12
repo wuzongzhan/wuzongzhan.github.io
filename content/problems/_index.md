@@ -5,7 +5,6 @@ summary: 小五到國三和 AMC 8 的一題多解題庫，每一題都有自己�
 seo:
   title: 數學一題多解題庫：小五到國三、AMC 8，依年級和單元找題｜{brand}
 date: 2026-12-12
-type: docs
 math: true
 show_breadcrumb: true
 ---

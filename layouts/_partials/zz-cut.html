@@ -1,0 +1,3 @@
+{{/* 依字數截斷（中文和公式都不會被整段砍掉）：partial "zz-cut.html" (dict "s" 文字 "n" 字數) */}}
+{{ $s := .s }}{{ if gt (strings.RuneCount $s) .n }}{{ $s = printf "%s…" (strings.TrimRight " ，、" (substr $s 0 .n)) }}{{ end }}
+{{ return $s }}
