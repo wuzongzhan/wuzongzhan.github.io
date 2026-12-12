@@ -9812,7 +9812,7 @@
 ]
 },
 "amc10-b1-q1": {
-"choice": "A"
+"choice": "B"
 },
 "amc10-b1-q2": {
 "choice": "C"
@@ -9821,7 +9821,7 @@
 "choice": "E"
 },
 "amc10-b1-q4": {
-"choice": "B"
+"choice": "C"
 },
 "amc10-b1-q5": {
 "choice": "D"
@@ -9836,7 +9836,7 @@
 "choice": "E"
 },
 "amc10-b1-q9": {
-"choice": "B"
+"choice": "D"
 },
 "amc10-b1-q10": {
 "choice": "D"
@@ -9851,7 +9851,7 @@
 "choice": "E"
 },
 "amc10-b1-q14": {
-"choice": "B"
+"choice": "D"
 },
 "amc10-b1-q15": {
 "choice": "D"
@@ -9872,7 +9872,7 @@
 "choice": "D"
 },
 "amc10-b1-q21": {
-"choice": "A"
+"choice": "C"
 },
 "amc10-b1-q22": {
 "choice": "C"
@@ -9890,7 +9890,7 @@
 "choice": "B"
 },
 "amc10-b2-q2": {
-"choice": "D"
+"choice": "B"
 },
 "amc10-b2-q3": {
 "choice": "A"
@@ -9902,13 +9902,13 @@
 "choice": "B"
 },
 "amc10-b2-q6": {
-"choice": "B"
+"choice": "C"
 },
 "amc10-b2-q7": {
 "choice": "D"
 },
 "amc10-b2-q8": {
-"choice": "A"
+"choice": "C"
 },
 "amc10-b2-q9": {
 "choice": "C"
@@ -9920,7 +9920,7 @@
 "choice": "B"
 },
 "amc10-b2-q12": {
-"choice": "D"
+"choice": "B"
 },
 "amc10-b2-q13": {
 "choice": "A"
@@ -9929,7 +9929,7 @@
 "choice": "C"
 },
 "amc10-b2-q15": {
-"choice": "E"
+"choice": "C"
 },
 "amc10-b2-q16": {
 "choice": "B"
@@ -9950,7 +9950,7 @@
 "choice": "C"
 },
 "amc10-b2-q22": {
-"choice": "D"
+"choice": "C"
 },
 "amc10-b2-q23": {
 "choice": "C"
@@ -9962,10 +9962,10 @@
 "choice": "A"
 },
 "amc10-b3-q1": {
-"choice": "D"
+"choice": "C"
 },
 "amc10-b3-q2": {
-"choice": "E"
+"choice": "C"
 },
 "amc10-b3-q3": {
 "choice": "B"
@@ -9980,10 +9980,10 @@
 "choice": "C"
 },
 "amc10-b3-q7": {
-"choice": "B"
+"choice": "C"
 },
 "amc10-b3-q8": {
-"choice": "B"
+"choice": "C"
 },
 "amc10-b3-q9": {
 "choice": "D"
@@ -9998,7 +9998,7 @@
 "choice": "E"
 },
 "amc10-b3-q13": {
-"choice": "B"
+"choice": "C"
 },
 "amc10-b3-q14": {
 "choice": "D"
@@ -10037,7 +10037,7 @@
 "choice": "A"
 },
 "amc10-b4-q1": {
-"choice": "D"
+"choice": "B"
 },
 "amc10-b4-q2": {
 "choice": "A"
@@ -10049,7 +10049,7 @@
 "choice": "E"
 },
 "amc10-b4-q5": {
-"choice": "B"
+"choice": "C"
 },
 "amc10-b4-q6": {
 "choice": "D"
@@ -10076,7 +10076,7 @@
 "choice": "C"
 },
 "amc10-b4-q14": {
-"choice": "E"
+"choice": "C"
 },
 "amc10-b4-q15": {
 "choice": "B"
@@ -10085,7 +10085,7 @@
 "choice": "D"
 },
 "amc10-b4-q17": {
-"choice": "A"
+"choice": "C"
 },
 "amc10-b4-q18": {
 "choice": "C"

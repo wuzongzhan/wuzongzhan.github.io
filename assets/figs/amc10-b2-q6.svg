@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 115" class="zf" role="img" aria-label="直線上兩個外切的圓（半徑 1 和 4），中間夾一個小圓">
+<line x1="5" y1="105" x2="155" y2="105" class="zf-ln"/>
+<circle cx="30" cy="93" r="12" class="zf-ln zf-bg"/>
+<circle cx="78" cy="57" r="48" class="zf-ln zf-bg"/>
+<circle cx="46" cy="99.7" r="5.3" class="zf-ln zf-fill"/>
+<text x="146" y="100" class="zf-s">ℓ</text>
+</svg>
