@@ -1,0 +1,5 @@
+{{/* 3 分鐘數感檢測（小五到國三）。用法 {{< numsense >}}
+     題目在 data/numsense.json，全部在瀏覽器裡算分，不存、不送任何資料。 */}}
+<div id="zz-ns" class="zz-ns not-prose"><noscript><p>數感檢測要開啟瀏覽器的 JavaScript 才能做。</p></noscript></div>
+<script type="application/json" id="zz-ns-data">{{ site.Data.numsense | jsonify | safeJS }}</script>
+{{ with resources.Get "js/zz-numsense.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}

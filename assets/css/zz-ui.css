@@ -99,11 +99,6 @@ button.zz-gradepick__b:hover { border-color: var(--zz-primary); color: var(--zz-
 .zz-parents__text { margin-top: 0.75rem; color: var(--zz-ink); line-height: 1.8; }
 .zz-parents__text p { margin: 0; }
 .zz-parents .zz-tags { justify-content: flex-start; }
-.zz-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 1.25rem 0 0; }
-.zz-stats div { padding: 0.75rem 0.5rem; border-radius: var(--zz-r-sm); background: var(--zz-soft); text-align: center; }
-.zz-stats dt { font-size: 0.8rem; font-weight: 700; color: var(--zz-muted); }
-.zz-stats dd { margin: 0.15rem 0 0; font-size: 1.6rem; font-weight: 800; color: var(--zz-primary); line-height: 1.2; font-variant-numeric: tabular-nums; }
-.zz-stats small { font-family: var(--zz-font); font-size: 0.8rem; font-weight: 700; color: var(--zz-muted); }
 .zz-parents__links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 1rem 0 0; }
 .zz-parents__links a { font-weight: 700; color: var(--zz-primary) !important; text-decoration: none !important; }
 .zz-parents__links a:hover { text-decoration: underline !important; }
@@ -117,6 +112,37 @@ a.zz-contact__v { color: var(--zz-primary) !important; text-decoration: none !im
 @media (min-width: 768px) {
   .zz-parents__card { grid-template-columns: 15rem 1fr; padding: 2rem; gap: 2rem; align-items: center; }
   .zz-parents__photo { width: 100%; }
+}
+
+
+/* 給家長：承諾＋檢測按鈕、一題兩種想法、小一點的學歷徽章 */
+.zz-promise { padding: 1.5rem 1.25rem; border-radius: var(--zz-r-lg); background: var(--zz-primary-soft); border: 1px solid color-mix(in srgb, var(--zz-primary) 25%, transparent); }
+.zz-promise .zz-h2 { margin: 0.25rem 0 0; font-size: clamp(1.45rem, 5.2vw, 2.1rem); line-height: 1.35; }
+.zz-promise__text { margin: 0.75rem 0 0; max-width: 44rem; color: var(--zz-ink); line-height: 1.85; font-size: 1.05rem; }
+.zz-promise__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin: 1.25rem 0 0; }
+.zz-promise__btn { font-size: 1.1rem; padding-inline: 1.4rem; }
+.zz-promise__note { font-size: 0.9rem; font-weight: 700; color: var(--zz-muted); }
+.zz-cmp { margin-top: var(--zz-gap); padding: 1.25rem; border-radius: var(--zz-r-lg); background: var(--zz-card); border: 1px solid var(--zz-line); box-shadow: var(--zz-shadow); }
+.zz-cmp .zz-h3 { margin: 0; }
+.zz-cmp__q { margin: 0.5rem 0 0; font-size: 1.2rem; font-weight: 800; color: var(--zz-ink); }
+.zz-cmp__grid { display: grid; gap: 0.75rem; margin-top: 1rem; }
+.zz-cmp__col { padding: 1rem; border-radius: var(--zz-r); background: var(--zz-soft); border: 2px solid transparent; }
+.zz-cmp__col--sense { border-color: var(--zz-primary); background: var(--zz-primary-soft); }
+.zz-cmp__label { display: inline-block; margin: 0; padding: 0.1rem 0.7rem; border-radius: 999px; font-size: 0.85rem; font-weight: 800; background: var(--zz-card); color: var(--zz-muted); }
+.zz-cmp__col--sense .zz-cmp__label { background: var(--zz-primary); color: var(--zz-on-primary); }
+.zz-cmp__steps { margin: 0.75rem 0 0; padding-left: 1.25rem; line-height: 1.75; color: var(--zz-ink); }
+.zz-cmp__res { margin: 0.6rem 0 0; font-weight: 800; color: var(--zz-muted); }
+.zz-cmp__col--sense .zz-cmp__res { color: var(--zz-primary); }
+.zz-cmp__fig { margin: 0.75rem auto 0; max-width: 11rem; }
+.zz-cmp__note { margin: 0.9rem 0 0; font-size: 0.9rem; color: var(--zz-muted); line-height: 1.7; }
+.zz-parents__card { margin-top: var(--zz-gap); }
+.zz-parents__body .zz-h3 { margin: 0; }
+.zz-tags.zz-tags--sm { margin-top: 0.9rem; gap: 0.35rem; }
+.zz-tags.zz-tags--sm li { font-size: 0.78rem; padding: 0.15rem 0.6rem; opacity: 0.85; }
+@media (min-width: 768px) {
+  .zz-promise { padding: 2rem; }
+  .zz-cmp { padding: 1.75rem; }
+  .zz-cmp__grid { grid-template-columns: 1fr 1fr; align-items: start; }
 }
 
 /* ===== 內頁版面（layouts/single.html、list.html）===== */
@@ -310,3 +336,43 @@ a.zz-gnav__g:hover, a.zz-gsheet__g:hover { border-color: var(--zz-primary); colo
   .zz-teacher__go { flex-basis: 100%; text-align: right; font-size: 0.92rem; }
 }
 @media (min-width: 768px) { .zz-teacher__photo { width: 5rem; height: 5rem; } }
+
+/* ── 3 分鐘數感檢測（/check/） ───────────────────────────── */
+.zz-ns { margin: 1rem 0 2rem; }
+.zz-ns__card { padding: 1.25rem; border-radius: var(--zz-r); background: var(--zz-card); border: 1px solid var(--zz-line); box-shadow: var(--zz-shadow); }
+.zz-ns__kicker { margin: 0; font-size: 0.85rem; font-weight: 700; color: var(--zz-primary); }
+.zz-ns__h { margin: 0.35rem 0 0; font-size: clamp(1.3rem, 4.6vw, 1.7rem); line-height: 1.35; color: var(--zz-ink); }
+.zz-ns__lead { margin: 0.6rem 0 0; color: var(--zz-ink); line-height: 1.75; }
+.zz-ns__fine { margin: 1rem 0 0; font-size: 0.85rem; color: var(--zz-muted); }
+.zz-ns__grades { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 0.6rem; margin-top: 1.25rem; }
+.zz-ns__g { cursor: pointer; font-size: 1.1rem; }
+.zz-ns__top { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-weight: 700; color: var(--zz-muted); }
+.zz-ns__grade { padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--zz-primary-soft); color: var(--zz-primary); }
+.zz-ns__bar { height: 6px; margin: 0.6rem 0 0; border-radius: 999px; background: var(--zz-soft); overflow: hidden; }
+.zz-ns__bar span { display: block; height: 100%; background: var(--zz-primary); transition: width 0.25s; }
+.zz-ns__q { margin: 1.1rem 0 0; font-size: 1.15rem; line-height: 1.75; color: var(--zz-ink); font-weight: 600; }
+.zz-ns__fig { margin: 0.9rem auto 0; max-width: 15rem; }
+.zz-ns__opts { display: grid; gap: 0.6rem; margin-top: 1.1rem; }
+.zz-ns__opt { display: flex; gap: 0.75rem; align-items: center; width: 100%; min-height: var(--zz-tap); padding: 0.7rem 1rem; text-align: left; border-radius: var(--zz-r-sm); border: 2px solid var(--zz-line); background: var(--zz-card); color: var(--zz-ink); font-size: 1.05rem; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.zz-ns__opt b { flex: none; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 50%; background: var(--zz-soft); color: var(--zz-primary); font-size: 0.9rem; }
+.zz-ns__opt:hover, .zz-ns__opt:focus-visible { border-color: var(--zz-primary); background: var(--zz-primary-soft); outline: none; }
+.zz-ns__back { margin-top: 1rem; border: 0; background: none; color: var(--zz-muted); font-weight: 700; cursor: pointer; min-height: var(--zz-tap); padding: 0; }
+.zz-ns__cols { display: grid; gap: 0.75rem; margin-top: 1.25rem; }
+.zz-ns__col { padding: 1rem; border-radius: var(--zz-r-sm); background: var(--zz-soft); }
+.zz-ns__col h3, .zz-ns__sub, .zz-ns__real h3 { margin: 0 0 0.5rem; font-size: 1.05rem; color: var(--zz-ink); }
+.zz-ns__col ul { margin: 0; padding-left: 1.1rem; line-height: 1.7; color: var(--zz-ink); }
+.zz-ns__col p { margin: 0; color: var(--zz-muted); line-height: 1.7; }
+.zz-ns__col--good h3::before { content: "✓ "; color: var(--zz-primary); }
+.zz-ns__col--stuck h3::before { content: "● "; color: var(--zz-trap); }
+.zz-ns__sub { margin-top: 1.5rem; }
+.zz-ns__miss { margin-top: 0.6rem; border: 1px solid var(--zz-line); border-radius: var(--zz-r-sm); background: var(--zz-card); }
+.zz-ns__miss summary { padding: 0.75rem 1rem; cursor: pointer; line-height: 1.6; color: var(--zz-ink); }
+.zz-ns__tag { display: inline-block; margin-right: 0.5rem; padding: 0 0.5rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; background: var(--zz-primary-soft); color: var(--zz-primary); }
+.zz-ns__missbody { padding: 0 1rem 0.75rem; line-height: 1.75; color: var(--zz-ink); }
+.zz-ns__missbody p { margin: 0.4rem 0 0; }
+.zz-ns__missbody a { font-weight: 700; color: var(--zz-primary); }
+.zz-ns__real { margin-top: 1.5rem; padding: 1rem; border-radius: var(--zz-r-sm); border: 2px dashed var(--zz-line); }
+.zz-ns__real p { margin: 0; color: var(--zz-muted); line-height: 1.7; }
+.zz-ns__acts { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.zz-ns__acts .zz-btn { cursor: pointer; }
+@media (min-width: 640px) { .zz-ns__card { padding: 1.75rem; } .zz-ns__cols { grid-template-columns: 1fr 1fr; } .zz-ns__opts { grid-template-columns: 1fr 1fr; } }

@@ -10,6 +10,9 @@ main:
   - name: 闖關冒險
     url: courses/adventure/
     weight: 30
+  - name: 數感檢測
+    url: check/
+    weight: 35
   - name: 給家長
     url: "/#parents"
     weight: 40
