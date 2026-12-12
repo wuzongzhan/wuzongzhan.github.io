@@ -1,30 +1,10 @@
 /* ===== 數學腦開發中：全站樣式 =====
    一個主色（黑板綠 teal）＋暖灰中性色，統一字型，手機優先。 */
 :root {
-  --zz-primary: #0f766e;
-  --zz-primary-strong: #115e59;
-  --zz-primary-soft: #f0fdfa;
-  --zz-ink: #1c1917;
-  --zz-muted: #57534e;
-  --zz-line: #e7e5e4;
-  --zz-card: #ffffff;
-  --zz-soft: #f5f5f4;
-  --zz-trap: #b45309;
-  --zz-trap-soft: #fffbeb;
+  /* 顏色變數（--zz-primary、--zz-ink…）由 config/_default/params.yaml 的 zz.themes 產生，
+     見 layouts/_partials/hooks/head-end/zz-theme.html。這裡只放和顏色無關的設定。 */
   --zz-radius: 16px;
   --zz-font: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", "Heiti TC", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-html.dark {
-  --zz-primary: #2dd4bf;
-  --zz-primary-strong: #5eead4;
-  --zz-primary-soft: rgba(45, 212, 191, 0.08);
-  --zz-ink: #f5f5f4;
-  --zz-muted: #a8a29e;
-  --zz-line: #44403c;
-  --zz-card: #1c1917;
-  --zz-soft: #292524;
-  --zz-trap: #fbbf24;
-  --zz-trap-soft: rgba(251, 191, 36, 0.08);
 }
 
 /* 字型與斷行：標題平衡斷行、內文避免孤字，行內數學式不拆開 */
@@ -68,8 +48,7 @@ p, li, dd, td { text-wrap: pretty; line-break: strict; }
   padding: 0 1.4rem; border-radius: 999px; font-weight: 700; text-decoration: none !important;
   border: 2px solid var(--zz-primary); transition: background 0.15s, color 0.15s;
 }
-.zz-btn--primary { background: var(--zz-primary); color: #fff !important; }
-html.dark .zz-btn--primary { color: #042f2e !important; }
+.zz-btn--primary { background: var(--zz-primary); color: var(--zz-on-primary) !important; }
 .zz-btn--primary:hover { background: var(--zz-primary-strong); border-color: var(--zz-primary-strong); }
 .zz-btn--ghost { color: var(--zz-primary) !important; background: transparent; }
 .zz-btn--ghost:hover { background: var(--zz-primary-soft); }
@@ -97,7 +76,7 @@ html.dark .zz-btn--primary { color: #042f2e !important; }
   color: var(--zz-ink) !important; text-decoration: none !important;
   transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
 }
-.zz-card:hover { border-color: var(--zz-primary); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15, 118, 110, 0.12); }
+.zz-card:hover { border-color: var(--zz-primary); transform: translateY(-2px); box-shadow: 0 8px 24px color-mix(in srgb, var(--zz-primary) 14%, transparent); }
 .zz-card__top { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
 .zz-card__grade { font-size: 2rem; font-weight: 800; color: var(--zz-primary); line-height: 1; }
 .zz-card__topic { color: var(--zz-muted); font-weight: 600; }
@@ -198,8 +177,8 @@ html.dark .zz-btn--primary { color: #042f2e !important; }
 /* 題目、解法、提示框也只在標點和空白處換行 */
 .zz-hook__q, .zz-callout, .zz-sol { word-break: keep-all; overflow-wrap: anywhere; }
 
-/* ===== Logo：數學晶片＋進度條，深色模式換亮綠 ===== */
-html.dark .navbar-brand svg.zz-logo .zz-logo__acc { color: #2dd4bf; }
+/* ===== Logo：數學晶片＋進度條，強調色跟著外觀走 ===== */
+.navbar-brand svg.zz-logo .zz-logo__acc { color: var(--zz-primary); }
 
 /* ===== 關於我：兩張照片一樣高，說明文字疊在照片下緣 ===== */
 .zz-photos { grid-template-columns: 1fr 1fr; align-items: stretch; }
@@ -234,9 +213,8 @@ html.dark .navbar-brand svg.zz-logo .zz-logo__acc { color: #2dd4bf; }
 
 /* 導覽列：白底細線，只留 logo */
 .navbar-brand { gap: 0; }
-#site-header, #site-header .navbar { background: #ffffff !important; }
+#site-header, #site-header .navbar { background: var(--zz-header) !important; }
 #site-header { border-bottom: 1px solid var(--zz-line); box-shadow: none !important; }
-html.dark #site-header, html.dark #site-header .navbar { background: #1c1917 !important; }
 
 /* 卡片：白底細框；「整理中」的卡片不再整張變灰 */
 .zz-card { background: var(--zz-card); border: 1px solid var(--zz-line); box-shadow: none; }
@@ -316,8 +294,7 @@ a[data-hbx="poweredby_cta"] { display: none !important; }
 .zz-daily .zz-h2 { margin: 0.2rem 0 0.75rem; }
 .zz-daily__next { flex: none; border: 1px solid var(--zz-primary); color: var(--zz-primary) !important; background: var(--zz-card); }
 .zz-daily__label { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 0.5rem; color: var(--zz-muted); font-size: 0.9rem; font-weight: 600; }
-.zz-daily__label span { padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--zz-primary); color: #fff; font-weight: 800; }
-html.dark .zz-daily__label span { color: #042f2e; }
+.zz-daily__label span { padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--zz-primary); color: var(--zz-on-primary); font-weight: 800; }
 .zz-daily__q { font-size: 1.1rem; line-height: 1.85; color: var(--zz-ink); margin-bottom: 1rem; }
 .zz-daily__q p { margin: 0; }
 
@@ -333,21 +310,16 @@ html.dark .zz-daily__label span { color: #042f2e; }
 .zz-ans__go { border: 0; cursor: pointer; }
 .zz-ans__tip { margin: 0.45rem 0 0 !important; font-size: 0.82rem; color: var(--zz-muted); }
 .zz-ans__msg { margin: 0.45rem 0 0 !important; min-height: 1.2em; font-weight: 700; font-size: 0.95rem; }
-.zz-ans__msg.is-right { color: #15803d; }
-.zz-ans__msg.is-wrong { color: #c2410c; }
-html.dark .zz-ans__msg.is-right { color: #4ade80; }
-html.dark .zz-ans__msg.is-wrong { color: #fb923c; }
+.zz-ans__msg.is-right { color: var(--zz-right); }
+.zz-ans__msg.is-wrong { color: var(--zz-wrong); }
 .zz-daily__streak { margin: 0 0 0.85rem; padding: 0.45rem 0.8rem; border-radius: 999px; display: inline-block; background: var(--zz-card); color: var(--zz-ink); font-size: 0.9rem; font-weight: 600; }
 .zz-daily__streak strong { color: var(--zz-primary); font-size: 1.05rem; }
-.zz-daily__streak.is-done { background: var(--zz-primary); color: #fff; }
-.zz-daily__streak.is-done strong { color: #fff; }
-html.dark .zz-daily__streak.is-done, html.dark .zz-daily__streak.is-done strong { color: #042f2e; }
+.zz-daily__streak.is-done, .zz-daily__streak.is-done strong { background: var(--zz-primary); color: var(--zz-on-primary); }
 .zz-daily__sol { border: 1px solid var(--zz-primary); color: var(--zz-primary) !important; background: var(--zz-card); }
 
 /* ===== 題庫一次一題 ===== */
 .zz-yiti__hint { margin: 0.5rem 0 1rem !important; color: var(--zz-muted); font-size: 0.95rem; }
-.zz-setnav a.is-active { border-color: var(--zz-primary); background: var(--zz-primary); color: #fff !important; }
-html.dark .zz-setnav a.is-active { color: #042f2e !important; }
+.zz-setnav a.is-active { border-color: var(--zz-primary); background: var(--zz-primary); color: var(--zz-on-primary) !important; }
 .zz-yiti.is-js .zz-set { display: none; margin-top: 0.5rem; }
 .zz-yiti.is-js .zz-set.is-active { display: block; }
 .zz-yiti.is-js .zz-prob { display: none; margin-top: 0.5rem; }
@@ -369,24 +341,20 @@ html.dark .zz-setnav a.is-active { color: #042f2e !important; }
 .zz-choice { display: flex; align-items: center; gap: 0.4rem; padding: 0.55rem 0.75rem; border: 1px solid var(--zz-line); border-radius: 10px; background: var(--zz-soft); color: var(--zz-ink); font-size: 1rem; text-align: left; cursor: pointer; }
 .zz-choice b { color: var(--zz-primary); }
 .zz-choice:hover { border-color: var(--zz-primary); }
-.zz-choice.is-right { border-color: #15803d; background: #dcfce7; }
-.zz-choice.is-wrong { border-color: #c2410c; background: #ffedd5; opacity: 0.7; }
-html.dark .zz-choice.is-right { background: #14532d; border-color: #4ade80; }
-html.dark .zz-choice.is-wrong { background: #431407; border-color: #fb923c; }
+.zz-choice.is-right { border-color: var(--zz-right); background: color-mix(in srgb, var(--zz-right) 16%, var(--zz-card)); }
+.zz-choice.is-wrong { border-color: var(--zz-wrong); background: color-mix(in srgb, var(--zz-wrong) 16%, var(--zz-card)); opacity: 0.7; }
 
 /* 今日一題：年級分頁 */
 .zz-daily__tabs { display: flex; gap: 0.4rem; margin: 0 0 0.85rem; overflow-x: auto; scrollbar-width: none; }
 .zz-daily__tabs::-webkit-scrollbar { display: none; }
 .zz-daily__tab { flex: none; padding: 0.4rem 0.9rem; border: 1px solid var(--zz-primary); border-radius: 999px; background: var(--zz-card); color: var(--zz-primary); font-weight: 700; font-size: 0.92rem; cursor: pointer; }
-.zz-daily__tab[aria-selected="true"] { background: var(--zz-primary); color: #fff; }
-html.dark .zz-daily__tab[aria-selected="true"] { color: #042f2e; }
+.zz-daily__tab[aria-selected="true"] { background: var(--zz-primary); color: var(--zz-on-primary); }
 .zz-daily__tab.is-done::after { content: " ✓"; }
 
 /* 國小三版本單元 */
 .zz-units__tabs { display: flex; gap: 0.5rem; margin: 1.25rem 0 1rem; }
 .zz-units__tab { flex: 1; max-width: 9rem; padding: 0.55rem 0.5rem; border: 2px solid var(--zz-primary); border-radius: 12px; background: var(--zz-card); color: var(--zz-primary); font-size: 1.05rem; font-weight: 800; cursor: pointer; }
-.zz-units__tab[aria-selected="true"] { background: var(--zz-primary); color: #fff; }
-html.dark .zz-units__tab[aria-selected="true"] { color: #042f2e; }
+.zz-units__tab[aria-selected="true"] { background: var(--zz-primary); color: var(--zz-on-primary); }
 .zz-units__ver:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
 .zz-units__sem { padding: 0.9rem 1rem 0.6rem; border: 1px solid var(--zz-line); border-radius: var(--zz-radius); background: var(--zz-card); }
 .prose .zz-units__semname, .zz-units__semname { margin: 0 0 0.5rem; font-size: 1.1rem; font-weight: 800; color: var(--zz-primary); }
@@ -450,10 +418,8 @@ html.dark .zz-dj__badge.is-got { background: #422006; }
 .zz-dj__form button { border: 0; cursor: pointer; }
 .prose .zz-dj__tip, .zz-dj__tip { margin: 0.6rem 0 0 !important; text-align: center; font-size: 0.82rem; color: var(--zz-muted); }
 .prose .zz-dj__fb, .zz-dj__fb { min-height: 1.4em; margin: 0.6rem 0 0 !important; text-align: center; font-weight: 800; }
-.zz-dj__fb.is-right { color: #15803d; }
-.zz-dj__fb.is-wrong { color: #c2410c; }
-html.dark .zz-dj__fb.is-right { color: #4ade80; }
-html.dark .zz-dj__fb.is-wrong { color: #fb923c; }
+.zz-dj__fb.is-right { color: var(--zz-right); }
+.zz-dj__fb.is-wrong { color: var(--zz-wrong); }
 .zz-dj__result { text-align: center; }
 .prose .zz-dj__big, .zz-dj__big { margin: 0 !important; font-size: 1.8rem; font-weight: 900; color: var(--zz-primary); }
 .prose .zz-dj__stars, .zz-dj__stars { margin: 0.2rem 0 0.6rem !important; font-size: 2.2rem; color: #f59e0b; letter-spacing: 0.1em; }
@@ -517,3 +483,28 @@ html.dark .zz-dj__fb.is-wrong { color: #fb923c; }
 .zz-consent__btns { display: flex; gap: 0.5rem; margin-left: auto; }
 /* 首頁專區卡片裡的附圖：貼緊題目，不要太大 */
 .zz-card .zz-pic { margin: 0.25rem 0 0; padding: 0.5rem; max-width: 100%; }
+
+/* ===== 兩套外觀：筆記本（淺色）、黑板（深色）=====
+   顏色在 params.yaml 的 zz.themes，這裡只決定「哪裡用哪個顏色」。 */
+h1, h2, h3, .zz-hero__title, .zz-h2, .zz-h3, .zz-hook__title, .prose :where(h1, h2, h3) {
+  font-family: var(--zz-heading-font, var(--zz-font));
+}
+.prose { --tw-prose-body: var(--zz-ink); --tw-prose-headings: var(--zz-ink); --tw-prose-links: var(--zz-primary); --tw-prose-bold: var(--zz-ink); --tw-prose-counters: var(--zz-muted); --tw-prose-bullets: var(--zz-muted); --tw-prose-hr: var(--zz-line); --tw-prose-quotes: var(--zz-ink); --tw-prose-quote-borders: var(--zz-line); --tw-prose-captions: var(--zz-muted); --tw-prose-th-borders: var(--zz-line); --tw-prose-td-borders: var(--zz-line);
+  --tw-prose-invert-body: var(--zz-ink); --tw-prose-invert-headings: var(--zz-ink); --tw-prose-invert-links: var(--zz-primary); --tw-prose-invert-bold: var(--zz-ink); --tw-prose-invert-counters: var(--zz-muted); --tw-prose-invert-bullets: var(--zz-muted); --tw-prose-invert-hr: var(--zz-line); --tw-prose-invert-quotes: var(--zz-ink); --tw-prose-invert-quote-borders: var(--zz-line); --tw-prose-invert-captions: var(--zz-muted); --tw-prose-invert-th-borders: var(--zz-line); --tw-prose-invert-td-borders: var(--zz-line); }
+footer { color: var(--zz-muted) !important; }
+/* 筆記本：標語用螢光筆畫線；黑板：小標和標語用粉筆黃 */
+html:not(.dark) .zz-mark { background-image: linear-gradient(transparent 60%, var(--zz-highlight) 60%); padding: 0 0.15em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+html.dark .zz-kicker, html.dark .zz-hero__slogan { color: var(--zz-highlight); }
+html.dark .zz-hero__title { letter-spacing: 0.04em; }
+/* 黑板上的卡片像貼在板子上的紙，邊框淡一點 */
+html.dark .zz-card, html.dark .zz-pic { border-color: color-mix(in srgb, var(--zz-line) 70%, transparent); }
+
+/* 外觀切換鈕：寫清楚切過去是哪一套 */
+.zz-mode { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.7rem; border: 1px solid var(--zz-line); border-radius: 999px; background: var(--zz-card); color: var(--zz-ink); font-size: 0.85rem; font-weight: 700; line-height: 1.2; cursor: pointer; white-space: nowrap; }
+.zz-mode:hover { border-color: var(--zz-primary); color: var(--zz-primary); }
+.zz-mode svg { flex: none; }
+.zz-mode-wrap { padding: 0 0.4rem; }
+.zz-mode__to { display: inline-flex; align-items: center; gap: 0.3rem; }
+.zz-mode__to--light, html.dark .zz-mode__to--dark { display: none; }
+html.dark .zz-mode__to--light { display: inline-flex; }
+@media (max-width: 480px) { .zz-mode__verb { display: none; } .zz-mode { padding: 0.3rem 0.55rem; } }

@@ -289,3 +289,67 @@ hugoblox:
     # Affiliate referral code for rewards program
     # Join affiliate program: https://hugoblox.com/affiliates
     affiliate_code: ""
+
+# ══════════════════════════════════════════════════════════════════════════════
+# 數學腦開發中：網站外觀與個人設定（換成你自己的網站時，只要改這一區）
+# 兩套外觀：dark＝黑板（深色模式）、light＝筆記本（淺色模式）。
+# 訪客第一次來時跟著手機／電腦的深淺色設定，右上角的按鈕可以切換。
+# ══════════════════════════════════════════════════════════════════════════════
+zz:
+  brand: "數學腦開發中"
+  teacher: "吳宗展老師"               # 首頁頭像、分享圖的說明文字
+  share_alt: "數學腦開發中｜吳宗展老師的國小～國中數學：一題多解・資優競賽"
+
+  # 標題字型（Google Fonts，免費開源）；內文一律用系統字型，最好讀
+  fonts_url: "https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@600;800&display=swap"
+
+  themes:
+    light:
+      name: "筆記本"                  # 切換鈕上的字
+      heading_font: '"Noto Serif TC", "Songti TC", serif'
+      paper: grid                     # grid＝方格紙底；plain＝素色底
+      primary_scale: "#2563eb"        # 主題內建元件用的主色（中間色，會自動算出深淺 50～950）
+      colors:
+        background: "#fbf8f0"         # 米白紙
+        grid: "rgba(30, 64, 175, 0.07)"  # 方格線
+        card: "#ffffff"
+        soft: "#f3eee2"
+        line: "#e2dac8"
+        ink: "#1e2a4a"                # 深藍墨水
+        muted: "#56607a"
+        primary: "#1d4ed8"            # 藍筆
+        primary_strong: "#1e3a8a"
+        primary_soft: "#eef2ff"
+        on_primary: "#ffffff"         # 主色按鈕上的字
+        highlight: "#fde68a"          # 螢光筆
+        trap: "#b45309"
+        trap_soft: "#fffbeb"
+        right: "#15803d"
+        wrong: "#c2410c"
+        header: "rgba(251, 248, 240, 0.94)"
+        footer: "#f3eee2"
+    dark:
+      name: "黑板"
+      heading_font: '"LXGW WenKai TC", "Kaiti TC", cursive'
+      paper: plain
+      primary_scale: "#2fae96"
+      gray_scale: { from: "#f2efe4", to: "#0b1b17" }   # 主題內建元件的灰色改成帶綠的粉筆灰
+      colors:
+        background: "#183029"         # 黑板綠
+        grid: "rgba(255, 255, 255, 0.025)"
+        card: "#1f3b33"
+        soft: "#24453c"
+        line: "#3b5f55"
+        ink: "#f2efe4"                # 粉筆白
+        muted: "#b5c3bc"
+        primary: "#8be3cd"            # 薄荷粉筆
+        primary_strong: "#b8f0e1"
+        primary_soft: "rgba(139, 227, 205, 0.10)"
+        on_primary: "#10261f"
+        highlight: "#f5d76e"          # 粉筆黃
+        trap: "#f6c177"
+        trap_soft: "rgba(246, 193, 119, 0.10)"
+        right: "#86efac"
+        wrong: "#fdba74"
+        header: "#132721"
+        footer: "#132721"
