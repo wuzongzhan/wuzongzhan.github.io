@@ -1,0 +1,30 @@
+{{/* 標籤頁（例如 /tags/一元一次方程式/）：依年級列出題目，再列相關的整理頁；不用大圖卡片。 */}}
+{{ define "main" }}
+{{ $probs := where .Pages "Params.key" "!=" nil }}
+{{ $others := where .Pages "Params.key" "==" nil }}
+{{ $grades := partial "zz-grades.html" . }}
+<div class="max-w-5xl mx-auto px-4 py-10">
+  <article class="prose prose-slate lg:prose-lg dark:prose-invert max-w-none zz-pindex">
+    <p class="zz-probpage__src"><a href="{{ "problems/" | relURL }}">題庫</a> ・ 標籤</p>
+    <h1>{{ .Title }}</h1>
+    {{ with $probs }}<p>{{ len . }} 題跟「{{ $.Title }}」有關，點題目就能作答、看解法。</p>{{ end }}
+    {{ .Content }}
+    {{ range $grades }}{{ $g := . }}
+      {{ $gp := sort (where $probs "Params.grade" .id) "Weight" }}
+      {{ with $gp }}
+      <section class="zz-pindex__grade">
+        <h2>{{ $g.label }}<a class="zz-pindex__more" href="{{ printf "problems/#%s" $g.id | relURL }}">{{ $g.label }}所有題目</a></h2>
+        <ul class="zz-problist zz-pindex__unit">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Params.short }}</a><small>{{ .Params.unit }}{{ with .Params.methods }}・{{ delimit . "、" }}{{ end }}</small></li>{{ end }}</ul>
+      </section>
+      {{ end }}
+    {{ end }}
+    {{ with $others }}
+    <section class="zz-pindex__grade">
+      <h2>相關整理</h2>
+      <ul class="zz-problist zz-pindex__unit">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>
+    </section>
+    {{ end }}
+    <p class="zz-probpage__back"><a href="{{ "problems/" | relURL }}">回題庫，依年級和單元找題</a></p>
+  </article>
+</div>
+{{ end }}
