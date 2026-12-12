@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 80" class="zf" role="img" aria-label="數線上 A 在 -7、B 在 5，中點在 -1">
+<line x1="20" y1="40" x2="380" y2="40" class="zf-ln"/>
+<line x1="60" y1="34" x2="60" y2="46" class="zf-ln"/>
+<line x1="223.3" y1="34" x2="223.3" y2="46" class="zf-ln"/>
+<line x1="340" y1="34" x2="340" y2="46" class="zf-ln"/>
+<line x1="200" y1="30" x2="200" y2="50" class="zf-ln zf-acc"/>
+<text x="60" y="66" text-anchor="middle" class="zf-s">-7</text>
+<text x="223.3" y="66" text-anchor="middle" class="zf-s">0</text>
+<text x="340" y="66" text-anchor="middle" class="zf-s">5</text>
+<text x="60" y="26" text-anchor="middle" class="zf-b">A</text>
+<text x="340" y="26" text-anchor="middle" class="zf-b">B</text>
+<text x="200" y="22" text-anchor="middle" class="zf-b zf-a">中點？</text>
+</svg>
