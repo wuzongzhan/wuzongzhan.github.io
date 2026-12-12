@@ -1,13 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 196" class="zf" role="img" aria-label="加油機：每公升 31.5 元，加了 24.8 公升，要付多少元">
-<rect x="130" y="20" width="120" height="168" rx="12" class="zf-ln zf-fill"/>
-<rect x="146" y="40" width="88" height="92" rx="6" class="zf-ln zf-bg"/>
-<text x="190" y="64" text-anchor="middle" class="zf-s zf-m">每公升</text>
-<text x="190" y="84" text-anchor="middle" class="zf-b">31.5 元</text>
-<line x1="154" y1="94" x2="226" y2="94" class="zf-ln zf-thin zf-mut"/>
-<text x="190" y="114" text-anchor="middle" class="zf-b zf-a">24.8 公升</text>
-<rect x="156" y="148" width="68" height="26" rx="4" class="zf-ln zf-bg"/>
-<text x="190" y="166" text-anchor="middle" class="zf-b zf-tr">？ 元</text>
-<polyline points="250,70 290,70 304,92 304,150" class="zf-ln zf-thick"/>
-<rect x="296" y="150" width="18" height="30" rx="4" class="zf-ln"/>
-<text x="370" y="100" text-anchor="middle" class="zf-b">要付多少元？</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 90" class="zf" role="img" aria-label="一根木頭分成 8 段，中間只有 7 個切口">
+<rect x="20" y="35" width="400" height="24" class="zf-ln zf-bg"/>
+<line x1="70" y1="27" x2="70" y2="67" class="zf-ln zf-acc"/>
+<line x1="120" y1="27" x2="120" y2="67" class="zf-ln zf-acc"/>
+<line x1="170" y1="27" x2="170" y2="67" class="zf-ln zf-acc"/>
+<line x1="220" y1="27" x2="220" y2="67" class="zf-ln zf-acc"/>
+<line x1="270" y1="27" x2="270" y2="67" class="zf-ln zf-acc"/>
+<line x1="320" y1="27" x2="320" y2="67" class="zf-ln zf-acc"/>
+<line x1="370" y1="27" x2="370" y2="67" class="zf-ln zf-acc"/>
+<text x="220" y="84" text-anchor="middle" class="zf-s">8 段，7 個切口</text>
 </svg>

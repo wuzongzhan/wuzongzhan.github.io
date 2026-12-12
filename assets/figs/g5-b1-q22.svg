@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" class="zf" role="img" aria-label="平行四邊形 ABCD，E 在 AD 上，三角形 EBC 塗色">
+<polygon points="80,30 270,30 210,130 20,130" class="zf-ln zf-bg"/>
+<polygon points="150,30 210,130 20,130" class="zf-ln zf-fill"/>
+<line x1="150" y1="30" x2="150" y2="130" class="zf-ln zf-dash"/>
+<text x="74" y="24" class="zf-s">A</text><text x="272" y="24" class="zf-s">D</text>
+<text x="8" y="144" class="zf-s">B</text><text x="214" y="144" class="zf-s">C</text>
+<text x="146" y="22" class="zf-s zf-a">E</text>
+<text x="156" y="88" class="zf-s">8</text>
+<text x="115" y="146" text-anchor="middle" class="zf-s">12</text>
+</svg>

@@ -1,4 +1,4 @@
-/* 國小基礎練功房：七種計算、每種五關。每回合 10 題，答對 8 題過關（8 題一顆星、9 題兩顆、10 題三顆），過關才開下一關。
+/* 國小基礎練功房：九種計算、每種五關。每回合 10 題，答對 8 題過關（8 題一顆星、9 題兩顆、10 題三顆），過關才開下一關。
    另外有每日任務（3 題，算連續天數）、計時賽（跟自己的紀錄比）、復仇關（答錯的題目），答對得經驗值，養大夥伴糰糰或點點。
    紀錄只存在這台裝置的瀏覽器（localStorage），不用登入。 */
 (function () {
@@ -110,7 +110,46 @@
       function () { var a = ri(11, 99), b = ri(11, 99); if (Math.random() < 0.5) return Q(dstr(D(a, 1)) + X + dstr(D(b, 1)), N(D(a * b, 2))); var c = ri(101, 999); return Q(dstr(D(c, 2)) + X + dstr(D(b, 1)), N(D(c * b, 3))); },
       function () { if (Math.random() < 0.4) { var pr = pick([[7, 4], [9, 4], [3, 8], [5, 8], [7, 5], [9, 20], [13, 4], [11, 8], [3, 4], [21, 25]]); return Q(pr[0] + DV + pr[1], N(D(pr[0] * 1000 / pr[1], 3))); }
         var b = ri(2, 9), q = ri(11, 999), p = q % 10 ? 2 : 1; if (p === 1) q = q / 10; return Q(dstr(D(b * q, p)) + DV + b, N(D(q, p))); }
+    ] },
+    { id: 'conv', name: '單位換算', icon: '換', levels: [
+      function () { var k = ri(0, 3), a = ri(11, 99);
+        if (k === 0) return Q(dstr(D(a, 1)) + ' 公里 = ？ 公尺', I(a * 100));
+        if (k === 1) return Q(dstr(D(a, 1)) + ' 公斤 = ？ 公克', I(a * 100));
+        if (k === 2) return Q(a * 100 + ' 公尺 = ？ 公里', N(D(a, 1)));
+        return Q(dstr(D(a, 1)) + ' 公尺 = ？ 公分', I(a * 10)); },
+      function () { var k = ri(0, 3), h = ri(1, 5), m = ri(5, 55);
+        if (k === 0) return Q(h + ' 時 ' + m + ' 分 = ？ 分', I(h * 60 + m));
+        if (k === 1) { var t = ri(2, 9) * 60 + ri(1, 59); return Q(t + ' 秒 = ' + Math.floor(t / 60) + ' 分 ？ 秒', I(t % 60)); }
+        if (k === 2) { var x = ri(2, 6) * 60 + ri(1, 11) * 5; return Q(x + ' 分 = ' + Math.floor(x / 60) + ' 時 ？ 分', I(x % 60)); }
+        var d = ri(2, 6), hh = ri(1, 23); return Q(d + ' 天 ' + hh + ' 時 = ？ 時', I(d * 24 + hh)); },
+      function () { var k = ri(0, 3), a = ri(11, 99);
+        if (k === 0) return Q(dstr(D(a, 1)) + ' 公升 = ？ 毫升', I(a * 100));
+        if (k === 1) return Q(a * 100 + ' 立方公分 = ？ 公升', N(D(a, 1)));
+        if (k === 2) return Q(dstr(D(a, 1)) + ' 公升 = ？ 立方公分', I(a * 100));
+        return Q(dstr(D(a, 1)) + ' 立方公尺 = ？ 公升', I(a * 100)); },
+      function () { var k = ri(0, 3), a = ri(2, 99);
+        if (k === 0) return Q(a + ' 公頃 = ？ 平方公尺', I(a * 10000));
+        if (k === 1) return Q(dstr(D(a, 1)) + ' 平方公里 = ？ 公頃', I(a * 10));
+        if (k === 2) return Q(a + ' 公畝 = ？ 平方公尺', I(a * 100));
+        return Q(a * 100 + ' 公畝 = ？ 公頃', I(a)); },
+      function () { var k = ri(0, 3), a = ri(11, 99);
+        if (k === 0) return Q(dstr(D(a, 1)) + ' 億 = ？ 萬', I(a * 1000));
+        if (k === 1) return Q(a * 100 + ' 萬 = ？ 億', N(D(a, 2)));
+        if (k === 2) return Q(dstr(D(a, 1)) + ' 公噸 = ？ 公斤', I(a * 100));
+        return Q(a * 100 + ' 公斤 = ？ 公噸', N(D(a, 1))); }
+    ] },
+    { id: 'geo', name: '圖形公式', icon: '形', levels: [
+      function () { var a = ri(3, 15), b = ri(2, a - 1); if (Math.random() < 0.5) return Q('長 ' + a + ' 公分、寬 ' + b + ' 公分的長方形，面積 = ？ 平方公分', I(a * b));
+        return Q('長 ' + a + ' 公分、寬 ' + b + ' 公分的長方形，周長 = ？ 公分', I(2 * (a + b))); },
+      function () { var b = ri(3, 16), h = ri(2, 12); if (Math.random() < 0.5) return Q('底 ' + b + ' 公分、高 ' + h + ' 公分的平行四邊形，面積 = ？ 平方公分', I(b * h));
+        if (b * h % 2) b += 1; return Q('底 ' + b + ' 公分、高 ' + h + ' 公分的三角形，面積 = ？ 平方公分', I(b * h / 2)); },
+      function () { var u = ri(2, 10), d = u + ri(1, 8), h = ri(2, 10); if ((u + d) * h % 2) h += 1; return Q('上底 ' + u + ' 公分、下底 ' + d + ' 公分、高 ' + h + ' 公分的梯形，面積 = ？ 平方公分', I((u + d) * h / 2)); },
+      function () { if (Math.random() < 0.4) { var c = ri(2, 12); return Q('邊長 ' + c + ' 公分的正方體，體積 = ？ 立方公分', I(c * c * c)); }
+        var l = ri(3, 15), w = ri(2, 10), h = ri(2, 10); return Q('長 ' + l + '、寬 ' + w + '、高 ' + h + ' 公分的長方體，體積 = ？ 立方公分', I(l * w * h)); },
+      function () { var r = ri(1, 12); if (Math.random() < 0.5) return Q('半徑 ' + r + ' 公分的圓，周長 = ？ 公分（圓周率用 3.14）', N(D(628 * r, 2)));
+        return Q('半徑 ' + r + ' 公分的圓，面積 = ？ 平方公分（圓周率用 3.14）', N(D(314 * r * r, 2))); }
     ] }
+
   ];
   var LEVEL_TIPS = {
     add: ['一位數加一位數', '二位數加法（不進位）', '二位數加法（要進位）', '三位數加法', '四位數加法'],
@@ -119,7 +158,9 @@
     div: ['九九除法', '二位數除以一位數', '三位數除以一位數', '三位數除以二位數', '四位數除以二位數'],
     mix: ['先乘除後加減', '乘、除、加減一起來', '有括號先算括號', '括號＋乘法＋加法', '四種運算一起來'],
     frac: ['同分母加減', '異分母加減', '帶分數加減', '分數乘法', '分數除法'],
-    dec: ['一位小數加減', '二位小數加減', '小數乘整數', '小數乘小數', '小數除以整數']
+    dec: ['一位小數加減', '二位小數加減', '小數乘整數', '小數乘小數', '小數除以整數'],
+    conv: ['公里、公尺、公斤', '時、分、秒', '公升、毫升、立方公分', '公畝、公頃、平方公里', '億、萬、公噸'],
+    geo: ['長方形面積和周長', '平行四邊形、三角形面積', '梯形面積', '長方體、正方體體積', '圓周長和圓面積']
   };
   var BADGES = [
     { id: 'first', name: '初次練功', how: '完成第一回合' },
@@ -130,10 +171,10 @@
     { id: 'record', name: '超越自己', how: '計時賽打破自己的紀錄' },
     { id: 'combo10', name: '十連擊', how: '連續答對 10 題' },
     { id: 'revenge', name: '復仇成功', how: '在復仇關答對 5 題' },
-    { id: 'all', name: '全能高手', how: '七種計算全部五關都過關' }
+    { id: 'all', name: '全能高手', how: '九種計算全部五關都過關' }
   ];
   SKILLS.forEach(function (s) { BADGES.splice(BADGES.length - 1, 0, { id: 'skill-' + s.id, name: s.name + '達人', how: s.name + '五關全部過關' }); });
-  var TITLES = [[0, '練功新手'], [10, '見習弟子'], [30, '小俠'], [60, '大俠'], [90, '掌門'], [105, '一代宗師']];
+  var TITLES = [[0, '練功新手'], [10, '見習弟子'], [30, '小俠'], [60, '大俠'], [100, '掌門'], [135, '一代宗師']];
 
   function stars(sid, lv) { return (data.stars[sid] || [])[lv] || 0; }
   function unlocked(sid, lv) { return lv === 0 || stars(sid, lv - 1) > 0; }
@@ -385,7 +426,7 @@
     function render() {
       var isF = qs[k].ans.t !== 'num';
       tip.hidden = !isF; if (isF) inp.removeAttribute('inputmode'); else inp.setAttribute('inputmode', 'decimal');
-      waiting = false; qEl.innerHTML = cleanHTML(qs[k].html) + ' = '; inp.value = ''; fb.textContent = ''; fb.className = 'zz-dj__fb'; btn.textContent = '送出';
+      waiting = false; qEl.innerHTML = cleanHTML(qs[k].html) + (String(qs[k].html).indexOf('？') >= 0 ? '' : ' = '); inp.value = ''; fb.textContent = ''; fb.className = 'zz-dj__fb'; btn.textContent = '送出';
       cnt.textContent = '第 ' + (k + 1) + '／' + qs.length + ' 題　答對 ' + right + ' 題'; prog.style.width = (k / qs.length * 100) + '%';
       inp.focus();
     }
