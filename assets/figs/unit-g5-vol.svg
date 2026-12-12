@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150" class="zf" role="img" aria-label="放入石頭後水位上升">
+<rect x="40" y="20" width="140" height="120" class="zf-ln zf-bg"/>
+<rect x="40" y="62" width="140" height="78" class="zf-fill2"/>
+<rect x="40" y="50" width="140" height="12" class="zf-fill"/>
+<line x1="40" y1="62" x2="180" y2="62" class="zf-ln zf-dash"/>
+<text x="198" y="60" class="zf-s zf-a">↑3</text>
+<circle cx="110" cy="115" r="16" class="zf-ln zf-fillm"/>
+</svg>

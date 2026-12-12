@@ -92,6 +92,8 @@ $$
 
 {{< yiti grade="g7" >}}
 
+{{< notes grade="g7" kind="unit" >}}
+
 {{< notes grade="g7" title="每日重點整理" >}}
 
 ## 單元重點整理與例題

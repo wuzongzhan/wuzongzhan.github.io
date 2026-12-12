@@ -19,4 +19,6 @@ tags:
 
 {{< yiti data="elem" grade="g6" >}}
 
+{{< notes grade="g6" kind="unit" >}}
+
 {{< notes grade="g6" title="每日重點整理" >}}

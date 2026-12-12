@@ -21,4 +21,6 @@ tags:
 
 {{< yiti grade="g8" >}}
 
+{{< notes grade="g8" kind="unit" >}}
+
 {{< notes grade="g8" title="每日重點整理" >}}

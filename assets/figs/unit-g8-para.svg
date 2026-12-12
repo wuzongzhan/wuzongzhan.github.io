@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 110" class="zf" role="img" aria-label="等腰梯形從上底兩端作高">
+<polygon points="20,90 220,90 175,25 65,25" class="zf-ln zf-fill"/>
+<line x1="65" y1="25" x2="65" y2="90" class="zf-acc zf-dash"/>
+<line x1="175" y1="25" x2="175" y2="90" class="zf-acc zf-dash"/>
+<text x="120" y="20" text-anchor="middle" class="zf-s">10</text>
+<text x="120" y="106" text-anchor="middle" class="zf-s">18</text>
+<text x="42" y="84" text-anchor="middle" class="zf-s zf-a">4</text>
+<text x="198" y="84" text-anchor="middle" class="zf-s zf-a">4</text>
+<text x="76" y="62" class="zf-s">3</text>
+</svg>
