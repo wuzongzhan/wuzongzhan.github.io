@@ -71,7 +71,11 @@
 - id: g11
   label: 高二
   stage: 高中
-  status: soon
+  status: open
+  url: courses/senior/g11/
+  data: yiti
+  grade: g11
+  topics: 三角函數、指數對數、向量、條件機率
 - id: g12
   label: 高三
   stage: 高中
