@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" class="zf" role="img" aria-label="圓上 A、B、C、D 四點，C 在上方、D 在下方">
+<circle cx="110" cy="110" r="90" class="zf-ln zf-bg"/>
+<line x1="30" y1="150" x2="190" y2="150" class="zf-ln zf-dash"/>
+<polyline points="30,150 110,20 190,150" class="zf-ln zf-acc" fill="none"/>
+<polyline points="30,150 110,200 190,150" class="zf-ln" fill="none"/>
+<text x="14" y="156" class="zf-s">A</text><text x="194" y="156" class="zf-s">B</text>
+<text x="106" y="14" class="zf-s">C</text><text x="106" y="216" class="zf-s zf-a">D</text>
+</svg>
