@@ -1,0 +1,159 @@
+/* ===== 數學腦開發中：設計規格（2026-12 改版）=====
+   顏色在 config/_default/params.yaml 的 zz.themes（筆記本／黑板），這裡只放尺寸、字級、圓角和元件。
+   新的樣式寫在這裡；custom.css 是舊樣式，之後會慢慢搬過來。 */
+:root {
+  --zz-r-sm: 10px;
+  --zz-r: 16px;
+  --zz-r-lg: 22px;
+  --zz-tap: 2.75rem;                 /* 手指好點：按鈕、年級鈕至少 44px 高 */
+  --zz-gap: 1rem;
+  --zz-shadow: 0 1px 2px rgb(30 42 74 / 0.06), 0 12px 32px -20px rgb(30 42 74 / 0.35);
+  --zz-page: 52rem;                  /* 內頁文字欄寬 */
+  --zz-page-wide: 72rem;
+}
+html.dark { --zz-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 12px 32px -20px rgb(0 0 0 / 0.6); }
+
+/* 標題一律用主題的標題字型（筆記本＝思源宋體、黑板＝霞鶩文楷），首頁和內頁一致 */
+.zz-today__title, .zz-page__title, .zz-path__title, .zz-quest__name, .zz-kids__h, .zz-quests__h, .zz-stats dd {
+  font-family: var(--zz-heading-font, var(--zz-font));
+}
+
+/* 共用按鈕：高度 44px 起跳 */
+.zz-btn { min-height: var(--zz-tap); }
+.zz-btn--sm { min-height: 2.5rem; }
+
+/* ===== 首頁第一屏：選年級＋今日一題 ===== */
+.zz-today .zz-wrap { padding-top: 1.75rem; padding-bottom: 1.5rem; }
+.zz-today .zz-daily { margin: 0; padding: 0; border: 0; background: transparent; }
+.zz-today__head { margin-bottom: 1rem; }
+.zz-today__kicker { margin: 0 0 0.35rem; color: var(--zz-primary); font-weight: 800; font-size: 0.92rem; letter-spacing: 0.06em; }
+.zz-today__kicker .zz-daily__date { margin-left: 0.5rem; color: var(--zz-muted); font-weight: 600; letter-spacing: 0; }
+.zz-today__title { margin: 0; color: var(--zz-ink); font-weight: 800; line-height: 1.2; font-size: clamp(2rem, 7.5vw, 3.25rem); letter-spacing: 0.02em; }
+html:not(.dark) .zz-today__title { background-image: linear-gradient(transparent 68%, var(--zz-highlight) 68%, var(--zz-highlight) 92%, transparent 92%); display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+html.dark .zz-today__kicker { color: var(--zz-highlight); }
+.zz-today__lead { margin: 0.75rem 0 0; color: var(--zz-muted); font-size: 1.05rem; }
+
+.zz-gradepick { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.zz-gradepick__b {
+  flex: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 4.25rem; min-height: var(--zz-tap); padding: 0.2rem 1rem; border-radius: 999px;
+  border: 1.5px solid var(--zz-line); background: var(--zz-card); color: var(--zz-ink);
+  font-size: 1.05rem; font-weight: 800; line-height: 1.15; cursor: pointer; transition: border-color .15s, background .15s, color .15s;
+}
+button.zz-gradepick__b:hover { border-color: var(--zz-primary); color: var(--zz-primary); }
+.zz-gradepick__b[aria-selected="true"] { background: var(--zz-primary); border-color: var(--zz-primary); color: var(--zz-on-primary); }
+.zz-gradepick__b[aria-selected="true"]:hover { color: var(--zz-on-primary); }
+.zz-gradepick__b.is-done::after { content: "✓ 今天完成"; font-size: 0.62rem; font-weight: 700; opacity: 0.85; }
+.zz-gradepick__b.is-soon { border-style: dashed; background: transparent; color: var(--zz-muted); cursor: default; font-weight: 700; }
+.zz-gradepick__b small { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.04em; }
+
+.zz-today__card {
+  padding: 1.25rem 1.25rem 1.4rem; border: 1px solid var(--zz-line); border-radius: var(--zz-r-lg);
+  background: var(--zz-card); box-shadow: var(--zz-shadow);
+}
+.zz-today__bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.9rem; }
+.zz-today__bar .zz-daily__streak { margin: 0; background: var(--zz-soft); }
+.zz-today__bar .zz-daily__next { flex: none; }
+.zz-today .zz-daily__label { margin-bottom: 0.6rem; }
+.zz-today .zz-daily__q { font-size: 1.15rem; }
+.zz-today .zz-ans { background: var(--zz-soft); border-color: color-mix(in srgb, var(--zz-primary) 45%, transparent); }
+.zz-today .zz-ans__part input { background: var(--zz-card); min-height: var(--zz-tap); }
+.zz-today__go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin: 1.1rem 0 0; }
+.zz-today__link { font-weight: 700; color: var(--zz-primary) !important; text-decoration: none !important; }
+.zz-today__link:hover { text-decoration: underline !important; text-underline-offset: 0.2em; }
+.zz-ans.is-solved .zz-ans__title::after { content: "✓ 答對過"; margin-left: 0.5rem; padding: 0.05rem 0.5rem; border-radius: 999px; background: color-mix(in srgb, var(--zz-right) 14%, transparent); color: var(--zz-right); font-size: 0.78rem; }
+@media (min-width: 768px) {
+  .zz-today .zz-wrap { padding-top: 3rem; padding-bottom: 2rem; }
+  .zz-today__card { padding: 1.75rem 2rem 2rem; }
+}
+
+/* ===== 首頁：三種練法 ===== */
+.zz-paths__grid { display: grid; gap: var(--zz-gap); grid-template-columns: 1fr; }
+@media (min-width: 768px) { .zz-paths__grid { grid-template-columns: repeat(3, 1fr); } }
+.zz-path {
+  display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.2rem; min-height: 6rem;
+  border: 1px solid var(--zz-line); border-radius: var(--zz-r); background: var(--zz-card);
+  color: var(--zz-ink) !important; text-decoration: none !important; transition: border-color .15s, box-shadow .15s;
+}
+.zz-path:hover { border-color: var(--zz-primary); box-shadow: var(--zz-shadow); }
+.zz-path__icon {
+  flex: none; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 14px;
+  background: var(--zz-primary-soft); color: var(--zz-primary); font-family: var(--zz-heading-font, var(--zz-font)); font-size: 1.6rem; font-weight: 800;
+}
+.zz-path--quest .zz-path__icon { background: color-mix(in srgb, var(--zz-highlight) 45%, transparent); color: var(--zz-ink); }
+.zz-path--bank .zz-path__icon { background: var(--zz-ink); color: var(--zz-card); }
+.zz-path__body { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.zz-path__title { font-size: 1.15rem; font-weight: 800; line-height: 1.3; }
+.zz-path__title small { margin-left: 0.5rem; font-family: var(--zz-font); font-size: 0.8rem; font-weight: 700; color: var(--zz-muted); }
+.zz-path__text { color: var(--zz-muted); font-size: 0.95rem; line-height: 1.6; }
+.zz-path__go { margin-left: auto; color: var(--zz-primary); font-weight: 800; font-size: 1.2rem; }
+
+/* ===== 首頁：給家長 ===== */
+.zz-parents__card {
+  display: grid; gap: 1.5rem; padding: 1.25rem; border-radius: var(--zz-r-lg);
+  background: var(--zz-card); border: 1px solid var(--zz-line); box-shadow: var(--zz-shadow);
+}
+.zz-parents__photo { margin: 0; justify-self: center; width: min(14rem, 60vw); padding: 0.5rem; border-radius: 18px; background: var(--zz-soft); border: 1px solid var(--zz-line); }
+.zz-parents__photo img { display: block; width: 100%; height: auto; aspect-ratio: 640 / 760; object-fit: cover; object-position: center top; border-radius: 12px; }
+.zz-parents__body .zz-kicker { margin-bottom: 0.35rem; }
+.zz-parents__text { margin-top: 0.75rem; color: var(--zz-ink); line-height: 1.8; }
+.zz-parents__text p { margin: 0; }
+.zz-parents .zz-tags { justify-content: flex-start; }
+.zz-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 1.25rem 0 0; }
+.zz-stats div { padding: 0.75rem 0.5rem; border-radius: var(--zz-r-sm); background: var(--zz-soft); text-align: center; }
+.zz-stats dt { font-size: 0.8rem; font-weight: 700; color: var(--zz-muted); }
+.zz-stats dd { margin: 0.15rem 0 0; font-size: 1.6rem; font-weight: 800; color: var(--zz-primary); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.zz-stats small { font-family: var(--zz-font); font-size: 0.8rem; font-weight: 700; color: var(--zz-muted); }
+.zz-parents__links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 1rem 0 0; }
+.zz-parents__links a { font-weight: 700; color: var(--zz-primary) !important; text-decoration: none !important; }
+.zz-parents__links a:hover { text-decoration: underline !important; }
+.zz-parents__contact { margin-top: var(--zz-gap); padding: 1.25rem; border-radius: var(--zz-r); background: var(--zz-soft); scroll-margin-top: 5rem; }
+.zz-parents__contact p { margin: 0 0 0.75rem; color: var(--zz-muted); }
+.zz-contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; align-items: center; }
+.zz-contact li { margin: 0; display: inline-flex; align-items: baseline; gap: 0.5rem; }
+.zz-contact__k { font-size: 0.8rem; font-weight: 800; color: var(--zz-muted); letter-spacing: 0.04em; }
+.zz-contact__v { font-weight: 700; color: var(--zz-ink) !important; }
+a.zz-contact__v { color: var(--zz-primary) !important; text-decoration: none !important; }
+@media (min-width: 768px) {
+  .zz-parents__card { grid-template-columns: 15rem 1fr; padding: 2rem; gap: 2rem; align-items: center; }
+  .zz-parents__photo { width: 100%; }
+}
+
+/* ===== 內頁版面（layouts/single.html、list.html）===== */
+.zz-page { max-width: var(--zz-page); margin: 0 auto; padding: 1rem 1.25rem 4rem; }
+.zz-page--wide { max-width: var(--zz-page-wide); }
+.zz-page__crumb { margin-bottom: 0.75rem; font-size: 0.9rem; }
+.zz-page__head { margin: 0.25rem 0 1.25rem; }
+.zz-page__kicker { margin: 0 0 0.3rem; color: var(--zz-primary); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.06em; }
+html.dark .zz-page__kicker { color: var(--zz-highlight); }
+.zz-page__title { margin: 0; color: var(--zz-ink); font-weight: 800; line-height: 1.3; font-size: clamp(1.75rem, 5.5vw, 2.6rem); }
+.zz-page__body.prose { max-width: none; }
+.zz-page__body.prose > :first-child { margin-top: 0; }
+@media (min-width: 768px) { .zz-page { padding: 1.5rem 2rem 5rem; } }
+
+/* 區段頁最後的「這一區的頁面」 */
+.zz-kids { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--zz-line); }
+.zz-kids__h { margin: 0 0 0.85rem; font-size: 1.15rem; font-weight: 800; color: var(--zz-ink); }
+.zz-kids__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.zz-kids__list li { margin: 0; }
+.zz-kids__list a { display: flex; flex-direction: column; gap: 0.2rem; height: 100%; min-height: var(--zz-tap); padding: 0.8rem 1rem; border: 1px solid var(--zz-line); border-radius: var(--zz-r-sm); background: var(--zz-card); color: var(--zz-ink) !important; text-decoration: none !important; }
+.zz-kids__list a:hover { border-color: var(--zz-primary); }
+.zz-kids__list b { font-weight: 800; }
+.zz-kids__list span { font-size: 0.85rem; color: var(--zz-muted); line-height: 1.55; }
+
+/* ===== 闖關冒險總覽 ===== */
+.zz-quests { margin: 1.5rem 0; }
+.zz-quests__grade + .zz-quests__grade { margin-top: 1.75rem; }
+.prose .zz-quests__h, .zz-quests__h { margin: 0 0 0.75rem !important; font-size: 1.3rem; font-weight: 800; color: var(--zz-ink); }
+.zz-quests__grid { display: grid; gap: var(--zz-gap); grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.zz-quest {
+  display: flex; flex-direction: column; gap: 0.4rem; padding: 1.1rem 1.2rem; border-radius: var(--zz-r);
+  border: 1px solid var(--zz-line); background: var(--zz-card); color: var(--zz-ink) !important; text-decoration: none !important;
+  transition: border-color .15s, box-shadow .15s;
+}
+.zz-quest:hover { border-color: var(--zz-primary); box-shadow: var(--zz-shadow); }
+.zz-quest__unit { align-self: flex-start; padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--zz-primary-soft); color: var(--zz-primary); font-size: 0.8rem; font-weight: 700; }
+.zz-quest__name { font-size: 1.2rem; font-weight: 800; line-height: 1.35; }
+.zz-quest__text { color: var(--zz-muted); font-size: 0.9rem; line-height: 1.6; }
+.zz-quest__go { margin-top: auto; padding-top: 0.4rem; color: var(--zz-primary); font-weight: 800; }
+.zz-today__go[hidden] { display: none; }

@@ -1,77 +1,46 @@
 ---
-title: 吳宗展的國中小數學教學
+title: 數學腦開發中｜吳宗展的國中小數學
 summary: 小五到國三數學一題多解：國中段考題與樣卷、國小依康軒南一翰林單元找題目，每天一題附圖解，還有 AMC 8 資優競賽入門。吳宗展老師整理。
 seo:
   title: 數學腦開發中｜吳宗展的國中小數學：一題多解・段考題・每日一題
 type: landing
 math: true
 sections:
-  # 第一屏：頻道名＋標語（標語可以改）
-  - block: zz-hero
-    content:
-      kicker: 吳宗展的數學頻道
-      channel: 數學腦開發中
-      slogan: 一題多解，練出數學腦。
-      tags:
-        - 成大半導體博士生
-        - 前台積電設備工程師
-        - 小五到國三數學
-      buttons:
-        - text: 看國小專區
-          url: '#elem'
-        - text: 看國中專區
-          url: '#zones'
-        - text: YouTube 頻道
-          url: https://www.youtube.com/@ZONG-JHANWu
-    design:
-      spacing:
-        padding: ['0', '0', '0', '0']
-  - block: zz-find
-    content:
-      title: 想找什麼？輸入關鍵字直接過去
-      placeholder: 例如：國一、樣卷、期末考、上課
-      chips: [國小專區, 小五, 小六, 練功房, 國一, 國二, 國三, AMC 8, 期末考樣卷, 上課與聯絡]
-      routes:
-        - keys: [國一, 七年級, 7年級, 一元一次, 一題多解]
-          url: courses/g7-math/
-        - keys: [國二, 八年級, 8年級, 聯立]
-          url: courses/g8-math/
-        - keys: [國三, 九年級, 9年級, 會考, 一元二次]
-          url: courses/g9-math/
-        - keys: [重點, 重點整理, 整理, 公式, 三心, 外心, 內心, 重心]
-          url: courses/exam-notes/#notes
-        - keys: [樣卷, 段考, 期末, 期中, 考卷, 考古題, 月考]
-          url: courses/exam-notes/
-        - keys: [小五, 五年級]
-          url: courses/elementary/g5/
-        - keys: [小六, 六年級]
-          url: courses/elementary/g6/
-        - keys: [練功房, 計算, 加減乘除, 四則, 徽章, 練功]
-          url: courses/elementary/dojo/
-        - keys: [康軒, 南一, 翰林, 版本, 單元]
-          url: courses/elementary/
-        - keys: [競賽, 資優, 挑戰, 奧林匹亞, amc, amc8, amc 8]
-          url: courses/competition/
-        - keys: [國小, 小學, 國小專區]
-          url: courses/elementary/
-        - keys: [上課, 聯絡, line, email, 信箱, 補習, 家教, 報名, 時間, 費用, 學費, 試聽]
-          url: '#contact'
-        - keys: [影片, youtube, 頻道]
-          url: https://www.youtube.com/@ZONG-JHANWu
-        - keys: [經歷, 履歷, 台積電, 學歷]
-          url: experience/
-        - keys: [關於, 老師, 吳宗展, 鐵人]
-          url: '#about'
-    design:
-      spacing:
-        padding: ['0', '0', '0', '0']
-  # 今日一題：小五、小六、國一、國二、國三、AMC 各有一題，每天自動換
+  # 第一屏：選年級＋今日一題（年級清單在 data/grades.yaml）
   - block: zz-daily
     id: daily
     content:
-      kicker: 今日一題多解
-      title: 每天一題，練出數學腦
+      h1: true
+      kicker: 數學腦開發中・今日一題
+      title: 今天想練哪一題？
+      lead: 選你的年級，先自己算，再看兩三種解法。
       start: '2026-12-12'
+    design:
+      spacing:
+        padding: ['0', '0', '0', '0']
+  # 三種練法：練功房、闖關冒險、題庫（題數、章節數自動算）
+  - block: zz-paths
+    id: paths
+    content:
+      title: 三種練法
+      text: 計算不熟先練功，學新單元去闖關，想多練就進題庫。
+      items:
+        - kind: dojo
+          icon: 練
+          title: 基礎練功房
+          stat: 分關拿徽章
+          text: 加減乘除、分數小數、單位換算，一關一關練到熟。
+          url: courses/elementary/dojo/
+        - kind: quest
+          icon: 闖
+          title: 闖關冒險
+          text: 一個單元一個故事，選路線、過兩站，最後解開密碼鎖。
+          url: courses/adventure/
+        - kind: bank
+          icon: 題
+          title: 一題多解題庫
+          text: 依年級和單元找題目，每題都有兩三種解法。
+          url: problems/
   # 國小專區：小五、小六、依版本找單元、基礎練功房四張卡片
   - block: zz-zones
     id: elem
@@ -143,24 +112,28 @@ sections:
           links:
             - text: AMC 8 入門
               url: courses/competition/
-        - title: 關於我
-          id: about
-          text: 我是吳宗展，在成大讀半導體博士，晚上教數學，主要帶小五到國三。之前在台積電做過離子佈植設備工程師。課餘玩鐵人三項，相信數學跟耐力一樣，是練出來的。
-          photos:
-            - src: media/photos/suit.jpg
-              alt: 吳宗展
-            - src: media/photos/triathlon.jpg
-              alt: 吳宗展鐵人三項完賽
-              caption: 鐵人三項完賽
+        - title: 教學影片
+          text: 一題多解的講解影片放在 YouTube 頻道「數學腦開發中」，陸續更新。
           links:
-            - text: 經歷
-              url: experience/
-            - text: 全部段考樣卷
-              url: courses/exam-notes/
-        - title: 聯絡我
-          id: contact
-          text: 想問上課時間、孩子的程度或教材，用 LINE 或 Email 找我都可以。<br>LINE：0988766027<br>Email：wzongzhan@gmail.com
-          links:
-            - text: 寄 Email 給我
-              url: mailto:wzongzhan@gmail.com
+            - text: 看 YouTube 頻道
+              url: https://www.youtube.com/@ZONG-JHANWu
+  # 給家長：老師介紹、網站規模、聯絡方式（聯絡方式在 config/_default/params.yaml 的 zz.contact）
+  - block: zz-parents
+    id: parents
+    content:
+      kicker: 給家長
+      title: 嗨，我是吳宗展
+      photo: media/photos/suit.jpg
+      text: 我在成大讀半導體博士，晚上教數學，現在主要帶小五到國三。之前在台積電做過離子佈植設備工程師，課餘玩鐵人三項。我相信數學跟耐力一樣，是一天一天練出來的。這個網站的每一題都至少有兩種解法，讓孩子看到「原來還可以這樣想」。
+      tags:
+        - 成大半導體博士生
+        - 前台積電設備工程師
+        - 交大應用數學系
+      links:
+        - text: 經歷
+          url: experience/
+        - text: 國中段考樣卷
+          url: courses/exam-notes/
+      contact_title: 聯絡我
+      contact_text: 想問上課時間、孩子的程度或教材，用 LINE 或 Email 找我都可以。
 ---

@@ -1,0 +1,26 @@
+{{/* 首頁「三種練法」：練功房、闖關冒險、題庫。題數和關卡數自動算。
+     content：title、text、items（title、text、url、cta、kind：dojo／quest／bank） */}}
+{{ $c := .wcBlock.content }}
+{{ $total := 0 }}
+{{ range partial "zz-grades.html" . }}{{ $g := . }}{{ range index site.Data $g.data }}{{ if eq .grade $g.grade }}{{ $total = add $total (len .problems) }}{{ end }}{{ end }}{{ end }}
+{{ $nq := 0 }}{{ range site.RegularPages }}{{ if .HasShortcode "chapter" }}{{ $nq = add $nq 1 }}{{ end }}{{ end }}
+<div class="zz-wrap zz-paths">
+  <div class="zz-section-head">
+    <h2 class="zz-h2">{{ $c.title }}</h2>
+    {{ with $c.text }}<p class="zz-lead">{{ . }}</p>{{ end }}
+  </div>
+  <div class="zz-paths__grid">
+    {{ range $c.items }}
+      {{ $stat := "" }}
+      {{ if eq .kind "bank" }}{{ $stat = printf "%d 題" $total }}{{ else if eq .kind "quest" }}{{ $stat = printf "%d 個章節" $nq }}{{ else }}{{ $stat = .stat }}{{ end }}
+      <a class="zz-path zz-path--{{ .kind }}" href="{{ .url | relURL }}">
+        <span class="zz-path__icon" aria-hidden="true">{{ with .icon }}{{ . }}{{ end }}</span>
+        <span class="zz-path__body">
+          <span class="zz-path__title">{{ .title }}{{ with $stat }}<small>{{ . }}</small>{{ end }}</span>
+          <span class="zz-path__text">{{ .text }}</span>
+        </span>
+        <span class="zz-path__go" aria-hidden="true">→</span>
+      </a>
+    {{ end }}
+  </div>
+</div>

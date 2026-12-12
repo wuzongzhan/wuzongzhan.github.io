@@ -1,45 +1,66 @@
-{{/* 首頁「今日一題多解」：小五、小六、國一、國二、國三、AMC 各自每天（台灣時間）換一題，最新一天加的題目優先顯示，可以按「換一題」 */}}
+{{/* 首頁第一屏：選年級＋今日一題。
+     年級清單來自 data/grades.yaml：已開放的年級可以點，「準備中」的年級只顯示。
+     每個年級每天（台灣時間）換一題，最新一天加的每日新題優先顯示，可以按「換一題」。
+     content：kicker 小標、title 標題、lead 說明、h1（true＝標題用 h1，首頁第一屏用）、start 輪播起算日 */}}
 {{ $page := .wcPage }}
 {{ $c := .wcBlock.content }}
-{{ $groups := slice
-  (dict "id" "g5" "label" "小五" "data" site.Data.elem "grade" "g5" "url" "courses/elementary/g5/")
-  (dict "id" "g6" "label" "小六" "data" site.Data.elem "grade" "g6" "url" "courses/elementary/g6/")
-  (dict "id" "g7" "label" "國一" "data" site.Data.yiti "grade" "g7" "url" "courses/g7-math/")
-  (dict "id" "g8" "label" "國二" "data" site.Data.yiti "grade" "g8" "url" "courses/g8-math/")
-  (dict "id" "g9" "label" "國三" "data" site.Data.yiti "grade" "g9" "url" "courses/g9-math/")
-  (dict "id" "amc" "label" "AMC" "data" site.Data.comp "grade" "comp" "url" "courses/competition/")
-}}
+{{ $all := partial "zz-grades.html" (dict "all" true) }}
+{{ $groups := slice }}
+{{ range $all }}{{ if and .data (eq .status "open") }}{{ $groups = $groups | append . }}{{ end }}{{ end }}
+{{ $tag := cond ($c.h1 | default false) "h1" "h2" }}
+<section class="zz-today">
 <div class="zz-wrap">
   <div class="zz-daily" data-start="{{ $c.start | default "2026-12-12" }}">
-    <div class="zz-daily__head">
-      <div>
-        <p class="zz-daily__kicker">{{ $c.kicker | default "今日一題多解" }} <span class="zz-daily__date"></span></p>
-        <h2 class="zz-h2">{{ $c.title }}</h2>
+    <div class="zz-today__head">
+      <p class="zz-today__kicker">{{ $c.kicker | default "今日一題多解" }}<span class="zz-daily__date"></span></p>
+      {{ printf "<%s class=\"zz-today__title\">%s</%s>" $tag ($c.title | default "今天想練哪一題？") $tag | safeHTML }}
+      {{ with $c.lead }}<p class="zz-today__lead">{{ . }}</p>{{ end }}
+    </div>
+    <div class="zz-gradepick" role="tablist" aria-label="選年級">
+      {{ range $all }}
+        {{ if and .data (eq .status "open") }}
+          <button type="button" role="tab" class="zz-gradepick__b zz-daily__tab" data-g="{{ .id }}" aria-selected="false">{{ .label }}</button>
+        {{ else }}
+          <span class="zz-gradepick__b is-soon" aria-disabled="true" title="{{ .label }}準備中">{{ .label }}<small>準備中</small></span>
+        {{ end }}
+      {{ end }}
+    </div>
+    <div class="zz-today__card">
+      <div class="zz-today__bar">
+        <p class="zz-daily__streak" aria-live="polite"></p>
+        <button type="button" class="zz-btn zz-btn--sm zz-btn--ghost zz-daily__next">換一題</button>
       </div>
-      <button type="button" class="zz-btn zz-btn--sm zz-daily__next">換一題</button>
+      {{ range $k, $gr := $groups }}
+      <div class="zz-daily__grp" data-g="{{ $gr.id }}"{{ if ne $k 0 }} hidden{{ end }}>
+        {{ $n := 0 }}
+        {{ range index site.Data $gr.data }}{{ if and (eq .grade $gr.grade) (not .bank) }}{{ $set := . }}{{ range .problems }}
+        {{ $title := strings.TrimSpace (strings.TrimPrefix $gr.label $set.title) }}
+        <article class="zz-daily__item" data-i="{{ $n }}"{{ with .date }} data-date="{{ . }}"{{ end }}{{ if ne $n 0 }} hidden{{ end }}>
+          <p class="zz-daily__label"><span>{{ $gr.short }}</span>{{ $title }}・第 {{ .no }} 題</p>
+          <div class="zz-daily__q">{{ $page.RenderString (dict "display" "block") .q }}</div>
+          {{ with .pic }}{{ partial "zz-pic.html" . }}{{ end }}
+          {{ range .figs }}<figure class="zz-fig"><img src="{{ . | relURL }}" alt="題目附圖" loading="lazy" decoding="async"></figure>{{ end }}
+          {{ partial "zz-ans.html" (dict "key" (printf "%s-q%v" $set.id .no) "page" $page "choices" .choices "daily" true) }}
+          <a class="zz-btn zz-btn--sm zz-daily__sol" href="{{ printf "problems/%s-q%v/" $set.id .no | relURL }}">看 {{ len .methods }} 種解法</a>
+        </article>
+        {{ $n = add $n 1 }}
+        {{ end }}{{ end }}{{ end }}
+      </div>
+      {{ end }}
     </div>
-    <div class="zz-daily__tabs" role="tablist" aria-label="年級">
-      {{ range $k, $gr := $groups }}<button type="button" role="tab" class="zz-daily__tab" data-g="{{ $gr.id }}" aria-selected="{{ if eq $k 0 }}true{{ else }}false{{ end }}">{{ $gr.label }}</button>{{ end }}
+    <div class="zz-today__next">
+      {{ range $k, $gr := $groups }}
+        {{ $cnt := 0 }}
+        {{ range index site.Data $gr.data }}{{ if eq .grade $gr.grade }}{{ $cnt = add $cnt (len .problems) }}{{ end }}{{ end }}
+        <p class="zz-today__go" data-g="{{ $gr.id }}"{{ if ne $k 0 }} hidden{{ end }}>
+          <a class="zz-btn zz-btn--primary" href="{{ $gr.url | relURL }}">進入{{ $gr.label }}專區</a>
+          <a class="zz-today__link" href="{{ printf "problems/#%s" $gr.id | relURL }}">{{ $gr.label }}題庫 {{ $cnt }} 題</a>
+        </p>
+      {{ end }}
     </div>
-    <p class="zz-daily__streak" aria-live="polite"></p>
-    {{ range $k, $gr := $groups }}
-    <div class="zz-daily__grp" data-g="{{ $gr.id }}"{{ if ne $k 0 }} hidden{{ end }}>
-      {{ $n := 0 }}
-      {{ range $gr.data }}{{ if and (eq .grade $gr.grade) (not .bank) }}{{ $set := . }}{{ range .problems }}
-      <article class="zz-daily__item" data-i="{{ $n }}"{{ with .date }} data-date="{{ . }}"{{ end }}{{ if ne $n 0 }} hidden{{ end }}>
-        <p class="zz-daily__label"><span>{{ $gr.label }}</span>{{ $set.title }}・第 {{ .no }} 題</p>
-        <div class="zz-daily__q">{{ $page.RenderString (dict "display" "block") .q }}</div>
-        {{ with .pic }}{{ partial "zz-pic.html" . }}{{ end }}
-        {{ range .figs }}<figure class="zz-fig"><img src="{{ . | relURL }}" alt="題目附圖" loading="lazy" decoding="async"></figure>{{ end }}
-        {{ partial "zz-ans.html" (dict "key" (printf "%s-q%v" $set.id .no) "page" $page "choices" .choices "daily" true) }}
-        <a class="zz-btn zz-btn--sm zz-daily__sol" href="{{ printf "problems/%s-q%v/" $set.id .no | relURL }}">看 {{ len .methods }} 種解法</a>
-      </article>
-      {{ $n = add $n 1 }}
-      {{ end }}{{ end }}{{ end }}
-    </div>
-    {{ end }}
   </div>
 </div>
+</section>
 {{ with resources.Get "js/zz-answer.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}"></script>{{ end }}
 <script>
 (function () {
@@ -51,14 +72,13 @@
   var day = Math.floor(tw.getTime() / 86400000) - Math.floor(Date.UTC(+s[0], +s[1] - 1, +s[2]) / 86400000);
   box.querySelector('.zz-daily__date').textContent = (tw.getUTCMonth() + 1) + ' 月 ' + tw.getUTCDate() + ' 日';
   var tabs = box.querySelectorAll('.zz-daily__tab');
-  var grps = {}, cur = {}, todayKey = {};
+  var grps = {}, cur = {};
   box.querySelectorAll('.zz-daily__grp').forEach(function (g) {
     var id = g.getAttribute('data-g'), items = g.querySelectorAll('.zz-daily__item'), n = items.length;
     grps[id] = items;
     cur[id] = n ? ((day % n) + n) % n : 0;
     /* 每日新題優先：預設顯示最新一天加的題目（有 date 的題目裡最後一題），沒有每日新題才照日期輪播 */
     items.forEach(function (it, k) { if (it.getAttribute('data-date')) cur[id] = k; });
-    if (n) { var a = items[cur[id]].querySelector('.zz-ans'); todayKey[id] = a && a.getAttribute('data-key'); }
   });
   function showItem(id) { grps[id].forEach(function (el, k) { el.hidden = k !== cur[id]; }); }
   function marks() {
@@ -72,6 +92,7 @@
     active = id;
     tabs.forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-g') === id ? 'true' : 'false'); });
     box.querySelectorAll('.zz-daily__grp').forEach(function (g) { g.hidden = g.getAttribute('data-g') !== id; });
+    box.querySelectorAll('.zz-today__go').forEach(function (g) { g.hidden = g.getAttribute('data-g') !== id; });
     showItem(id);
     try { localStorage.setItem('zz-daily-grade', id); } catch (e) {}
   }
@@ -82,10 +103,10 @@
   var st = box.querySelector('.zz-daily__streak');
   function streakText() {
     if (!Z) return;
-    var s = Z.streak(), t = Z.today(), best = s.best ? '（最佳紀錄 ' + s.best + ' 天）' : '';
+    var s = Z.streak(), t = Z.today(), best = s.best ? '（最佳 ' + s.best + ' 天）' : '';
     if (s.last === t) st.innerHTML = '今天完成了！已連續 <strong>' + s.count + '</strong> 天答對' + best;
     else if (s.count > 0) st.innerHTML = '已連續 <strong>' + s.count + '</strong> 天答對，今天答對就是第 ' + (s.count + 1) + ' 天' + best;
-    else st.textContent = '選你的年級，每天答對一題，記錄連續幾天' + (s.best ? '（最佳紀錄 ' + s.best + ' 天）' : '') + '。紀錄只存在這台裝置。';
+    else st.textContent = '每天答對一題，記錄你連續幾天。';
     st.classList.toggle('is-done', s.last === t);
   }
   if (Z) box.querySelectorAll('.zz-ans[data-daily]').forEach(function (b) { Z.wire(b, function () { Z.addStreak(); streakText(); marks(); }); });

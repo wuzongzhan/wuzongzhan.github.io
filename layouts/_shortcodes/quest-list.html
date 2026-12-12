@@ -1,0 +1,27 @@
+{{/* 闖關章節總覽：自動找出用了 {{< chapter >}} 的頁面，依 data/grades.yaml 的年級順序分組。新章節不用改這裡。 */}}
+{{ $quests := slice }}
+{{ range site.RegularPages }}{{ if .HasShortcode "chapter" }}{{ $quests = $quests | append . }}{{ end }}{{ end }}
+<div class="zz-quests">
+{{ range partial "zz-grades.html" (dict "all" true) }}
+  {{ $g := . }}
+  {{ $mine := slice }}
+  {{ range $quests }}{{ if and $g.url (eq (strings.TrimPrefix "/" .Parent.RelPermalink) $g.url) }}{{ $mine = $mine | append . }}{{ end }}{{ end }}
+  {{ with $mine }}
+  <section class="zz-quests__grade">
+    <h2 class="zz-quests__h">{{ $g.label }}</h2>
+    <div class="zz-quests__grid">
+      {{ range sort . "Weight" }}
+        {{ $name := index (split .Title "：") 0 }}
+        {{ $unit := strings.TrimPrefix "闖關・" .LinkTitle }}
+        <a class="zz-quest" href="{{ .RelPermalink }}">
+          <span class="zz-quest__unit">{{ $g.label }}・{{ $unit }}</span>
+          <span class="zz-quest__name">{{ $name }}</span>
+          <span class="zz-quest__text">{{ .Summary | plainify | truncate 70 }}</span>
+          <span class="zz-quest__go">開始闖關 →</span>
+        </a>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+{{ end }}
+</div>

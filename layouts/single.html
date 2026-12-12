@@ -1,0 +1,21 @@
+{{/* 內頁共用版面（課程單元、闖關章節、題目頁…）：麵包屑、標題、內容。
+     拿掉樣板的作者框、分享按鈕、閱讀時間、日期、反向連結和空白側欄。
+     題目頁的標題用「年級・單元」，題目全文就在下面，不再截斷。 */}}
+{{ define "main" }}
+{{ $isProb := eq .Section "problems" }}
+{{ $wide := .HasShortcode "chapter" }}
+<div class="zz-page{{ if $wide }} zz-page--wide{{ end }}{{ if $isProb }} zz-page--prob{{ end }}">
+  {{ if .Params.show_breadcrumb }}<div class="zz-page__crumb">{{ partial "components/breadcrumb.html" . }}</div>{{ end }}
+  <header class="zz-page__head">
+    {{ if $isProb }}
+      <p class="zz-page__kicker">題庫・一題多解</p>
+      <h1 class="zz-page__title" data-pagefind-meta="title:{{ .Title }}">{{ .Params.gradeLabel }}・{{ .Params.unit }}</h1>
+    {{ else }}
+      <h1 class="zz-page__title" data-pagefind-meta="title">{{ .Title }}</h1>
+    {{ end }}
+  </header>
+  <div class="zz-page__body prose prose-slate lg:prose-xl dark:prose-invert" data-pagefind-body>
+    {{ .Content }}
+  </div>
+</div>
+{{ end }}

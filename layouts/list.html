@@ -1,0 +1,24 @@
+{{/* 區段頁共用版面（國小、各年級、資優競賽、闖關冒險…）：麵包屑、標題、內容，最後列出這一區的頁面。
+     不再用樣板的大卡片（閱讀時間、閱讀更多）。front matter 寫 show_children: false 可以不列。 */}}
+{{ define "main" }}
+<div class="zz-page">
+  {{ if .Params.show_breadcrumb }}<div class="zz-page__crumb">{{ partial "components/breadcrumb.html" . }}</div>{{ end }}
+  <header class="zz-page__head">
+    <h1 class="zz-page__title" data-pagefind-meta="title">{{ .Title }}</h1>
+  </header>
+  <div class="zz-page__body prose prose-slate lg:prose-xl dark:prose-invert" data-pagefind-body>
+    {{ .Content }}
+  </div>
+  {{ $kids := where .Pages "Params.sidebar.hidden" "!=" true }}
+  {{ if and $kids (ne .Params.show_children false) }}
+  <nav class="zz-kids" aria-label="這一區的頁面">
+    <h2 class="zz-kids__h">這一區的頁面</h2>
+    <ul class="zz-kids__list">
+      {{ range $kids.ByWeight }}
+        <li><a href="{{ .RelPermalink }}"><b>{{ .LinkTitle }}</b>{{ with .Params.summary }}<span>{{ . | plainify | truncate 60 }}</span>{{ end }}</a></li>
+      {{ end }}
+    </ul>
+  </nav>
+  {{ end }}
+</div>
+{{ end }}
