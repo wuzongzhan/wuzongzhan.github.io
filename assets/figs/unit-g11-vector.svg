@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 130" class="zf" role="img" aria-label="向量 a 在 b 上的正射影">
+<line x1="30" y1="100" x2="210" y2="100" class="zf-ln zf-thick"/>
+<line x1="30" y1="100" x2="140" y2="30" class="zf-ln zf-thick"/>
+<line x1="140" y1="30" x2="140" y2="100" class="zf-acc zf-dash"/>
+<line x1="30" y1="104" x2="140" y2="104" class="zf-acc"/>
+<text x="80" y="55" class="zf-s">a</text>
+<text x="200" y="92" class="zf-s">b</text>
+<text x="85" y="120" text-anchor="middle" class="zf-s">正射影</text>
+</svg>

@@ -7348,5 +7348,1660 @@
     "trap": "登記的分數比實際多，平均要往下修；而且只差 $0.9$ 分，不是 $9$ 分。"
    }
   ]
+ },
+ {
+  "id": "g11-b1",
+  "grade": "g11",
+  "title": "高二題庫 1",
+  "range": "三角比與正餘弦定理、三角函數與圖形、和角公式",
+  "bank": true,
+  "problems": [
+   {
+    "no": "1",
+    "q": "$\\triangle ABC$ 中 $a=7$、$b=5$、$c=3$。求 $\\angle A$ 是幾度。",
+    "methods": [
+     {
+      "title": "解法一：餘弦定理",
+      "body": "$\\cos A=\\dfrac{b^2+c^2-a^2}{2bc}=\\dfrac{25+9-49}{30}=-\\dfrac12$，$\\angle A=120^\\circ$。"
+     },
+     {
+      "title": "解法二：海龍公式加面積",
+      "body": "$s=\\dfrac{15}{2}$，面積 $\\sqrt{\\dfrac{15}{2}\\cdot\\dfrac12\\cdot\\dfrac52\\cdot\\dfrac92}=\\dfrac{15\\sqrt3}{4}$。$\\sin A=\\dfrac{2\\times\\text{面積}}{bc}=\\dfrac{\\sqrt3}{2}$；$a$ 是最大邊，$a^2>b^2+c^2$，$A$ 是鈍角，所以 $120^\\circ$。"
+     }
+    ],
+    "answer": "$120$ 度",
+    "trap": "只由 $\\sin A=\\dfrac{\\sqrt3}2$ 會得到 $60^\\circ$ 或 $120^\\circ$，要再判斷鈍角。"
+   },
+   {
+    "no": "2",
+    "q": "$\\triangle ABC$ 中 $\\overline{AB}=8$、$\\overline{AC}=6$、$\\angle A=150^\\circ$。求面積。",
+    "methods": [
+     {
+      "title": "解法一：兩邊夾角面積公式",
+      "body": "面積 $=\\dfrac12\\times8\\times6\\times\\sin150^\\circ=24\\times\\dfrac12=12$。"
+     },
+     {
+      "title": "解法二：畫出高",
+      "body": "延長 $\\overline{CA}$，從 $B$ 作垂線。$\\angle BAC$ 的外角 $30^\\circ$，高 $=8\\sin30^\\circ=4$。面積 $=\\dfrac12\\times6\\times4=12$。"
+     }
+    ],
+    "answer": "$12$",
+    "trap": "$\\sin150^\\circ=\\sin30^\\circ=\\dfrac12$，不是 $-\\dfrac12$。"
+   },
+   {
+    "no": "3",
+    "q": "$\\triangle ABC$ 中 $\\overline{BC}=6$、$\\angle A=30^\\circ$。求外接圓半徑。",
+    "methods": [
+     {
+      "title": "解法一：正弦定理",
+      "body": "$\\dfrac{a}{\\sin A}=2R$，$2R=\\dfrac{6}{1/2}=12$，$R=6$。"
+     },
+     {
+      "title": "解法二：圓心角",
+      "body": "$\\angle A$ 是弦 $\\overline{BC}$ 所對的圓周角，圓心角 $\\angle BOC=60^\\circ$。$\\triangle OBC$ 兩腰都是 $R$、頂角 $60^\\circ$，是正三角形，$R=\\overline{BC}=6$。"
+     }
+    ],
+    "answer": "$6$",
+    "trap": "正弦定理算出來的是 $2R$，別忘了除以 $2$。"
+   },
+   {
+    "no": "4",
+    "q": "$0^\\circ<\\theta<180^\\circ$，$\\sin\\theta+\\cos\\theta=\\dfrac12$。求 $\\tan\\theta+\\dfrac{1}{\\tan\\theta}$。",
+    "methods": [
+     {
+      "title": "解法一：平方求 sinθcosθ",
+      "body": "平方：$1+2\\sin\\theta\\cos\\theta=\\dfrac14$，$\\sin\\theta\\cos\\theta=-\\dfrac38$。$\\tan\\theta+\\dfrac1{\\tan\\theta}=\\dfrac{\\sin^2\\theta+\\cos^2\\theta}{\\sin\\theta\\cos\\theta}=\\dfrac{1}{-3/8}=-\\dfrac83$。"
+     },
+     {
+      "title": "解法二：把 sin 和 cos 解出來",
+      "body": "$\\sin\\theta$、$\\cos\\theta$ 是 $t^2-\\dfrac12t-\\dfrac38=0$ 的兩根，$t=\\dfrac{1\\pm\\sqrt7}{4}$。$\\theta$ 在第二象限，$\\sin\\theta=\\dfrac{1+\\sqrt7}4$、$\\cos\\theta=\\dfrac{1-\\sqrt7}4$，乘積 $\\dfrac{1-7}{16}=-\\dfrac38$，同樣得 $-\\dfrac83$。"
+     }
+    ],
+    "answer": "$-\\dfrac{8}{3}$（$-2\\dfrac{2}{3}$）",
+    "trap": "乘積是負的，表示 $\\theta$ 是鈍角；不需要真的求出 $\\theta$。"
+   },
+   {
+    "no": "5",
+    "q": "在 $A$ 點看塔頂的仰角是 $30^\\circ$，朝塔前進 $20$ 公尺到 $B$ 點，仰角變成 $60^\\circ$。塔高幾公尺？",
+    "methods": [
+     {
+      "title": "解法一：用塔高列式",
+      "body": "設塔高 $h$。$A$ 到塔底 $\\sqrt3h$，$B$ 到塔底 $\\dfrac{h}{\\sqrt3}$。$\\sqrt3h-\\dfrac h{\\sqrt3}=20$，$\\dfrac{2h}{\\sqrt3}=20$，$h=10\\sqrt3$。"
+     },
+     {
+      "title": "解法二：找等腰三角形",
+      "body": "在 $\\triangle ABT$（$T$ 是塔頂）中，$\\angle A=30^\\circ$、$\\angle ABT=120^\\circ$，所以 $\\angle ATB=30^\\circ$，$\\overline{BT}=\\overline{AB}=20$。塔高 $=20\\sin60^\\circ=10\\sqrt3$。"
+     }
+    ],
+    "answer": "$10\\sqrt{3}$ 公尺",
+    "trap": "$B$ 點的仰角 $60^\\circ$ 在 $\\triangle ABT$ 裡是外角，內角是 $120^\\circ$。",
+    "pic": "g11-b1-q5"
+   },
+   {
+    "no": "6",
+    "q": "$\\triangle ABC$ 中 $\\overline{AB}=8$、$\\overline{AC}=5$、$\\angle A=60^\\circ$。求內切圓半徑。",
+    "methods": [
+     {
+      "title": "解法一：先求第三邊",
+      "body": "$a^2=64+25-40=49$，$a=7$，半周長 $s=10$。面積 $\\dfrac12\\times8\\times5\\times\\dfrac{\\sqrt3}2=10\\sqrt3$，內切圓半徑 $r=\\dfrac{\\text{面積}}{s}=\\sqrt3$。"
+     },
+     {
+      "title": "解法二：切線長",
+      "body": "從 $A$ 到兩切點的切線長 $=s-a=3$。內心在 $\\angle A$ 的平分線上，$r=3\\tan30^\\circ=\\sqrt3$。"
+     }
+    ],
+    "answer": "$\\sqrt{3}$",
+    "trap": "面積 $=rs$ 用的是半周長，不是周長。"
+   },
+   {
+    "no": "7",
+    "q": "$\\triangle ABC$ 中 $\\sin A:\\sin B:\\sin C=4:5:6$。求最大角的餘弦值。",
+    "methods": [
+     {
+      "title": "解法一：正弦比就是邊長比",
+      "body": "由正弦定理，$a:b:c=4:5:6$，最大角是 $C$。$\\cos C=\\dfrac{16+25-36}{2\\times4\\times5}=\\dfrac18$。"
+     },
+     {
+      "title": "解法二：設實際邊長",
+      "body": "設 $a=4k$、$b=5k$、$c=6k$，代入餘弦定理後 $k^2$ 約掉，一樣得 $\\dfrac18$。"
+     }
+    ],
+    "answer": "$\\dfrac{1}{8}$",
+    "trap": "最大角對最大邊，要算 $C$ 不是 $A$。"
+   },
+   {
+    "no": "8",
+    "q": "等腰三角形 $ABC$ 中 $\\overline{AB}=\\overline{AC}=5$、$\\overline{BC}=6$。求 $\\sin A$。",
+    "methods": [
+     {
+      "title": "解法一：餘弦定理再換正弦",
+      "body": "$\\cos A=\\dfrac{25+25-36}{50}=\\dfrac7{25}$，$\\sin A=\\sqrt{1-\\dfrac{49}{625}}=\\dfrac{24}{25}$。"
+     },
+     {
+      "title": "解法二：面積算兩次",
+      "body": "底邊 $6$ 上的高是 $4$，面積 $12$。又面積 $=\\dfrac12\\times5\\times5\\sin A$，所以 $\\sin A=\\dfrac{24}{25}$。"
+     }
+    ],
+    "answer": "$\\dfrac{24}{25}$",
+    "trap": "$\\sin A$ 不是 $\\dfrac45$；那是 $\\sin B$。"
+   },
+   {
+    "no": "9",
+    "q": "$\\theta$ 是第三象限角，$\\tan\\theta=\\dfrac34$。求 $\\sin\\theta+\\cos\\theta$。",
+    "methods": [
+     {
+      "title": "解法一：取終邊上的點",
+      "body": "第三象限取點 $(-4,-3)$，距離原點 $5$。$\\sin\\theta=-\\dfrac35$、$\\cos\\theta=-\\dfrac45$，和 $-\\dfrac75$。"
+     },
+     {
+      "title": "解法二：平方關係",
+      "body": "$1+\\tan^2\\theta=\\dfrac1{\\cos^2\\theta}$，$\\cos^2\\theta=\\dfrac{16}{25}$。第三象限 $\\cos\\theta<0$，$\\cos\\theta=-\\dfrac45$，$\\sin\\theta=\\tan\\theta\\cos\\theta=-\\dfrac35$。"
+     }
+    ],
+    "answer": "$-\\dfrac{7}{5}$（$-1\\dfrac{2}{5}$）",
+    "trap": "第三象限 $\\sin$、$\\cos$ 都是負的，只有 $\\tan$ 是正的。"
+   },
+   {
+    "no": "10",
+    "q": "$\\triangle ABC$ 中 $\\overline{AB}=6$、$\\overline{AC}=3$、$\\angle A=120^\\circ$。$\\angle A$ 的平分線交 $\\overline{BC}$ 於 $D$，求 $\\overline{AD}$。",
+    "methods": [
+     {
+      "title": "解法一：面積拆兩塊",
+      "body": "$\\triangle ABC=\\triangle ABD+\\triangle ACD$：$\\dfrac12\\cdot6\\cdot3\\sin120^\\circ=\\dfrac12\\cdot6x\\sin60^\\circ+\\dfrac12\\cdot3x\\sin60^\\circ$。$18=9x$，$x=2$。"
+     },
+     {
+      "title": "解法二：坐標",
+      "body": "$A$ 放原點、$B(6,0)$、$C\\left(-\\dfrac32,\\dfrac{3\\sqrt3}2\\right)$。$\\overline{BD}:\\overline{DC}=6:3$，$D=\\dfrac{B+2C}{3}=(1,\\sqrt3)$，$\\overline{AD}=2$。"
+     }
+    ],
+    "answer": "$2$",
+    "trap": "分點公式中，靠近 $C$ 的權重是 $\\overline{AB}$ 那一邊的比例，別放反。"
+   },
+   {
+    "no": "11",
+    "q": "求 $y=\\cos^2x+\\sin x$ 的最大值與最小值。",
+    "methods": [
+     {
+      "title": "解法一：換成 sin x 再配方",
+      "body": "$y=1-\\sin^2x+\\sin x=-\\left(\\sin x-\\dfrac12\\right)^2+\\dfrac54$。$\\sin x=\\dfrac12$ 時最大 $\\dfrac54$；$\\sin x=-1$ 時最小 $-1$。"
+     },
+     {
+      "title": "解法二：看成 t 的二次函數",
+      "body": "令 $t=\\sin x$，$-1\\le t\\le1$。$y=-t^2+t+1$ 是開口向下拋物線，頂點 $t=\\dfrac12$；離頂點最遠的端點 $t=-1$ 給最小值 $-1$。"
+     }
+    ],
+    "answer": "最大值 $\\dfrac{5}{4}$（$1\\dfrac{1}{4}$）；最小值 $-1$",
+    "trap": "$t=\\sin x$ 只能在 $-1$ 到 $1$，最小值要看端點，不是無限小。"
+   },
+   {
+    "no": "12",
+    "q": "$0\\le x<2\\pi$，方程式 $2\\sin^2x-3\\sin x+1=0$ 有幾個解？",
+    "methods": [
+     {
+      "title": "解法一：分解",
+      "body": "$(2\\sin x-1)(\\sin x-1)=0$。$\\sin x=\\dfrac12$ 有 $\\dfrac\\pi6$、$\\dfrac{5\\pi}6$ 兩解；$\\sin x=1$ 只有 $\\dfrac\\pi2$ 一解。共 $3$ 個。"
+     },
+     {
+      "title": "解法二：畫水平線",
+      "body": "畫 $y=\\sin x$ 一個週期，水平線 $y=\\dfrac12$ 交兩次，$y=1$ 只碰在最高點一次。"
+     }
+    ],
+    "answer": "$3$ 個",
+    "trap": "$\\sin x=1$ 在一個週期裡只有一個解，不是兩個。"
+   },
+   {
+    "no": "13",
+    "q": "扇形周長是 $20$。面積最大時，圓心角是多少弧度？",
+    "methods": [
+     {
+      "title": "解法一：配方",
+      "body": "半徑 $r$，弧長 $20-2r$，面積 $\\dfrac12r(20-2r)=r(10-r)=25-(r-5)^2$。$r=5$ 時最大，弧長 $10$，圓心角 $\\dfrac{10}5=2$。"
+     },
+     {
+      "title": "解法二：算幾不等式",
+      "body": "面積 $=\\dfrac12\\cdot r\\cdot\\ell=\\dfrac14\\cdot(2r)\\cdot\\ell\\le\\dfrac14\\left(\\dfrac{2r+\\ell}2\\right)^2=25$，等號在 $2r=\\ell=10$，圓心角 $2$。"
+     }
+    ],
+    "answer": "$2$ 弧度",
+    "trap": "周長包含兩條半徑，弧長是 $20-2r$，不是 $20-r$。"
+   },
+   {
+    "no": "14",
+    "q": "$f(x)=\\cos\\dfrac{\\pi x}{3}$。求 $f(1)+f(2)+\\cdots+f(100)$。",
+    "methods": [
+     {
+      "title": "解法一：一個週期加起來是 0",
+      "body": "週期 $6$：$f(1)$ 到 $f(6)$ 是 $\\dfrac12、-\\dfrac12、-1、-\\dfrac12、\\dfrac12、1$，和 $0$。$100=6\\times16+4$，剩 $f(1)+f(2)+f(3)+f(4)=-\\dfrac32$。"
+     },
+     {
+      "title": "解法二：單位圓上的六個點",
+      "body": "$\\dfrac{\\pi x}3$ 每次轉 $60^\\circ$，六個點對稱分布在單位圓上，$x$ 坐標和為 $0$。剩下的四個點 $x$ 坐標加起來 $-\\dfrac32$。"
+     }
+    ],
+    "answer": "$-\\dfrac{3}{2}$（$-1\\dfrac{1}{2}$）",
+    "trap": "剩下的是前 $4$ 項，不是後 $4$ 項；從 $f(97)$ 開始，和 $f(1)$ 一樣。"
+   },
+   {
+    "no": "15",
+    "q": "$y=a\\sin bx+c$（$a>0$、$b>0$）的最大值 $5$、最小值 $-1$、週期 $\\pi$。求 $a+b+c$。",
+    "methods": [
+     {
+      "title": "解法一：從最大最小值求振幅和中線",
+      "body": "$a+c=5$、$-a+c=-1$，$a=3$、$c=2$。週期 $\\dfrac{2\\pi}b=\\pi$，$b=2$。和 $7$。"
+     },
+     {
+      "title": "解法二：畫圖讀出來",
+      "body": "中線在 $\\dfrac{5+(-1)}2=2$，上下各振 $3$，一個波長 $\\pi$ 等於把 $\\sin x$ 橫向壓成一半。"
+     }
+    ],
+    "answer": "$7$",
+    "trap": "週期是 $\\dfrac{2\\pi}{b}$，不是 $\\dfrac{\\pi}{b}$ 或 $2\\pi b$。"
+   },
+   {
+    "no": "16",
+    "q": "方程式 $\\sin x=\\dfrac{x}{10}$ 有幾個實數解？",
+    "methods": [
+     {
+      "title": "解法一：畫兩個圖形",
+      "body": "直線 $y=\\dfrac x{10}$ 在 $-10\\le x\\le10$ 之間才會落在 $-1$ 到 $1$。$x>0$ 這邊：$(0,\\pi)$ 交 $1$ 次（原點之外）、$(2\\pi,3\\pi)$ 的拱交 $2$ 次，到 $x=10<4\\pi$ 為止。正的有 $3$ 個，負的對稱 $3$ 個，加上 $0$，共 $7$ 個。"
+     },
+     {
+      "title": "解法二：數每個上拱",
+      "body": "$x>0$ 的上拱在 $(0,\\pi)$、$(2\\pi,3\\pi)$。$(0,\\pi)$ 從原點出發，拱高於直線，另交 $1$ 次；$(2\\pi,3\\pi)\\approx(6.3,9.4)$ 中直線高度 $0.63$ 到 $0.94$，拱頂是 $1$，交 $2$ 次。下一個拱從 $4\\pi\\approx12.6$ 開始，直線已經大於 $1$。"
+     }
+    ],
+    "answer": "$7$ 個",
+    "trap": "$x=0$ 也是解；圖形對原點對稱，正負解個數一樣。"
+   },
+   {
+    "no": "17",
+    "q": "$0^\\circ\\le x<360^\\circ$，滿足 $\\sin x>\\cos x$ 的 $x$ 範圍共占幾度？",
+    "methods": [
+     {
+      "title": "解法一：找交點",
+      "body": "$\\sin x=\\cos x$ 時 $\\tan x=1$，$x=45^\\circ$ 或 $225^\\circ$。兩者之間 $\\sin x>\\cos x$，範圍 $45^\\circ\\lt x<225^\\circ$，共 $180^\\circ$。"
+     },
+     {
+      "title": "解法二：單位圓",
+      "body": "$\\sin x>\\cos x$ 就是終邊上的點在直線 $y=x$ 上方，正好是半個圓，$180^\\circ$。"
+     }
+    ],
+    "answer": "$180$ 度",
+    "trap": "兩邊同除 $\\cos x$ 變成 $\\tan x>1$ 會出錯，因為 $\\cos x$ 可能是負的。"
+   },
+   {
+    "no": "18",
+    "q": "$0^\\circ\\le x\\le180^\\circ$，$y=\\sin(2x-60^\\circ)$ 在 $x$ 為幾度時取得最大值？",
+    "methods": [
+     {
+      "title": "解法一：令括號內為 90°",
+      "body": "$2x-60^\\circ=90^\\circ$，$x=75^\\circ$，在範圍內。"
+     },
+     {
+      "title": "解法二：平移伸縮",
+      "body": "$y=\\sin2x$ 在 $x=45^\\circ$ 最大。$\\sin(2x-60^\\circ)=\\sin2(x-30^\\circ)$ 是往右移 $30^\\circ$，最大值在 $75^\\circ$。"
+     }
+    ],
+    "answer": "$75$ 度",
+    "trap": "往右移的是 $30^\\circ$，不是 $60^\\circ$；要先把 $2$ 提出來。"
+   },
+   {
+    "no": "19",
+    "q": "$0^\\circ\\le x<360^\\circ$ 中，使 $2\\cos x\\ge1$ 的整數度數 $x$ 有幾個？",
+    "methods": [
+     {
+      "title": "解法一：單位圓",
+      "body": "$\\cos x\\ge\\dfrac12$ 是點在直線 $x=\\dfrac12$ 右邊：$0^\\circ\\le x\\le60^\\circ$ 或 $300^\\circ\\le x<360^\\circ$。整數有 $61+60=121$ 個。"
+     },
+     {
+      "title": "解法二：圖形對稱",
+      "body": "$y=\\cos x$ 對 $x=0^\\circ$ 對稱，$[0,60]$ 有 $61$ 個；$[300,360)$ 不含 $360$，有 $60$ 個。"
+     }
+    ],
+    "answer": "$121$ 個",
+    "trap": "$360^\\circ$ 不在範圍裡，$300$ 到 $359$ 是 $60$ 個。"
+   },
+   {
+    "no": "20",
+    "q": "比較 $\\sin1$、$\\sin2$、$\\sin3$ 的大小（角度單位都是弧度）。",
+    "methods": [
+     {
+      "title": "解法一：換到第一象限",
+      "body": "$\\sin2=\\sin(\\pi-2)\\approx\\sin1.14$，$\\sin3=\\sin(\\pi-3)\\approx\\sin0.14$。在 $0$ 到 $\\dfrac\\pi2$ 之間 $\\sin$ 遞增：$0.14<1<1.14$，所以 $\\sin3<\\sin1<\\sin2$。"
+     },
+     {
+      "title": "解法二：看離 π/2 多遠",
+      "body": "$\\sin x$ 圖形對 $x=\\dfrac\\pi2\\approx1.57$ 對稱，離 $1.57$ 越近越大。$1$ 差 $0.57$、$2$ 差 $0.43$、$3$ 差 $1.43$。所以 $\\sin2$ 最大、$\\sin3$ 最小。"
+     }
+    ],
+    "answer": "(B) $\\sin3<\\sin1<\\sin2$",
+    "choices": [
+     "$\\sin1<\\sin2<\\sin3$",
+     "$\\sin3<\\sin1<\\sin2$",
+     "$\\sin3<\\sin2<\\sin1$",
+     "$\\sin1<\\sin3<\\sin2$"
+    ],
+    "trap": "弧度 $2$、$3$ 已經過了 $\\dfrac\\pi2$，$\\sin$ 不是越大越大。"
+   },
+   {
+    "no": "21",
+    "q": "求 $y=3\\sin x+4\\cos x$ 的最大值。",
+    "methods": [
+     {
+      "title": "解法一：疊合",
+      "body": "$3\\sin x+4\\cos x=5\\left(\\dfrac35\\sin x+\\dfrac45\\cos x\\right)=5\\sin(x+\\alpha)$，其中 $\\cos\\alpha=\\dfrac35$、$\\sin\\alpha=\\dfrac45$。最大值 $5$。"
+     },
+     {
+      "title": "解法二：內積",
+      "body": "$y=(3,4)\\cdot(\\sin x,\\cos x)\\le|(3,4)|\\cdot1=5$，兩向量同方向時等號成立。"
+     }
+    ],
+    "answer": "$5$",
+    "trap": "最大值不是 $3+4=7$；$\\sin x$ 和 $\\cos x$ 不會同時等於 $1$。"
+   },
+   {
+    "no": "22",
+    "q": "銳角 $\\alpha$、$\\beta$ 滿足 $\\tan\\alpha=\\dfrac12$、$\\tan\\beta=\\dfrac13$。求 $\\alpha+\\beta$ 是幾度。",
+    "methods": [
+     {
+      "title": "解法一：正切和角",
+      "body": "$\\tan(\\alpha+\\beta)=\\dfrac{\\frac12+\\frac13}{1-\\frac16}=1$，$0^\\circ<\\alpha+\\beta<180^\\circ$，所以 $45^\\circ$。"
+     },
+     {
+      "title": "解法二：方格紙",
+      "body": "$\\alpha$ 是向量 $(2,1)$ 的角，$\\beta$ 是 $(3,1)$ 的角。把 $(3,1)$ 轉 $\\alpha$：長度乘上去後得到方向 $(2\\cdot3-1\\cdot1,\\ 2\\cdot1+1\\cdot3)=(5,5)$，正好是 $45^\\circ$。"
+     }
+    ],
+    "answer": "$45$ 度",
+    "trap": "$\\tan(\\alpha+\\beta)=1$ 在 $0^\\circ$ 到 $180^\\circ$ 只有 $45^\\circ$，但要先確認範圍。"
+   },
+   {
+    "no": "23",
+    "q": "$\\sin x+\\cos x=\\dfrac13$。求 $\\sin2x$。",
+    "methods": [
+     {
+      "title": "解法一：平方",
+      "body": "$1+2\\sin x\\cos x=\\dfrac19$，$\\sin2x=2\\sin x\\cos x=-\\dfrac89$。"
+     },
+     {
+      "title": "解法二：疊合",
+      "body": "$\\sqrt2\\sin(x+45^\\circ)=\\dfrac13$。$\\sin2x=-\\cos(2x+90^\\circ)=2\\sin^2(x+45^\\circ)-1=2\\cdot\\dfrac1{18}-1=-\\dfrac89$。"
+     }
+    ],
+    "answer": "$-\\dfrac{8}{9}$",
+    "trap": "平方後的 $1$ 來自 $\\sin^2x+\\cos^2x$，別漏掉。"
+   },
+   {
+    "no": "24",
+    "q": "求 $\\cos20^\\circ\\cos40^\\circ\\cos80^\\circ$。",
+    "methods": [
+     {
+      "title": "解法一：乘上 sin20° 連續用二倍角",
+      "body": "$\\sin20^\\circ\\cos20^\\circ\\cos40^\\circ\\cos80^\\circ=\\dfrac12\\sin40^\\circ\\cos40^\\circ\\cos80^\\circ=\\dfrac14\\sin80^\\circ\\cos80^\\circ=\\dfrac18\\sin160^\\circ$。$\\sin160^\\circ=\\sin20^\\circ$，所以原式 $=\\dfrac18$。"
+     },
+     {
+      "title": "解法二：積化和差",
+      "body": "$\\cos20^\\circ\\cos40^\\circ=\\dfrac12(\\cos60^\\circ+\\cos20^\\circ)$，再乘 $\\cos80^\\circ$：$\\dfrac14\\cos80^\\circ+\\dfrac14(\\cos100^\\circ+\\cos60^\\circ)$。$\\cos100^\\circ=-\\cos80^\\circ$，剩 $\\dfrac14\\cdot\\dfrac12=\\dfrac18$。"
+     }
+    ],
+    "answer": "$\\dfrac{1}{8}$",
+    "trap": "角度每次加倍，才能一路用二倍角，所以乘的是 $\\sin20^\\circ$。"
+   },
+   {
+    "no": "25",
+    "q": "$\\triangle ABC$ 中 $\\tan A=2$、$\\tan B=3$。求 $\\angle C$ 是幾度。",
+    "methods": [
+     {
+      "title": "解法一：先求 A + B",
+      "body": "$\\tan(A+B)=\\dfrac{2+3}{1-6}=-1$，$A+B=135^\\circ$，$C=45^\\circ$。"
+     },
+     {
+      "title": "解法二：三角形的正切恆等式",
+      "body": "三角形中 $\\tan A+\\tan B+\\tan C=\\tan A\\tan B\\tan C$。設 $\\tan C=t$：$5+t=6t$，$t=1$，$C=45^\\circ$。"
+     }
+    ],
+    "answer": "$45$ 度",
+    "trap": "$\\tan(A+B)=-1$ 對應 $135^\\circ$，不是 $-45^\\circ$；三個角加起來是 $180^\\circ$。"
+   }
+  ]
+ },
+ {
+  "id": "g11-b2",
+  "grade": "g11",
+  "title": "高二題庫 2",
+  "range": "和角公式、指數函數、對數函數",
+  "bank": true,
+  "problems": [
+   {
+    "no": "1",
+    "q": "$\\sin\\alpha+\\sin\\beta=1$、$\\cos\\alpha+\\cos\\beta=\\dfrac12$。求 $\\cos(\\alpha-\\beta)$。",
+    "methods": [
+     {
+      "title": "解法一：兩式平方相加",
+      "body": "$(\\sin\\alpha+\\sin\\beta)^2+(\\cos\\alpha+\\cos\\beta)^2=2+2\\cos(\\alpha-\\beta)=1+\\dfrac14$。$\\cos(\\alpha-\\beta)=-\\dfrac38$。"
+     },
+     {
+      "title": "解法二：兩個單位向量",
+      "body": "$\\vec u=(\\cos\\alpha,\\sin\\alpha)$、$\\vec v=(\\cos\\beta,\\sin\\beta)$，$\\vec u+\\vec v=\\left(\\dfrac12,1\\right)$。$|\\vec u+\\vec v|^2=2+2\\vec u\\cdot\\vec v=\\dfrac54$，$\\vec u\\cdot\\vec v=\\cos(\\alpha-\\beta)=-\\dfrac38$。"
+     }
+    ],
+    "answer": "$-\\dfrac{3}{8}$",
+    "trap": "平方後交叉項 $2(\\cos\\alpha\\cos\\beta+\\sin\\alpha\\sin\\beta)$ 正好是 $2\\cos(\\alpha-\\beta)$，不是 $\\cos(\\alpha+\\beta)$。"
+   },
+   {
+    "no": "2",
+    "q": "$0\\le x\\le\\dfrac\\pi2$，求 $y=\\sin x+\\sqrt3\\cos x$ 的最小值與最大值。",
+    "methods": [
+     {
+      "title": "解法一：疊合後看範圍",
+      "body": "$y=2\\sin\\left(x+\\dfrac\\pi3\\right)$。$x+\\dfrac\\pi3$ 從 $\\dfrac\\pi3$ 到 $\\dfrac{5\\pi}6$，$\\sin$ 介於 $\\dfrac12$ 到 $1$，$y$ 介於 $1$ 到 $2$。"
+     },
+     {
+      "title": "解法二：內積看夾角",
+      "body": "$y=(\\sqrt3,1)\\cdot(\\cos x,\\sin x)$，$(\\sqrt3,1)$ 長 $2$、方向 $30^\\circ$。$x$ 從 $0^\\circ$ 走到 $90^\\circ$，兩向量夾角從 $30^\\circ$ 變到 $0^\\circ$ 再到 $60^\\circ$。夾角 $0^\\circ$（$x=30^\\circ$）時 $y=2$ 最大；夾角 $60^\\circ$（$x=90^\\circ$）時 $y=2\\cos60^\\circ=1$ 最小。"
+     }
+    ],
+    "answer": "最小值 $1$；最大值 $2$",
+    "trap": "有範圍限制時，最小值不是 $-2$，要看 $x+\\dfrac\\pi3$ 實際走到哪。"
+   },
+   {
+    "no": "3",
+    "q": "求 $\\tan15^\\circ+\\dfrac{1}{\\tan15^\\circ}$。",
+    "methods": [
+     {
+      "title": "解法一：合成 sin 和 cos",
+      "body": "$\\tan\\theta+\\dfrac1{\\tan\\theta}=\\dfrac{\\sin^2\\theta+\\cos^2\\theta}{\\sin\\theta\\cos\\theta}=\\dfrac{2}{\\sin2\\theta}=\\dfrac2{\\sin30^\\circ}=4$。"
+     },
+     {
+      "title": "解法二：先求 tan15°",
+      "body": "$\\tan15^\\circ=\\tan(45^\\circ-30^\\circ)=2-\\sqrt3$，倒數 $2+\\sqrt3$，和 $4$。也可以在 $30^\\circ$ 直角三角形延長長股做等腰三角形，直接看出 $\\tan15^\\circ=\\dfrac{1}{2+\\sqrt3}$。"
+     }
+    ],
+    "answer": "$4$",
+    "trap": "$2-\\sqrt3$ 的倒數有理化後是 $2+\\sqrt3$。"
+   },
+   {
+    "no": "4",
+    "q": "$\\sin\\theta=\\dfrac13$。求 $\\sin3\\theta$。",
+    "methods": [
+     {
+      "title": "解法一：三倍角公式",
+      "body": "$\\sin3\\theta=3\\sin\\theta-4\\sin^3\\theta=1-\\dfrac4{27}=\\dfrac{23}{27}$。"
+     },
+     {
+      "title": "解法二：拆成 2θ + θ",
+      "body": "$\\sin3\\theta=\\sin2\\theta\\cos\\theta+\\cos2\\theta\\sin\\theta=2\\sin\\theta\\cos^2\\theta+(1-2\\sin^2\\theta)\\sin\\theta$。$\\cos^2\\theta=\\dfrac89$：$\\dfrac{16}{27}+\\dfrac79\\cdot\\dfrac13=\\dfrac{23}{27}$。"
+     }
+    ],
+    "answer": "$\\dfrac{23}{27}$",
+    "trap": "三倍角公式是 $3\\sin\\theta-4\\sin^3\\theta$，符號和 $\\cos3\\theta$ 的 $4\\cos^3\\theta-3\\cos\\theta$ 不同。"
+   },
+   {
+    "no": "5",
+    "q": "$0^\\circ<\\theta<180^\\circ$，$\\cos\\theta=\\dfrac18$。求 $\\cos\\dfrac\\theta2$。",
+    "methods": [
+     {
+      "title": "解法一：半角公式",
+      "body": "$\\cos^2\\dfrac\\theta2=\\dfrac{1+\\cos\\theta}{2}=\\dfrac{9}{16}$。$\\dfrac\\theta2$ 是銳角，取正，$\\dfrac34$。"
+     },
+     {
+      "title": "解法二：二倍角列方程式",
+      "body": "設 $c=\\cos\\dfrac\\theta2$，$2c^2-1=\\dfrac18$，$c^2=\\dfrac9{16}$，$c=\\dfrac34$。"
+     }
+    ],
+    "answer": "$\\dfrac{3}{4}$",
+    "trap": "開根號要判斷正負：$\\dfrac\\theta2$ 在 $0^\\circ$ 到 $90^\\circ$ 之間，所以是正的。"
+   },
+   {
+    "no": "6",
+    "q": "$2^x=3$。求 $4^x+2^{x+1}$。",
+    "methods": [
+     {
+      "title": "解法一：換成 2^x",
+      "body": "$4^x=(2^x)^2=9$，$2^{x+1}=2\\cdot2^x=6$，和 $15$。"
+     },
+     {
+      "title": "解法二：先求 x",
+      "body": "$x=\\log_23$，$4^x=2^{2\\log_23}=9$，$2^{x+1}=2\\cdot3=6$。"
+     }
+    ],
+    "answer": "$15$",
+    "trap": "$2^{x+1}$ 是 $2\\cdot2^x$，不是 $2^x+1$。"
+   },
+   {
+    "no": "7",
+    "q": "方程式 $4^x-6\\cdot2^x+8=0$ 所有解的和是多少？",
+    "methods": [
+     {
+      "title": "解法一：令 t = 2^x",
+      "body": "$t^2-6t+8=0$，$t=2$ 或 $4$，$x=1$ 或 $2$，和 $3$。"
+     },
+     {
+      "title": "解法二：根與係數的變形",
+      "body": "兩個 $t$ 的乘積 $2^{x_1}\\cdot2^{x_2}=2^{x_1+x_2}=8$，所以 $x_1+x_2=3$。"
+     }
+    ],
+    "answer": "$3$",
+    "trap": "$t=2^x$ 一定是正的；如果解出負的 $t$ 要捨去。"
+   },
+   {
+    "no": "8",
+    "q": "$2^x+2^{-x}=3$。求 $8^x+8^{-x}$。",
+    "methods": [
+     {
+      "title": "解法一：立方和",
+      "body": "設 $t=2^x+2^{-x}=3$。$8^x+8^{-x}=t^3-3t=27-9=18$。"
+     },
+     {
+      "title": "解法二：先求平方再乘",
+      "body": "$4^x+4^{-x}=t^2-2=7$。$(2^x+2^{-x})(4^x+4^{-x})=8^x+8^{-x}+2^x+2^{-x}$，$21=8^x+8^{-x}+3$，得 $18$。"
+     }
+    ],
+    "answer": "$18$",
+    "trap": "$t^3$ 展開會多出 $3(2^x+2^{-x})$，要扣掉 $3t$ 不是 $3$。"
+   },
+   {
+    "no": "9",
+    "q": "比較 $\\sqrt2$、$\\sqrt[3]3$、$\\sqrt[5]5$ 的大小。",
+    "methods": [
+     {
+      "title": "解法一：兩兩取同次方",
+      "body": "$\\sqrt2$ 和 $\\sqrt[3]3$ 都六次方：$8<9$，所以 $\\sqrt2<\\sqrt[3]3$。$\\sqrt2$ 和 $\\sqrt[5]5$ 都十次方：$32>25$，所以 $\\sqrt[5]5<\\sqrt2$。"
+     },
+     {
+      "title": "解法二：取對數比",
+      "body": "比 $\\dfrac{\\log2}{2}\\approx0.1505$、$\\dfrac{\\log3}{3}\\approx0.1590$、$\\dfrac{\\log5}{5}\\approx0.1398$，順序相同。"
+     }
+    ],
+    "answer": "(B) $\\sqrt[5]5<\\sqrt2<\\sqrt[3]3$",
+    "choices": [
+     "$\\sqrt2<\\sqrt[3]3<\\sqrt[5]5$",
+     "$\\sqrt[5]5<\\sqrt2<\\sqrt[3]3$",
+     "$\\sqrt[5]5<\\sqrt[3]3<\\sqrt2$",
+     "$\\sqrt2<\\sqrt[5]5<\\sqrt[3]3$"
+    ],
+    "trap": "三個一起比時，兩兩比較就好，不用找三個的公倍數。"
+   },
+   {
+    "no": "10",
+    "q": "不等式 $\\left(\\dfrac12\\right)^{x^2-3}>\\dfrac14$ 的整數解有幾個？",
+    "methods": [
+     {
+      "title": "解法一：底數小於 1 要變號",
+      "body": "$\\left(\\dfrac12\\right)^{x^2-3}>\\left(\\dfrac12\\right)^2$，底數小於 $1$，指數要反過來：$x^2-3<2$，$x^2<5$。整數 $-2$ 到 $2$，共 $5$ 個。"
+     },
+     {
+      "title": "解法二：改成底數 2",
+      "body": "左邊 $=2^{3-x^2}$，右邊 $=2^{-2}$。底數大於 $1$：$3-x^2>-2$，一樣得 $x^2<5$。"
+     }
+    ],
+    "answer": "$5$ 個",
+    "trap": "底數 $\\dfrac12$ 時函數遞減，不等號方向要反過來。"
+   },
+   {
+    "no": "11",
+    "q": "某細菌每 $20$ 分鐘數量變成兩倍。從 $1$ 個開始，至少要幾分鐘數量才會超過 $1000$ 個？",
+    "methods": [
+     {
+      "title": "解法一：數加倍次數",
+      "body": "$2^9=512$、$2^{10}=1024$，要加倍 $10$ 次，$10\\times20=200$ 分鐘。"
+     },
+     {
+      "title": "解法二：取對數",
+      "body": "$2^n>1000$，$n>\\dfrac{3}{\\log2}\\approx9.97$，$n=10$，$200$ 分鐘。"
+     }
+    ],
+    "answer": "$200$ 分鐘",
+    "trap": "答案問的是分鐘，要乘上 $20$。"
+   },
+   {
+    "no": "12",
+    "q": "曲線 $y=2^x$ 和直線 $y=3-x$ 有幾個交點？交點的 $x$ 坐標是多少？",
+    "methods": [
+     {
+      "title": "解法一：一個遞增一個遞減",
+      "body": "$y=2^x$ 遞增、$y=3-x$ 遞減，最多交一次。代 $x=1$：兩邊都是 $2$，交點 $x=1$。"
+     },
+     {
+      "title": "解法二：令差函數",
+      "body": "$f(x)=2^x+x-3$ 遞增，$f(1)=0$，只有一個零點。"
+     }
+    ],
+    "answer": "交點個數 $1$ 個；交點 x 坐標 $1$",
+    "trap": "要說明「只有一個」，不能只找到 $x=1$ 就停。"
+   },
+   {
+    "no": "13",
+    "q": "$y=a\\cdot2^x+b$ 的圖形通過 $(0,5)$ 和 $(1,8)$。當 $x$ 越來越小時，$y$ 會越來越接近哪個數？",
+    "methods": [
+     {
+      "title": "解法一：列聯立",
+      "body": "$a+b=5$、$2a+b=8$，$a=3$、$b=2$。$x$ 很小時 $2^x$ 接近 $0$，$y$ 接近 $2$。"
+     },
+     {
+      "title": "解法二：看圖形平移",
+      "body": "$y=3\\cdot2^x$ 的漸近線是 $y=0$，再往上移 $2$，漸近線變成 $y=2$。"
+     }
+    ],
+    "answer": "$2$",
+    "trap": "$y$ 永遠到不了 $2$，只是越來越接近。"
+   },
+   {
+    "no": "14",
+    "q": "某藥物在體內每 $6$ 小時剩下一半。至少經過幾個整小時，體內的藥物會少於原本的 $\\dfrac1{10}$？（$\\log2\\approx0.3010$）",
+    "methods": [
+     {
+      "title": "解法一：取對數",
+      "body": "$\\left(\\dfrac12\\right)^{t/6}<\\dfrac1{10}$，$\\dfrac t6\\log2>1$，$t>\\dfrac{6}{0.3010}\\approx19.93$，至少 $20$ 小時。"
+     },
+     {
+      "title": "解法二：估算夾出來",
+      "body": "$18$ 小時剩 $\\dfrac18$，還比 $\\dfrac1{10}$ 多。$2^{10}\\approx10^3$，所以 $2^{10/3}\\approx10$，$t\\approx6\\times\\dfrac{10}3=20$；再檢查 $19$ 小時剩 $2^{-19/6}\\approx\\dfrac1{8.98}$，還不夠。"
+     }
+    ],
+    "answer": "$20$ 小時",
+    "trap": "$\\dfrac t6>3.32$ 得 $t>19.93$，答案取 $20$，不是 $19$。"
+   },
+   {
+    "no": "15",
+    "q": "$a>0$，$a^{2x}=3$。求 $\\dfrac{a^{3x}+a^{-3x}}{a^x+a^{-x}}$。",
+    "methods": [
+     {
+      "title": "解法一：立方和公式",
+      "body": "分子 $=(a^x+a^{-x})(a^{2x}-1+a^{-2x})$，約分後 $=3-1+\\dfrac13=\\dfrac73$。"
+     },
+     {
+      "title": "解法二：分子分母同乘 a^x",
+      "body": "$\\dfrac{a^{4x}+a^{-2x}}{a^{2x}+1}=\\dfrac{9+\\frac13}{4}=\\dfrac{28}{12}=\\dfrac73$。"
+     }
+    ],
+    "answer": "$\\dfrac{7}{3}$（$2\\dfrac{1}{3}$）",
+    "trap": "中間項是 $-a^x\\cdot a^{-x}=-1$，不是 $-a^{2x}$。"
+   },
+   {
+    "no": "16",
+    "q": "$6^{20}$ 是幾位數？（$\\log2\\approx0.3010$、$\\log3\\approx0.4771$）",
+    "methods": [
+     {
+      "title": "解法一：取常用對數",
+      "body": "$\\log6^{20}=20(0.3010+0.4771)=15.562$，所以 $10^{15}<6^{20}<10^{16}$，是 $16$ 位數。"
+     },
+     {
+      "title": "解法二：拆成 2 和 3 的次方估",
+      "body": "$6^{20}=2^{20}\\cdot3^{20}\\approx1.05\\times10^6\\times3.49\\times10^9\\approx3.7\\times10^{15}$，$16$ 位數。"
+     }
+    ],
+    "answer": "$16$ 位數",
+    "trap": "對數的整數部分是 $15$，位數要加 $1$。"
+   },
+   {
+    "no": "17",
+    "q": "$2^{100}$ 是幾位數？最高位的數字是多少？（$\\log2\\approx0.3010$、$\\log1.2\\approx0.0792$、$\\log1.3\\approx0.1139$）",
+    "methods": [
+     {
+      "title": "解法一：看對數的整數和小數部分",
+      "body": "$\\log2^{100}=30.10$。整數部分 $30$，$31$ 位數。小數 $0.10$ 介於 $\\log1$ 和 $\\log2$ 之間，最高位是 $1$（$10^{0.10}\\approx1.26$）。"
+     },
+     {
+      "title": "解法二：用 2¹⁰ 估",
+      "body": "$2^{10}=1024$，$2^{100}=1.024^{10}\\times10^{30}$。$1.024^{10}\\approx1.27$，所以是 $1.27\\times10^{30}$：$31$ 位、最高位 $1$。"
+     }
+    ],
+    "answer": "位數 $31$ 位數；最高位數字 $1$",
+    "trap": "小數部分決定最高位數字，整數部分決定位數，兩件事別混在一起。"
+   },
+   {
+    "no": "18",
+    "q": "解方程式 $\\log_2x+\\log_2(x-2)=3$。",
+    "methods": [
+     {
+      "title": "解法一：合併再解",
+      "body": "$\\log_2x(x-2)=3$，$x^2-2x-8=0$，$x=4$ 或 $-2$。真數要正，$x>2$，只有 $x=4$。"
+     },
+     {
+      "title": "解法二：試值",
+      "body": "$x=4$：$\\log_24+\\log_22=2+1=3$。左邊在 $x>2$ 時遞增，只有一個解。"
+     }
+    ],
+    "answer": "$4$",
+    "trap": "$x=-2$ 讓 $\\log_2x$ 沒有意義，要捨去。"
+   },
+   {
+    "no": "19",
+    "q": "不等式 $\\log_{\\frac12}(x-1)>-2$ 的整數解有幾個？",
+    "methods": [
+     {
+      "title": "解法一：底數小於 1 要變號",
+      "body": "$-2=\\log_{\\frac12}4$，底數小於 $1$ 遞減：$0\\lt x-1<4$，$1\\lt x<5$。整數 $2、3、4$，共 $3$ 個。"
+     },
+     {
+      "title": "解法二：畫圖",
+      "body": "$y=\\log_{\\frac12}(x-1)$ 從 $x=1$ 右邊的正無限大往下遞減，在 $x=5$ 時等於 $-2$。圖形高於 $-2$ 的部分是 $1\\lt x<5$。"
+     }
+    ],
+    "answer": "$3$ 個",
+    "trap": "別忘了真數大於 $0$；只寫 $x<5$ 會把 $x\\le1$ 也算進去。"
+   },
+   {
+    "no": "20",
+    "q": "本金存銀行，年利率 $5\\%$，每年複利一次。至少要存幾年，本利和才會超過本金的 $2$ 倍？（$\\log2\\approx0.3010$、$\\log1.05\\approx0.0212$）",
+    "methods": [
+     {
+      "title": "解法一：取對數",
+      "body": "$1.05^n>2$，$n>\\dfrac{0.3010}{0.0212}\\approx14.2$，至少 $15$ 年。"
+     },
+     {
+      "title": "解法二：72 法則再驗算",
+      "body": "$72\\div5\\approx14.4$ 年。驗算：$1.05^{14}\\approx1.98$ 還不到 $2$，$1.05^{15}\\approx2.08$，所以 $15$ 年。"
+     }
+    ],
+    "answer": "$15$ 年",
+    "trap": "單利要 $20$ 年，複利只要 $15$ 年；別用 $2\\div0.05$。"
+   },
+   {
+    "no": "21",
+    "q": "求 $\\log_23\\cdot\\log_34\\cdot\\log_45\\cdots\\log_{63}64$。",
+    "methods": [
+     {
+      "title": "解法一：換底連鎖",
+      "body": "每一項 $\\log_kk+1=\\dfrac{\\log(k+1)}{\\log k}$，相乘後中間全部約掉，剩 $\\dfrac{\\log64}{\\log2}=\\log_264=6$。"
+     },
+     {
+      "title": "解法二：看前幾項",
+      "body": "$\\log_23\\cdot\\log_34=\\log_24$，再乘 $\\log_45$ 得 $\\log_25$。一路乘到最後是 $\\log_264=6$。"
+     }
+    ],
+    "answer": "$6$",
+    "trap": "共有 $62$ 項，但不必數；只看頭尾。"
+   },
+   {
+    "no": "22",
+    "q": "$a、b>0$ 且 $a\\ne1$、$b\\ne1$，$\\log_ab=2$。求 $\\log_ba+\\log_{a^2}b$。",
+    "methods": [
+     {
+      "title": "解法一：換底",
+      "body": "$\\log_ba=\\dfrac1{\\log_ab}=\\dfrac12$。$\\log_{a^2}b=\\dfrac{\\log_ab}{2}=1$。和 $\\dfrac32$。"
+     },
+     {
+      "title": "解法二：代入數字",
+      "body": "取 $a=2$、$b=4$：$\\log_42=\\dfrac12$，$\\log_44=1$，和 $\\dfrac32$。"
+     }
+    ],
+    "answer": "$\\dfrac{3}{2}$（$1\\dfrac{1}{2}$）",
+    "trap": "底數的次方要放到分母：$\\log_{a^2}b=\\dfrac12\\log_ab$。"
+   },
+   {
+    "no": "23",
+    "q": "比較 $a=\\log_23$、$b=\\log_34$、$c=\\log_45$ 的大小。",
+    "methods": [
+     {
+      "title": "解法一：估數值",
+      "body": "$a\\approx1.585$、$b\\approx1.262$、$c\\approx1.161$，所以 $c\\lt b\\lt a$。"
+     },
+     {
+      "title": "解法二：算幾不等式",
+      "body": "$\\dfrac ba=\\log_32\\cdot\\log_34<\\left(\\dfrac{\\log_32+\\log_34}2\\right)^2=\\left(\\dfrac{\\log_38}{2}\\right)^2<1$，所以 $b\\lt a$；同理 $c\\lt b$。"
+     }
+    ],
+    "answer": "(B) $c\\lt b\\lt a$",
+    "choices": [
+     "$a\\lt b\\lt c$",
+     "$c\\lt b\\lt a$",
+     "$b\\lt c\\lt a$",
+     "$c\\lt a\\lt b$"
+    ],
+    "trap": "真數比底數多 $1$ 的對數，底數越大越接近 $1$。"
+   },
+   {
+    "no": "24",
+    "q": "地震規模每增加 $1$，釋放的能量變成 $10^{1.5}$ 倍。規模 $7$ 的地震能量是規模 $5$ 的幾倍？",
+    "methods": [
+     {
+      "title": "解法一：直接相乘",
+      "body": "差 $2$ 級，能量 $(10^{1.5})^2=10^3=1000$ 倍。"
+     },
+     {
+      "title": "解法二：寫成對數式",
+      "body": "$\\log E=1.5M+k$，$\\log\\dfrac{E_7}{E_5}=1.5\\times2=3$，所以 $1000$ 倍。"
+     }
+    ],
+    "answer": "$1000$ 倍",
+    "trap": "每一級是乘 $10^{1.5}\\approx31.6$ 倍，兩級不是 $2\\times31.6$。"
+   },
+   {
+    "no": "25",
+    "q": "方程式 $\\log_2x=x-1$ 有幾個實數解？",
+    "methods": [
+     {
+      "title": "解法一：畫圖",
+      "body": "$y=\\log_2x$ 向下彎、$y=x-1$ 是直線。代 $x=1$：兩邊都是 $0$；代 $x=2$：兩邊都是 $1$。向下彎的曲線和直線最多交兩次，所以剛好 $2$ 個解。"
+     },
+     {
+      "title": "解法二：看差函數",
+      "body": "$f(x)=\\log_2x-x+1$，$f(1)=f(2)=0$；$f(1.5)\\approx0.085>0$，$f(4)=-1<0$，$f(0.5)=-0.5<0$。$f$ 先增後減，只有兩個零點。"
+     }
+    ],
+    "answer": "$2$ 個",
+    "trap": "只找到 $x=1$ 很容易漏掉 $x=2$。"
+   }
+  ]
+ },
+ {
+  "id": "g11-b3",
+  "grade": "g11",
+  "title": "高二題庫 3",
+  "range": "平面向量、空間向量、空間中的平面與直線",
+  "bank": true,
+  "problems": [
+   {
+    "no": "1",
+    "q": "$\\vec a=(3,4)$、$\\vec b=(1,-2)$。求 $\\vec a$ 在 $\\vec b$ 方向上的正射影長。",
+    "methods": [
+     {
+      "title": "解法一：內積除以長度",
+      "body": "$\\vec a\\cdot\\vec b=3-8=-5$，$|\\vec b|=\\sqrt5$。正射影長 $=\\dfrac{|\\vec a\\cdot\\vec b|}{|\\vec b|}=\\dfrac5{\\sqrt5}=\\sqrt5$。"
+     },
+     {
+      "title": "解法二：先求正射影向量",
+      "body": "正射影 $=\\dfrac{\\vec a\\cdot\\vec b}{|\\vec b|^2}\\vec b=-1\\cdot(1,-2)=(-1,2)$，長度 $\\sqrt5$。方向和 $\\vec b$ 相反，表示夾角是鈍角。"
+     }
+    ],
+    "answer": "$\\sqrt{5}$",
+    "trap": "正射影長要取絕對值；內積是負的不代表長度是負的。"
+   },
+   {
+    "no": "2",
+    "q": "$|\\vec a|=2$、$|\\vec b|=3$、$|\\vec a+\\vec b|=4$。求 $|\\vec a-\\vec b|$。",
+    "methods": [
+     {
+      "title": "解法一：平方展開",
+      "body": "$|\\vec a+\\vec b|^2=4+9+2\\vec a\\cdot\\vec b=16$，$\\vec a\\cdot\\vec b=\\dfrac32$。$|\\vec a-\\vec b|^2=13-3=10$，$|\\vec a-\\vec b|=\\sqrt{10}$。"
+     },
+     {
+      "title": "解法二：平行四邊形對角線",
+      "body": "兩條對角線平方和 $=2(|\\vec a|^2+|\\vec b|^2)=26$。一條是 $16$，另一條 $10$，長 $\\sqrt{10}$。"
+     }
+    ],
+    "answer": "$\\sqrt{10}$",
+    "trap": "$|\\vec a+\\vec b|$ 不是 $|\\vec a|+|\\vec b|$，要平方才能展開。"
+   },
+   {
+    "no": "3",
+    "q": "平行四邊形 $ABCD$ 中 $A(1,2)$、$B(4,3)$、$C(6,7)$。求 $D$ 的坐標。",
+    "methods": [
+     {
+      "title": "解法一：對邊向量相等",
+      "body": "$\\overrightarrow{AD}=\\overrightarrow{BC}=(2,4)$，$D=(1+2,2+4)=(3,6)$。"
+     },
+     {
+      "title": "解法二：對角線互相平分",
+      "body": "$AC$ 中點 $\\left(\\dfrac72,\\dfrac92\\right)$ 也是 $BD$ 中點，$D=(7-4,9-3)=(3,6)$。"
+     }
+    ],
+    "answer": "x 坐標 $3$；y 坐標 $6$",
+    "trap": "頂點順序是 $A、B、C、D$，$D$ 和 $B$ 是對角，不要寫成 $A+B-C$。"
+   },
+   {
+    "no": "4",
+    "q": "求 $A(0,0)$、$B(4,1)$、$C(1,3)$ 三點圍成的三角形面積。",
+    "methods": [
+     {
+      "title": "解法一：行列式",
+      "body": "$\\overrightarrow{AB}=(4,1)$、$\\overrightarrow{AC}=(1,3)$，面積 $=\\dfrac12|4\\times3-1\\times1|=\\dfrac{11}2$。"
+     },
+     {
+      "title": "解法二：外框減三角形",
+      "body": "外框 $4\\times3=12$，扣掉三個直角三角形 $2+3+\\dfrac32=\\dfrac{13}2$，剩 $\\dfrac{11}2$。"
+     }
+    ],
+    "answer": "$\\dfrac{11}{2}$（$5\\dfrac{1}{2}$）",
+    "trap": "行列式要取絕對值，而且要乘 $\\dfrac12$。"
+   },
+   {
+    "no": "5",
+    "q": "$|\\vec a|=1$、$|\\vec b|=2$，且 $\\vec a+\\vec b$ 和 $\\vec a$ 垂直。求 $\\vec a$ 和 $\\vec b$ 的夾角是幾度。",
+    "methods": [
+     {
+      "title": "解法一：垂直內積為 0",
+      "body": "$(\\vec a+\\vec b)\\cdot\\vec a=1+\\vec a\\cdot\\vec b=0$，$\\vec a\\cdot\\vec b=-1$。$\\cos\\theta=\\dfrac{-1}{1\\times2}=-\\dfrac12$，$\\theta=120^\\circ$。"
+     },
+     {
+      "title": "解法二：畫三角形",
+      "body": "$\\vec a$、$\\vec b$、$\\vec a+\\vec b$ 圍成三角形，$\\vec a$ 和 $\\vec a+\\vec b$ 成直角。斜邊 $|\\vec b|=2$、一股 $|\\vec a|=1$，$\\vec b$ 和 $-\\vec a$ 夾 $60^\\circ$，所以 $\\vec a$、$\\vec b$ 夾 $120^\\circ$。"
+     }
+    ],
+    "answer": "$120$ 度",
+    "trap": "三角形裡看到的是 $\\vec b$ 和 $-\\vec a$ 的夾角，要換成 $180^\\circ-60^\\circ$。"
+   },
+   {
+    "no": "6",
+    "q": "$A(1,1)$、$B(6,11)$，點 $P$ 在 $\\overline{AB}$ 上且 $\\overline{AP}:\\overline{PB}=2:3$。求 $P$ 的坐標。",
+    "methods": [
+     {
+      "title": "解法一：分點公式",
+      "body": "$P=\\dfrac{3A+2B}{5}=\\left(\\dfrac{3+12}5,\\dfrac{3+22}5\\right)=(3,5)$。"
+     },
+     {
+      "title": "解法二：從 A 走 2/5",
+      "body": "$\\overrightarrow{AB}=(5,10)$，$P=A+\\dfrac25(5,10)=(3,5)$。"
+     }
+    ],
+    "answer": "x 坐標 $3$；y 坐標 $5$",
+    "trap": "靠近 $A$ 的點，$A$ 的權重比較大：乘 $3$ 的是 $A$，不是 $B$。"
+   },
+   {
+    "no": "7",
+    "q": "$|\\vec a|=3$、$|\\vec b|=4$、$\\vec a\\cdot\\vec b=6$。當實數 $t$ 變動時，$|\\vec a-t\\vec b|^2$ 的最小值是多少？",
+    "methods": [
+     {
+      "title": "解法一：配方",
+      "body": "$|\\vec a-t\\vec b|^2=16t^2-12t+9=16\\left(t-\\dfrac38\\right)^2+\\dfrac{27}4$，最小值 $\\dfrac{27}4$。"
+     },
+     {
+      "title": "解法二：垂直距離",
+      "body": "$\\cos\\theta=\\dfrac{6}{12}=\\dfrac12$。$\\vec a$ 的終點到 $\\vec b$ 所在直線的最短距離 $=3\\sin60^\\circ$，平方 $=9\\times\\dfrac34=\\dfrac{27}4$。"
+     }
+    ],
+    "answer": "$\\dfrac{27}{4}$（$6\\dfrac{3}{4}$）",
+    "trap": "問的是平方的最小值，不用再開根號。"
+   },
+   {
+    "no": "8",
+    "q": "實數 $x、y$ 滿足 $3x+4y=10$。求 $x^2+y^2$ 的最小值。",
+    "methods": [
+     {
+      "title": "解法一：柯西不等式",
+      "body": "$(3x+4y)^2\\le(3^2+4^2)(x^2+y^2)$，$100\\le25(x^2+y^2)$，最小值 $4$，在 $(x,y)=\\left(\\dfrac65,\\dfrac85\\right)$。"
+     },
+     {
+      "title": "解法二：原點到直線的距離",
+      "body": "$x^2+y^2$ 是點到原點距離的平方。原點到 $3x+4y=10$ 的距離 $\\dfrac{10}5=2$，平方 $4$。"
+     }
+    ],
+    "answer": "$4$",
+    "trap": "最小值是距離的平方 $4$，不是距離 $2$。"
+   },
+   {
+    "no": "9",
+    "q": "$\\triangle OAB$ 中，$M$ 是 $\\overline{OA}$ 中點，$N$ 在 $\\overline{OB}$ 上且 $\\overline{ON}:\\overline{NB}=1:2$。$\\overline{AN}$ 和 $\\overline{BM}$ 交於 $P$，$\\overrightarrow{OP}=x\\overrightarrow{OA}+y\\overrightarrow{OB}$。求 $x+y$。",
+    "methods": [
+     {
+      "title": "解法一：兩條線各寫一次",
+      "body": "$P$ 在 $BM$ 上：$\\overrightarrow{OP}=\\dfrac s2\\overrightarrow{OA}+(1-s)\\overrightarrow{OB}$。$P$ 在 $AN$ 上：$\\overrightarrow{OP}=r\\overrightarrow{OA}+\\dfrac{1-r}3\\overrightarrow{OB}$。比較係數：$\\dfrac s2=r$、$1-s=\\dfrac{1-r}3$，$s=\\dfrac45$，$x=\\dfrac25$、$y=\\dfrac15$，和 $\\dfrac35$。"
+     },
+     {
+      "title": "解法二：孟氏定理",
+      "body": "直線 $BPM$ 截 $\\triangle OAN$：$\\dfrac{OM}{MA}\\cdot\\dfrac{AP}{PN}\\cdot\\dfrac{NB}{BO}=1$，$1\\cdot\\dfrac{AP}{PN}\\cdot\\dfrac23=1$，$AP:PN=3:2$。$\\overrightarrow{OP}=\\dfrac25\\overrightarrow{OA}+\\dfrac35\\overrightarrow{ON}=\\dfrac25\\overrightarrow{OA}+\\dfrac15\\overrightarrow{OB}$。"
+     }
+    ],
+    "answer": "$\\dfrac{3}{5}$",
+    "trap": "$\\overrightarrow{ON}=\\dfrac13\\overrightarrow{OB}$，換回 $\\overrightarrow{OB}$ 時要再乘 $\\dfrac13$。"
+   },
+   {
+    "no": "10",
+    "q": "正六邊形 $ABCDEF$ 邊長 $2$。求 $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$。",
+    "methods": [
+     {
+      "title": "解法一：內積定義",
+      "body": "$\\overline{AC}=2\\sqrt3$，$\\overrightarrow{AB}$ 和 $\\overrightarrow{AC}$ 夾 $30^\\circ$。內積 $=2\\times2\\sqrt3\\times\\dfrac{\\sqrt3}2=6$。"
+     },
+     {
+      "title": "解法二：坐標",
+      "body": "$A(0,0)$、$B(2,0)$、$C(3,\\sqrt3)$。$(2,0)\\cdot(3,\\sqrt3)=6$。"
+     }
+    ],
+    "answer": "$6$",
+    "trap": "正六邊形每個內角 $120^\\circ$，$\\angle BAC=30^\\circ$，不是 $60^\\circ$。"
+   },
+   {
+    "no": "11",
+    "q": "點 $P(1,2,3)$ 對 $xy$ 平面的對稱點是 $Q$，對 $z$ 軸的對稱點是 $R$。求 $\\overline{QR}$。",
+    "methods": [
+     {
+      "title": "解法一：寫出兩個對稱點",
+      "body": "對 $xy$ 平面：$z$ 變號，$Q(1,2,-3)$。對 $z$ 軸：$x$、$y$ 變號，$R(-1,-2,3)$。距離 $\\sqrt{4+16+36}=2\\sqrt{14}$。"
+     },
+     {
+      "title": "解法二：Q 和 R 對原點對稱",
+      "body": "$Q$ 和 $R$ 的三個坐標正好全部相反，原點是中點，$\\overline{QR}=2\\overline{OQ}=2\\sqrt{14}$。"
+     }
+    ],
+    "answer": "$2\\sqrt{14}$",
+    "trap": "對 $z$ 軸對稱是 $x$、$y$ 變號，$z$ 不變；別和對 $xy$ 平面搞混。"
+   },
+   {
+    "no": "12",
+    "q": "$\\vec a=(1,2,2)$、$\\vec b=(2,-1,2)$。求兩向量夾角的餘弦值。",
+    "methods": [
+     {
+      "title": "解法一：內積公式",
+      "body": "$\\vec a\\cdot\\vec b=2-2+4=4$，$|\\vec a|=|\\vec b|=3$，$\\cos\\theta=\\dfrac49$。"
+     },
+     {
+      "title": "解法二：餘弦定理",
+      "body": "$|\\vec a-\\vec b|^2=1+9+0=10$。$10=9+9-18\\cos\\theta$，$\\cos\\theta=\\dfrac49$。"
+     }
+    ],
+    "answer": "$\\dfrac{4}{9}$",
+    "trap": "$(1,2,2)$ 的長度是 $3$，不是 $5$。"
+   },
+   {
+    "no": "13",
+    "q": "求 $A(1,0,0)$、$B(0,2,0)$、$C(0,0,3)$ 三點圍成的三角形面積。",
+    "methods": [
+     {
+      "title": "解法一：外積",
+      "body": "$\\overrightarrow{AB}=(-1,2,0)$、$\\overrightarrow{AC}=(-1,0,3)$，外積 $(6,3,2)$，長度 $7$，面積 $\\dfrac72$。"
+     },
+     {
+      "title": "解法二：三個投影面積",
+      "body": "三角形投影到三個坐標平面的面積分別是 $1$、$\\dfrac32$、$3$。面積平方 $=1+\\dfrac94+9=\\dfrac{49}4$，面積 $\\dfrac72$。"
+     }
+    ],
+    "answer": "$\\dfrac{7}{2}$（$3\\dfrac{1}{2}$）",
+    "trap": "外積長度是平行四邊形面積，三角形要再除以 $2$。"
+   },
+   {
+    "no": "14",
+    "q": "以 $\\vec a=(1,1,0)$、$\\vec b=(0,1,1)$、$\\vec c=(1,0,1)$ 為三邊的平行六面體，體積是多少？",
+    "methods": [
+     {
+      "title": "解法一：三階行列式",
+      "body": "$\\begin{vmatrix}1&1&0\\\\0&1&1\\\\1&0&1\\end{vmatrix}=1\\cdot1-1\\cdot(0-1)+0=2$，體積 $2$。"
+     },
+     {
+      "title": "解法二：先外積再內積",
+      "body": "$\\vec a\\times\\vec b=(1,-1,1)$，$(\\vec a\\times\\vec b)\\cdot\\vec c=1+0+1=2$。"
+     }
+    ],
+    "answer": "$2$",
+    "trap": "行列式可能是負的，體積要取絕對值。"
+   },
+   {
+    "no": "15",
+    "q": "正立方體邊長 $1$。求體對角線 $\\overline{AG}$ 和同一面上的面對角線 $\\overline{AC}$ 夾角 $\\theta$ 的 $\\cos^2\\theta$。",
+    "methods": [
+     {
+      "title": "解法一：坐標",
+      "body": "$A(0,0,0)$、$C(1,1,0)$、$G(1,1,1)$。$\\cos\\theta=\\dfrac{2}{\\sqrt2\\cdot\\sqrt3}$，$\\cos^2\\theta=\\dfrac23$。"
+     },
+     {
+      "title": "解法二：直角三角形",
+      "body": "$\\triangle ACG$ 中 $\\angle ACG=90^\\circ$，$\\overline{AC}=\\sqrt2$、$\\overline{AG}=\\sqrt3$。$\\cos\\theta=\\dfrac{\\sqrt2}{\\sqrt3}$，平方 $\\dfrac23$。"
+     }
+    ],
+    "answer": "$\\dfrac{2}{3}$",
+    "trap": "$\\overline{CG}$ 是垂直的稜，$\\angle ACG$ 才是直角，不是 $\\angle CAG$。"
+   },
+   {
+    "no": "16",
+    "q": "正四面體邊長 $2$。求一組對邊（不相交的兩條稜）之間的距離。",
+    "methods": [
+     {
+      "title": "解法一：放進正立方體",
+      "body": "邊長 $\\sqrt2$ 的正立方體，取四個不相鄰頂點就是邊長 $2$ 的正四面體。一組對邊落在立方體的上下兩面，距離就是立方體的邊長 $\\sqrt2$。"
+     },
+     {
+      "title": "解法二：中點連線",
+      "body": "兩條對邊的中點連線同時垂直兩條邊。從一條邊中點到對邊兩端都是 $\\sqrt3$（正三角形的高），所以中點連線長 $\\sqrt{3-1}=\\sqrt2$。"
+     }
+    ],
+    "answer": "$\\sqrt{2}$",
+    "trap": "對邊不是平行線，距離要找同時垂直兩邊的那一段。"
+   },
+   {
+    "no": "17",
+    "q": "實數 $x、y、z$ 滿足 $x+2y+2z=9$。求 $x^2+y^2+z^2$ 的最小值。",
+    "methods": [
+     {
+      "title": "解法一：柯西不等式",
+      "body": "$(x+2y+2z)^2\\le(1+4+4)(x^2+y^2+z^2)$，$81\\le9(x^2+y^2+z^2)$，最小值 $9$。"
+     },
+     {
+      "title": "解法二：原點到平面的距離",
+      "body": "原點到平面 $x+2y+2z=9$ 的距離 $\\dfrac93=3$，平方 $9$。"
+     }
+    ],
+    "answer": "$9$",
+    "trap": "最小值時 $(x,y,z)=(1,2,2)$，和係數成比例。"
+   },
+   {
+    "no": "18",
+    "q": "一個向量和 $x$ 軸、$y$ 軸的夾角都是 $60^\\circ$，和 $z$ 軸的夾角是銳角。這個夾角是幾度？",
+    "methods": [
+     {
+      "title": "解法一：方向餘弦平方和為 1",
+      "body": "$\\cos^2\\alpha+\\cos^2\\beta+\\cos^2\\gamma=1$，$\\cos^2\\gamma=1-\\dfrac14-\\dfrac14=\\dfrac12$，銳角 $\\gamma=45^\\circ$。"
+     },
+     {
+      "title": "解法二：取單位向量",
+      "body": "單位向量 $\\left(\\dfrac12,\\dfrac12,z\\right)$，長度 $1$ 得 $z^2=\\dfrac12$，$z=\\dfrac{\\sqrt2}2$，夾角 $45^\\circ$。"
+     }
+    ],
+    "answer": "$45$ 度",
+    "trap": "三個夾角不能隨便給，要滿足平方和為 $1$；只有平面上才是兩個角互餘。"
+   },
+   {
+    "no": "19",
+    "q": "$A(1,0,0)$、$B(0,1,0)$、$C(0,0,1)$、$D(1,1,k)$ 四點共平面。求 $k$。",
+    "methods": [
+     {
+      "title": "解法一：平面方程式",
+      "body": "$A、B、C$ 所在平面是 $x+y+z=1$。$D$ 代入：$1+1+k=1$，$k=-1$。"
+     },
+     {
+      "title": "解法二：體積為 0",
+      "body": "$\\overrightarrow{AB}=(-1,1,0)$、$\\overrightarrow{AC}=(-1,0,1)$、$\\overrightarrow{AD}=(0,1,k)$。三向量的行列式 $=-1\\cdot(0\\cdot k-1\\cdot1)-1\\cdot(-1\\cdot k-1\\cdot0)=1+k$，體積為 $0$ 得 $k=-1$。"
+     }
+    ],
+    "answer": "$-1$",
+    "trap": "截距都是 $1$ 的平面是 $x+y+z=1$，不是 $x+y+z=0$。"
+   },
+   {
+    "no": "20",
+    "q": "以 $\\vec a=(1,2,2)$、$\\vec b=(2,2,1)$ 為鄰邊的平行四邊形，面積是多少？",
+    "methods": [
+     {
+      "title": "解法一：外積",
+      "body": "$\\vec a\\times\\vec b=(2\\cdot1-2\\cdot2,\\ 2\\cdot2-1\\cdot1,\\ 1\\cdot2-2\\cdot2)=(-2,3,-2)$，長度 $\\sqrt{17}$。"
+     },
+     {
+      "title": "解法二：兩邊夾角",
+      "body": "$\\cos\\theta=\\dfrac{2+4+2}{9}=\\dfrac89$，$\\sin\\theta=\\dfrac{\\sqrt{17}}9$。面積 $=3\\times3\\times\\dfrac{\\sqrt{17}}9=\\sqrt{17}$。"
+     }
+    ],
+    "answer": "$\\sqrt{17}$",
+    "trap": "平行四邊形不用除以 $2$；三角形才要。"
+   },
+   {
+    "no": "21",
+    "q": "兩平面 $2x-y+2z=3$ 和 $4x-2y+4z=-6$ 的距離是多少？",
+    "methods": [
+     {
+      "title": "解法一：係數調成一樣",
+      "body": "第二個平面同除 $2$：$2x-y+2z=-3$。距離 $\\dfrac{|3-(-3)|}{\\sqrt{4+1+4}}=2$。"
+     },
+     {
+      "title": "解法二：取一點算距離",
+      "body": "第一個平面上取 $(0,-3,0)$。到第二個平面的距離 $\\dfrac{|0+6+0+6|}{\\sqrt{16+4+16}}=\\dfrac{12}6=2$。"
+     }
+    ],
+    "answer": "$2$",
+    "trap": "沒把係數調成一樣就套公式，會得到錯的 $\\dfrac{9}{3}=3$。"
+   },
+   {
+    "no": "22",
+    "q": "平面通過 $(1,0,0)$、$(0,2,0)$、$(0,0,3)$。求原點到這個平面的距離。",
+    "methods": [
+     {
+      "title": "解法一：截距式",
+      "body": "平面 $\\dfrac x1+\\dfrac y2+\\dfrac z3=1$，即 $6x+3y+2z=6$。距離 $\\dfrac{6}{\\sqrt{36+9+4}}=\\dfrac67$。"
+     },
+     {
+      "title": "解法二：四面體體積算兩次",
+      "body": "四面體體積 $\\dfrac16\\times1\\times2\\times3=1$。底面三角形面積 $\\dfrac72$，$1=\\dfrac13\\times\\dfrac72\\times h$，$h=\\dfrac67$。"
+     }
+    ],
+    "answer": "$\\dfrac{6}{7}$",
+    "trap": "截距式化成整數係數時，右邊也要乘 $6$。"
+   },
+   {
+    "no": "23",
+    "q": "兩平面 $x+y=1$ 和 $y+z=2$ 的夾角（取銳角）是幾度？",
+    "methods": [
+     {
+      "title": "解法一：法向量夾角",
+      "body": "法向量 $(1,1,0)$、$(0,1,1)$，$\\cos\\theta=\\dfrac{1}{\\sqrt2\\sqrt2}=\\dfrac12$，$60^\\circ$。"
+     },
+     {
+      "title": "解法二：放進正立方體",
+      "body": "兩個法向量都是單位正立方體的面對角線，從同一頂點出發的兩條面對角線和另一條面對角線圍成正三角形，夾角 $60^\\circ$。"
+     }
+    ],
+    "answer": "$60$ 度",
+    "trap": "兩平面夾角有銳角和鈍角兩個，題目要銳角就取 $60^\\circ$ 而不是 $120^\\circ$。"
+   },
+   {
+    "no": "24",
+    "q": "直線 $\\dfrac{x-1}{2}=\\dfrac{y+1}{1}=\\dfrac{z}{-1}$ 和平面 $x+y+z=6$ 的交點，$x$ 坐標是多少？",
+    "methods": [
+     {
+      "title": "解法一：參數式代入",
+      "body": "直線上的點 $(1+2t,-1+t,-t)$。代入平面：$2t=6$，$t=3$，交點 $(7,2,-3)$。"
+     },
+     {
+      "title": "解法二：從比例式解",
+      "body": "令比例值為 $t$，$x=1+2t$、$y=-1+t$、$z=-t$，$x+y+z=2t$，一樣得 $t=3$。"
+     }
+    ],
+    "answer": "$7$",
+    "trap": "比例式分母是方向向量，分子才是減掉的點；點是 $(1,-1,0)$。"
+   },
+   {
+    "no": "25",
+    "q": "點 $P(3,0,0)$ 到通過原點、方向為 $(1,1,1)$ 的直線，距離是多少？",
+    "methods": [
+     {
+      "title": "解法一：投影",
+      "body": "$\\overrightarrow{OP}$ 在 $(1,1,1)$ 上的正射影長 $\\dfrac{3}{\\sqrt3}=\\sqrt3$。距離 $=\\sqrt{9-3}=\\sqrt6$。"
+     },
+     {
+      "title": "解法二：配方找最近點",
+      "body": "直線上的點 $(t,t,t)$，距離平方 $(t-3)^2+2t^2=3t^2-6t+9=3(t-1)^2+6$，最小 $6$，距離 $\\sqrt6$。"
+     }
+    ],
+    "answer": "$\\sqrt{6}$",
+    "trap": "別把正射影長 $\\sqrt3$ 當成距離；那是沿直線方向的長度。"
+   }
+  ]
+ },
+ {
+  "id": "g11-b4",
+  "grade": "g11",
+  "title": "高二題庫 4",
+  "range": "空間中的平面與直線、矩陣、條件機率",
+  "bank": true,
+  "problems": [
+   {
+    "no": "1",
+    "q": "點 $P(1,2,3)$ 到平面 $2x+y-2z=5$ 的距離是多少？",
+    "methods": [
+     {
+      "title": "解法一：點到平面距離公式",
+      "body": "$\\dfrac{|2\\cdot1+2-2\\cdot3-5|}{\\sqrt{4+1+4}}=\\dfrac{|-7|}{3}=\\dfrac73$。"
+     },
+     {
+      "title": "解法二：沿法向量走到平面",
+      "body": "過 $P$ 沿法向量 $(2,1,-2)$ 的直線 $(1+2t,2+t,3-2t)$ 代入平面：$9t-7=0$，$t=\\dfrac79$。走過的長度 $=|t|\\cdot3=\\dfrac73$。"
+     }
+    ],
+    "answer": "$\\dfrac{7}{3}$（$2\\dfrac{1}{3}$）",
+    "trap": "常數項要移到同一邊再代入，$2x+y-2z-5$ 裡的 $-5$ 不能漏掉。"
+   },
+   {
+    "no": "2",
+    "q": "直線 $L_1$ 過 $(1,2,0)$、方向 $(1,1,1)$；直線 $L_2$ 過 $(0,0,3)$、方向 $(1,-1,0)$。求兩歪斜線距離的平方。",
+    "methods": [
+     {
+      "title": "解法一：公垂線方向",
+      "body": "公垂線方向 $=(1,1,1)\\times(1,-1,0)=(1,1,-2)$。兩線上各取一點，連線 $(-1,-2,3)$ 在這方向上的投影長 $\\dfrac{|-1-2-6|}{\\sqrt6}=\\dfrac9{\\sqrt6}$，平方 $\\dfrac{81}6=\\dfrac{27}2$。"
+     },
+     {
+      "title": "解法二：包含 L2 且平行 L1 的平面",
+      "body": "這個平面的法向量是 $(1,1,-2)$，過 $(0,0,3)$：$x+y-2z+6=0$。$(1,2,0)$ 到它的距離 $\\dfrac{9}{\\sqrt6}$，平方 $\\dfrac{27}2$。"
+     }
+    ],
+    "answer": "$\\dfrac{27}{2}$（$13\\dfrac{1}{2}$）",
+    "trap": "兩點的距離不是兩線的距離，要投影到公垂線方向上。"
+   },
+   {
+    "no": "3",
+    "q": "點 $P(1,1,1)$ 對平面 $x+y+z=6$ 的對稱點是 $Q$。求 $Q$ 的坐標。",
+    "methods": [
+     {
+      "title": "解法一：先找垂足",
+      "body": "過 $P$ 沿法向量的點 $(1+t,1+t,1+t)$，代入平面得 $t=1$，垂足 $(2,2,2)$。對稱點 $=2\\times(2,2,2)-(1,1,1)=(3,3,3)$。"
+     },
+     {
+      "title": "解法二：走兩倍距離",
+      "body": "$P$ 到平面的距離 $\\dfrac{|3-6|}{\\sqrt3}=\\sqrt3$，沿單位法向量 $\\dfrac1{\\sqrt3}(1,1,1)$ 走 $2\\sqrt3$，正好加上 $(2,2,2)$，得 $(3,3,3)$。"
+     }
+    ],
+    "answer": "x 坐標 $3$；y 坐標 $3$；z 坐標 $3$",
+    "trap": "垂足只是一半，對稱點要再走一樣遠。"
+   },
+   {
+    "no": "4",
+    "q": "平面 $E$ 包含直線 $x=y=z$ 和點 $(1,0,0)$。求 $E$ 和 $xy$ 平面夾角（取銳角）是幾度。",
+    "methods": [
+     {
+      "title": "解法一：外積求法向量",
+      "body": "$(1,1,1)\\times(1,0,0)=(0,1,-1)$，$E: y-z=0$。和 $xy$ 平面法向量 $(0,0,1)$ 的夾角 $\\cos\\theta=\\dfrac{1}{\\sqrt2}$，$45^\\circ$。"
+     },
+     {
+      "title": "解法二：看出平面",
+      "body": "直線上每點 $y=z$，$(1,0,0)$ 也滿足 $y=z$，所以 $E$ 就是 $y=z$。它在 $yz$ 平面上的截痕是 $45^\\circ$ 的直線，和 $xy$ 平面夾 $45^\\circ$。"
+     }
+    ],
+    "answer": "$45$ 度",
+    "trap": "兩平面的夾角看法向量，不是看兩平面的截距。"
+   },
+   {
+    "no": "5",
+    "q": "直線方向 $(1,0,1)$，平面 $y+z=4$。求直線和平面的夾角是幾度。",
+    "methods": [
+     {
+      "title": "解法一：法向量和方向向量",
+      "body": "$\\cos\\phi=\\dfrac{|(1,0,1)\\cdot(0,1,1)|}{\\sqrt2\\sqrt2}=\\dfrac12$，$\\phi=60^\\circ$ 是直線和法向量的夾角，直線和平面夾 $90^\\circ-60^\\circ=30^\\circ$。"
+     },
+     {
+      "title": "解法二：直接用正弦",
+      "body": "直線和平面的夾角 $\\theta$ 滿足 $\\sin\\theta=\\dfrac{|\\vec d\\cdot\\vec n|}{|\\vec d||\\vec n|}=\\dfrac12$，$\\theta=30^\\circ$。"
+     }
+    ],
+    "answer": "$30$ 度",
+    "trap": "用內積算出來的是和法向量的夾角 $60^\\circ$，要再用 $90^\\circ$ 減。"
+   },
+   {
+    "no": "6",
+    "q": "$A=\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$。求 $A^{10}$ 右上角的數。",
+    "methods": [
+     {
+      "title": "解法一：算幾次找規律",
+      "body": "$A^2=\\begin{bmatrix}1&2\\\\0&1\\end{bmatrix}$、$A^3=\\begin{bmatrix}1&3\\\\0&1\\end{bmatrix}$，右上角每次加 $1$，$A^{10}$ 右上角是 $10$。"
+     },
+     {
+      "title": "解法二：拆成 I+N",
+      "body": "$A=I+N$，$N=\\begin{bmatrix}0&1\\\\0&0\\end{bmatrix}$，$N^2=O$。$I$ 和 $N$ 可交換，二項式展開只剩 $I+10N$。"
+     }
+    ],
+    "answer": "$10$",
+    "trap": "右上角不是 $1^{10}=1$；矩陣的次方不是每格各自次方。"
+   },
+   {
+    "no": "7",
+    "q": "$A=\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}$。求 $A^{2027}$ 右上角的數。",
+    "methods": [
+     {
+      "title": "解法一：週期",
+      "body": "$A^2=-I$、$A^4=I$。$2027=4\\times506+3$，$A^{2027}=A^3=-A=\\begin{bmatrix}0&1\\\\-1&0\\end{bmatrix}$，右上角 $1$。"
+     },
+     {
+      "title": "解法二：看成旋轉",
+      "body": "$A$ 是逆時針轉 $90^\\circ$。轉 $2027$ 次等於轉 $270^\\circ$，也就是順時針 $90^\\circ$，矩陣 $\\begin{bmatrix}0&1\\\\-1&0\\end{bmatrix}$。"
+     }
+    ],
+    "answer": "$1$",
+    "trap": "$A^2$ 是 $-I$ 不是 $I$，週期是 $4$ 不是 $2$。"
+   },
+   {
+    "no": "8",
+    "q": "$A=\\begin{bmatrix}1&2\\\\-1&4\\end{bmatrix}$。求 $A^3$ 右上角的數。",
+    "methods": [
+     {
+      "title": "解法一：哈密頓–凱萊",
+      "body": "跡 $=5$、行列式 $=4+2=6$，所以 $A^2=5A-6I$。$A^3=5A^2-6A=5(5A-6I)-6A=19A-30I$，右上角 $19\\times2=38$。"
+     },
+     {
+      "title": "解法二：直接乘",
+      "body": "$A^2=\\begin{bmatrix}-1&10\\\\-5&14\\end{bmatrix}$，$A^3=A^2A$ 右上角 $=-1\\cdot2+10\\cdot4=38$。"
+     }
+    ],
+    "answer": "$38$",
+    "trap": "$-30I$ 只影響對角線，右上角不用減。"
+   },
+   {
+    "no": "9",
+    "q": "兩家早餐店甲、乙。每週甲的客人有 $80\\%$ 留下、$20\\%$ 改去乙；乙的客人有 $70\\%$ 留下、$30\\%$ 改去甲。長期下來，甲的客人占全部的幾分之幾？",
+    "methods": [
+     {
+      "title": "解法一：轉移矩陣的穩定狀態",
+      "body": "設穩定時甲占 $a$、乙占 $1-a$。$a=0.8a+0.3(1-a)$，$0.5a=0.3$，$a=\\dfrac35$。"
+     },
+     {
+      "title": "解法二：進出平衡",
+      "body": "穩定時甲流到乙的人數等於乙流到甲：$0.2a=0.3b$，$a:b=3:2$，甲占 $\\dfrac35$。"
+     }
+    ],
+    "answer": "$\\dfrac{3}{5}$",
+    "trap": "長期比例和一開始的人數無關，不用知道初始狀態。"
+   },
+   {
+    "no": "10",
+    "q": "點 $(2,1)$ 先對直線 $y=x$ 鏡射，再繞原點逆時針旋轉 $90^\\circ$。求最後的點。",
+    "methods": [
+     {
+      "title": "解法一：一步一步",
+      "body": "對 $y=x$ 鏡射：$(1,2)$。逆時針轉 $90^\\circ$：$(x,y)\\to(-y,x)$，得 $(-2,1)$。"
+     },
+     {
+      "title": "解法二：先合成矩陣",
+      "body": "$\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}=\\begin{bmatrix}-1&0\\\\0&1\\end{bmatrix}$，合起來就是對 $y$ 軸鏡射，$(2,1)\\to(-2,1)$。"
+     }
+    ],
+    "answer": "x 坐標 $-2$；y 坐標 $1$",
+    "trap": "先做的變換矩陣寫在右邊；順序反了會變成對 $x$ 軸鏡射。"
+   },
+   {
+    "no": "11",
+    "q": "線性變換 $A=\\begin{bmatrix}3&1\\\\2&4\\end{bmatrix}$ 把三角形 $(0,0)$、$(2,0)$、$(0,3)$ 變成新三角形。新三角形面積是多少？",
+    "methods": [
+     {
+      "title": "解法一：面積乘以行列式",
+      "body": "原面積 $3$，$\\det A=12-2=10$，新面積 $30$。"
+     },
+     {
+      "title": "解法二：求像點",
+      "body": "$(2,0)\\to(6,4)$、$(0,3)\\to(3,12)$。面積 $=\\dfrac12|6\\times12-4\\times3|=30$。"
+     }
+    ],
+    "answer": "$30$",
+    "trap": "面積倍率是行列式的絕對值，不是某一格的數字。"
+   },
+   {
+    "no": "12",
+    "q": "$A=\\begin{bmatrix}1&2\\\\0&1\\end{bmatrix}$、$B=\\begin{bmatrix}1&0\\\\3&1\\end{bmatrix}$。求 $(A+B)^2-(A^2+2AB+B^2)$ 左上角的數。",
+    "methods": [
+     {
+      "title": "解法一：展開找差",
+      "body": "$(A+B)^2=A^2+AB+BA+B^2$，差 $=BA-AB$。$AB=\\begin{bmatrix}7&2\\\\3&1\\end{bmatrix}$、$BA=\\begin{bmatrix}1&2\\\\3&7\\end{bmatrix}$，左上角 $1-7=-6$。"
+     },
+     {
+      "title": "解法二：直接算",
+      "body": "$A+B=\\begin{bmatrix}2&2\\\\3&2\\end{bmatrix}$，平方左上角 $4+6=10$。$A^2$ 左上 $1$、$B^2$ 左上 $1$、$2AB$ 左上 $14$，$10-16=-6$。"
+     }
+    ],
+    "answer": "$-6$",
+    "trap": "矩陣乘法不能交換，$AB\\ne BA$，所以乘法公式不能直接用。"
+   },
+   {
+    "no": "13",
+    "q": "方程組 $kx+y=1$、$x+ky=1$ 無解。求 $k$。",
+    "methods": [
+     {
+      "title": "解法一：係數行列式",
+      "body": "$\\begin{vmatrix}k&1\\\\1&k\\end{vmatrix}=k^2-1=0$，$k=\\pm1$。$k=1$ 兩式相同，無限多解；$k=-1$ 時 $-x+y=1$、$x-y=1$ 矛盾，無解。"
+     },
+     {
+      "title": "解法二：看成兩條直線",
+      "body": "兩條線斜率 $-k$ 和 $-\\dfrac1k$。平行要 $k^2=1$；$k=1$ 重合，$k=-1$ 才是平行不重合。"
+     }
+    ],
+    "answer": "$-1$",
+    "trap": "行列式為 $0$ 只說明不是唯一解，還要分無解和無限多解。"
+   },
+   {
+    "no": "14",
+    "q": "$A=\\begin{bmatrix}2&1\\\\1&2\\end{bmatrix}$。求 $A^5$ 右上角的數。",
+    "methods": [
+     {
+      "title": "解法一：拆成 I+J",
+      "body": "$A=I+J$，$J$ 是全 $1$ 矩陣，$J^2=2J$，所以 $J^k=2^{k-1}J$。$A^5=I+\\displaystyle\\sum_{k=1}^5\\binom5k2^{k-1}J=I+\\dfrac{3^5-1}2J$，右上角 $121$。"
+     },
+     {
+      "title": "解法二：算幾次找規律",
+      "body": "$A^2=\\begin{bmatrix}5&4\\\\4&5\\end{bmatrix}$、$A^3=\\begin{bmatrix}14&13\\\\13&14\\end{bmatrix}$，右上角 $\\dfrac{3^n-1}2$：$1,4,13,40,121$。"
+     }
+    ],
+    "answer": "$121$",
+    "trap": "每格都是 $\\dfrac{3^n\\pm1}2$，右上角取減號。"
+   },
+   {
+    "no": "15",
+    "q": "用 $A=\\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}$ 加密：明文 $\\begin{bmatrix}x\\\\y\\end{bmatrix}$ 變成密文 $A\\begin{bmatrix}x\\\\y\\end{bmatrix}=\\begin{bmatrix}8\\\\5\\end{bmatrix}$。求明文。",
+    "methods": [
+     {
+      "title": "解法一：反方陣",
+      "body": "$\\det A=1$，$A^{-1}=\\begin{bmatrix}1&-1\\\\-1&2\\end{bmatrix}$，明文 $=(8-5,-8+10)=(3,2)$。"
+     },
+     {
+      "title": "解法二：解聯立",
+      "body": "$2x+y=8$、$x+y=5$，相減 $x=3$，$y=2$。"
+     }
+    ],
+    "answer": "x $3$；y $2$",
+    "trap": "解密要乘反方陣，不是再乘一次 $A$。"
+   },
+   {
+    "no": "16",
+    "q": "一個家庭有兩個小孩，已知至少一個是女孩，兩個都是女孩的機率是多少？（男女機率各半）",
+    "methods": [
+     {
+      "title": "解法一：列出樣本空間",
+      "body": "可能是 男男、男女、女男、女女。至少一個女孩剩 $3$ 種，都是女孩 $1$ 種，機率 $\\dfrac13$。"
+     },
+     {
+      "title": "解法二：條件機率公式",
+      "body": "$P(\\text{都女}\\mid\\text{至少一女})=\\dfrac{1/4}{3/4}=\\dfrac13$。"
+     }
+    ],
+    "answer": "$\\dfrac{1}{3}$",
+    "trap": "不是 $\\dfrac12$：「至少一個」沒有指定是哪一個。"
+   },
+   {
+    "no": "17",
+    "q": "擲兩顆骰子，已知點數和是 $8$，至少有一顆是 $6$ 的機率是多少？",
+    "methods": [
+     {
+      "title": "解法一：縮小樣本空間",
+      "body": "和為 $8$：$(2,6)(3,5)(4,4)(5,3)(6,2)$ 共 $5$ 種，有 $6$ 的 $2$ 種，機率 $\\dfrac25$。"
+     },
+     {
+      "title": "解法二：公式",
+      "body": "$P(\\text{有6且和8})=\\dfrac2{36}$、$P(\\text{和8})=\\dfrac5{36}$，相除 $\\dfrac25$。"
+     }
+    ],
+    "answer": "$\\dfrac{2}{5}$",
+    "trap": "$(4,4)$ 只算一次，$(2,6)$ 和 $(6,2)$ 是兩種。"
+   },
+   {
+    "no": "18",
+    "q": "某病盛行率 $1\\%$。檢驗對患者有 $90\\%$ 呈陽性，對健康的人有 $5\\%$ 誤判陽性。某人檢驗陽性，他真的有病的機率是多少？",
+    "methods": [
+     {
+      "title": "解法一：貝氏定理",
+      "body": "$P=\\dfrac{0.01\\times0.9}{0.01\\times0.9+0.99\\times0.05}=\\dfrac{0.009}{0.0585}=\\dfrac2{13}$。"
+     },
+     {
+      "title": "解法二：假設一萬人",
+      "body": "$100$ 人有病，$90$ 人陽性；$9900$ 人健康，$495$ 人陽性。陽性共 $585$ 人，真有病 $\\dfrac{90}{585}=\\dfrac2{13}$。"
+     }
+    ],
+    "answer": "$\\dfrac{2}{13}$",
+    "trap": "不是 $90\\%$：健康的人太多，誤判的陽性比真陽性還多。"
+   },
+   {
+    "no": "19",
+    "q": "事件 $A$、$B$ 獨立，$P(A)=\\dfrac12$、$P(B)=\\dfrac13$。求 $P(A\\cup B)$。",
+    "methods": [
+     {
+      "title": "解法一：餘事件",
+      "body": "都不發生 $=\\dfrac12\\times\\dfrac23=\\dfrac13$，$P(A\\cup B)=\\dfrac23$。"
+     },
+     {
+      "title": "解法二：加法原理",
+      "body": "$P(A\\cap B)=\\dfrac16$，$\\dfrac12+\\dfrac13-\\dfrac16=\\dfrac23$。"
+     }
+    ],
+    "answer": "$\\dfrac{2}{3}$",
+    "trap": "獨立不是互斥，$P(A\\cap B)$ 不是 $0$。"
+   },
+   {
+    "no": "20",
+    "q": "甲、乙、丙三人各射一箭，命中率分別 $\\dfrac12$、$\\dfrac13$、$\\dfrac14$，彼此獨立。至少一人命中的機率是多少？",
+    "methods": [
+     {
+      "title": "解法一：餘事件",
+      "body": "三人都沒中 $=\\dfrac12\\times\\dfrac23\\times\\dfrac34=\\dfrac14$，至少一人中 $\\dfrac34$。"
+     },
+     {
+      "title": "解法二：依序分類",
+      "body": "甲中 $\\dfrac12$；甲沒中乙中 $\\dfrac12\\times\\dfrac13=\\dfrac16$；前兩人沒中丙中 $\\dfrac12\\times\\dfrac23\\times\\dfrac14=\\dfrac1{12}$。加起來 $\\dfrac34$。"
+     }
+    ],
+    "answer": "$\\dfrac{3}{4}$",
+    "trap": "不能把三個命中率直接相加，會超過或重複計算。"
+   },
+   {
+    "no": "21",
+    "q": "袋中 $3$ 紅球、$2$ 白球，不放回連抽兩次。已知第二次抽到紅球，第一次也是紅球的機率是多少？",
+    "methods": [
+     {
+      "title": "解法一：公式",
+      "body": "$P(\\text{紅紅})=\\dfrac35\\times\\dfrac24=\\dfrac3{10}$，$P(\\text{第二紅})=\\dfrac35$，相除 $\\dfrac12$。"
+     },
+     {
+      "title": "解法二：對稱",
+      "body": "先看第二球是紅的，第一球就從剩下的 $2$ 紅 $2$ 白中來，機率 $\\dfrac12$。"
+     }
+    ],
+    "answer": "$\\dfrac{1}{2}$",
+    "trap": "第二次抽到紅球的機率仍是 $\\dfrac35$，和第一次一樣，不是 $\\dfrac24$。"
+   },
+   {
+    "no": "22",
+    "q": "甲廠生產全部零件的 $60\\%$，不良率 $2\\%$；乙廠生產 $40\\%$，不良率 $5\\%$。抽到一個不良品，它來自乙廠的機率是多少？",
+    "methods": [
+     {
+      "title": "解法一：貝氏定理",
+      "body": "甲廠不良 $0.6\\times0.02=0.012$，乙廠不良 $0.4\\times0.05=0.02$。$\\dfrac{0.02}{0.032}=\\dfrac58$。"
+     },
+     {
+      "title": "解法二：假設 1000 個",
+      "body": "甲廠 $600$ 個中 $12$ 個不良，乙廠 $400$ 個中 $20$ 個不良。$\\dfrac{20}{32}=\\dfrac58$。"
+     }
+    ],
+    "answer": "$\\dfrac{5}{8}$",
+    "trap": "不是 $40\\%$，要看不良品裡的比例。"
+   },
+   {
+    "no": "23",
+    "q": "擲一顆骰子，$A$ 是「點數為偶數」，$B$ 是「點數不超過 $k$」，$k$ 是 $1$ 到 $5$ 的整數。使 $A$、$B$ 獨立的所有 $k$ 的和是多少？",
+    "methods": [
+     {
+      "title": "解法一：逐一檢查",
+      "body": "獨立要 $P(A\\cap B)=P(A)P(B)$，即「$1$ 到 $k$ 中偶數個數」$=\\dfrac k2$。$k=2$：$1=1$ 成立；$k=4$：$2=2$ 成立；$k=1、3、5$ 不成立。和 $6$。"
+     },
+     {
+      "title": "解法二：看比例",
+      "body": "獨立表示在 $B$ 裡偶數的比例也是 $\\dfrac12$，所以 $\\{1,\\dots,k\\}$ 要奇偶各半，$k$ 是偶數：$2$、$4$。"
+     }
+    ],
+    "answer": "$6$",
+    "trap": "獨立不是「沒有交集」，$A\\cap B$ 非空也可以獨立。"
+   },
+   {
+    "no": "24",
+    "q": "甲、乙比賽三戰兩勝，甲每局勝率 $\\dfrac23$，各局獨立。已知甲贏得比賽，比賽只打兩局就結束的機率是多少？",
+    "methods": [
+     {
+      "title": "解法一：條件機率",
+      "body": "兩局就贏 $\\dfrac49$；三局才贏 $2\\times\\dfrac23\\times\\dfrac13\\times\\dfrac23=\\dfrac8{27}$。$\\dfrac{12/27}{20/27}=\\dfrac35$。"
+     },
+     {
+      "title": "解法二：權重比",
+      "body": "兩種贏法的機率比 $12:8=3:2$，兩局結束占 $\\dfrac35$。"
+     }
+    ],
+    "answer": "$\\dfrac{3}{5}$",
+    "trap": "三局才贏時，輸的那一局可以在第一局或第二局，要乘 $2$。"
+   },
+   {
+    "no": "25",
+    "q": "三扇門中一扇後面有車。你選了 $1$ 號門，知道答案的主持人打開另一扇沒有車的門，並讓你換門。換門得到車的機率是多少？",
+    "methods": [
+     {
+      "title": "解法一：看你一開始選的",
+      "body": "一開始選中車的機率 $\\dfrac13$，這時換門會輸；一開始沒選中的機率 $\\dfrac23$，主持人開掉另一扇空門，換門一定贏。所以換門 $\\dfrac23$。"
+     },
+     {
+      "title": "解法二：想成一百扇門",
+      "body": "你選一扇，主持人開掉其他 $98$ 扇空門，只剩一扇。你原本那扇的機率還是 $\\dfrac1{100}$，剩下那扇是 $\\dfrac{99}{100}$。"
+     }
+    ],
+    "answer": "$\\dfrac{2}{3}$",
+    "trap": "剩兩扇門不代表各 $\\dfrac12$：主持人開門的方式受你的選擇影響。"
+   }
+  ]
  }
 ]

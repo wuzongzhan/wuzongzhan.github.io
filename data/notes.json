@@ -2325,5 +2325,240 @@
     "b": "- 斜率 $r\\dfrac{\\sigma_y}{\\sigma_x}=\\dfrac{\\sum(x-\\bar x)(y-\\bar y)}{\\sum(x-\\bar x)^2}$，一定通過 $(\\bar x,\\bar y)$。"
    }
   ]
+ },
+ {
+  "id": "unit-g11-trig",
+  "grade": "g11",
+  "unit": "三角比與正餘弦定理",
+  "bankunit": "三角比與正餘弦定理",
+  "order": 1,
+  "title": "三角比與正餘弦定理：解三角形",
+  "intro": "給三角形的邊和角，求其他的邊、角、面積。看到「對邊和對角」想正弦定理，看到「三邊」或「兩邊夾一角」想餘弦定理。",
+  "example": "三邊 $5、7、8$：$\\cos C=\\dfrac{25+64-49}{80}=\\dfrac12$，夾角 $60^\\circ$，面積 $\\dfrac12\\times5\\times8\\times\\dfrac{\\sqrt3}2=10\\sqrt3$。",
+  "trap": "1. 已知兩邊和其中一邊的對角，可能有兩解，要檢查。\n2. 用 $\\cos C$ 的正負判斷 $C$ 是銳角還是鈍角，$\\sin C$ 看不出來。\n3. 單位是度還是弧度要先確認。",
+  "points": [
+   {
+    "h": "正弦定理",
+    "b": "- $\\dfrac{a}{\\sin A}=\\dfrac{b}{\\sin B}=\\dfrac{c}{\\sin C}=2R$，$R$ 是外接圓半徑。"
+   },
+   {
+    "h": "餘弦定理",
+    "b": "- $c^2=a^2+b^2-2ab\\cos C$；反過來 $\\cos C=\\dfrac{a^2+b^2-c^2}{2ab}$。"
+   },
+   {
+    "h": "面積",
+    "b": "- $\\dfrac12ab\\sin C$；三邊已知可用海龍公式。"
+   }
+  ]
+ },
+ {
+  "id": "unit-g11-func",
+  "grade": "g11",
+  "unit": "三角函數與圖形",
+  "bankunit": "三角函數與圖形",
+  "order": 2,
+  "title": "三角函數與圖形：週期、振幅和平移",
+  "intro": "三角函數是在單位圓上繞圈的坐標。$y=a\\sin(bx+c)+d$ 的四個數各管一件事：振幅、週期、左右平移、上下平移。",
+  "example": "$y=2\\sin\\left(3x-\\dfrac\\pi2\\right)+1$：振幅 $2$，週期 $\\dfrac{2\\pi}3$，最大 $3$、最小 $-1$。",
+  "trap": "1. 平移量要先把 $x$ 的係數提出來。\n2. $|\\sin x|$ 的週期是 $\\pi$，不是 $2\\pi$。\n3. 解方程式時注意題目給的範圍，不要漏解。",
+  "points": [
+   {
+    "h": "週期與振幅",
+    "b": "- $y=a\\sin(bx+c)+d$：振幅 $|a|$，週期 $\\dfrac{2\\pi}{|b|}$，最大值 $d+|a|$、最小值 $d-|a|$。\n- $\\tan$ 的週期是 $\\dfrac{\\pi}{|b|}$。"
+   },
+   {
+    "h": "平移",
+    "b": "- $\\sin(bx+c)=\\sin b\\left(x+\\dfrac cb\\right)$，左移 $\\dfrac cb$ 而不是 $c$。"
+   }
+  ]
+ },
+ {
+  "id": "unit-g11-addition",
+  "grade": "g11",
+  "unit": "和角公式（數A）",
+  "bankunit": "和角公式（數A）",
+  "order": 3,
+  "title": "和角公式：展開、倍角和疊合",
+  "intro": "和角公式把兩個角的三角函數拆開，倍角和半角都從它來。$a\\sin x+b\\cos x$ 用疊合合成一個正弦，最大最小值馬上看出。",
+  "example": "$\\sin x+\\sqrt3\\cos x=2\\sin\\left(x+\\dfrac\\pi3\\right)$，最大值 $2$。",
+  "trap": "1. $\\cos$ 的和角公式中間符號會反過來。\n2. 疊合後的範圍要看 $x+\\phi$ 的範圍，不一定能取到 $\\pm1$。\n3. 用 $\\cos2\\theta$ 換成 $\\sin^2\\theta$ 時，三種寫法依題目選。",
+  "points": [
+   {
+    "h": "和角與倍角",
+    "b": "- $\\sin(\\alpha\\pm\\beta)=\\sin\\alpha\\cos\\beta\\pm\\cos\\alpha\\sin\\beta$。\n- $\\cos(\\alpha\\pm\\beta)=\\cos\\alpha\\cos\\beta\\mp\\sin\\alpha\\sin\\beta$。\n- $\\cos2\\theta=1-2\\sin^2\\theta=2\\cos^2\\theta-1$。"
+   },
+   {
+    "h": "疊合",
+    "b": "- $a\\sin x+b\\cos x=\\sqrt{a^2+b^2}\\sin(x+\\phi)$，最大值 $\\sqrt{a^2+b^2}$。"
+   }
+  ]
+ },
+ {
+  "id": "unit-g11-exp",
+  "grade": "g11",
+  "unit": "指數函數",
+  "bankunit": "指數函數",
+  "order": 4,
+  "title": "指數函數：指數律和圖形",
+  "intro": "指數函數 $y=a^x$ 的圖形一定過 $(0,1)$。底數大於 $1$ 遞增，介於 $0$ 和 $1$ 遞減。解指數方程式和不等式，先化成同底數。",
+  "example": "$4^x-3\\cdot2^x+2=0$：令 $t=2^x$，$t^2-3t+2=0$，$t=1$ 或 $2$，$x=0$ 或 $1$。",
+  "trap": "1. 底數小於 $1$ 時，比較指數要把不等號反過來。\n2. 令 $t=2^x$ 之後 $t>0$，負的根要捨去。\n3. $(-8)^{\\frac13}$ 這類負底數，高中範圍不用分數指數寫。",
+  "points": [
+   {
+    "h": "指數律",
+    "b": "- $a^m\\cdot a^n=a^{m+n}$，$(a^m)^n=a^{mn}$，$a^{-n}=\\dfrac1{a^n}$，$a^{\\frac mn}=\\sqrt[n]{a^m}$。"
+   },
+   {
+    "h": "圖形與單調",
+    "b": "- $a>1$ 遞增；$0\\lt a\\lt 1$ 遞減。兩邊同底數比大小時，遞減要變號。"
+   }
+  ]
+ },
+ {
+  "id": "unit-g11-log",
+  "grade": "g11",
+  "unit": "對數函數",
+  "bankunit": "對數函數",
+  "order": 5,
+  "title": "對數函數：換底和真數的條件",
+  "intro": "對數是指數的反過來：$\\log_ab=c$ 就是 $a^c=b$。運算靠三條律和換底公式，解方程式最後一定要檢查真數大於 $0$。",
+  "example": "$2^{100}$：$100\\log2\\approx30.10$，是 $31$ 位數。",
+  "trap": "1. 解完要檢查真數和底數都合法。\n2. $\\log(M+N)$ 不能拆開。\n3. 底數介於 $0$ 和 $1$ 時，函數遞減，比大小要變號。",
+  "points": [
+   {
+    "h": "對數律",
+    "b": "- $\\log_a(MN)=\\log_aM+\\log_aN$，$\\log_a\\dfrac MN=\\log_aM-\\log_aN$，$\\log_aM^k=k\\log_aM$。\n- 換底：$\\log_ab=\\dfrac{\\log b}{\\log a}$。"
+   },
+   {
+    "h": "位數與首數",
+    "b": "- $N$ 的位數 $=\\lfloor\\log N\\rfloor+1$。"
+   }
+  ]
+ },
+ {
+  "id": "unit-g11-vector",
+  "grade": "g11",
+  "unit": "平面向量",
+  "bankunit": "平面向量",
+  "order": 6,
+  "title": "平面向量：內積、投影和面積",
+  "intro": "向量有大小和方向。內積連接長度和夾角：$\\vec a\\cdot\\vec b=|\\vec a||\\vec b|\\cos\\theta$。垂直就是內積 $0$，投影和面積也都從內積和行列式來。",
+  "pic": "unit-g11-vector",
+  "example": "$\\vec a=(3,4)$、$\\vec b=(1,-2)$：內積 $-5$，夾角是鈍角，正射影長 $\\sqrt5$。",
+  "trap": "1. 內積是一個數，不是向量。\n2. 分點公式中靠近 $A$ 的點，$A$ 的係數比較大。\n3. 面積公式要取絕對值。",
+  "points": [
+   {
+    "h": "內積",
+    "b": "- $\\vec a\\cdot\\vec b=x_1x_2+y_1y_2=|\\vec a||\\vec b|\\cos\\theta$。\n- $|\\vec a+\\vec b|^2=|\\vec a|^2+2\\vec a\\cdot\\vec b+|\\vec b|^2$。"
+   },
+   {
+    "h": "投影與面積",
+    "b": "- $\\vec a$ 在 $\\vec b$ 上的正射影長 $\\dfrac{|\\vec a\\cdot\\vec b|}{|\\vec b|}$。\n- 以 $(x_1,y_1)$、$(x_2,y_2)$ 為鄰邊的三角形面積 $\\dfrac12|x_1y_2-x_2y_1|$。"
+   },
+   {
+    "h": "分點",
+    "b": "- $P$ 分 $\\overline{AB}$ 成 $m:n$：$\\overrightarrow{OP}=\\dfrac{n\\overrightarrow{OA}+m\\overrightarrow{OB}}{m+n}$。"
+   }
+  ]
+ },
+ {
+  "id": "unit-g11-space",
+  "grade": "g11",
+  "unit": "空間向量（數A）",
+  "bankunit": "空間向量（數A）",
+  "order": 7,
+  "title": "空間向量：外積、面積和體積",
+  "intro": "平面向量的方法搬到三維都能用，再多一個外積：$\\vec a\\times\\vec b$ 同時垂直兩個向量，長度是平行四邊形面積。三向量的行列式是平行六面體體積。",
+  "example": "$\\vec a=(1,2,2)$、$\\vec b=(2,2,1)$：$\\vec a\\times\\vec b=(-2,3,-2)$，平行四邊形面積 $\\sqrt{17}$。",
+  "trap": "1. 外積不能交換：$\\vec b\\times\\vec a=-\\vec a\\times\\vec b$。\n2. 三角形面積要除以 $2$，四面體體積要除以 $6$。\n3. 對坐標軸和對坐標平面的對稱點，變號的坐標不一樣。",
+  "points": [
+   {
+    "h": "長度與內積",
+    "b": "- $|(x,y,z)|=\\sqrt{x^2+y^2+z^2}$，內積 $x_1x_2+y_1y_2+z_1z_2$。\n- 方向餘弦：$\\cos^2\\alpha+\\cos^2\\beta+\\cos^2\\gamma=1$。"
+   },
+   {
+    "h": "外積",
+    "b": "- $\\vec a\\times\\vec b$ 垂直 $\\vec a$、$\\vec b$，長度 $=|\\vec a||\\vec b|\\sin\\theta$。\n- 三角形面積 $=\\dfrac12|\\vec a\\times\\vec b|$。"
+   },
+   {
+    "h": "體積",
+    "b": "- 平行六面體體積 $=|\\det(\\vec a,\\vec b,\\vec c)|$；四面體再乘 $\\dfrac16$。"
+   }
+  ]
+ },
+ {
+  "id": "unit-g11-plane",
+  "grade": "g11",
+  "unit": "空間中的平面與直線（數A）",
+  "bankunit": "空間中的平面與直線（數A）",
+  "order": 8,
+  "title": "空間中的平面與直線：法向量和方向向量",
+  "intro": "平面用法向量描述，直線用方向向量描述。距離、夾角、交點，都是把這兩種向量拿來做內積或外積。",
+  "example": "點 $(1,2,3)$ 到 $2x+y-2z=5$：$\\dfrac{|2+2-6-5|}{3}=\\dfrac73$。",
+  "trap": "1. 兩平行平面求距離前，係數要先調成一樣。\n2. 直線和平面的夾角用正弦，不是餘弦。\n3. 參數式代入平面後解出 $t$，再代回去才是交點。",
+  "points": [
+   {
+    "h": "方程式",
+    "b": "- 平面：法向量 $(a,b,c)$，$ax+by+cz=d$；截距式 $\\dfrac xp+\\dfrac yq+\\dfrac zr=1$。\n- 直線：參數式 $(x_0+at,\\ y_0+bt,\\ z_0+ct)$。"
+   },
+   {
+    "h": "距離",
+    "b": "- 點到平面：$\\dfrac{|ax_0+by_0+cz_0-d|}{\\sqrt{a^2+b^2+c^2}}$。\n- 歪斜線距離：連線向量在公垂線方向（兩方向向量的外積）上的投影長。"
+   },
+   {
+    "h": "夾角",
+    "b": "- 兩平面看兩法向量；直線和平面看 $\\sin\\theta=\\dfrac{|\\vec d\\cdot\\vec n|}{|\\vec d||\\vec n|}$。"
+   }
+  ]
+ },
+ {
+  "id": "unit-g11-matrix",
+  "grade": "g11",
+  "unit": "矩陣（數A）",
+  "bankunit": "矩陣（數A）",
+  "order": 9,
+  "title": "矩陣：乘法、反方陣和線性變換",
+  "intro": "矩陣可以解聯立方程式、做平面上的變換、算轉移後的長期比例。最重要的一件事：矩陣乘法不能交換順序。",
+  "example": "方程組 $kx+y=1$、$x+ky=1$：$\\det=k^2-1$，$k=1$ 無限多解，$k=-1$ 無解。",
+  "trap": "1. 乘法公式不能直接套在矩陣上。\n2. 行列式為 $0$ 時，要再分無解或無限多解。\n3. 次方先找週期或規律，不要每格各自次方。",
+  "points": [
+   {
+    "h": "乘法與反方陣",
+    "b": "- $AB\\ne BA$；$(A+B)^2=A^2+AB+BA+B^2$。\n- $\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}^{-1}=\\dfrac1{ad-bc}\\begin{bmatrix}d&-b\\\\-c&a\\end{bmatrix}$。"
+   },
+   {
+    "h": "線性變換",
+    "b": "- 逆時針轉 $\\theta$：$\\begin{bmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{bmatrix}$。\n- 面積變成原來的 $|\\det A|$ 倍。\n- 先做的變換寫在右邊。"
+   },
+   {
+    "h": "轉移矩陣",
+    "b": "- 長期穩定時，流出等於流入。"
+   }
+  ]
+ },
+ {
+  "id": "unit-g11-condprob",
+  "grade": "g11",
+  "unit": "條件機率與獨立事件",
+  "bankunit": "條件機率與獨立事件",
+  "order": 10,
+  "title": "條件機率與獨立事件：縮小樣本空間",
+  "intro": "條件機率就是「已知某件事發生，在剩下的情況裡算比例」。貝氏定理反過來問「結果已知，原因是哪個」，用樹狀圖或假設人數最不會錯。",
+  "example": "盛行率 $1\\%$、陽性率 $90\\%$、誤判 $5\\%$：假設一萬人，陽性 $90+495=585$ 人，真病 $\\dfrac{90}{585}=\\dfrac2{13}$。",
+  "trap": "1. 「至少一個」和「指定某一個」的條件不同。\n2. 獨立和互斥不一樣，互斥的兩事件（機率都不為 $0$）一定不獨立。\n3. 貝氏題不要把 $P(A\\mid B)$ 和 $P(B\\mid A)$ 搞混。",
+  "points": [
+   {
+    "h": "條件機率",
+    "b": "- $P(A\\mid B)=\\dfrac{P(A\\cap B)}{P(B)}$。\n- 乘法：$P(A\\cap B)=P(B)P(A\\mid B)$。"
+   },
+   {
+    "h": "獨立",
+    "b": "- $A$、$B$ 獨立 $\\iff P(A\\cap B)=P(A)P(B)$。獨立不是互斥。"
+   },
+   {
+    "h": "貝氏定理",
+    "b": "- 把每條路徑的機率算出來，目標路徑除以全部符合條件的路徑。"
+   }
+  ]
  }
 ]
