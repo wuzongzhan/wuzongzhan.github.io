@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" class="zf" role="img" aria-label="正六邊形內畫兩個正三角形，疊成六角星">
+<polygon points="110,15 166.3,47.5 166.3,112.5 110,145 53.7,112.5 53.7,47.5" class="zf-ln zf-bg"/>
+<polygon points="110,15 166.3,112.5 53.7,112.5" class="zf-ln zf-fill"/>
+<polygon points="166.3,47.5 110,145 53.7,47.5" class="zf-ln zf-fill2"/>
+</svg>

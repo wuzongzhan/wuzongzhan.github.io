@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190" class="zf" role="img" aria-label="長方形 ABCD 沿對角線 AC 摺起，B 落到 B'">
+<rect x="20" y="20" width="160" height="120" class="zf-ln zf-bg"/>
+<line x1="20" y1="20" x2="180" y2="140" class="zf-ln"/>
+<polygon points="20,20 180,140 64.8,173.6" class="zf-ln zf-fill"/>
+<text x="10" y="16" class="zf-s">A</text><text x="184" y="16" class="zf-s">B</text>
+<text x="184" y="152" class="zf-s">C</text><text x="8" y="152" class="zf-s">D</text>
+<text x="58" y="188" class="zf-s">B'</text><text x="50" y="134" class="zf-s zf-a">E</text>
+<text x="96" y="14" class="zf-s">8</text><text x="186" y="84" class="zf-s">6</text>
+</svg>
