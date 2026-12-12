@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200" class="zf" role="img" aria-label="大正方形邊長 510 挖掉邊長 490 的正方形，剩下 L 形；另一個小正方形邊長 510 減 490">
+<rect x="40" y="24" width="150" height="150" class="zf-ln zf-fill2 zf-trap"/>
+<rect x="40" y="62" width="112" height="112" class="zf-ln zf-bg"/>
+<text x="96" y="123" text-anchor="middle" class="zf-b zf-m">490²</text>
+<text x="115" y="16" text-anchor="middle" class="zf-s zf-b">510</text>
+<text x="196" y="48" text-anchor="start" class="zf-s zf-b zf-tr">L 形 = 510² − 490²</text>
+<rect x="300" y="80" width="46" height="46" class="zf-ln zf-fill"/>
+<text x="323" y="74" text-anchor="middle" class="zf-s zf-b zf-a">510 − 490</text>
+<text x="323" y="148" text-anchor="middle" class="zf-s zf-b zf-a">(510 − 490)²</text>
+<text x="220" y="194" text-anchor="middle" class="zf-b">L 形面積是小正方形的幾倍？</text>
+</svg>

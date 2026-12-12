@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 150" class="zf" role="img" aria-label="三張卡片：除以 5 餘 3、除以 7 餘 5、除以 9 餘 7">
+<rect x="24" y="24" width="120" height="78" rx="12" class="zf-ln zf-fill"/>
+<text x="84" y="54" text-anchor="middle" class="zf-b zf-l">÷ 5 餘 3</text>
+<text x="84" y="86" text-anchor="middle" class="zf-s zf-tr">離整除還差幾？</text>
+<rect x="160" y="24" width="120" height="78" rx="12" class="zf-ln zf-fill"/>
+<text x="220" y="54" text-anchor="middle" class="zf-b zf-l">÷ 7 餘 5</text>
+<text x="220" y="86" text-anchor="middle" class="zf-s zf-tr">離整除還差幾？</text>
+<rect x="296" y="24" width="120" height="78" rx="12" class="zf-ln zf-fill"/>
+<text x="356" y="54" text-anchor="middle" class="zf-b zf-l">÷ 9 餘 7</text>
+<text x="356" y="86" text-anchor="middle" class="zf-s zf-tr">離整除還差幾？</text>
+<text x="220" y="136" text-anchor="middle" class="zf-b zf-a">這個數最小是多少？</text>
+</svg>

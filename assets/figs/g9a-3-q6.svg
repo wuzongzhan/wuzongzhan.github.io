@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" class="zf" role="img" aria-label="等腰直角三角形 ABC 與 ADE，角 BAC 與角 DAE 是直角，D 在斜邊 BC 上，BD 5、CD 12，連 CE">
+<polygon points="186.2,69.8 80,176 292.5,176" class="zf-ln zf-fill"/>
+<polygon points="186.2,69.8 142.5,176 292.5,113.5" class="zf-ln zf-fill2 zf-trap"/>
+<line x1="292.5" y1="176" x2="292.5" y2="113.5" class="zf-ln zf-acc"/>
+<polyline points="179.9,76.1 186.2,82.5 192.6,76.1" class="zf-ln zf-thin"/>
+<polyline points="182.8,78.1 191.1,81.5 194.6,73.2" class="zf-ln zf-thin zf-trap"/>
+<text x="186.2" y="61.8" text-anchor="middle" class="zf-i zf-l">A</text>
+<text x="70.1" y="191.9" text-anchor="middle" class="zf-i zf-l">B</text>
+<text x="302.4" y="191.9" text-anchor="middle" class="zf-i zf-l">C</text>
+<text x="137.2" y="194.9" text-anchor="middle" class="zf-i zf-l">D</text>
+<text x="305.4" y="124.8" text-anchor="middle" class="zf-i zf-l">E</text>
+<text x="111.2" y="195" text-anchor="middle" class="zf-b">5</text>
+<text x="217.5" y="195" text-anchor="middle" class="zf-b">12</text>
+<text x="222.9" y="162.7" text-anchor="middle" class="zf-s zf-b zf-tr">DE = ？</text>
+</svg>

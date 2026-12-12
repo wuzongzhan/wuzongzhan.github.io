@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 150" class="zf" role="img" aria-label="N 的 6 個正因數由小到大排，前三個是 1、2、4，後面是問號">
+<rect x="26" y="40" width="54" height="54" rx="10" class="zf-ln zf-fill"/>
+<text x="53" y="74" text-anchor="middle" class="zf-b zf-l">1</text>
+<rect x="92" y="40" width="54" height="54" rx="10" class="zf-ln zf-fill"/>
+<text x="119" y="74" text-anchor="middle" class="zf-b zf-l">2</text>
+<rect x="158" y="40" width="54" height="54" rx="10" class="zf-ln zf-fill"/>
+<text x="185" y="74" text-anchor="middle" class="zf-b zf-l">4</text>
+<rect x="224" y="40" width="54" height="54" rx="10" class="zf-ln zf-bg"/>
+<text x="251" y="74" text-anchor="middle" class="zf-b zf-l">？</text>
+<rect x="290" y="40" width="54" height="54" rx="10" class="zf-ln zf-bg"/>
+<text x="317" y="74" text-anchor="middle" class="zf-b zf-l">？</text>
+<rect x="356" y="40" width="54" height="54" rx="10" class="zf-ln zf-fill2 zf-trap"/>
+<text x="383" y="74" text-anchor="middle" class="zf-i zf-b zf-l">N</text>
+<text x="220" y="26" text-anchor="middle" class="zf-s zf-m">N 恰好有 6 個正因數（由小到大）</text>
+<text x="220" y="132" text-anchor="middle" class="zf-b zf-a">N 最小是多少？</text>
+</svg>

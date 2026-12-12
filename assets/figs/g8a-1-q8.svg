@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 224" class="zf" role="img" aria-label="邊長 a 加 b 的正方形，由四個 a 乘 b 的長方形圍著中間邊長 a 減 b 的小正方形組成">
+<rect x="40" y="12" width="130" height="52" class="zf-ln zf-fill"/>
+<text x="105" y="43" text-anchor="middle" class="zf-i zf-b zf-a">ab</text>
+<rect x="170" y="12" width="52" height="130" class="zf-ln zf-fill"/>
+<text x="196" y="82" text-anchor="middle" class="zf-i zf-b zf-a">ab</text>
+<rect x="92" y="142" width="130" height="52" class="zf-ln zf-fill"/>
+<text x="157" y="173" text-anchor="middle" class="zf-i zf-b zf-a">ab</text>
+<rect x="40" y="64" width="52" height="130" class="zf-ln zf-fill"/>
+<text x="66" y="134" text-anchor="middle" class="zf-i zf-b zf-a">ab</text>
+<rect x="92" y="64" width="78" height="78" class="zf-ln zf-fill2 zf-trap"/>
+<text x="131" y="108" text-anchor="middle" class="zf-s zf-b zf-tr">(a−b)²</text>
+<text x="105" y="212" text-anchor="middle" class="zf-i">a</text>
+<text x="196" y="212" text-anchor="middle" class="zf-i">b</text>
+<text x="330" y="70" text-anchor="middle" class="zf-b">a + b = 7</text>
+<text x="330" y="96" text-anchor="middle" class="zf-b">ab = 10</text>
+<text x="330" y="140" text-anchor="middle" class="zf-b zf-tr">a − b = ？</text>
+</svg>

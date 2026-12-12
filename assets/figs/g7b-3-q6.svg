@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 196" class="zf" role="img" aria-label="疊起來的長條：底薪 24000 元，前 10 件獎金每件 800 元，超過的每件 1200 元，目標至少 40000 元">
+<rect x="40" y="60" width="204" height="40" class="zf-ln zf-fillm"/>
+<text x="142" y="86" text-anchor="middle" class="zf-s zf-b">底薪 24000</text>
+<rect x="244" y="60" width="68" height="40" class="zf-ln zf-fill"/>
+<text x="278" y="76" text-anchor="middle" class="zf-s zf-b">前 10 件</text>
+<text x="278" y="94" text-anchor="middle" class="zf-s zf-b">×800</text>
+<rect x="312" y="60" width="68" height="40" class="zf-ln zf-fill2 zf-dash zf-trap"/>
+<text x="346" y="76" text-anchor="middle" class="zf-s zf-b">超過的</text>
+<text x="346" y="94" text-anchor="middle" class="zf-s zf-b">×1200</text>
+<line x1="380" y1="40" x2="380" y2="120" class="zf-ln zf-trap zf-thick"/>
+<text x="380" y="34" text-anchor="end" class="zf-s zf-b zf-tr">40000</text>
+<text x="346" y="140" text-anchor="middle" class="zf-s zf-tr">要補足這一段</text>
+<text x="220" y="184" text-anchor="middle" class="zf-b zf-a">至少要成交幾件？</text>
+</svg>

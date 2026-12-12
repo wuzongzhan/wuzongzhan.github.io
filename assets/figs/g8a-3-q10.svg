@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 212" class="zf" role="img" aria-label="直角三角形兩股長 x 與 x + 1，面積 210，斜邊是問號">
+<polygon points="110,32 261.2,176 110,176" class="zf-ln zf-fill"/>
+<polyline points="110,166 120,166 120,176" class="zf-ln zf-thin"/>
+<text x="97" y="109" text-anchor="middle" class="zf-i zf-b">x</text>
+<text x="185.6" y="197" text-anchor="middle" class="zf-b">x + 1</text>
+<text x="198" y="96" text-anchor="middle" class="zf-b zf-a">斜邊 ？</text>
+<text x="153.2" y="132.8" text-anchor="middle" class="zf-s zf-b">面積 210</text>
+</svg>

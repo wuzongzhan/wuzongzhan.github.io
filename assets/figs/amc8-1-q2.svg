@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="十個人圍成一圈，每兩個人之間連一條線代表握一次手，其中一個人的九條線用顏色標出">
+<line x1="274.1" y1="37.6" x2="307.5" y2="83.6" class="zf-ln zf-thin zf-mut"/>
+<line x1="274.1" y1="37.6" x2="307.5" y2="140.4" class="zf-ln zf-thin zf-mut"/>
+<line x1="274.1" y1="37.6" x2="274.1" y2="186.4" class="zf-ln zf-thin zf-mut"/>
+<line x1="274.1" y1="37.6" x2="220" y2="204" class="zf-ln zf-thin zf-mut"/>
+<line x1="274.1" y1="37.6" x2="165.9" y2="186.4" class="zf-ln zf-thin zf-mut"/>
+<line x1="274.1" y1="37.6" x2="132.5" y2="140.4" class="zf-ln zf-thin zf-mut"/>
+<line x1="274.1" y1="37.6" x2="132.5" y2="83.6" class="zf-ln zf-thin zf-mut"/>
+<line x1="274.1" y1="37.6" x2="165.9" y2="37.6" class="zf-ln zf-thin zf-mut"/>
+<line x1="307.5" y1="83.6" x2="307.5" y2="140.4" class="zf-ln zf-thin zf-mut"/>
+<line x1="307.5" y1="83.6" x2="274.1" y2="186.4" class="zf-ln zf-thin zf-mut"/>
+<line x1="307.5" y1="83.6" x2="220" y2="204" class="zf-ln zf-thin zf-mut"/>
+<line x1="307.5" y1="83.6" x2="165.9" y2="186.4" class="zf-ln zf-thin zf-mut"/>
+<line x1="307.5" y1="83.6" x2="132.5" y2="140.4" class="zf-ln zf-thin zf-mut"/>
+<line x1="307.5" y1="83.6" x2="132.5" y2="83.6" class="zf-ln zf-thin zf-mut"/>
+<line x1="307.5" y1="83.6" x2="165.9" y2="37.6" class="zf-ln zf-thin zf-mut"/>
+<line x1="307.5" y1="140.4" x2="274.1" y2="186.4" class="zf-ln zf-thin zf-mut"/>
+<line x1="307.5" y1="140.4" x2="220" y2="204" class="zf-ln zf-thin zf-mut"/>
+<line x1="307.5" y1="140.4" x2="165.9" y2="186.4" class="zf-ln zf-thin zf-mut"/>
+<line x1="307.5" y1="140.4" x2="132.5" y2="140.4" class="zf-ln zf-thin zf-mut"/>
+<line x1="307.5" y1="140.4" x2="132.5" y2="83.6" class="zf-ln zf-thin zf-mut"/>
+<line x1="307.5" y1="140.4" x2="165.9" y2="37.6" class="zf-ln zf-thin zf-mut"/>
+<line x1="274.1" y1="186.4" x2="220" y2="204" class="zf-ln zf-thin zf-mut"/>
+<line x1="274.1" y1="186.4" x2="165.9" y2="186.4" class="zf-ln zf-thin zf-mut"/>
+<line x1="274.1" y1="186.4" x2="132.5" y2="140.4" class="zf-ln zf-thin zf-mut"/>
+<line x1="274.1" y1="186.4" x2="132.5" y2="83.6" class="zf-ln zf-thin zf-mut"/>
+<line x1="274.1" y1="186.4" x2="165.9" y2="37.6" class="zf-ln zf-thin zf-mut"/>
+<line x1="220" y1="204" x2="165.9" y2="186.4" class="zf-ln zf-thin zf-mut"/>
+<line x1="220" y1="204" x2="132.5" y2="140.4" class="zf-ln zf-thin zf-mut"/>
+<line x1="220" y1="204" x2="132.5" y2="83.6" class="zf-ln zf-thin zf-mut"/>
+<line x1="220" y1="204" x2="165.9" y2="37.6" class="zf-ln zf-thin zf-mut"/>
+<line x1="165.9" y1="186.4" x2="132.5" y2="140.4" class="zf-ln zf-thin zf-mut"/>
+<line x1="165.9" y1="186.4" x2="132.5" y2="83.6" class="zf-ln zf-thin zf-mut"/>
+<line x1="165.9" y1="186.4" x2="165.9" y2="37.6" class="zf-ln zf-thin zf-mut"/>
+<line x1="132.5" y1="140.4" x2="132.5" y2="83.6" class="zf-ln zf-thin zf-mut"/>
+<line x1="132.5" y1="140.4" x2="165.9" y2="37.6" class="zf-ln zf-thin zf-mut"/>
+<line x1="132.5" y1="83.6" x2="165.9" y2="37.6" class="zf-ln zf-thin zf-mut"/>
+<line x1="220" y1="20" x2="274.1" y2="37.6" class="zf-ln zf-acc"/>
+<line x1="220" y1="20" x2="307.5" y2="83.6" class="zf-ln zf-acc"/>
+<line x1="220" y1="20" x2="307.5" y2="140.4" class="zf-ln zf-acc"/>
+<line x1="220" y1="20" x2="274.1" y2="186.4" class="zf-ln zf-acc"/>
+<line x1="220" y1="20" x2="220" y2="204" class="zf-ln zf-acc"/>
+<line x1="220" y1="20" x2="165.9" y2="186.4" class="zf-ln zf-acc"/>
+<line x1="220" y1="20" x2="132.5" y2="140.4" class="zf-ln zf-acc"/>
+<line x1="220" y1="20" x2="132.5" y2="83.6" class="zf-ln zf-acc"/>
+<line x1="220" y1="20" x2="165.9" y2="37.6" class="zf-ln zf-acc"/>
+<circle cx="220" cy="20" r="9" class="zf-solid zf-acc"/>
+<circle cx="274.1" cy="37.6" r="9" class="zf-ln zf-bg"/>
+<circle cx="307.5" cy="83.6" r="9" class="zf-ln zf-bg"/>
+<circle cx="307.5" cy="140.4" r="9" class="zf-ln zf-bg"/>
+<circle cx="274.1" cy="186.4" r="9" class="zf-ln zf-bg"/>
+<circle cx="220" cy="204" r="9" class="zf-ln zf-bg"/>
+<circle cx="165.9" cy="186.4" r="9" class="zf-ln zf-bg"/>
+<circle cx="132.5" cy="140.4" r="9" class="zf-ln zf-bg"/>
+<circle cx="132.5" cy="83.6" r="9" class="zf-ln zf-bg"/>
+<circle cx="165.9" cy="37.6" r="9" class="zf-ln zf-bg"/>
+<text x="380" y="60" text-anchor="middle" class="zf-b">10 個人</text>
+<text x="380" y="84" text-anchor="middle" class="zf-s zf-m">每兩人握一次</text>
+<text x="380" y="160" text-anchor="middle" class="zf-b zf-a">共幾次？</text>
+</svg>

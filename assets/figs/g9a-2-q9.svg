@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="圓上 A、B、C、D，AB 與 DC 延長交於圓外 P，AC 與 BD 交於圓內 Q，弧 AD 110 度，角 P 35 度">
+<circle cx="140" cy="112" r="90" class="zf-ln"/>
+<line x1="88.4" y1="38.3" x2="322.2" y2="112" class="zf-ln"/>
+<line x1="88.4" y1="185.7" x2="322.2" y2="112" class="zf-ln"/>
+<line x1="88.4" y1="38.3" x2="224.6" y2="142.8" class="zf-ln zf-acc"/>
+<line x1="224.6" y1="81.2" x2="88.4" y2="185.7" class="zf-ln zf-acc"/>
+<text x="80.3" y="32.8" text-anchor="middle" class="zf-i zf-l">A</text>
+<text x="237.7" y="82.4" text-anchor="middle" class="zf-i zf-l">B</text>
+<text x="237.7" y="153.6" text-anchor="middle" class="zf-i zf-l">C</text>
+<text x="80.3" y="203.2" text-anchor="middle" class="zf-i zf-l">D</text>
+<text x="334.2" y="118" text-anchor="middle" class="zf-i zf-l">P</text>
+<circle cx="184.5" cy="112" r="3" class="zf-solid zf-ink"/>
+<text x="196.5" y="104" text-anchor="middle" class="zf-i zf-l">Q</text>
+<polyline points="84.4,32.5 76.2,38.9 68.8,46.1 62.2,54.1 56.5,62.7 51.7,71.9 47.9,81.5 45.2,91.5 43.6,101.7 43,112 43.6,122.3 45.2,132.5 47.9,142.5 51.7,152.1 56.5,161.3 62.2,169.9 68.8,177.9 76.2,185.1 84.4,191.5" class="zf-ln zf-trap zf-thick"/>
+<text x="20" y="117" text-anchor="middle" class="zf-s zf-b zf-tr">110°</text>
+<polyline points="289.8,101.8 288.9,105.1 288.4,108.5 288.2,112 288.4,115.5 288.9,118.9 289.8,122.2" class="zf-ln zf-thin zf-acc"/>
+<text x="274.2" y="117" text-anchor="middle" class="zf-s zf-b">35°</text>
+<polyline points="173.3,103.5 172.5,104.7 171.8,106.1 171.2,107.5 170.8,109 170.5,110.5 170.5,112 170.5,113.5 170.8,115 171.2,116.5 171.8,117.9 172.5,119.3 173.3,120.5" class="zf-ln zf-thin zf-trap"/>
+<text x="158.5" y="117" text-anchor="middle" class="zf-b zf-tr">？</text>
+<text x="400" y="190" text-anchor="middle" class="zf-s zf-b zf-tr">∠AQD = ？</text>
+</svg>

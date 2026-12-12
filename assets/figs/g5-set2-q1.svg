@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 160" class="zf" role="img" aria-label="兩條緞帶，長 48 公分和 72 公分，要剪成一樣長、不能有剩，每段最長幾公分">
+<rect x="60" y="36" width="220.8" height="22" rx="4" class="zf-ln zf-fill"/>
+<text x="52" y="53" text-anchor="end" class="zf-b">48</text>
+<rect x="60" y="92" width="331.2" height="22" rx="4" class="zf-ln zf-fill2 zf-trap"/>
+<text x="52" y="109" text-anchor="end" class="zf-b">72</text>
+<text x="288.8" y="53" text-anchor="start" class="zf-s zf-m">公分</text>
+<text x="399.2" y="109" text-anchor="start" class="zf-s zf-m">公分</text>
+<text x="220" y="144" text-anchor="middle" class="zf-b zf-a">剪成一樣長的小段，每段最長 ？ 公分</text>
+</svg>

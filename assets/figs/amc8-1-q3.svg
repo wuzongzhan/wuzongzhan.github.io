@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 196" class="zf" role="img" aria-label="個位數字循環圖：2、4、8、6，每次乘 2 再回到 2">
+<polyline points="191.9,39.9 198.3,42.6 204.4,46 210.1,50.1 215.3,54.7 219.9,59.9 224,65.6 227.4,71.7 230.1,78.1" class="zf-ln zf-acc"/>
+<polygon points="230.1,78.1 230.8,68.3 223.3,71" class="zf-solid zf-acc"/>
+<text x="228" y="46" text-anchor="middle" class="zf-s zf-a">×2</text>
+<polyline points="230.1,121.9 227.4,128.3 224,134.4 219.9,140.1 215.3,145.3 210.1,149.9 204.4,154 198.3,157.4 191.9,160.1" class="zf-ln zf-acc"/>
+<polygon points="191.9,160.1 201.7,160.8 199,153.3" class="zf-solid zf-acc"/>
+<text x="228" y="162" text-anchor="middle" class="zf-s zf-a">×2</text>
+<polyline points="148.1,160.1 141.7,157.4 135.6,154 129.9,149.9 124.7,145.3 120.1,140.1 116,134.4 112.6,128.3 109.9,121.9" class="zf-ln zf-acc"/>
+<polygon points="109.9,121.9 109.2,131.7 116.7,129" class="zf-solid zf-acc"/>
+<text x="112" y="162" text-anchor="middle" class="zf-s zf-a">×2</text>
+<polyline points="109.9,78.1 112.6,71.7 116,65.6 120.1,59.9 124.7,54.7 129.9,50.1 135.6,46 141.7,42.6 148.1,39.9" class="zf-ln zf-acc"/>
+<polygon points="148.1,39.9 138.3,39.2 141,46.7" class="zf-solid zf-acc"/>
+<text x="112" y="46" text-anchor="middle" class="zf-s zf-a">×2</text>
+<circle cx="170" cy="36" r="17" class="zf-ln zf-fill"/>
+<text x="170" y="42" text-anchor="middle" class="zf-b zf-l">2</text>
+<circle cx="234" cy="100" r="17" class="zf-ln zf-fill"/>
+<text x="234" y="106" text-anchor="middle" class="zf-b zf-l">4</text>
+<circle cx="170" cy="164" r="17" class="zf-ln zf-fill"/>
+<text x="170" y="170" text-anchor="middle" class="zf-b zf-l">8</text>
+<circle cx="106" cy="100" r="17" class="zf-ln zf-fill"/>
+<text x="106" y="106" text-anchor="middle" class="zf-b zf-l">6</text>
+<text x="170" y="106" text-anchor="middle" class="zf-s zf-m">個位數</text>
+<text x="340" y="70" text-anchor="middle" class="zf-s zf-m">2、4、8、16、32 …</text>
+<text x="340" y="110" text-anchor="middle" class="zf-b">2 的 2026 次方</text>
+<text x="340" y="134" text-anchor="middle" class="zf-b zf-a">個位數是 ？</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 130" class="zf" role="img" aria-label="1 到 300 的 5 的倍數排一排，10 的倍數劃掉，留下的加起來">
+<rect x="20" y="44" width="30" height="32" rx="6" class="zf-ln zf-fill"/>
+<text x="35" y="66" text-anchor="middle" class="zf-s zf-b">5</text>
+<rect x="54" y="44" width="30" height="32" rx="6" class="zf-ln zf-bg"/>
+<text x="69" y="66" text-anchor="middle" class="zf-s zf-m">10</text>
+<line x1="58" y1="72" x2="80" y2="48" class="zf-ln zf-trap"/>
+<rect x="88" y="44" width="30" height="32" rx="6" class="zf-ln zf-fill"/>
+<text x="103" y="66" text-anchor="middle" class="zf-s zf-b">15</text>
+<rect x="122" y="44" width="30" height="32" rx="6" class="zf-ln zf-bg"/>
+<text x="137" y="66" text-anchor="middle" class="zf-s zf-m">20</text>
+<line x1="126" y1="72" x2="148" y2="48" class="zf-ln zf-trap"/>
+<rect x="156" y="44" width="30" height="32" rx="6" class="zf-ln zf-fill"/>
+<text x="171" y="66" text-anchor="middle" class="zf-s zf-b">25</text>
+<rect x="190" y="44" width="30" height="32" rx="6" class="zf-ln zf-bg"/>
+<text x="205" y="66" text-anchor="middle" class="zf-s zf-m">30</text>
+<line x1="194" y1="72" x2="216" y2="48" class="zf-ln zf-trap"/>
+<rect x="224" y="44" width="30" height="32" rx="6" class="zf-ln zf-fill"/>
+<text x="239" y="66" text-anchor="middle" class="zf-s zf-b">35</text>
+<rect x="258" y="44" width="30" height="32" rx="6" class="zf-ln zf-bg"/>
+<text x="273" y="66" text-anchor="middle" class="zf-s zf-m">40</text>
+<line x1="262" y1="72" x2="284" y2="48" class="zf-ln zf-trap"/>
+<text x="307" y="66" text-anchor="middle" class="zf-b zf-m">…</text>
+<rect x="326" y="44" width="30" height="32" rx="6" class="zf-ln zf-fill"/>
+<text x="341" y="66" text-anchor="middle" class="zf-s zf-b">295</text>
+<rect x="360" y="44" width="30" height="32" rx="6" class="zf-ln zf-bg"/>
+<text x="375" y="66" text-anchor="middle" class="zf-s zf-m">300</text>
+<line x1="364" y1="72" x2="386" y2="48" class="zf-ln zf-trap"/>
+<text x="220" y="112" text-anchor="middle" class="zf-b zf-a">留下的數加起來 = ？</text>
+</svg>

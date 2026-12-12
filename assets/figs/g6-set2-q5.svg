@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 140" class="zf" role="img" aria-label="長條圖：爸爸 40 歲、兒子 12 歲，幾年後爸爸是兒子的 3 倍，兩人都加上同樣的年數">
+<text x="56" y="50" text-anchor="end" class="zf-b">爸爸</text>
+<rect x="64" y="32" width="240" height="26" rx="3" class="zf-ln zf-fill"/>
+<text x="184" y="50" text-anchor="middle" class="zf-b">40 歲</text>
+<rect x="304" y="32" width="36" height="26" rx="3" class="zf-ln zf-dash zf-trap zf-fill2"/>
+<text x="322" y="50" text-anchor="middle" class="zf-b zf-tr">?</text>
+<text x="56" y="100" text-anchor="end" class="zf-b">兒子</text>
+<rect x="64" y="82" width="72" height="26" rx="3" class="zf-ln zf-fill"/>
+<text x="100" y="100" text-anchor="middle" class="zf-b">12 歲</text>
+<rect x="136" y="82" width="36" height="26" rx="3" class="zf-ln zf-dash zf-trap zf-fill2"/>
+<text x="154" y="100" text-anchor="middle" class="zf-b zf-tr">?</text>
+<text x="220" y="132" text-anchor="middle" class="zf-s zf-m">加上同樣的年數後，爸爸是兒子的 3 倍</text>
+</svg>

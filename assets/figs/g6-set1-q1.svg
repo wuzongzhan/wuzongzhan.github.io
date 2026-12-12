@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 170" class="zf" role="img" aria-label="雞和兔：雞有 2 隻腳，兔有 4 隻腳，共 20 隻、腳共 56 隻">
+<circle cx="80" cy="70" r="13" class="zf-ln zf-fill2 zf-trap"/>
+<circle cx="92" cy="58" r="7" class="zf-ln zf-fill2 zf-trap"/>
+<polygon points="99,57 105,59 99,61" class="zf-solid zf-trap"/>
+<line x1="76" y1="83" x2="76" y2="94" class="zf-ln"/>
+<line x1="84" y1="83" x2="84" y2="94" class="zf-ln"/>
+<text x="84" y="124" text-anchor="middle" class="zf-b zf-tr">雞：2 隻腳</text>
+<rect x="192" y="65" width="36" height="20" rx="10" class="zf-ln zf-fill"/>
+<circle cx="228" cy="64" r="8" class="zf-ln zf-fill"/>
+<rect x="224" y="40" width="5" height="18" rx="2.5" class="zf-ln zf-fill"/>
+<rect x="231" y="41" width="5" height="17" rx="2.5" class="zf-ln zf-fill"/>
+<line x1="197" y1="85" x2="197" y2="96" class="zf-ln"/>
+<line x1="204" y1="85" x2="204" y2="96" class="zf-ln"/>
+<line x1="217" y1="85" x2="217" y2="96" class="zf-ln"/>
+<line x1="224" y1="85" x2="224" y2="96" class="zf-ln"/>
+<text x="214" y="124" text-anchor="middle" class="zf-b zf-a">兔：4 隻腳</text>
+<rect x="300" y="40" width="128" height="80" rx="10" class="zf-ln zf-bg"/>
+<text x="364" y="63" text-anchor="middle" class="zf-b">共 20 隻</text>
+<text x="364" y="85" text-anchor="middle" class="zf-b">腳 56 隻</text>
+<text x="364" y="107" text-anchor="middle" class="zf-a">各幾隻？</text>
+</svg>

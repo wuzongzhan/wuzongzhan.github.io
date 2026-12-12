@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 146" class="zf" role="img" aria-label="一條 120 公尺的路，每隔 8 公尺種一棵樹，兩端都要種">
+<line x1="30" y1="80" x2="410" y2="80" class="zf-ln zf-thick"/>
+<line x1="30" y1="80" x2="30" y2="68" class="zf-ln"/>
+<circle cx="30" cy="60" r="9" class="zf-ln zf-fill zf-acc"/>
+<line x1="55.3" y1="80" x2="55.3" y2="68" class="zf-ln"/>
+<circle cx="55.3" cy="60" r="9" class="zf-ln zf-fill zf-acc"/>
+<line x1="80.7" y1="80" x2="80.7" y2="68" class="zf-ln"/>
+<circle cx="80.7" cy="60" r="9" class="zf-ln zf-fill zf-acc"/>
+<line x1="106" y1="80" x2="106" y2="68" class="zf-ln"/>
+<circle cx="106" cy="60" r="9" class="zf-ln zf-fill zf-acc"/>
+<line x1="410" y1="80" x2="410" y2="68" class="zf-ln"/>
+<circle cx="410" cy="60" r="9" class="zf-ln zf-fill zf-acc"/>
+<text x="194.7" y="62" text-anchor="middle" class="zf-b zf-m">…</text>
+<text x="42.7" y="100" text-anchor="middle" class="zf-s zf-a">8 公尺</text>
+<line x1="33" y1="86" x2="52.3" y2="86" class="zf-ln zf-thin zf-acc"/>
+<polygon points="52.3,86 48.7,87.7 48.7,84.3" class="zf-solid zf-acc"/>
+<polygon points="33,86 36.6,84.3 36.6,87.7" class="zf-solid zf-acc"/>
+<polyline points="30,106 30,114 410,114 410,106" class="zf-ln zf-thin"/>
+<line x1="220" y1="114" x2="220" y2="118.8" class="zf-ln zf-thin"/>
+<text x="220" y="135.8" text-anchor="middle" class="zf-b">全長 120 公尺，共幾棵？</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 160" class="zf" role="img" aria-label="等差數列 21 項排成一排，首項 7，首項加末項等於 94，第 11 項在正中間">
+<circle cx="30" cy="70" r="7" class="zf-solid zf-acc"/>
+<circle cx="49" cy="70" r="7" class="zf-ln zf-bg"/>
+<circle cx="68" cy="70" r="7" class="zf-ln zf-bg"/>
+<circle cx="87" cy="70" r="7" class="zf-ln zf-bg"/>
+<circle cx="106" cy="70" r="7" class="zf-ln zf-bg"/>
+<circle cx="125" cy="70" r="7" class="zf-ln zf-bg"/>
+<circle cx="144" cy="70" r="7" class="zf-ln zf-bg"/>
+<circle cx="163" cy="70" r="7" class="zf-ln zf-bg"/>
+<circle cx="182" cy="70" r="7" class="zf-ln zf-bg"/>
+<circle cx="201" cy="70" r="7" class="zf-ln zf-bg"/>
+<circle cx="220" cy="70" r="7" class="zf-solid zf-trap"/>
+<circle cx="239" cy="70" r="7" class="zf-ln zf-bg"/>
+<circle cx="258" cy="70" r="7" class="zf-ln zf-bg"/>
+<circle cx="277" cy="70" r="7" class="zf-ln zf-bg"/>
+<circle cx="296" cy="70" r="7" class="zf-ln zf-bg"/>
+<circle cx="315" cy="70" r="7" class="zf-ln zf-bg"/>
+<circle cx="334" cy="70" r="7" class="zf-ln zf-bg"/>
+<circle cx="353" cy="70" r="7" class="zf-ln zf-bg"/>
+<circle cx="372" cy="70" r="7" class="zf-ln zf-bg"/>
+<circle cx="391" cy="70" r="7" class="zf-ln zf-bg"/>
+<circle cx="410" cy="70" r="7" class="zf-solid zf-acc"/>
+<text x="30" y="50" text-anchor="middle" class="zf-b zf-a">7</text>
+<text x="30" y="100" text-anchor="middle" class="zf-s zf-m">第 1 項</text>
+<text x="410" y="100" text-anchor="middle" class="zf-s zf-m">第 21 項</text>
+<text x="220" y="100" text-anchor="middle" class="zf-s zf-b zf-tr">第 11 項</text>
+<polyline points="30,82 45.8,87.4 61.7,92.4 77.5,96.9 93.3,100.9 109.2,104.4 125,107.5 140.8,110.1 156.7,112.2 172.5,113.9 188.3,115.1 204.2,115.8 220,116 235.8,115.8 251.7,115.1 267.5,113.9 283.3,112.2 299.2,110.1 315,107.5 330.8,104.4 346.7,100.9 362.5,96.9 378.3,92.4 394.2,87.4 410,82" class="zf-ln zf-thin zf-acc"/>
+<text x="220" y="140" text-anchor="middle" class="zf-s zf-b zf-a">首項 + 末項 = 94</text>
+<text x="220" y="30" text-anchor="middle" class="zf-b">第 21 項 − 第 11 項 = ？</text>
+</svg>

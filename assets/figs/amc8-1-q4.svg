@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 170" class="zf" role="img" aria-label="三位數的百位、十位、個位三個格子，三個數字加起來是 5，百位不能是 0">
+<rect x="70" y="40" width="64" height="64" rx="10" class="zf-ln zf-fill2 zf-trap"/>
+<text x="102" y="82" text-anchor="middle" class="zf-b zf-l">？</text>
+<text x="102" y="124" text-anchor="middle" class="zf-s zf-m">百位</text>
+<rect x="156" y="40" width="64" height="64" rx="10" class="zf-ln zf-fill"/>
+<text x="188" y="82" text-anchor="middle" class="zf-b zf-l">？</text>
+<text x="188" y="124" text-anchor="middle" class="zf-s zf-m">十位</text>
+<rect x="242" y="40" width="64" height="64" rx="10" class="zf-ln zf-fill"/>
+<text x="274" y="82" text-anchor="middle" class="zf-b zf-l">？</text>
+<text x="274" y="124" text-anchor="middle" class="zf-s zf-m">個位</text>
+<text x="102" y="30" text-anchor="middle" class="zf-s zf-tr">不能是 0</text>
+<text x="330" y="64" text-anchor="middle" class="zf-b zf-l zf-m">+</text>
+<text x="380" y="70" text-anchor="middle" class="zf-b zf-a">和 = 5</text>
+<text x="380" y="100" text-anchor="middle" class="zf-s zf-m">例：104、311</text>
+<text x="220" y="160" text-anchor="middle" class="zf-b">這樣的三位數有幾個？</text>
+</svg>

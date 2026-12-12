@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 140" class="zf" role="img" aria-label="x 等於 1 除以根號 3 減 1，求 x 平方減 x">
+<rect x="40" y="30" width="170" height="70" rx="10" class="zf-ln zf-fill"/>
+<text x="125" y="59" text-anchor="middle" class="zf-b zf-l">x =    1</text>
+<text x="125" y="81" text-anchor="middle" class="zf-b">     √3 − 1</text>
+<line x1="110" y1="66" x2="190" y2="66" class="zf-ln"/>
+<text x="312" y="60" text-anchor="middle" class="zf-s zf-m">分母有根號</text>
+<text x="312" y="82" text-anchor="middle" class="zf-s zf-b zf-tr">怎麼化簡？</text>
+<text x="220" y="128" text-anchor="middle" class="zf-b zf-a">x² − x = ？</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 156" class="zf" role="img" aria-label="直式除法：6x² − kx + 10 除以 3x − 2，商式是問號，餘式是 0">
+<text x="140" y="40" text-anchor="start" class="zf-b zf-a">？x + ？</text>
+<line x1="124" y1="50" x2="330" y2="50" class="zf-ln"/>
+<polyline points="124,50 125.8,53.5 127,57.1 127.8,60.8 128,64.5 127.8,68.3 127,72.1 125.8,76 124,80" class="zf-ln"/>
+<text x="116" y="74" text-anchor="end" class="zf-b">3x − 2</text>
+<text x="140" y="74" text-anchor="start" class="zf-b">6x² − kx + 10</text>
+<text x="300" y="136" text-anchor="middle" class="zf-b zf-tr">0</text>
+<line x1="240" y1="116" x2="330" y2="116" class="zf-ln zf-thin"/>
+<text x="340" y="136" text-anchor="start" class="zf-s zf-tr">整除</text>
+<text x="140" y="108" text-anchor="start" class="zf-m">…</text>
+<text x="370" y="74" text-anchor="start" class="zf-b zf-a">k = ？</text>
+</svg>
