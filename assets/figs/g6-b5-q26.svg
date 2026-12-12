@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" class="zf" role="img" aria-label="4 根圓木排成 2 乘 2，外圍繩子由 4 段直線和 4 段四分之一圓組成">
+<circle cx="80" cy="80" r="40" class="zf-ln zf-bg"/><circle cx="160" cy="80" r="40" class="zf-ln zf-bg"/>
+<circle cx="80" cy="160" r="40" class="zf-ln zf-bg"/><circle cx="160" cy="160" r="40" class="zf-ln zf-bg"/>
+<path d="M80,40 L160,40 A40,40 0 0 1 200,80 L200,160 A40,40 0 0 1 160,200 L80,200 A40,40 0 0 1 40,160 L40,80 A40,40 0 0 1 80,40 Z" class="zf-thick zf-acc" fill="none"/>
+<line x1="80" y1="80" x2="160" y2="80" class="zf-ln zf-dash"/>
+<text x="120" y="74" text-anchor="middle" class="zf-s">10</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" class="zf" role="img" aria-label="大圓裡沿直徑並排兩個小圓，大圓剩下的部分塗色">
+<circle cx="110" cy="110" r="90" class="zf-ln zf-fill"/>
+<circle cx="65" cy="110" r="45" class="zf-ln zf-bg"/><circle cx="155" cy="110" r="45" class="zf-ln zf-bg"/>
+<line x1="20" y1="110" x2="200" y2="110" class="zf-ln zf-dash"/>
+<text x="110" y="104" text-anchor="middle" class="zf-s">12</text>
+</svg>
