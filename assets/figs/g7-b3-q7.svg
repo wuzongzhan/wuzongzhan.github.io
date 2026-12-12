@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" class="zf" role="img" aria-label="坐標平面上的三角形 ABC，A(-2,1)、B(4,1)、C(2,5)">
+<line x1="10" y1="170" x2="250" y2="170" class="zf-thin"/>
+<line x1="70" y1="190" x2="70" y2="10" class="zf-thin"/>
+<polygon points="40,140 220,140 160,20" class="zf-ln zf-fill"/>
+<line x1="160" y1="20" x2="160" y2="140" class="zf-ln zf-dash zf-acc"/>
+<text x="34" y="156" text-anchor="end" class="zf-b">A</text>
+<text x="226" y="156" text-anchor="start" class="zf-b">B</text>
+<text x="166" y="18" text-anchor="start" class="zf-b">C</text>
+<text x="76" y="186" text-anchor="start" class="zf-s">O</text>
+<text x="166" y="90" text-anchor="start" class="zf-s zf-a">高 4</text>
+</svg>
