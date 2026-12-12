@@ -1,48 +1,15 @@
-# Navigation Links
+# 導覽列：最前面的「選年級」是自動產生的（年級清單在 data/grades.yaml），這裡放其他連結。
+# 經歷和教學影片放在「給家長」區和頁尾。
 main:
-  - name: 國小
-    identifier: elementary
-    weight: 10
-  - name: 依版本找單元
-    parent: elementary
-    url: courses/elementary/
-    weight: 1
-  - name: 小五
-    parent: elementary
-    url: courses/elementary/g5/
-    weight: 2
-  - name: 小六
-    parent: elementary
-    url: courses/elementary/g6/
-    weight: 3
-  - name: 基礎練功房
-    parent: elementary
-    url: courses/elementary/dojo/
-    weight: 4
-  - name: 國中
-    identifier: junior
-    weight: 20
-  - name: 國一
-    parent: junior
-    url: courses/g7-math/
-    weight: 1
-  - name: 國二
-    parent: junior
-    url: courses/g8-math/
-    weight: 2
-  - name: 國三
-    parent: junior
-    url: courses/g9-math/
-    weight: 3
-  - name: 資優競賽
-    url: courses/competition/
-    weight: 30
   - name: 題庫
     url: problems/
-    weight: 35
-  - name: 教學影片
-    url: https://www.youtube.com/@ZONG-JHANWu
+    weight: 10
+  - name: 練功房
+    url: courses/elementary/dojo/
+    weight: 20
+  - name: 闖關冒險
+    url: courses/adventure/
+    weight: 30
+  - name: 給家長
+    url: "/#parents"
     weight: 40
-  - name: 經歷
-    url: experience/
-    weight: 60

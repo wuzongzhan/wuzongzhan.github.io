@@ -1,0 +1,31 @@
+{{/* 年級選單：依 data/grades.yaml 的 stage 分組（國小／國中／高中／競賽）。
+     導覽列的「選年級」和手機底部的年級面板共用。
+     各組底下的額外連結（例如國小的「依版本找單元」）在 params.yaml 的 zz.grade_nav_extras。
+     傳入 dict：page（目前頁面）、cls（class 前綴）。 */}}
+{{ $page := .page }}
+{{ $cls := .cls | default "zz-gnav" }}
+{{ $grades := partial "zz-grades.html" (dict "all" true) }}
+{{ $extras := site.Params.zz.grade_nav_extras | default dict }}
+{{ $stages := slice }}
+{{ range $grades }}{{ if not (in $stages .stage) }}{{ $stages = $stages | append .stage }}{{ end }}{{ end }}
+<div class="{{ $cls }}__groups">
+{{ range $stages }}
+  {{ $stage := . }}
+  <div class="{{ $cls }}__group">
+    <p class="{{ $cls }}__stage">{{ $stage }}</p>
+    <ul class="{{ $cls }}__list">
+    {{ range where $grades "stage" $stage }}
+      {{ if and (eq .status "open") .url }}
+        {{ $here := hasPrefix $page.RelPermalink (.url | relURL) }}
+        <li><a class="{{ $cls }}__g{{ if $here }} is-here{{ end }}" href="{{ .url | relURL }}"{{ if $here }} aria-current="page"{{ end }}>{{ .label }}</a></li>
+      {{ else }}
+        <li><span class="{{ $cls }}__g is-soon" aria-disabled="true">{{ .label }}<small>準備中</small></span></li>
+      {{ end }}
+    {{ end }}
+    {{ range index $extras $stage }}
+      <li class="{{ $cls }}__extra"><a href="{{ .url | relURL }}">{{ .name }}</a></li>
+    {{ end }}
+    </ul>
+  </div>
+{{ end }}
+</div>

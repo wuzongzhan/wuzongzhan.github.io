@@ -108,7 +108,7 @@ hugoblox:
     style: minimal                      # minimal | columns | centered
     language_switcher: false
     # Custom footer text (HTML supported)
-    text: '教學影片在 YouTube 頻道 <a href="https://www.youtube.com/@ZONG-JHANWu" target="_blank" rel="noopener">數學腦開發中</a>' 
+    text: '<a href="/experience/">吳宗展的經歷</a>・教學影片在 YouTube 頻道 <a href="https://www.youtube.com/@ZONG-JHANWu" target="_blank" rel="noopener">數學腦開發中</a>' 
 
   # ────────────────────────────────────────────────────────────────────────────
   # COPYRIGHT
@@ -305,6 +305,25 @@ zz:
     line_url: ""
     form_url: ""
     email: "wzongzhan@gmail.com"
+  # 導覽列「選年級」各組底下多放的連結
+  grade_nav_extras:
+    國小:
+      - name: 依版本找單元
+        url: courses/elementary/
+  # 手機底部分頁列（年級那格會打開年級面板）
+  tabbar:
+    - name: 今天
+      url: "#daily"
+      icon: today
+    - name: 年級
+      sheet: true
+      icon: grades
+    - name: 練功
+      url: courses/elementary/dojo/
+      icon: dojo
+    - name: 題庫
+      url: problems/
+      icon: bank
   share_alt: "數學腦開發中｜吳宗展老師的國小～國中數學：一題多解・資優競賽"
 
   # 標題字型（Google Fonts，免費開源）；內文一律用系統字型，最好讀

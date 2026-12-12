@@ -49,10 +49,24 @@
       class="navbar-nav order-3 hidden lg:flex w-full pb-6 lg:order-1 lg:w-auto lg:space-x-2 lg:pb-0 xl:space-x-8 justify-start
       {{ if in (slice "l" "left") $align_menu }}mr-auto ml-6{{ else if (in (slice "r" "right") $align_menu) }}ml-auto mr-6{{end}}">
       {{ $currentPage := . }}
+      {{/* 選年級：從 data/grades.yaml 自動產生，依國小／國中／高中／競賽分組 */}}
+      {{ $inGrade := false }}
+      {{ range partial "zz-grades.html" (dict "all" true) }}{{ if and .url (hasPrefix $currentPage.RelPermalink (.url | relURL)) }}{{ $inGrade = true }}{{ end }}{{ end }}
+      <li class="nav-item nav-dropdown group relative zz-gnav">
+        <span role="button" tabindex="0" aria-haspopup="true" aria-expanded="false"
+              class="nav-link cursor-pointer select-none inline-flex items-center{{ if $inGrade }} active{{ end }}">
+          選年級
+          <svg class="h-4 w-4 fill-current inline-block" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" /></svg>
+        </span>
+        <div class="nav-dropdown-list zz-gnav__panel lg:group-hover:visible lg:group-hover:opacity-100">
+          {{ partial "zz-gradenav.html" (dict "page" $currentPage "cls" "zz-gnav") }}
+        </div>
+      </li>
       {{ range site.Menus.main }}
       {{ $menuURL := .URL | absLangURL }}
       {{ $pageURL:= $currentPage.Permalink | absLangURL }}
       {{ $active := eq $menuURL $pageURL }}
+      {{ if and (not $active) (not (strings.Contains .URL "#")) (ne (.URL | relLangURL) "/") }}{{ $active = hasPrefix $currentPage.RelPermalink (.URL | relLangURL) }}{{ end }}
       {{ if .HasChildren }}
       <li class="nav-item nav-dropdown group relative">
             <span

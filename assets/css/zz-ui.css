@@ -157,3 +157,67 @@ html.dark .zz-page__kicker { color: var(--zz-highlight); }
 .zz-quest__text { color: var(--zz-muted); font-size: 0.9rem; line-height: 1.6; }
 .zz-quest__go { margin-top: auto; padding-top: 0.4rem; color: var(--zz-primary); font-weight: 800; }
 .zz-today__go[hidden] { display: none; }
+
+/* ===== 導覽列：選年級（自動產生，分組） ===== */
+.nav-dropdown-list { background: var(--zz-card); border: 1px solid var(--zz-line); box-shadow: var(--zz-shadow); border-radius: var(--zz-r); }
+.zz-gnav__panel { padding: 0.75rem 1rem 1rem; text-align: left; }
+.zz-gnav__groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1rem; }
+.zz-gnav__stage, .zz-gsheet__stage { margin: 0 0 0.35rem; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; color: var(--zz-muted); }
+.zz-gnav__list, .zz-gsheet__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.zz-gnav__list li, .zz-gsheet__list li { margin: 0; }
+.zz-gnav__g, .zz-gsheet__g {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 3.5rem; min-height: var(--zz-tap); padding: 0.15rem 0.85rem; border-radius: 999px;
+  border: 1.5px solid var(--zz-line); background: var(--zz-card); color: var(--zz-ink) !important;
+  font-weight: 800; line-height: 1.15; text-decoration: none !important; white-space: nowrap;
+}
+a.zz-gnav__g:hover, a.zz-gsheet__g:hover { border-color: var(--zz-primary); color: var(--zz-primary) !important; }
+.zz-gnav__g.is-here, .zz-gsheet__g.is-here { background: var(--zz-primary); border-color: var(--zz-primary); color: var(--zz-on-primary) !important; }
+.zz-gnav__g.is-soon, .zz-gsheet__g.is-soon { border-style: dashed; color: var(--zz-muted) !important; cursor: default; }
+.zz-gnav__g small, .zz-gsheet__g small { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.04em; }
+.zz-gnav__extra, .zz-gsheet__extra { flex-basis: 100%; }
+.zz-gnav__extra a, .zz-gsheet__extra a { display: inline-flex; align-items: center; min-height: var(--zz-tap); font-weight: 700; color: var(--zz-primary) !important; text-decoration: none !important; }
+.zz-gnav__extra a::after, .zz-gsheet__extra a::after { content: " →"; white-space: pre; }
+@media (min-width: 1024px) {
+  .zz-gnav__panel { width: 30rem; padding: 1rem 1.25rem 1.1rem; }
+}
+/* 手機漢堡選單裡展開時不要太擠 */
+@media (max-width: 1023px) {
+  .zz-gnav__panel { margin: 0 0.75rem 0.5rem; }
+}
+
+/* ===== 手機底部分頁列＋年級面板 ===== */
+.zz-tabbar, .zz-gsheet { display: none; }
+@media (max-width: 1023px) {
+  .zz-tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+    display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+    padding: 0.25rem 0.25rem calc(0.25rem + env(safe-area-inset-bottom));
+    background: var(--zz-card); border-top: 1px solid var(--zz-line);
+    box-shadow: 0 -8px 24px -18px rgb(0 0 0 / 0.35);
+  }
+  .zz-tabbar__t {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem;
+    min-height: 3.1rem; border: 0; background: transparent; border-radius: var(--zz-r-sm);
+    color: var(--zz-muted) !important; font-size: 0.75rem; font-weight: 700; text-decoration: none !important; cursor: pointer;
+  }
+  .zz-tabbar__t.is-here, .zz-tabbar__t[aria-expanded="true"] { color: var(--zz-primary) !important; }
+  .zz-tabbar__t.is-here svg { stroke-width: 2.3; }
+  body { padding-bottom: calc(3.75rem + env(safe-area-inset-bottom)); }
+  .zz-consent { bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
+  .zz-gsheet:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 70; }
+  .zz-gsheet__back { position: absolute; inset: 0; background: rgb(15 23 42 / 0.45); }
+  .zz-gsheet__panel {
+    position: absolute; left: 0; right: 0; bottom: 0; max-height: 82vh; overflow: auto;
+    padding: 0.75rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+    background: var(--zz-card); color: var(--zz-ink); border-radius: 1.25rem 1.25rem 0 0; box-shadow: var(--zz-shadow);
+  }
+  .zz-gsheet__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+  .zz-gsheet__title { margin: 0; font-size: 1.15rem; font-weight: 800; font-family: var(--zz-heading-font); }
+  .zz-gsheet__x { min-width: var(--zz-tap); min-height: var(--zz-tap); border: 0; background: transparent; color: var(--zz-muted); font-size: 1.1rem; cursor: pointer; }
+  .zz-gsheet__groups { display: grid; gap: 1rem; }
+  html.zz-sheet-open { overflow: hidden; }
+}
+
+/* 今日一題：完成後的連續天數膠囊要看得清楚 */
+.zz-today__bar .zz-daily__streak.is-done, .zz-today__bar .zz-daily__streak.is-done strong { background: var(--zz-primary); color: var(--zz-on-primary); }

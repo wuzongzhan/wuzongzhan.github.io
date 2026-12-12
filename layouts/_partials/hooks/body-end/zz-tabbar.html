@@ -1,0 +1,51 @@
+{{/* 手機底部分頁列＋年級面板（大螢幕不顯示）。分頁設定在 params.yaml 的 zz.tabbar，年級在 data/grades.yaml。 */}}
+{{ $tabs := site.Params.zz.tabbar }}
+{{ with $tabs }}
+{{ $page := $ }}
+{{ $icons := dict
+  "today" `<path d="M4 7h16v13H4z"/><path d="M4 11h16M9 3v4M15 3v4"/><path d="M9 15.5l2 2 4-4"/>`
+  "grades" `<path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4zM13 14h7v6h-7z"/>`
+  "dojo" `<path d="M5 19l6-6M13 11l6-6M15 5h4v4"/><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/>`
+  "bank" `<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h7M9 14h7M9 18h4"/>`
+}}
+<nav class="zz-tabbar" aria-label="快速切換">
+  {{ range . }}
+    {{ $svg := printf `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>` (index $icons .icon | default "") }}
+    {{ if .sheet }}
+      <button type="button" class="zz-tabbar__t" data-zz-sheet aria-expanded="false" aria-controls="zz-gsheet">{{ $svg | safeHTML }}<span>{{ .name }}</span></button>
+    {{ else }}
+      {{ $url := .url }}
+      {{ $href := cond (hasPrefix $url "#") (printf "%s%s" site.Home.RelPermalink $url) ($url | relURL) }}
+      {{ $here := false }}
+      {{ if hasPrefix $url "#" }}{{ $here = $page.IsHome }}{{ else }}{{ $here = hasPrefix $page.RelPermalink ($url | relURL) }}{{ end }}
+      <a class="zz-tabbar__t{{ if $here }} is-here{{ end }}" href="{{ $href }}"{{ if $here }} aria-current="page"{{ end }}>{{ $svg | safeHTML }}<span>{{ .name }}</span></a>
+    {{ end }}
+  {{ end }}
+</nav>
+<div class="zz-gsheet" id="zz-gsheet" role="dialog" aria-modal="true" aria-label="選年級" hidden>
+  <div class="zz-gsheet__back" data-zz-sheet-close></div>
+  <div class="zz-gsheet__panel">
+    <div class="zz-gsheet__head">
+      <p class="zz-gsheet__title">選年級</p>
+      <button type="button" class="zz-gsheet__x" data-zz-sheet-close aria-label="關閉">✕</button>
+    </div>
+    {{ partial "zz-gradenav.html" (dict "page" $page "cls" "zz-gsheet") }}
+  </div>
+</div>
+<script>
+(function () {
+  var sheet = document.getElementById('zz-gsheet');
+  var btn = document.querySelector('[data-zz-sheet]');
+  if (!sheet || !btn) return;
+  function open(v) {
+    sheet.hidden = !v;
+    btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+    document.documentElement.classList.toggle('zz-sheet-open', v);
+    if (v) { var f = sheet.querySelector('a'); if (f) f.focus(); } else { btn.focus(); }
+  }
+  btn.addEventListener('click', function () { open(sheet.hidden); });
+  sheet.addEventListener('click', function (e) { if (e.target.closest('[data-zz-sheet-close]')) open(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) open(false); });
+})();
+</script>
+{{ end }}
