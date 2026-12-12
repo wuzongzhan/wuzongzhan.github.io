@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150" class="zf" role="img" aria-label="3 乘 2 的方格路，從左下角 A 走到右上角 B，只能往右或往上">
+<line x1="30" y1="120" x2="30" y2="20" class="zf-ln"/>
+<line x1="80" y1="120" x2="80" y2="20" class="zf-ln"/>
+<line x1="130" y1="120" x2="130" y2="20" class="zf-ln"/>
+<line x1="180" y1="120" x2="180" y2="20" class="zf-ln"/>
+<line x1="30" y1="120" x2="180" y2="120" class="zf-ln"/>
+<line x1="30" y1="70" x2="180" y2="70" class="zf-ln"/>
+<line x1="30" y1="20" x2="180" y2="20" class="zf-ln"/>
+<circle cx="30" cy="120" r="4" class="zf-solid zf-acc"/>
+<circle cx="180" cy="20" r="4" class="zf-solid zf-acc"/>
+<text x="22" y="136" text-anchor="middle" class="zf-b">A</text>
+<text x="190" y="14" text-anchor="middle" class="zf-b">B</text>
+</svg>

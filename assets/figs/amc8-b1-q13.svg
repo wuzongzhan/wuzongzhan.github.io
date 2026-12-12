@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" class="zf" role="img" aria-label="3 點 30 分的時鐘，分針指 6，時針在 3 和 4 中間">
+<circle cx="90" cy="90" r="75" class="zf-ln zf-bg"/>
+<text x="90.0" y="34.0" text-anchor="middle" class="zf-s">12</text>
+<text x="120.5" y="42.2" text-anchor="middle" class="zf-s">1</text>
+<text x="142.8" y="64.5" text-anchor="middle" class="zf-s">2</text>
+<text x="151.0" y="95.0" text-anchor="middle" class="zf-s">3</text>
+<text x="142.8" y="125.5" text-anchor="middle" class="zf-s">4</text>
+<text x="120.5" y="147.8" text-anchor="middle" class="zf-s">5</text>
+<text x="90.0" y="156.0" text-anchor="middle" class="zf-s">6</text>
+<text x="59.5" y="147.8" text-anchor="middle" class="zf-s">7</text>
+<text x="37.2" y="125.5" text-anchor="middle" class="zf-s">8</text>
+<text x="29.0" y="95.0" text-anchor="middle" class="zf-s">9</text>
+<text x="37.2" y="64.5" text-anchor="middle" class="zf-s">10</text>
+<text x="59.5" y="42.2" text-anchor="middle" class="zf-s">11</text>
+<line x1="90" y1="90" x2="90" y2="145" class="zf-ln zf-acc"/>
+<line x1="90" y1="90" x2="128.6" y2="100.4" class="zf-thick"/>
+<circle cx="90" cy="90" r="3" class="zf-solid"/>
+</svg>
