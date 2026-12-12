@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 205" class="zf" role="img" aria-label="L 形：10 乘 8 的長方形切掉右上角 4 乘 3">
+<polygon points="20,20 140,20 140,80 220,80 220,180 20,180" class="zf-ln zf-fill"/>
+<rect x="140" y="20" width="80" height="60" class="zf-ln zf-dash" fill="none"/>
+<text x="120" y="196" text-anchor="middle" class="zf-s">10 m</text>
+<text x="10" y="104" text-anchor="middle" class="zf-s">8</text>
+<text x="180" y="54" text-anchor="middle" class="zf-s zf-a">4×3</text>
+</svg>

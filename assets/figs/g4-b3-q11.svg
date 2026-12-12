@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" class="zf" role="img" aria-label="時鐘 3 點 30 分，時針在 3 和 4 中間">
+<circle cx="90" cy="90" r="76" class="zf-ln zf-bg"/>
+<text x="90" y="30" text-anchor="middle" class="zf-s">12</text>
+<text x="154" y="95" text-anchor="middle" class="zf-s">3</text>
+<text x="90" y="162" text-anchor="middle" class="zf-s">6</text>
+<text x="26" y="95" text-anchor="middle" class="zf-s">9</text>
+<line x1="90" y1="90" x2="90" y2="150" class="zf-ln zf-thick"/>
+<line x1="90" y1="90" x2="128.6" y2="100.4" class="zf-acc zf-thick"/>
+<path d="M90,110 A20,20 0 0,0 109.3,95.2" class="zf-acc"/>
+<text x="112" y="122" class="zf-s zf-a">?</text>
+</svg>

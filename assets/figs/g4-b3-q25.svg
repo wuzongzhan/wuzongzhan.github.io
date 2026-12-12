@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 130" class="zf" role="img" aria-label="菱形一角 60 度，短對角線切出兩個正三角形">
+<polygon points="20,110 110,110 155,32 65,32" class="zf-ln zf-bg"/>
+<line x1="110" y1="110" x2="65" y2="32" class="zf-acc zf-dash"/>
+<text x="65" y="125" text-anchor="middle" class="zf-s">9</text>
+<text x="40" y="104" class="zf-s">60°</text>
+</svg>

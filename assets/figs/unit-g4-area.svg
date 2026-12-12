@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" class="zf" role="img" aria-label="L 形把凹進去的邊推出去，周長不變">
+<polygon points="20,20 140,20 140,70 220,70 220,140 20,140" class="zf-ln zf-fill"/>
+<polyline points="140,20 220,20 220,70" class="zf-acc zf-dash" fill="none"/>
+<text x="120" y="156" text-anchor="middle" class="zf-s">面積少一角，周長不變</text>
+</svg>

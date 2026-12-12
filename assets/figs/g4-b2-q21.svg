@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 90" class="zf" role="img" aria-label="一條線段平分成 8 份，前 3 份是 120 頁">
+<rect x="10" y="30" width="120" height="26" class="zf-ln zf-fill"/>
+<rect x="130" y="30" width="200" height="26" class="zf-ln zf-bg"/>
+<line x1="50" y1="30" x2="50" y2="56" class="zf-ln"/>
+<line x1="90" y1="30" x2="90" y2="56" class="zf-ln"/>
+<line x1="170" y1="30" x2="170" y2="56" class="zf-ln"/>
+<line x1="210" y1="30" x2="210" y2="56" class="zf-ln"/>
+<line x1="250" y1="30" x2="250" y2="56" class="zf-ln"/>
+<line x1="290" y1="30" x2="290" y2="56" class="zf-ln"/>
+<text x="70" y="22" text-anchor="middle" class="zf-s">看了 120 頁</text>
+<text x="230" y="22" text-anchor="middle" class="zf-s zf-a">剩下 ? 頁</text>
+<text x="170" y="78" text-anchor="middle" class="zf-s">全書平分 8 份</text>
+</svg>
