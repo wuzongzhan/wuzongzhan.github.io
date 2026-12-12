@@ -25,7 +25,7 @@
   {{ with .example }}<div class="zz-callout zz-callout--note"><p class="zz-callout__title">小例子</p><div>{{ $p.RenderString (dict "display" "block") . }}</div></div>{{ end }}
   {{ with .trap }}<div class="zz-callout zz-callout--trap"><p class="zz-callout__title">常見陷阱</p><div>{{ $p.RenderString (dict "display" "block") . }}</div></div>{{ end }}
   {{ $more := .practice | default slice }}
-  {{ if .bankunit }}{{ $n := partial "zz-unitcount.html" (dict "g" (.prefix | default (printf "%s-" .grade)) "u" .bankunit) }}{{ if gt $n 0 }}{{ $more = $more | append (dict "t" (printf "到題庫練這個單元（%d 題）" $n) "u" (printf "problems/#%s" (printf "%s-%s" .grade .bankunit | anchorize))) }}{{ end }}{{ end }}
+  {{ if .bankunit }}{{ $n := partial "zz-unitcount.html" (dict "g" .grade "u" .bankunit) }}{{ if gt $n 0 }}{{ $more = $more | append (dict "t" (printf "到題庫練這個單元（%d 題）" $n) "u" (printf "problems/#%s" (printf "%s-%s" .grade .bankunit | anchorize))) }}{{ end }}{{ end }}
   {{ with $more }}<p class="zz-note__more">{{ range . }}<a class="zz-btn zz-btn--sm" href="{{ .u | relURL }}">{{ .t }}</a>{{ end }}</p>{{ end }}
 </article>
 {{ end }}
