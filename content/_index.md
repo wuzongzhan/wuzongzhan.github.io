@@ -28,7 +28,7 @@ sections:
       tags:
         - 前台積電設備工程師
         - 交大應用數學系
-      link_text: 給家長
+      link_text: 給家長：3 分鐘測孩子的數感
       link_url: "#parents"
   - block: zz-paths
     id: paths

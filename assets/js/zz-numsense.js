@@ -61,7 +61,6 @@
       box.appendChild(back);
     }
     show(box);
-    var first = opts.querySelector('button'); if (first) first.focus({ preventScroll: true });
   }
 
   function report() {
