@@ -200,7 +200,7 @@ hugoblox:
   # ────────────────────────────────────────────────────────────────────────────
   analytics:
     google:
-      measurement_id: ""                # Google Analytics 4: G-XXXXXXXXXX
+      measurement_id: "G-MWHJ0MNC15"    # Google Analytics 4（搭配 Consent Mode，見 layouts/_partials/blox-analytics/services/google_analytics.html）
     google_tag_manager:
       container_id: ""                  # GTM-XXXXXXX
     plausible:

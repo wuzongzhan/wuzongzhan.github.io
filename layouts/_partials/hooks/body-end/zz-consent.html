@@ -1,0 +1,29 @@
+{{/* 瀏覽統計同意通知：只在有設定 GA4 時出現，選過就不再出現。 */}}
+{{ if hugo.IsProduction | and site.Params.hugoblox.analytics.google.measurement_id }}
+<div class="zz-consent" role="region" aria-label="瀏覽統計說明" hidden>
+  <p class="zz-consent__text">我用 Google Analytics 統計瀏覽人數，看哪些題目最有幫助。同意才會用 cookie；選「不用了」就完全不記錄。</p>
+  <div class="zz-consent__btns">
+    <button type="button" class="zz-btn zz-btn--sm" data-consent="denied">不用了</button>
+    <button type="button" class="zz-btn zz-btn--sm zz-btn--primary" data-consent="granted">同意</button>
+  </div>
+</div>
+<script>
+(function () {
+  var box = document.querySelector('.zz-consent');
+  if (!box || !window.ZZ_GA) return;
+  var c = null;
+  try { c = localStorage.getItem('zz-consent'); } catch (e) {}
+  if (c === 'granted' || c === 'denied') return;
+  box.hidden = false;
+  box.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-consent]');
+    if (!b) return;
+    var v = b.getAttribute('data-consent');
+    try { localStorage.setItem('zz-consent', v); } catch (e) {}
+    if (v === 'granted') { if (window.gtag) gtag('consent', 'update', { analytics_storage: 'granted' }); }
+    else { window['ga-disable-' + window.ZZ_GA] = true; }
+    box.hidden = true;
+  });
+})();
+</script>
+{{ end }}
