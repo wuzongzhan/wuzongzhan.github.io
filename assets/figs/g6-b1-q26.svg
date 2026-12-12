@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" class="zf" role="img" aria-label="長方形倉庫，羊綁在左下外角，可以走四分之三個圓">
+<path d="M110,90 L110,10 A80,80 0 1 0 190,90 Z" class="zf-ln zf-fill"/>
+<rect x="110" y="10" width="140" height="80" class="zf-ln zf-bg"/>
+<text x="180" y="54" text-anchor="middle" class="zf-s">倉庫 20 × 10</text>
+<circle cx="110" cy="90" r="4" class="zf-solid"/>
+<line x1="110" y1="90" x2="54" y2="146" class="zf-ln zf-dash"/>
+<text x="74" y="112" class="zf-s zf-a">10</text>
+</svg>
