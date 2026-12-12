@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 70" class="zf" role="img" aria-label="數線上 4 是空心點，往右畫粗線，表示 x>4">
-<line x1="20" y1="35" x2="340" y2="35" class="zf-ln"/>
-<line x1="140" y1="35" x2="330" y2="35" class="zf-thick zf-acc"/>
-<circle cx="140" cy="35" r="6" class="zf-ln zf-bg"/>
-<text x="140" y="62" text-anchor="middle" class="zf-s">4</text>
-</svg>
