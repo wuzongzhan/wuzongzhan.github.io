@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" class="zf" role="img" aria-label="三角形 ABC 中三條線把對邊分成 1:2，中間圍出小三角形">
+<polygon points="20,145 200,145 60,15" class="zf-ln zf-bg"/>
+<line x1="60" y1="15" x2="80" y2="145" class="zf-ln"/>
+<line x1="20" y1="145" x2="153.3" y2="101.7" class="zf-ln"/>
+<line x1="200" y1="145" x2="46.7" y2="58.3" class="zf-ln"/>
+<text x="54" y="12" class="zf-s">A</text><text x="6" y="156" class="zf-s">B</text><text x="203" y="156" class="zf-s">C</text>
+<text x="76" y="158" class="zf-s">D</text><text x="157" y="100" class="zf-s">E</text><text x="34" y="58" class="zf-s">F</text>
+</svg>
