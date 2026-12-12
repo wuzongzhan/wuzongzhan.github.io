@@ -60,8 +60,20 @@
   data: yiti
   grade: g9
   topics: 相似形、圓、二次函數
-- id: hs
-  label: 高中
+- id: g10
+  label: 高一
+  stage: 高中
+  status: open
+  url: courses/senior/g10/
+  data: yiti
+  grade: g10
+  topics: 多項式、數列、排列組合、機率
+- id: g11
+  label: 高二
+  stage: 高中
+  status: soon
+- id: g12
+  label: 高三
   stage: 高中
   status: soon
 - id: amc
