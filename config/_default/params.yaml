@@ -329,7 +329,7 @@ zz:
   share_alt: "數學腦開發中｜吳宗展老師的國小～國中數學：一題多解・資優競賽"
 
   # 標題字型（Google Fonts，免費開源）；內文一律用系統字型，最好讀
-  fonts_url: "https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@600;800&display=swap"
+  fonts_url: "https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&display=swap"
 
   themes:
     light:
@@ -357,27 +357,27 @@ zz:
         header: "rgba(251, 248, 240, 0.94)"
         footer: "#f3eee2"
     dark:
-      name: "黑板"
-      heading_font: '"LXGW WenKai TC", "Kaiti TC", cursive'
-      paper: plain
-      primary_scale: "#2fae96"
-      gray_scale: { from: "#f2efe4", to: "#0b1b17" }   # 主題內建元件的灰色改成帶綠的粉筆灰
+      name: "夜讀"                    # 深色：檯燈下的夜間筆記本（深藍紙、白字、藍筆、黃色螢光筆）
+      heading_font: '"Noto Serif TC", "Songti TC", serif'
+      paper: grid                     # 跟筆記本一樣有淡淡的方格，兩套外觀是同一本筆記
+      primary_scale: "#6d8dff"
+      gray_scale: { from: "#e9edf6", to: "#080b13" }   # 主題內建元件的灰色改成帶藍的墨色
       colors:
-        background: "#183029"         # 黑板綠
-        grid: "rgba(255, 255, 255, 0.025)"
-        card: "#1f3b33"
-        soft: "#24453c"
-        line: "#3b5f55"
-        ink: "#f2efe4"                # 粉筆白
-        muted: "#b5c3bc"
-        primary: "#8be3cd"            # 薄荷粉筆
-        primary_strong: "#b8f0e1"
-        primary_soft: "rgba(139, 227, 205, 0.10)"
-        on_primary: "#10261f"
-        highlight: "#f5d76e"          # 粉筆黃
-        trap: "#f6c177"
-        trap_soft: "rgba(246, 193, 119, 0.10)"
-        right: "#86efac"
-        wrong: "#fdba74"
-        header: "#132721"
-        footer: "#132721"
+        background: "#0e1322"         # 深夜藍紙
+        grid: "rgba(148, 170, 230, 0.05)"
+        card: "#161d30"
+        soft: "#1c2439"
+        line: "#2b3550"
+        ink: "#e9edf6"                # 白字
+        muted: "#a3aec6"
+        primary: "#9db4ff"            # 夜間藍筆
+        primary_strong: "#c5d3ff"
+        primary_soft: "rgba(157, 180, 255, 0.12)"
+        on_primary: "#0b1020"
+        highlight: "#ffd66b"          # 檯燈黃螢光筆
+        trap: "#f5c26b"
+        trap_soft: "rgba(245, 194, 107, 0.10)"
+        right: "#7ee0a1"
+        wrong: "#ffab7a"
+        header: "rgba(14, 19, 34, 0.88)"
+        footer: "#0b1020"
