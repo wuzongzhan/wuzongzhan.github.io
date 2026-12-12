@@ -17,6 +17,8 @@ tags:
 
 **新的闖關練習：**[因數森林闖關](factors/)，先做起點小測驗，再選打底、主線或挑戰路線，最後打開寶箱的數字鎖。
 
+{{< unit-bank grade="g5" >}}
+
 {{< yiti data="elem" grade="g5" >}}
 
 {{< notes grade="g5" title="每日重點整理" >}}

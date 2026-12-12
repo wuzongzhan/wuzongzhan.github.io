@@ -1,0 +1,4 @@
+{{/* 題庫裡某年級某單元有幾題。用法 partial "zz-unitcount.html" (dict "g" "g5" "u" "分數")；資料來自 data/problem_tags.json */}}
+{{ $n := 0 }}
+{{ range $k, $t := site.Data.problem_tags }}{{ if and (hasPrefix $k $.g) (reflect.IsMap $t) }}{{ if eq $t.unit $.u }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ end }}
+{{ return $n }}

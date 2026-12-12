@@ -20,7 +20,7 @@
     {{ $units := slice }}{{ range $gp }}{{ if not (in $units .Params.unit) }}{{ $units = $units | append .Params.unit }}{{ end }}{{ end }}
     <div class="zz-pindex__units">
     {{ range $units }}{{ $u := . }}{{ $up := where $gp "Params.unit" $u }}
-      <div class="zz-pindex__unit">
+      <div class="zz-pindex__unit" id="{{ printf "%s-%s" $g.id $u | anchorize }}">
         <h3>{{ with site.GetPage (printf "/tags/%s" $u) }}<a href="{{ .RelPermalink }}">{{ $u }}</a>{{ else }}{{ $u }}{{ end }}<span>{{ len $up }} 題</span></h3>
         <ul class="zz-problist">{{ range $up }}<li><a href="{{ .RelPermalink }}">{{ .Params.short }}</a>{{ with .Params.level }}<small class="zz-lv">{{ . }}</small>{{ end }}{{ with .Params.methods }}<small>{{ delimit . "、" }}</small>{{ end }}</li>{{ end }}</ul>
       </div>

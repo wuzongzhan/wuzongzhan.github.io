@@ -1,0 +1,10 @@
+{{/* 年級頁的「依單元練習」：列出這個年級題庫裡每個單元和題數，點了到題庫索引那個單元。用法 {{< unit-bank grade="g7" >}} */}}
+{{ $g := .Get "grade" }}
+{{ $units := slice }}
+{{ range $k, $t := site.Data.problem_tags }}{{ if and (hasPrefix $k $g) (reflect.IsMap $t) }}{{ with $t.unit }}{{ if not (in $units .) }}{{ $units = $units | append . }}{{ end }}{{ end }}{{ end }}{{ end }}
+{{ with $units }}
+<div class="zz-unitbank">
+  <p class="zz-unitbank__label">依單元練習</p>
+  <p class="zz-tagrow">{{ range sort . }}{{ $n := partial "zz-unitcount.html" (dict "g" $g "u" .) }}<a class="zz-tagchip zz-tagchip--unit" href="{{ "problems/" | relURL }}#{{ printf "%s-%s" $g . | anchorize }}">{{ . }}<span>{{ $n }}</span></a>{{ end }}</p>
+</div>
+{{ end }}

@@ -179,6 +179,16 @@ for (const k of keys) {
 }
 for (const k of Object.keys(ptags)) if (!k.startsWith('_') && !keys.has(k)) warn(`data/problem_tags.json 的 ${k} 沒有對應的題目`);
 
+// 國小版本單元表：每個單元連到題庫的單元，題庫那個單元至少要有 10 題（不夠只提醒）
+const unitCount = {};
+for (const k of keys) { const t = ptags[k]; if (!t || !t.unit) continue; const g = (k.match(/^g\d/) || [''])[0]; if (g) unitCount[g + '|' + t.unit] = (unitCount[g + '|' + t.unit] || 0) + 1; }
+const shortUnits = new Set();
+for (const v of json('data/elem_units.json')) for (const s of v.sems) for (const u of s.units) {
+  if (!u.bank || !u.bank.length) { warn(`elem_units.json ${v.name}${s.name}「${u.n}」沒有連到題庫單元`); continue; }
+  for (const b of u.bank) { const n = unitCount[b.g + '|' + b.u] || 0; if (n < 10) shortUnits.add(`${b.g} ${b.u}（${n} 題）`); }
+}
+for (const x of shortUnits) warn(`題庫單元 ${x} 不到 10 題，版本單元表連過去的題目不夠`);
+
 // 重點整理卡與首頁、頁面裡用到的附圖
 for (const c of json('data/notes.json')) if (c.pic) needPic(c.pic, `notes.json ${c.id}`);
 (function walk(d) {
