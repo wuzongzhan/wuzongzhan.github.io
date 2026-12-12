@@ -1,5 +1,8 @@
 ---
 title: 吳宗展的國中小數學教學
+summary: 小五到國三數學一題多解：國中段考題與樣卷、國小依康軒南一翰林單元找題目，每天一題附圖解，還有 AMC 8 資優競賽入門。吳宗展老師整理。
+seo:
+  title: 國中小數學一題多解・段考題・每日一題｜吳宗展｜數學腦開發中
 type: landing
 math: true
 sections:
@@ -14,6 +17,8 @@ sections:
         - 前台積電設備工程師
         - 小五到國三數學
       buttons:
+        - text: 看國小專區
+          url: '#elem'
         - text: 看國中專區
           url: '#zones'
         - text: YouTube 頻道
@@ -25,7 +30,7 @@ sections:
     content:
       title: 想找什麼？輸入關鍵字直接過去
       placeholder: 例如：國一、樣卷、期末考、上課
-      chips: [小五, 小六, 練功房, 國一, 國二, 國三, AMC 8, 期末考樣卷, 上課與聯絡]
+      chips: [國小專區, 小五, 小六, 練功房, 國一, 國二, 國三, AMC 8, 期末考樣卷, 上課與聯絡]
       routes:
         - keys: [國一, 七年級, 7年級, 一元一次, 一題多解]
           url: courses/g7-math/
@@ -47,7 +52,7 @@ sections:
           url: courses/elementary/
         - keys: [競賽, 資優, 挑戰, 奧林匹亞, amc, amc8, amc 8]
           url: courses/competition/
-        - keys: [國小, 小學]
+        - keys: [國小, 小學, 國小專區]
           url: courses/elementary/
         - keys: [上課, 聯絡, line, email, 信箱, 補習, 家教, 報名, 時間, 費用, 學費, 試聽]
           url: '#contact'
@@ -67,6 +72,35 @@ sections:
       kicker: 今日一題多解
       title: 每天一題，練出數學腦
       start: '2026-12-12'
+  # 國小專區：小五、小六、依版本找單元、基礎練功房四張卡片
+  - block: zz-zones
+    id: elem
+    content:
+      title: 國小專區
+      text: 小五、小六也有一題多解；可以照康軒、南一、翰林的單元找題目，計算不熟的先去練功房。
+      cards:
+        - grade: 小五
+          topic: 分數、面積、因數倍數
+          hook: 一桶水先用掉三分之一，再用掉剩下的四分之一，還剩 12 公升。原來有幾公升？
+          cta: 看三種解法
+          url: courses/elementary/g5/#g5-set1-q3
+        - grade: 小六
+          topic: 比、速率、圓面積
+          hook: 雞和兔共 20 隻，腳共有 56 隻。雞和兔各有幾隻？
+          cta: 看三種解法
+          url: courses/elementary/g6/#g6-set1-q1
+        - grade: 依版本
+          topic: 康軒・南一・翰林
+          tag: 單元對照
+          hook: 選孩子用的課本版本和單元，直接找到對應的一題多解，跟學校進度一起走。
+          cta: 選版本找單元
+          url: courses/elementary/
+        - grade: 練功房
+          topic: 加減乘除・四則計算
+          tag: 闖關拿徽章
+          hook: 計算不熟的先來這裡，一關一關練，答對就拿徽章。
+          cta: 開始闖關
+          url: courses/elementary/dojo/
   # 第二屏：國一、國二、國三三張專區卡片
   - block: zz-zones
     id: zones
@@ -99,17 +133,6 @@ sections:
   - block: zz-more
     content:
       items:
-        - title: 國小專區
-          text: 依康軒、南一、翰林的單元順序找題目；計算不熟的，去練功房闖關拿徽章。
-          links:
-            - text: 依版本找單元
-              url: courses/elementary/
-            - text: 基礎練功房
-              url: courses/elementary/dojo/
-            - text: 小五
-              url: courses/elementary/g5/
-            - text: 小六
-              url: courses/elementary/g6/
         - title: 資優競賽
           text: 從 AMC 8 開始：五選一，數論、計數、代數、幾何都有，先用自己的方法算，再看最漂亮的解法。
           links:

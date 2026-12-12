@@ -1,4 +1,4 @@
-{{/* 首頁第二屏：國一、國二、國三專區卡片，每張卡片先放一題多解鉤子，並能直接下載期末考樣卷 */}}
+{{/* 首頁年級專區卡片（國小、國中各一組），每張卡片先放一題多解鉤子，並能直接下載期末考樣卷 */}}
 {{ $page := .wcPage }}
 {{ $c := .wcBlock.content }}
 <div class="zz-wrap">
@@ -22,7 +22,7 @@
           <a class="zz-card__grade" href="{{ .url | relURL }}">{{ .grade }}</a>
           <span class="zz-card__topic">{{ .topic }}</span>
         </div>
-        <p class="zz-card__tag">{{ if .coming }}一題多解 整理中{{ else }}一題多解{{ end }}</p>
+        <p class="zz-card__tag">{{ with .tag }}{{ . }}{{ else }}{{ if .coming }}一題多解 整理中{{ else }}一題多解{{ end }}{{ end }}</p>
         <p class="zz-card__hook">{{ .hook }}</p>
         <div class="zz-card__foot">
           {{ with .pdf }}<a class="zz-btn zz-btn--sm zz-btn--primary" href="{{ . | relURL }}" download>下載期末考樣卷</a>{{ end }}
@@ -36,7 +36,7 @@
 {{ with $c.countdown }}
 <script>
 (function () {
-  var box = document.querySelector('.zz-countdown');
+  var box = document.querySelector('.zz-countdown[data-date]');
   if (!box) return;
   var p = box.getAttribute('data-date').split('-');
   var exam = new Date(+p[0], +p[1] - 1, +p[2]);
