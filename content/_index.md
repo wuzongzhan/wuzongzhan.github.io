@@ -92,7 +92,7 @@ sections:
         - grade: 依版本
           topic: 康軒・南一・翰林
           tag: 單元對照
-          hook: 選孩子用的課本版本和單元，直接找到對應的一題多解，跟學校進度一起走。
+          hook: 選課本版本和單元，題目跟著學校進度走。
           cta: 選版本找單元
           url: courses/elementary/
         - grade: 練功房
