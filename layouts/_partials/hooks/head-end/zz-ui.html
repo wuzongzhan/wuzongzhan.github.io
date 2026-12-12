@@ -1,0 +1,2 @@
+{{/* 2026-12 改版的設計規格和新元件（assets/css/zz-ui.css），放在 custom.css 之後載入，同名樣式以這裡為準。 */}}
+{{ with resources.Get "css/zz-ui.css" | minify | fingerprint "sha256" }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}

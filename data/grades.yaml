@@ -1,0 +1,67 @@
+# 全站年級設定：首頁選年級、導覽列、每日一題、題庫和題目頁都從這裡讀。
+# 加一個年級，只要在這裡加一筆，順序就是網站上的順序。
+#   status：open＝已開放；soon＝準備中（只顯示、不能點）
+#   stage：國小／國中／高中／競賽（導覽列分組用）
+#   data、grade：這個年級的題目放在哪個 data 檔（elem／yiti／comp）、題組的 grade 欄位。還沒有題目就不用填。
+#   short：空間小的地方用的短名稱（沒填就用 label）
+- id: g3
+  label: 小三
+  stage: 國小
+  status: soon
+- id: g4
+  label: 小四
+  stage: 國小
+  status: soon
+- id: g5
+  label: 小五
+  stage: 國小
+  status: open
+  url: courses/elementary/g5/
+  data: elem
+  grade: g5
+  topics: 分數、面積、因數倍數
+- id: g6
+  label: 小六
+  stage: 國小
+  status: open
+  url: courses/elementary/g6/
+  data: elem
+  grade: g6
+  topics: 比、速率、圓面積
+- id: g7
+  label: 國一
+  stage: 國中
+  status: open
+  url: courses/g7-math/
+  data: yiti
+  grade: g7
+  topics: 整數、一元一次方程式
+- id: g8
+  label: 國二
+  stage: 國中
+  status: open
+  url: courses/g8-math/
+  data: yiti
+  grade: g8
+  topics: 乘法公式、平方根、幾何
+- id: g9
+  label: 國三
+  stage: 國中
+  status: open
+  url: courses/g9-math/
+  data: yiti
+  grade: g9
+  topics: 相似形、圓、二次函數
+- id: hs
+  label: 高中
+  stage: 高中
+  status: soon
+- id: amc
+  label: AMC 8
+  short: AMC
+  stage: 競賽
+  status: open
+  url: courses/competition/
+  data: comp
+  grade: comp
+  topics: 數論、計數、代數、幾何

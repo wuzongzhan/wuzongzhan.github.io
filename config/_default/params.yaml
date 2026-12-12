@@ -32,7 +32,7 @@ hugoblox:
   # ────────────────────────────────────────────────────────────────────────────
   theme:
     # Mode: 'light', 'dark', or 'system' (follows OS preference)
-    mode: system
+    mode: light                         # 預設筆記本（淺色），右上角可以切換成黑板
     # Theme pack: name from data/themes/ or { light: "x", dark: "y" } for mix-and-match
     pack: "default"
     # Optional: Override theme pack colors
@@ -163,7 +163,7 @@ hugoblox:
       enable: true
     # Reading time estimates
     reading_time:
-      enable: true
+      enable: false
     # Academic citations
     citations:
       style: apa                        # apa | mla | chicago | ieee
@@ -292,12 +292,19 @@ hugoblox:
 
 # ══════════════════════════════════════════════════════════════════════════════
 # 數學腦開發中：網站外觀與個人設定（換成你自己的網站時，只要改這一區）
-# 兩套外觀：dark＝黑板（深色模式）、light＝筆記本（淺色模式）。
-# 訪客第一次來時跟著手機／電腦的深淺色設定，右上角的按鈕可以切換。
+# 兩套外觀：light＝筆記本（預設）、dark＝黑板（夜間模式）。
+# 訪客第一次來看到筆記本，右上角的按鈕可以切換，網站會記住他的選擇。
+# 年級清單在 data/grades.yaml。
 # ══════════════════════════════════════════════════════════════════════════════
 zz:
   brand: "數學腦開發中"
   teacher: "吳宗展老師"               # 首頁頭像、分享圖的說明文字
+  # 首頁「給家長」的聯絡方式：有填的才顯示。line_url（LINE 官方帳號加好友連結）、form_url（詢問表單）填了會變成按鈕。
+  contact:
+    line: "0988766027"
+    line_url: ""
+    form_url: ""
+    email: "wzongzhan@gmail.com"
   share_alt: "數學腦開發中｜吳宗展老師的國小～國中數學：一題多解・資優競賽"
 
   # 標題字型（Google Fonts，免費開源）；內文一律用系統字型，最好讀
