@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" class="zf" role="img" aria-label="長條圖：喜歡的水果人數，蘋果 9、香蕉 6、芭樂 12、葡萄 3">
+<line x1="50" y1="185" x2="285" y2="185" class="zf-ln"/>
+<line x1="50" y1="185" x2="50" y2="20" class="zf-ln"/>
+<text x="42" y="190" text-anchor="end" class="zf-s">0</text>
+<line x1="46" y1="149" x2="285" y2="149" class="zf-thin"/>
+<text x="42" y="154" text-anchor="end" class="zf-s">3</text>
+<line x1="46" y1="113" x2="285" y2="113" class="zf-thin"/>
+<text x="42" y="118" text-anchor="end" class="zf-s">6</text>
+<line x1="46" y1="77" x2="285" y2="77" class="zf-thin"/>
+<text x="42" y="82" text-anchor="end" class="zf-s">9</text>
+<line x1="46" y1="41" x2="285" y2="41" class="zf-thin"/>
+<text x="42" y="46" text-anchor="end" class="zf-s">12</text>
+<rect x="68" y="77" width="36" height="108" class="zf-ln zf-fill"/>
+<text x="86" y="205" text-anchor="middle" class="zf-s">蘋果</text>
+<rect x="126" y="113" width="36" height="72" class="zf-ln zf-fill2"/>
+<text x="144" y="205" text-anchor="middle" class="zf-s">香蕉</text>
+<rect x="184" y="41" width="36" height="144" class="zf-ln zf-fill"/>
+<text x="202" y="205" text-anchor="middle" class="zf-s">芭樂</text>
+<rect x="242" y="149" width="36" height="36" class="zf-ln zf-fill2"/>
+<text x="260" y="205" text-anchor="middle" class="zf-s">葡萄</text>
+<text x="20" y="16" text-anchor="start" class="zf-s">人數</text>
+</svg>

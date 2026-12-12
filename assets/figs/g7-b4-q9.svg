@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" class="zf" role="img" aria-label="坐標平面上的平行四邊形 ABCD，A(1,2)、B(5,2)、C(7,6)，D 待求">
+<line x1="20" y1="180" x2="230" y2="180" class="zf-thin"/>
+<line x1="30" y1="190" x2="30" y2="10" class="zf-thin"/>
+<polygon points="55,130 155,130 205,30 105,30" class="zf-ln zf-fill"/>
+<circle cx="55" cy="130" r="3" class="zf-solid"/>
+<circle cx="155" cy="130" r="3" class="zf-solid"/>
+<circle cx="205" cy="30" r="3" class="zf-solid"/>
+<text x="50" y="150" text-anchor="middle" class="zf-b">A(1,2)</text>
+<text x="160" y="150" text-anchor="middle" class="zf-b">B(5,2)</text>
+<text x="205" y="22" text-anchor="middle" class="zf-b">C(7,6)</text>
+<text x="105" y="22" text-anchor="middle" class="zf-b zf-a">D?</text>
+<text x="22" y="194" text-anchor="middle" class="zf-s">O</text>
+</svg>
