@@ -1,0 +1,58 @@
+name: Verify
+
+# 每個要合併進 main 的 PR 都會跑：網站能建置、題庫答案驗算、附圖和公式符號、站內連結。
+# 在 Settings → Branches 把「build-and-verify」設成必須通過，PR 就要檢查全過才能合併。
+on:
+  pull_request:
+    branches: ['main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-verify:
+    name: build-and-verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile || npm install
+
+      - name: Get Hugo version
+        run: |
+          VERSION=$(grep "hugo_version" hugoblox.yaml | awk '{print $2}' | tr -d "'\"")
+          echo "HUGO_VERSION=$VERSION" >> $GITHUB_ENV
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ env.HUGO_VERSION }}
+          extended: true
+
+      - name: 題庫檢查（答案驗算、附圖、公式符號、重複題）
+        run: node scripts/verify-content.mjs
+
+      - name: 建置網站
+        env:
+          HUGO_ENVIRONMENT: production
+        run: hugo --gc --minify --logLevel warn 2>&1 | tee hugo.log; test ${PIPESTATUS[0]} -eq 0 && ! grep -q "ERROR" hugo.log
+
+      - name: 站內連結檢查
+        run: node scripts/verify-content.mjs --links public
