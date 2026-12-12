@@ -142,6 +142,32 @@
     var key = box.getAttribute('data-key');
     var tries = 0;
     if (solved()[key]) box.classList.add('is-solved');
+    if (spec.multi) {
+      var btns = box.querySelectorAll('.zz-choice');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (box.classList.contains('is-solved') && b.classList.contains('is-right')) return;
+          var on = b.getAttribute('aria-pressed') !== 'true';
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          b.classList.toggle('is-picked', on);
+          btns.forEach(function (o) { o.classList.remove('is-wrong', 'is-right'); });
+        });
+      });
+      box.querySelector('.zz-ans__go').addEventListener('click', function () {
+        var picked = '';
+        btns.forEach(function (b) { if (b.getAttribute('aria-pressed') === 'true') picked += b.getAttribute('data-c'); });
+        var msg = box.querySelector('.zz-ans__msg');
+        if (!picked) { msg.className = 'zz-ans__msg'; msg.textContent = '先選出你認為正確的選項。'; return; }
+        if (picked === spec.choice) {
+          btns.forEach(function (b) { if (b.getAttribute('aria-pressed') === 'true') b.classList.add('is-right'); });
+          done(box, key, tries, onRight);
+        } else {
+          miss(box, tries); tries++;
+          if (tries >= 2) msg.textContent += '（提示：正確的選項共有 ' + spec.choice.length + ' 個）';
+        }
+      });
+      return;
+    }
     if (spec.choice) {
       box.querySelectorAll('.zz-choice').forEach(function (b) {
         b.addEventListener('click', function () {
