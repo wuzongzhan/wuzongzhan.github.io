@@ -221,3 +221,62 @@ a.zz-gnav__g:hover, a.zz-gsheet__g:hover { border-color: var(--zz-primary); colo
 
 /* 今日一題：完成後的連續天數膠囊要看得清楚 */
 .zz-today__bar .zz-daily__streak.is-done, .zz-today__bar .zz-daily__streak.is-done strong { background: var(--zz-primary); color: var(--zz-on-primary); }
+
+/* ===== 題庫：篩選列 ===== */
+.zz-pfilter {
+  display: grid; gap: 0.75rem; margin: 1.25rem 0 1.5rem; padding: 1rem;
+  background: var(--zz-card); border: 1px solid var(--zz-line); border-radius: var(--zz-r-lg); box-shadow: var(--zz-shadow);
+}
+@media (min-width: 1024px) {
+  .zz-pfilter { position: sticky; top: calc(var(--navbar-height, 4rem) + 0.5rem); z-index: 5; }
+}
+.zz-pfilter__search { display: flex; align-items: center; gap: 0.5rem; min-height: var(--zz-tap); padding: 0 0.9rem; border: 1.5px solid var(--zz-line); border-radius: 999px; background: var(--zz-background, var(--zz-card)); color: var(--zz-muted); }
+.zz-pfilter__search:focus-within { border-color: var(--zz-primary); }
+.zz-pfilter__search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--zz-ink); font-size: 1rem; padding: 0.55rem 0; }
+.zz-pfilter__grades { display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.zz-pfilter__grades::-webkit-scrollbar { display: none; }
+.zz-pfilter__g {
+  flex: none; display: inline-flex; align-items: baseline; gap: 0.3rem; min-height: var(--zz-tap); padding: 0 0.95rem;
+  border: 1.5px solid var(--zz-line); border-radius: 999px; background: var(--zz-card); color: var(--zz-ink);
+  font-weight: 800; font-size: 0.98rem; cursor: pointer; align-items: center;
+}
+.zz-pfilter__g span { font-size: 0.72rem; font-weight: 600; color: var(--zz-muted); }
+.zz-pfilter__g:hover { border-color: var(--zz-primary); }
+.zz-pfilter__g.is-on { background: var(--zz-primary); border-color: var(--zz-primary); color: var(--zz-on-primary); }
+.zz-pfilter__g.is-on span { color: var(--zz-on-primary); opacity: 0.85; }
+.zz-pfilter__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+.zz-pfilter__sel { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; font-weight: 700; color: var(--zz-muted); }
+.zz-pfilter__sel select {
+  min-height: var(--zz-tap); padding: 0 2rem 0 0.8rem; border: 1.5px solid var(--zz-line); border-radius: var(--zz-r-sm);
+  background-color: var(--zz-card); color: var(--zz-ink); font-weight: 700; font-size: 0.95rem;
+}
+.zz-pfilter__count { margin: 0 0 0 auto; color: var(--zz-muted); font-size: 0.92rem; }
+.zz-pfilter__count strong { color: var(--zz-primary); font-size: 1.1rem; }
+.zz-pfilter__clear { min-height: var(--zz-tap); padding: 0 0.6rem; border: 0; background: transparent; color: var(--zz-primary); font-weight: 700; cursor: pointer; }
+.zz-pindex__empty { padding: 1.25rem; text-align: center; color: var(--zz-muted); border: 1px dashed var(--zz-line); border-radius: var(--zz-r); }
+.zz-pindex__grade[hidden], .zz-pindex__unit[hidden], .zz-problist li[hidden] { display: none !important; }
+.zz-pindex__methods summary { cursor: pointer; font-weight: 800; color: var(--zz-ink); }
+.zz-pindex__methods { margin-top: 2rem; }
+.zz-problist li a { min-height: 1.75rem; }
+
+/* 選年級選單寬一點，國小四個年級排一行 */
+@media (min-width: 1024px) {
+  .zz-gnav__panel { width: 34rem; }
+  .zz-gnav__groups { grid-template-columns: 1.35fr 1fr; }
+}
+.zz-ch__seal { display: inline-grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--zz-primary); color: var(--zz-on-primary); font-size: 1.4rem; font-weight: 800; flex: none; }
+
+/* ===== 國小頁面：字大一點、按鈕好按（年級階段看 data/grades.yaml） ===== */
+.zz-page--kid .zz-page__body.prose { font-size: 1.125rem; line-height: 1.85; }
+@media (min-width: 1024px) { .zz-page--kid .zz-page__body.prose { font-size: 1.25rem; } }
+.zz-page--kid .zz-page__body .zz-btn, .zz-page--kid .zz-page__body button { min-height: var(--zz-tap); }
+.zz-page--kid .zz-page__body details > summary { min-height: var(--zz-tap); display: flex; align-items: center; }
+
+/* ===== 全站：手指點得到（至少 44px） ===== */
+.zz-btn, .zz-daily__tab, .zz-ch__choice, .zz-tagchip, .zz-pindex__more { min-height: var(--zz-tap); }
+.zz-tagchip { display: inline-flex; align-items: center; }
+.zz-pindex__more { display: inline-flex; align-items: center; }
+@media (max-width: 1023px) {
+  #nav-menu .nav-link { min-height: var(--zz-tap); display: flex; align-items: center; justify-content: center; }
+}
+.zz-units__tags .zz-tag { min-height: 2.25rem; display: inline-flex; align-items: center; }

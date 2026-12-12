@@ -64,6 +64,7 @@
     function stationRight(k) { return stationQs(k).filter(function (q) { return S.done[S.tier + ':' + q.id] === 1; }).length; }
     function gain(n) {
       var r = B.addXP(n), b = B.current();
+      if (!kid) return '＋' + n + ' 經驗' + (r.after > r.before ? '，升到 Lv ' + r.after + '！' : '');  /* 國中以上不提夥伴 */
       var msg = '＋' + n + ' 經驗給' + esc(b.pet.name);
       if (r.after > r.before) msg += '，升到 Lv ' + r.after + (r.evolved ? '，變成「' + r.stage + '」了' : '') + '！';
       return msg;
@@ -208,7 +209,7 @@
     function station(k) {
       play({ qs: stationQs(k), tier: S.tier, label: tierName() + '路線・第 ' + (k + 1) + ' 站', mode: 'station', done: function (r) {
         var first = stationRight(k), all = first === r.n, later = r.right - first;
-        view.innerHTML = '<div class="zz-ch__result">' + (kid ? B.img(all ? 'tuantuan-jump' : 'tuantuan-cheer', 'zz-ch__big', '') : all ? B.img('tuantuan-say-brain', 'zz-ch__big', '糰糰：你很有數學腦！') : '') +
+        view.innerHTML = '<div class="zz-ch__result">' + (kid ? B.img(all ? 'tuantuan-jump' : 'tuantuan-cheer', 'zz-ch__big', '') : '') +
           '<p class="zz-ch__tier">第 ' + (k + 1) + ' 站完成</p><p>' + r.n + ' 題裡一次就答對 <b>' + first + '</b> 題' + (later > 0 ? '，再想一下又答對 ' + later + ' 題' : '') + '，拿到 ' + r.xp + ' 經驗。</p>' +
           '<div class="zz-ch__acts">' + (k === 0 ? '<button type="button" class="zz-btn zz-btn--primary zz-ch__nx">前往第 2 站</button>' : '<button type="button" class="zz-btn zz-btn--primary zz-ch__nx">去' + (D.boss.type === 'digits' ? '開寶箱' : '開石門') + '</button>') +
           '<button type="button" class="zz-btn zz-ch__map">回地圖</button></div></div>';
@@ -361,7 +362,8 @@
       var BS = D.boss, h = '<div class="zz-ch__result zz-ch__open">';
       h += '<div class="zz-ch__chest' + (fresh ? ' is-pop' : '') + '" aria-hidden="true">' + (BS.type === 'digits' ? '🎁' : '🚪') + '</div>';
       h += story(D.story.outro);
-      if (D.story.reward) h += '<div class="zz-ch__reward">' + B.img(D.story.reward, 'zz-ch__sticker', '') + '<p>得到章節貼紙！' + (fresh ? '<br><span class="zz-ch__xp">' + gain(50) + '</span>' : '') + '</p></div>';
+      if (D.story.reward && !kid) h += '<div class="zz-ch__reward zz-ch__reward--teen"><span class="zz-ch__seal" aria-hidden="true">✓</span><p>章節通關！' + (fresh ? '<br><span class="zz-ch__xp">' + gain(50) + '</span>' : '') + '</p></div>';
+      else if (D.story.reward) h += '<div class="zz-ch__reward">' + B.img(D.story.reward, 'zz-ch__sticker', '') + '<p>得到章節貼紙！' + (fresh ? '<br><span class="zz-ch__xp">' + gain(50) + '</span>' : '') + '</p></div>';
       h += '<div class="zz-ch__acts"><button type="button" class="zz-btn zz-btn--primary zz-ch__sol">看每一格的詳解</button><button type="button" class="zz-btn zz-ch__map">回地圖</button></div><div class="zz-ch__solall"></div></div>';
       view.innerHTML = h; top();
       if (fresh && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) root.classList.add('is-party'), setTimeout(function () { root.classList.remove('is-party'); }, 2400);
@@ -384,7 +386,7 @@
               ev.preventDefault(); var r = check(j.bonus, inp.value); if (r.bad || !norm(inp.value)) return;
               f.querySelectorAll('input, button').forEach(function (z) { z.disabled = true; });
               var fb = bq.querySelector('.zz-ch__fb'); fb.className = 'zz-ch__fb ' + (r.ok ? 'is-right' : 'is-wrong');
-              fb.innerHTML = r.ok ? (kid ? B.react('combo') : B.img('tuantuan-say-brain', 'zz-say', '糰糰：你很有數學腦！')) + '<span>資優題也答對了！' + gain(20) + '</span>' : '<span>答案是 ' + esc(String(j.bonus.ans)) + '，看看兩種想法。</span>';
+              fb.innerHTML = r.ok ? (kid ? B.react('combo') : '') + '<span>資優題也答對了！' + gain(20) + '</span>' : '<span>答案是 ' + esc(String(j.bonus.ans)) + '，看看兩種想法。</span>';
               bq.querySelector('.zz-ch__solbox').innerHTML = solHTML(j.bonus, 'challenge');
             });
           }
