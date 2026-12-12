@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 170" class="zf" role="img" aria-label="梯形 ABCD，AD 平行 BC，E 是 CD 中點，三角形 ABE 塗色">
+<polygon points="90,30 210,30 280,140 20,140" class="zf-ln zf-bg"/>
+<polygon points="90,30 20,140 245,85" class="zf-ln zf-fill"/>
+<text x="84" y="22" class="zf-s">A</text><text x="210" y="22" class="zf-s">D</text>
+<text x="8" y="156" class="zf-s">B</text><text x="280" y="156" class="zf-s">C</text>
+<text x="252" y="84" class="zf-s zf-a">E</text>
+</svg>

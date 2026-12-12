@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" class="zf" role="img" aria-label="平行四邊形 ABCD，角 B 的平分線交 AD 於 E">
+<polygon points="70,30 256,30 206,130 20,130" class="zf-ln zf-bg"/>
+<line x1="20" y1="130" x2="182" y2="30" class="zf-ln zf-acc"/>
+<text x="62" y="24" class="zf-s">A</text><text x="258" y="24" class="zf-s">D</text>
+<text x="8" y="146" class="zf-s">B</text><text x="208" y="146" class="zf-s">C</text>
+<text x="178" y="22" class="zf-s zf-a">E</text>
+<text x="30" y="82" class="zf-s">6</text>
+<text x="128" y="22" text-anchor="middle" class="zf-s">10</text>
+</svg>
