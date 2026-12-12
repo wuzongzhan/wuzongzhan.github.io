@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" class="zf" role="img" aria-label="正方形連接四邊中點得到斜放的小正方形">
+<rect x="20" y="20" width="120" height="120" class="zf-ln zf-bg"/>
+<polygon points="80,20 140,80 80,140 20,80" class="zf-ln zf-fill"/>
+<line x1="20" y1="80" x2="140" y2="80" class="zf-thin zf-dash"/>
+<line x1="80" y1="20" x2="80" y2="140" class="zf-thin zf-dash"/>
+</svg>
