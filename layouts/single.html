@@ -4,7 +4,8 @@
 {{ define "main" }}
 {{ $isProb := eq .Section "problems" }}
 {{ $wide := .HasShortcode "chapter" }}
-<div class="zz-page{{ if $wide }} zz-page--wide{{ end }}{{ if $isProb }} zz-page--prob{{ end }}">
+{{ $stage := partial "zz-stage.html" . }}
+<div class="zz-page{{ if eq $stage "國小" }} zz-page--kid{{ end }}{{ if $wide }} zz-page--wide{{ end }}{{ if $isProb }} zz-page--prob{{ end }}">
   {{ if .Params.show_breadcrumb }}<div class="zz-page__crumb">{{ partial "components/breadcrumb.html" . }}</div>{{ end }}
   <header class="zz-page__head">
     {{ if $isProb }}

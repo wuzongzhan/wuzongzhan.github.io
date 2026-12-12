@@ -1,0 +1,10 @@
+{{/* 這一頁屬於哪個學習階段（國小／國中／高中／競賽），沒有就回傳空字串。
+     看題目頁的 grade 參數，或頁面網址落在哪個年級的網址底下（data/grades.yaml）。國小頁面字比較大、按鈕比較好按。 */}}
+{{ $stage := "" }}
+{{ $p := . }}
+{{ range site.Data.grades }}
+  {{ if and $p.Params.grade (eq $p.Params.grade .id) }}{{ $stage = .stage }}{{ end }}
+  {{ if and (not $stage) .url (hasPrefix $p.RelPermalink (.url | relURL)) }}{{ $stage = .stage }}{{ end }}
+{{ end }}
+{{ if and (not $stage) (hasPrefix $p.RelPermalink ("courses/elementary/" | relURL)) }}{{ $stage = "國小" }}{{ end }}
+{{ return $stage }}

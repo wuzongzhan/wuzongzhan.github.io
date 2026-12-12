@@ -1,31 +1,118 @@
-{{/* 題庫索引：依年級、單元列出每一題的頁面，上面放解法標籤。用在 content/problems/_index.md。 */}}
+{{/* 題庫索引：上面是篩選列（搜尋、年級、難度、解法），下面依年級、單元列出每一題的頁面。
+     篩選在瀏覽器裡做，網址會記住條件（?g=g7&l=挑戰&m=畫圖&q=速率），可以直接傳給學生。
+     用在 content/problems/_index.md。 */}}
 {{ $pages := .Page.RegularPages }}
 {{ $grades := partial "zz-grades.html" . }}
-<div class="zz-pindex">
-  <nav class="zz-pindex__nav" aria-label="年級">
-    {{ range $grades }}{{ $n := len (where $pages "Params.grade" .id) }}{{ if $n }}<a href="#{{ .id }}">{{ .label }}<span>{{ $n }} 題</span></a>{{ end }}{{ end }}
-  </nav>
-  {{ $methods := slice }}{{ range $pages }}{{ range .Params.methods }}{{ $methods = $methods | append . }}{{ end }}{{ end }}
-  {{ with $methods | uniq }}
-  <div class="zz-pindex__methods">
-    <p class="zz-pindex__label">依解法找題目</p>
-    <p class="zz-tagrow">{{ range site.Data.problem_tags._解法 }}{{ if in $methods . }}{{ with site.GetPage (printf "/tags/%s" .) }}<a class="zz-tagchip zz-tagchip--method" href="{{ .RelPermalink }}">{{ .Title }}<span>{{ len .Pages }}</span></a>{{ end }}{{ end }}{{ end }}</p>
-  </div>
-  {{ end }}
+{{ $methods := slice }}{{ range $pages }}{{ range .Params.methods }}{{ $methods = $methods | append . }}{{ end }}{{ end }}
+{{ $methods = $methods | uniq }}
+{{ $levels := slice }}{{ range $pages }}{{ with .Params.level }}{{ $l := strings.TrimSuffix "題" . }}{{ if not (in $levels $l) }}{{ $levels = $levels | append $l }}{{ end }}{{ end }}{{ end }}
+{{ $levelOrder := slice "基礎" "標準" "挑戰" }}
+<div class="zz-pindex" data-zz-pfilter>
+  <form class="zz-pfilter not-prose" role="search" aria-label="篩選題目" onsubmit="return false">
+    <label class="zz-pfilter__search">
+      <span class="sr-only">搜尋題目</span>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input type="search" name="q" placeholder="搜尋題目、單元或解法，例如：速率、畫圖" autocomplete="off" enterkeyhint="search">
+    </label>
+    <div class="zz-pfilter__grades" role="group" aria-label="年級">
+      <button type="button" class="zz-pfilter__g is-on" data-g="" aria-pressed="true">全部<span>{{ len $pages }}</span></button>
+      {{ range $grades }}{{ $n := len (where $pages "Params.grade" .id) }}{{ if $n }}
+      <button type="button" class="zz-pfilter__g" data-g="{{ .id }}" aria-pressed="false">{{ .label }}<span>{{ $n }}</span></button>
+      {{ end }}{{ end }}
+    </div>
+    <div class="zz-pfilter__row">
+      <label class="zz-pfilter__sel"><span>難度</span>
+        <select name="l"><option value="">全部</option>{{ range $levelOrder }}{{ if in $levels . }}<option value="{{ . }}">{{ . }}</option>{{ end }}{{ end }}</select>
+      </label>
+      <label class="zz-pfilter__sel"><span>解法</span>
+        <select name="m"><option value="">全部</option>{{ range site.Data.problem_tags._解法 }}{{ if in $methods . }}<option value="{{ . }}">{{ . }}</option>{{ end }}{{ end }}</select>
+      </label>
+      <p class="zz-pfilter__count" aria-live="polite">共 <strong data-zz-count>{{ len $pages }}</strong> 題</p>
+      <button type="button" class="zz-pfilter__clear" data-zz-clear hidden>清除條件</button>
+    </div>
+  </form>
+  <p class="zz-pindex__empty" data-zz-empty hidden>沒有符合的題目，換個關鍵字或清除條件試試看。</p>
   {{ range $grades }}{{ $g := . }}
   {{ $gp := sort (where $pages "Params.grade" .id) "Weight" }}
   {{ if $gp }}
-  <section class="zz-pindex__grade" id="{{ .id }}">
-    <h2>{{ .label }}<a class="zz-pindex__more" href="{{ .url | relURL }}">{{ .label }}題組頁</a></h2>
+  <section class="zz-pindex__grade" id="{{ .id }}" data-g="{{ .id }}">
+    <h2>{{ .label }}<a class="zz-pindex__more" href="{{ .url | relURL }}">{{ .label }}專區</a></h2>
     {{ $units := slice }}{{ range $gp }}{{ if not (in $units .Params.unit) }}{{ $units = $units | append .Params.unit }}{{ end }}{{ end }}
     <div class="zz-pindex__units">
     {{ range $units }}{{ $u := . }}{{ $up := where $gp "Params.unit" $u }}
       <div class="zz-pindex__unit" id="{{ printf "%s-%s" $g.id $u | anchorize }}">
-        <h3>{{ with site.GetPage (printf "/tags/%s" $u) }}<a href="{{ .RelPermalink }}">{{ $u }}</a>{{ else }}{{ $u }}{{ end }}<span>{{ len $up }} 題</span></h3>
-        <ul class="zz-problist">{{ range $up }}<li><a href="{{ .RelPermalink }}">{{ .Params.short }}</a>{{ with .Params.level }}<small class="zz-lv">{{ . }}</small>{{ end }}{{ with .Params.methods }}<small>{{ delimit . "、" }}</small>{{ end }}</li>{{ end }}</ul>
+        <h3>{{ with site.GetPage (printf "/tags/%s" $u) }}<a href="{{ .RelPermalink }}">{{ $u }}</a>{{ else }}{{ $u }}{{ end }}<span><span data-zz-n>{{ len $up }}</span> 題</span></h3>
+        <ul class="zz-problist">{{ range $up }}{{ $l := strings.TrimSuffix "題" (.Params.level | default "") }}<li data-l="{{ $l }}" data-m="{{ delimit (.Params.methods | default slice) "|" }}" data-t="{{ lower (printf "%s %s %s %s" .Params.short $u (delimit (.Params.methods | default slice) " ") $g.label) }}"><a href="{{ .RelPermalink }}">{{ .Params.short }}</a>{{ with .Params.level }}<small class="zz-lv">{{ . }}</small>{{ end }}{{ with .Params.methods }}<small>{{ delimit . "、" }}</small>{{ end }}</li>{{ end }}</ul>
       </div>
     {{ end }}
     </div>
   </section>
   {{ end }}{{ end }}
+  {{ with $methods }}
+  <details class="zz-pindex__methods">
+    <summary>每種解法的題目頁</summary>
+    <p class="zz-tagrow">{{ range site.Data.problem_tags._解法 }}{{ if in $methods . }}{{ with site.GetPage (printf "/tags/%s" .) }}<a class="zz-tagchip zz-tagchip--method" href="{{ .RelPermalink }}">{{ .Title }}<span>{{ len .Pages }}</span></a>{{ end }}{{ end }}{{ end }}</p>
+  </details>
+  {{ end }}
 </div>
+<script>
+(function () {
+  var root = document.querySelector('[data-zz-pfilter]');
+  if (!root) return;
+  var form = root.querySelector('.zz-pfilter');
+  var q = form.elements.q, l = form.elements.l, m = form.elements.m;
+  var gBtns = [].slice.call(form.querySelectorAll('.zz-pfilter__g'));
+  var sections = [].slice.call(root.querySelectorAll('.zz-pindex__grade'));
+  var count = root.querySelector('[data-zz-count]');
+  var empty = root.querySelector('[data-zz-empty]');
+  var clear = root.querySelector('[data-zz-clear]');
+  var g = '';
+  var ids = gBtns.map(function (b) { return b.dataset.g; });
+  function setG(v) {
+    g = v;
+    gBtns.forEach(function (b) { var on = b.dataset.g === v; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  function apply(save) {
+    var words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var total = 0;
+    sections.forEach(function (sec) {
+      var secN = 0, gOk = !g || sec.dataset.g === g;
+      sec.querySelectorAll('.zz-pindex__unit').forEach(function (u) {
+        var n = 0;
+        u.querySelectorAll('.zz-problist li').forEach(function (li) {
+          var ok = gOk && (!l.value || li.dataset.l === l.value) &&
+            (!m.value || ('|' + li.dataset.m + '|').indexOf('|' + m.value + '|') > -1) &&
+            words.every(function (w) { return li.dataset.t.indexOf(w) > -1; });
+          li.hidden = !ok; if (ok) n++;
+        });
+        u.hidden = !n; u.querySelector('[data-zz-n]').textContent = n; secN += n;
+      });
+      sec.hidden = !secN; total += secN;
+    });
+    count.textContent = total;
+    empty.hidden = total > 0;
+    var any = g || l.value || m.value || q.value.trim();
+    clear.hidden = !any;
+    if (save) {
+      var p = new URLSearchParams();
+      if (g) p.set('g', g); if (l.value) p.set('l', l.value); if (m.value) p.set('m', m.value); if (q.value.trim()) p.set('q', q.value.trim());
+      var s = p.toString();
+      history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+    }
+  }
+  gBtns.forEach(function (b) { b.addEventListener('click', function () { setG(b.dataset.g); apply(true); }); });
+  [l, m].forEach(function (el) { el.addEventListener('change', function () { apply(true); }); });
+  var t; q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { apply(true); }, 150); });
+  clear.addEventListener('click', function () { q.value = ''; l.value = ''; m.value = ''; setG(''); apply(true); });
+  // 讀網址：?g=&l=&m=&q=；舊連結 #g7 或 #g7-單元 也會先選好年級
+  var p = new URLSearchParams(location.search);
+  var hash = decodeURIComponent(location.hash.slice(1));
+  var hg = p.get('g') || (hash && ids.filter(function (id) { return id && (hash === id || hash.indexOf(id + '-') === 0); })[0]) || '';
+  if (ids.indexOf(hg) > -1) setG(hg);
+  if (p.get('l')) l.value = p.get('l');
+  if (p.get('m')) m.value = p.get('m');
+  if (p.get('q')) q.value = p.get('q');
+  apply(false);
+  if (hash) { var el = document.getElementById(hash); if (el) el.scrollIntoView(); }
+})();
+</script>
