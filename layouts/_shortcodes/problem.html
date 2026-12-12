@@ -13,6 +13,7 @@
   <p class="zz-tagrow" aria-label="標籤">
     {{ template "_zztag" (dict "t" $g.label "k" "grade") }}
     {{ template "_zztag" (dict "t" $p.Params.unit "k" "unit") }}
+    {{ with $p.Params.level }}{{ template "_zztag" (dict "t" . "k" "level") }}{{ end }}
     {{ range $p.Params.methods }}{{ template "_zztag" (dict "t" . "k" "method") }}{{ end }}
   </p>
   <p class="zz-yiti__hint">先自己算，寫下答案對一對，再點開解法看別的想法。</p>
@@ -25,5 +26,5 @@
     <ul class="zz-problist">{{ range first 6 . }}<li><a href="{{ .RelPermalink }}">{{ .Params.short }}</a></li>{{ end }}</ul>
   </section>
   {{ end }}
-  <p class="zz-probpage__back"><a href="{{ printf "%s#%s" $g.url $key | relURL }}">回{{ $g.label }}題組</a>・<a href="{{ "problems/" | relURL }}#{{ $g.id }}">題庫所有{{ $g.label }}題目</a></p>
+  <p class="zz-probpage__back">{{ if $found.set.bank }}<a href="{{ $g.url | relURL }}">{{ $g.label }}課程頁</a>{{ else }}<a href="{{ printf "%s#%s" $g.url $key | relURL }}">回{{ $g.label }}題組</a>{{ end }}・<a href="{{ "problems/" | relURL }}#{{ $g.id }}">題庫所有{{ $g.label }}題目</a></p>
 </div>

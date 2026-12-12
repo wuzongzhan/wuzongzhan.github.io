@@ -5,7 +5,8 @@
 {{ $d := index site.Data $data }}
 {{ $g := .Get "grade" }}
 {{ $sets := slice }}
-{{ range $d }}{{ if or (not $g) (eq .grade $g) }}{{ $sets = $sets | append . }}{{ end }}{{ end }}
+{{ $bank := 0 }}
+{{ range $d }}{{ if or (not $g) (eq .grade $g) }}{{ if .bank }}{{ $bank = add $bank (len .problems) }}{{ else }}{{ $sets = $sets | append . }}{{ end }}{{ end }}{{ end }}
 {{ if not ($p.Store.Get "zzans") }}{{ $p.Store.Set "zzans" true }}{{ with resources.Get "js/zz-answer.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}{{ end }}
 <div class="zz-yiti">
 {{ if gt (len $sets) 1 }}
@@ -14,6 +15,7 @@
 </nav>
 {{ end }}
 <p class="zz-yiti__hint">先自己算，寫下答案對一對，再點開解法看別的想法。</p>
+{{ if gt $bank 0 }}<p class="zz-yiti__bank">另外還有 {{ $bank }} 題練習題，依單元和難度整理在<a href="{{ "problems/" | relURL }}#{{ $g }}">題庫</a>。</p>{{ end }}
 {{ range $sets }}
 {{ $sid := .id }}{{ $set := . }}
 <section class="zz-set" id="{{ $sid }}">

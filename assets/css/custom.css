@@ -680,3 +680,9 @@ a.zz-tagchip--grade:hover { color: var(--zz-on-primary) !important; filter: brig
 .zz-pindex__unit h3 { margin: 0 0 0.3rem !important; font-size: 1rem !important; display: flex; justify-content: space-between; gap: 0.5rem; }
 .zz-pindex__unit h3 a { color: var(--zz-ink) !important; text-decoration: none !important; }
 .zz-pindex__unit h3 span { font-size: 0.78rem; font-weight: 600; color: var(--zz-muted); }
+
+/* 題庫難度標籤（基礎題、標準題、挑戰題）和課程頁的題庫提示 */
+.zz-tagchip--level { border-style: dashed; color: var(--zz-trap) !important; border-color: var(--zz-trap); }
+.zz-problist small.zz-lv { padding: 0 0.45rem; border: 1px dashed var(--zz-line); border-radius: 999px; }
+.zz-yiti__bank { margin: 0.3rem 0 1rem !important; padding: 0.6rem 0.9rem; border-radius: var(--zz-radius); background: var(--zz-primary-soft); color: var(--zz-ink); font-size: 0.92rem; }
+.zz-yiti__bank a { color: var(--zz-primary) !important; font-weight: 700; }

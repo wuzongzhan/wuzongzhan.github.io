@@ -175,6 +175,7 @@ for (const k of keys) {
   if (!t) { warn(`${k}：data/problem_tags.json 沒有這題的單元和解法標籤（題目頁會先用題組範圍當單元）`); continue; }
   if (!t.unit) warn(`${k}：problem_tags 沒有 unit`);
   for (const m of t.methods || []) if (!vocab.has(m)) warn(`${k}：解法標籤「${m}」不在 _解法 清單裡`);
+  if (t.level !== undefined && !['基礎', '標準', '挑戰'].includes(t.level)) err(`${k}：難度 level 只能是 基礎、標準、挑戰`);
 }
 for (const k of Object.keys(ptags)) if (!k.startsWith('_') && !keys.has(k)) warn(`data/problem_tags.json 的 ${k} 沒有對應的題目`);
 

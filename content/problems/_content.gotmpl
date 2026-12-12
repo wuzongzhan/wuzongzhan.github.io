@@ -12,10 +12,12 @@
       {{ $methods := cond (and $t $t.methods) $t.methods slice }}
       {{ $q := partial "zz-plain.html" .q }}
       {{ $short := partial "zz-cut.html" (dict "s" $q "n" 26) }}
+      {{ $level := "" }}{{ with $t }}{{ with .level }}{{ $level = printf "%s題" . }}{{ end }}{{ end }}
       {{ $tagList := slice $g.label $unit "一題多解" }}
+      {{ with $level }}{{ $tagList = $tagList | append . }}{{ end }}
       {{ range $methods }}{{ $tagList = $tagList | append . }}{{ end }}
       {{ $params := dict
-        "short" (partial "zz-cut.html" (dict "s" $q "n" 34)) "key" $key "set" $set.id "no" .no "data" $g.data "grade" $g.id "gradeLabel" $g.label "unit" $unit "methods" $methods
+        "short" (partial "zz-cut.html" (dict "s" $q "n" 34)) "key" $key "set" $set.id "no" .no "data" $g.data "grade" $g.id "gradeLabel" $g.label "unit" $unit "methods" $methods "level" $level
         "tags" $tagList
         "summary" (printf "%s%s一題多解：%s 共 %d 種解法，附答案、驗算和想一想。" $g.label $unit (partial "zz-cut.html" (dict "s" $q "n" 70)) (len .methods))
         "seo" (dict "title" (printf "%s｜%s%s一題多解｜{brand}" (partial "zz-cut.html" (dict "s" $q "n" 30)) $g.label $unit))
