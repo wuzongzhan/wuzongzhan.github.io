@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 200" class="zf" role="img" aria-label="開口向下的拋物線，頂點在第一象限，和 y 軸交在正的位置">
+<line x1="10" y1="150" x2="270" y2="150" class="zf-thin"/>
+<line x1="60" y1="190" x2="60" y2="10" class="zf-thin"/>
+<polyline points="30,172.3 36,158.3 42,145.0 48,132.6 54,120.9 60,110.0 66,99.9 72,90.6 78,82.0 84,74.3 90,67.3 96,61.2 102,55.8 108,51.2 114,47.4 120,44.4 126,42.1 132,40.7 138,40.0 144,40.2 150,41.1 156,42.8 162,45.3 168,48.6 174,52.6 180,57.5 186,63.1 192,69.6 198,76.8 204,84.8 210,93.6 216,103.2 222,113.5 228,124.7 234,136.6 240,149.4 246,162.9" class="zf-ln zf-acc" fill="none"/>
+<circle cx="140" cy="40" r="3" class="zf-solid"/>
+<circle cx="60" cy="110" r="3" class="zf-solid"/>
+<text x="264" y="166" text-anchor="middle" class="zf-s">x</text>
+<text x="70" y="16" text-anchor="start" class="zf-s">y</text>
+<text x="52" y="166" text-anchor="middle" class="zf-s">O</text>
+<text x="150" y="34" text-anchor="start" class="zf-s">頂點</text>
+</svg>

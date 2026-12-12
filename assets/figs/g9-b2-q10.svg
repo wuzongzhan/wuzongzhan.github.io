@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 110" class="zf" role="img" aria-label="盒狀圖：最小 20、第一四分位數 35、中位數 50、第三四分位數 60、最大 90">
+<line x1="20.0" y1="80" x2="260.0" y2="80" class="zf-ln"/>
+<line x1="20.0" y1="80" x2="20.0" y2="85" class="zf-ln"/>
+<text x="20.0" y="100" text-anchor="middle" class="zf-s">0</text>
+<line x1="44.0" y1="80" x2="44.0" y2="85" class="zf-ln"/>
+<text x="44.0" y="100" text-anchor="middle" class="zf-s">10</text>
+<line x1="68.0" y1="80" x2="68.0" y2="85" class="zf-ln"/>
+<text x="68.0" y="100" text-anchor="middle" class="zf-s">20</text>
+<line x1="92.0" y1="80" x2="92.0" y2="85" class="zf-ln"/>
+<text x="92.0" y="100" text-anchor="middle" class="zf-s">30</text>
+<line x1="116.0" y1="80" x2="116.0" y2="85" class="zf-ln"/>
+<text x="116.0" y="100" text-anchor="middle" class="zf-s">40</text>
+<line x1="140.0" y1="80" x2="140.0" y2="85" class="zf-ln"/>
+<text x="140.0" y="100" text-anchor="middle" class="zf-s">50</text>
+<line x1="164.0" y1="80" x2="164.0" y2="85" class="zf-ln"/>
+<text x="164.0" y="100" text-anchor="middle" class="zf-s">60</text>
+<line x1="188.0" y1="80" x2="188.0" y2="85" class="zf-ln"/>
+<text x="188.0" y="100" text-anchor="middle" class="zf-s">70</text>
+<line x1="212.0" y1="80" x2="212.0" y2="85" class="zf-ln"/>
+<text x="212.0" y="100" text-anchor="middle" class="zf-s">80</text>
+<line x1="236.0" y1="80" x2="236.0" y2="85" class="zf-ln"/>
+<text x="236.0" y="100" text-anchor="middle" class="zf-s">90</text>
+<line x1="260.0" y1="80" x2="260.0" y2="85" class="zf-ln"/>
+<text x="260.0" y="100" text-anchor="middle" class="zf-s">100</text>
+<line x1="68.0" y1="40" x2="104.0" y2="40" class="zf-ln"/>
+<line x1="164.0" y1="40" x2="236.0" y2="40" class="zf-ln"/>
+<line x1="68.0" y1="30" x2="68.0" y2="50" class="zf-ln"/>
+<line x1="236.0" y1="30" x2="236.0" y2="50" class="zf-ln"/>
+<rect x="104.0" y="22" width="60" height="36" class="zf-ln zf-fill"/>
+<line x1="140.0" y1="22" x2="140.0" y2="58" class="zf-thick zf-acc"/>
+</svg>

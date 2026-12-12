@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" class="zf" role="img" aria-label="靠牆的長方形菜園，垂直牆的兩邊各 x 公尺，和牆平行的一邊 40-2x 公尺">
+<line x1="10" y1="25" x2="230" y2="25" class="zf-thick"/>
+<rect x="45" y="25" width="150" height="90" class="zf-ln zf-fill"/>
+<text x="120" y="17" text-anchor="middle" class="zf-s">牆</text>
+<text x="36" y="74" text-anchor="end" class="zf-s">x</text>
+<text x="204" y="74" text-anchor="start" class="zf-s">x</text>
+<text x="120" y="135" text-anchor="middle" class="zf-s">40 − 2x</text>
+</svg>
