@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" class="zf" role="img" aria-label="正方體展開圖：中間一排 1、2、3、4，1 的上面是 5、下面是 6">
+<rect x="40" y="55" width="50" height="50" class="zf-ln zf-fill"/>
+<rect x="90" y="55" width="50" height="50" class="zf-ln zf-bg"/>
+<rect x="140" y="55" width="50" height="50" class="zf-ln zf-bg"/>
+<rect x="190" y="55" width="50" height="50" class="zf-ln zf-bg"/>
+<rect x="40" y="5" width="50" height="50" class="zf-ln zf-bg"/>
+<rect x="40" y="105" width="50" height="50" class="zf-ln zf-bg"/>
+<text x="65" y="86" text-anchor="middle" class="zf-b">1</text>
+<text x="115" y="86" text-anchor="middle" class="zf-b zf-a">2</text>
+<text x="165" y="86" text-anchor="middle" class="zf-b">3</text>
+<text x="215" y="86" text-anchor="middle" class="zf-b">4</text>
+<text x="65" y="36" text-anchor="middle" class="zf-b">5</text>
+<text x="65" y="136" text-anchor="middle" class="zf-b">6</text>
+</svg>
