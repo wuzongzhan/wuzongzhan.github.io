@@ -1,8 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150" class="zf" role="img" aria-label="3 乘 3 的方格">
-<rect x="15" y="15" width="120" height="120" class="zf-ln zf-bg"/>
-<line x1="55" y1="15" x2="55" y2="135" class="zf-ln"/>
-<line x1="95" y1="15" x2="95" y2="135" class="zf-ln"/>
-<line x1="15" y1="55" x2="135" y2="55" class="zf-ln"/>
-<line x1="15" y1="95" x2="135" y2="95" class="zf-ln"/>
-<rect x="15" y="15" width="80" height="80" class="zf-acc zf-thick" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" class="zf" role="img" aria-label="3 列 4 行的方格">
+<line x1="10" y1="10" x2="170" y2="10" class="zf-ln"/>
+<line x1="10" y1="50" x2="170" y2="50" class="zf-ln"/>
+<line x1="10" y1="90" x2="170" y2="90" class="zf-ln"/>
+<line x1="10" y1="130" x2="170" y2="130" class="zf-ln"/>
+<line x1="10" y1="10" x2="10" y2="130" class="zf-ln"/>
+<line x1="50" y1="10" x2="50" y2="130" class="zf-ln"/>
+<line x1="90" y1="10" x2="90" y2="130" class="zf-ln"/>
+<line x1="130" y1="10" x2="130" y2="130" class="zf-ln"/>
+<line x1="170" y1="10" x2="170" y2="130" class="zf-ln"/>
 </svg>
