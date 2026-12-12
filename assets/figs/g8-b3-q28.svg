@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" class="zf" role="img" aria-label="正方形 ABCD，E 在 BC、F 在 CD，連 AE 和 BF">
+<rect x="30" y="30" width="160" height="160" class="zf-ln zf-fill"/>
+<line x1="30" y1="190" x2="190" y2="70" class="zf-ln zf-acc"/>
+<line x1="190" y1="190" x2="70" y2="30" class="zf-ln"/>
+<text x="24" y="204" text-anchor="end" class="zf-b">A</text>
+<text x="196" y="204" text-anchor="start" class="zf-b">B</text>
+<text x="196" y="26" text-anchor="start" class="zf-b">C</text>
+<text x="24" y="26" text-anchor="end" class="zf-b">D</text>
+<text x="198" y="74" text-anchor="start" class="zf-b">E</text>
+<text x="70" y="22" text-anchor="middle" class="zf-b">F</text>
+</svg>

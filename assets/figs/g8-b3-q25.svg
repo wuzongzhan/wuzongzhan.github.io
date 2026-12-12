@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 190" class="zf" role="img" aria-label="角平分線上一點 P，到兩邊的垂足 M、N">
+<line x1="20" y1="170" x2="270" y2="170" class="zf-ln"/>
+<line x1="20" y1="170" x2="160.8" y2="28" class="zf-ln"/>
+<polygon points="20,170 188,170 188,100 138.3,50.7" class="zf-ln zf-fill"/>
+<line x1="20" y1="170" x2="188" y2="100" class="zf-ln zf-dash zf-acc"/>
+<text x="14" y="184" text-anchor="end" class="zf-b">O</text>
+<text x="188" y="186" text-anchor="middle" class="zf-b">M</text>
+<text x="194" y="100" text-anchor="start" class="zf-b">P</text>
+<text x="132" y="46" text-anchor="end" class="zf-b">N</text>
+<text x="264" y="186" text-anchor="middle" class="zf-s">A</text>
+<text x="166" y="24" text-anchor="start" class="zf-s">B</text>
+<text x="196" y="140" text-anchor="start" class="zf-s">5</text>
+<text x="100" y="124" text-anchor="middle" class="zf-s zf-a">13</text>
+</svg>
