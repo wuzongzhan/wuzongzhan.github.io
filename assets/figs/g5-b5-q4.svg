@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 190" class="zf" role="img" aria-label="五邊形從一個頂點畫兩條對角線，分成三個三角形">
+<polygon points="110,20 190.8,78.7 160,173.8 60,173.8 29.2,78.7" class="zf-ln zf-fill"/>
+<line x1="110" y1="20" x2="160" y2="173.8" class="zf-ln zf-acc"/>
+<line x1="110" y1="20" x2="60" y2="173.8" class="zf-ln zf-acc"/>
+<text x="64" y="120" text-anchor="middle" class="zf-s">1</text>
+<text x="110" y="140" text-anchor="middle" class="zf-s">2</text>
+<text x="156" y="120" text-anchor="middle" class="zf-s">3</text>
+</svg>

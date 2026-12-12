@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" class="zf" role="img" aria-label="商店 1 到 4 月營業額的折線圖：12、15、9、18 萬元">
+<line x1="50" y1="170" x2="290" y2="170" class="zf-ln"/>
+<line x1="50" y1="170" x2="50" y2="20" class="zf-ln"/>
+<line x1="50" y1="170" x2="290" y2="170" class="zf-thin"/>
+<text x="44" y="174" text-anchor="end" class="zf-s">0</text>
+<line x1="50" y1="135" x2="290" y2="135" class="zf-thin"/>
+<text x="44" y="139" text-anchor="end" class="zf-s">5</text>
+<line x1="50" y1="100" x2="290" y2="100" class="zf-thin"/>
+<text x="44" y="104" text-anchor="end" class="zf-s">10</text>
+<line x1="50" y1="65" x2="290" y2="65" class="zf-thin"/>
+<text x="44" y="69" text-anchor="end" class="zf-s">15</text>
+<line x1="50" y1="30" x2="290" y2="30" class="zf-thin"/>
+<text x="44" y="34" text-anchor="end" class="zf-s">20</text>
+<polyline points="80,86 140,65 200,107 260,44" class="zf-ln zf-acc" fill="none"/>
+<circle cx="80" cy="86" r="4" class="zf-solid"/>
+<text x="80" y="77" text-anchor="middle" class="zf-s">12</text>
+<text x="80" y="188" text-anchor="middle" class="zf-s">1月</text>
+<circle cx="140" cy="65" r="4" class="zf-solid"/>
+<text x="140" y="56" text-anchor="middle" class="zf-s">15</text>
+<text x="140" y="188" text-anchor="middle" class="zf-s">2月</text>
+<circle cx="200" cy="107" r="4" class="zf-solid"/>
+<text x="200" y="98" text-anchor="middle" class="zf-s">9</text>
+<text x="200" y="188" text-anchor="middle" class="zf-s">3月</text>
+<circle cx="260" cy="44" r="4" class="zf-solid"/>
+<text x="260" y="35" text-anchor="middle" class="zf-s">18</text>
+<text x="260" y="188" text-anchor="middle" class="zf-s">4月</text>
+<text x="12" y="16" text-anchor="start" class="zf-s">(萬元)</text>
+</svg>
