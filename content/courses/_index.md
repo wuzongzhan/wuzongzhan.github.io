@@ -1,6 +1,8 @@
 ---
 title: 數學教學
-summary: 國小、國中數學課程、重點整理與 AI 教學影片
+summary: 小五、小六、國一、國二、國三各年級一題多解題庫，國中段考樣卷 18 份，加上 AMC 8 資優競賽入門。
+seo:
+  title: 國中小數學教學總覽：小五到國三一題多解｜{brand}
 type: landing
 
 cascade:

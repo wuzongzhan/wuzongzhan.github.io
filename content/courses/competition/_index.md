@@ -1,6 +1,9 @@
 ---
 linkTitle: 資優競賽
 title: 資優競賽
+summary: AMC 8 風格的國中資優數學題：數論、計數、代數、幾何，先選答案再看解法，一個笨方法加一個漂亮的方法。
+seo:
+  title: AMC 8 數學競賽入門：國中資優題一題多解｜{brand}
 date: 2026-12-11
 weight: 50
 type: docs

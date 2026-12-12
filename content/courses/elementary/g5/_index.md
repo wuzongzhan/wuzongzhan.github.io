@@ -1,6 +1,9 @@
 ---
 linkTitle: 小五
 title: 小五數學
+summary: 小五數學常考題一題多解：因數與倍數、面積、分數、小數、體積、百分率和時間，每題兩三種解法附圖解，每天新增一題。
+seo:
+  title: 小五數學一題多解：分數、面積、因數倍數｜{brand}
 date: 2026-12-11
 weight: 2
 type: docs

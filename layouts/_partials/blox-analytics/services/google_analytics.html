@@ -1,0 +1,24 @@
+{{/* Google Analytics 4 加 Google Consent Mode：
+     預設不存 cookie（analytics_storage 為 denied），訪客按「同意」才開；按「不用了」就完全不送資料。
+     選擇記在 localStorage 的 zz-consent（granted / denied）。同意通知在 hooks/body-end/zz-consent.html。 */}}
+{{ $ga := site.Params.hugoblox.analytics.google.measurement_id | default "" }}
+{{ if hugo.IsProduction | and $ga }}
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  window.ZZ_GA = '{{ $ga }}';
+  (function () {
+    var c = null;
+    try { c = localStorage.getItem('zz-consent'); } catch (e) {}
+    if (c === 'denied') window['ga-disable-{{ $ga }}'] = true;
+    gtag('consent', 'default', {
+      analytics_storage: c === 'granted' ? 'granted' : 'denied',
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+  })();
+  gtag('js', new Date());
+  gtag('config', '{{ $ga }}');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ $ga }}"></script>
+{{ end }}

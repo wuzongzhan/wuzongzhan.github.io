@@ -110,8 +110,17 @@
   }
   function solved() { return store('zz-solved') || {}; }
   function markSolved(key) { var s = solved(); s[key] = today(); store('zz-solved', s); }
+  /* 送一筆作答紀錄到 Google Analytics（有裝、訪客沒拒絕才會送）：每日一題是 daily_answer，題庫是 practice_answer */
+  function track(box, key, right, tries) {
+    if (typeof window.gtag !== 'function') return;
+    var g = (key.split('-')[0] || '').replace(/^(g\d)[a-z]$/, '$1');
+    window.gtag('event', box.hasAttribute('data-daily') ? 'daily_answer' : 'practice_answer', {
+      grade: g, problem_key: key, result: right ? 'correct' : 'incorrect', attempt: tries + 1
+    });
+  }
   var WRONG = ['再想想，差一點點。', '還不對，可以先看一種解法再回來。', '別急，先檢查一下計算。'];
   function done(box, key, tries, onRight) {
+    track(box, key, true, tries);
     markSolved(key);
     box.classList.add('is-solved');
     var msg = box.querySelector('.zz-ans__msg');
@@ -121,6 +130,7 @@
     if (onRight) onRight(key);
   }
   function miss(box, tries) {
+    track(box, box.getAttribute('data-key') || '', false, tries);
     var msg = box.querySelector('.zz-ans__msg');
     msg.className = 'zz-ans__msg is-wrong';
     msg.textContent = WRONG[tries % WRONG.length];

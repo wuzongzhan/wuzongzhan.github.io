@@ -509,3 +509,9 @@ html.dark .zz-dj__fb.is-wrong { color: #fb923c; }
 .zf-solid.zf-mut { fill: var(--zz-muted); }
 .zf-solid.zf-trap { fill: var(--zz-trap); }
 .zz-sol__body .zz-pic { margin: 0.75rem 0; }
+
+/* ===== 瀏覽統計同意通知（小小一條，固定在畫面底部） ===== */
+.zz-consent { position: fixed; left: 0.75rem; right: 0.75rem; bottom: 0.75rem; z-index: 60; max-width: 34rem; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; padding: 0.7rem 0.9rem; background: var(--zz-card); color: var(--zz-ink); border: 1px solid var(--zz-line); border-radius: 12px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18); font-size: 0.875rem; line-height: 1.5; }
+.zz-consent[hidden] { display: none; }
+.zz-consent__text { flex: 1 1 16rem; margin: 0; color: var(--zz-muted); }
+.zz-consent__btns { display: flex; gap: 0.5rem; margin-left: auto; }
