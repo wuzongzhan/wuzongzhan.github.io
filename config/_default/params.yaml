@@ -305,6 +305,8 @@ zz:
     line_url: ""
     form_url: ""
     email: "wzongzhan@gmail.com"
+  # 改這個字，所有訪客會再被重設回預設外觀（筆記本）一次
+  theme_reset: "2026-12-12"
   # 導覽列「選年級」各組底下多放的連結
   grade_nav_extras:
     國小:

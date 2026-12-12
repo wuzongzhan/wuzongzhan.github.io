@@ -1,0 +1,16 @@
+{{/* 首頁第一屏下方的老師小名片：照片、名字、一句話、連到「給家長」。完整介紹在 zz-parents 區塊。
+     content：photo、name、line、tags、link_text、link_url */}}
+{{ $c := .wcBlock.content }}
+<div class="zz-wrap zz-teacher">
+  <a class="zz-teacher__card" href="{{ $c.link_url | default "#parents" }}">
+    {{ with $c.photo }}{{ with resources.Get . }}{{ $img := .Fill "240x240 webp Top" }}
+      <img class="zz-teacher__photo" src="{{ $img.RelPermalink }}" width="120" height="120" alt="{{ $c.name }}" loading="lazy" decoding="async">
+    {{ end }}{{ end }}
+    <span class="zz-teacher__body">
+      <span class="zz-teacher__name">{{ $c.name }}</span>
+      {{ with $c.line }}<span class="zz-teacher__line">{{ . }}</span>{{ end }}
+      {{ with $c.tags }}<span class="zz-teacher__tags">{{ range . }}<span>{{ . }}</span>{{ end }}</span>{{ end }}
+    </span>
+    <span class="zz-teacher__go">{{ $c.link_text | default "認識老師" }} →</span>
+  </a>
+</div>

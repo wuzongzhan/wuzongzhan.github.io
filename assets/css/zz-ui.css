@@ -280,3 +280,33 @@ a.zz-gnav__g:hover, a.zz-gsheet__g:hover { border-color: var(--zz-primary); colo
   #nav-menu .nav-link { min-height: var(--zz-tap); display: flex; align-items: center; justify-content: center; }
 }
 .zz-units__tags .zz-tag { min-height: 2.25rem; display: inline-flex; align-items: center; }
+
+/* ===== 首頁間距：主題預設每區上下各留 6rem，太空；改由各區自己的 zz-wrap 控制 ===== */
+.hbb-section[class*="blox-zz-"] { padding-top: 0; padding-bottom: 0; }
+.blox-zz-paths .zz-wrap, .blox-zz-zones .zz-wrap, .blox-zz-more .zz-wrap { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.blox-zz-parents .zz-wrap { padding-top: 2rem; }
+.zz-today .zz-ans__msg:empty { display: none; }
+.zz-today .zz-ans { margin-bottom: 0.75rem; }
+.zz-today__head { margin-bottom: 0.85rem; }
+.zz-today__lead { margin-top: 0.5rem; }
+
+/* ===== 老師小名片（第一屏下方） ===== */
+.zz-teacher.zz-wrap { padding-top: 0.25rem; padding-bottom: 0.5rem; }
+.zz-teacher__card {
+  display: flex; align-items: center; gap: 0.9rem 1.1rem; padding: 0.8rem 1rem;
+  background: var(--zz-card); border: 1px solid var(--zz-line); border-radius: var(--zz-r-lg); box-shadow: var(--zz-shadow);
+  color: var(--zz-ink) !important; text-decoration: none !important;
+}
+.zz-teacher__card:hover { border-color: color-mix(in srgb, var(--zz-primary) 55%, var(--zz-line)); }
+.zz-teacher__photo { flex: none; width: 4.25rem; height: 4.25rem; border-radius: 50%; object-fit: cover; border: 2px solid var(--zz-card); box-shadow: 0 0 0 1.5px var(--zz-line); }
+.zz-teacher__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+.zz-teacher__name { font-family: var(--zz-heading-font); font-weight: 800; font-size: 1.1rem; }
+.zz-teacher__line { color: var(--zz-muted); font-size: 0.92rem; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.zz-teacher__tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.2rem; }
+.zz-teacher__tags span { padding: 0.05rem 0.55rem; border-radius: 999px; border: 1px solid var(--zz-line); font-size: 0.75rem; font-weight: 700; color: var(--zz-ink); }
+.zz-teacher__go { flex: none; font-weight: 800; color: var(--zz-primary); white-space: nowrap; }
+@media (max-width: 520px) {
+  .zz-teacher__card { flex-wrap: wrap; }
+  .zz-teacher__go { flex-basis: 100%; text-align: right; font-size: 0.92rem; }
+}
+@media (min-width: 768px) { .zz-teacher__photo { width: 5rem; height: 5rem; } }

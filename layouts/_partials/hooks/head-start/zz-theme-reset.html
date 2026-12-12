@@ -1,0 +1,5 @@
+{{/* 預設外觀一次重設：每個訪客第一次看到新版時先回到筆記本（淺色），之後切換的選擇照常記住。
+     要再讓所有人重設一次，把 params.yaml 的 zz.theme_reset 改成新的字。 */}}
+{{ with site.Params.zz.theme_reset }}
+<script>try{if(localStorage.getItem('zz-theme-reset')!=={{ . }}){localStorage.removeItem('wc-color-theme');localStorage.setItem('zz-theme-reset',{{ . }});document.documentElement.classList.remove('dark');}}catch(e){}</script>
+{{ end }}
