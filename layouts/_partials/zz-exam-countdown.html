@@ -1,0 +1,16 @@
+{{/* 考試倒數小卡。用法：partial "zz-exam-countdown.html" (dict "main" (slice "cap") "minor" "jh-final")
+     日期都在 data/exams.json，網頁用 assets/js/zz-exams.js 自動挑下一場還沒考完的。 */}}
+{{ $ex := site.Data.exams }}
+<div class="zz-countdown zz-xc" hidden>
+  {{ range $i, $k := .main }}{{ with index $ex $k }}
+  <div class="zz-xc__item{{ if gt $i 0 }} zz-xc__item--2{{ end }}" data-exam="{{ dict "name" .short "source" .source "dates" .dates | jsonify }}">
+    <p class="zz-countdown__label">離<span class="zz-xc__name"></span>還有</p>
+    <p class="zz-countdown__num"><span class="zz-countdown__days">－</span> 天</p>
+    <p class="zz-countdown__note zz-xc__when"></p>
+  </div>
+  {{ end }}{{ end }}
+  {{ with .minor }}{{ with index $ex . }}
+  <p class="zz-xc__minor" data-exam="{{ dict "name" .short "approx" true "dates" .dates | jsonify }}"></p>
+  {{ end }}{{ end }}
+</div>
+{{ with resources.Get "js/zz-exams.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}

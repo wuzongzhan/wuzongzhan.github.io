@@ -1,0 +1,3 @@
+{{/* 考試倒數小卡。用法 {{< exam-countdown main="gsat,ast" minor="jh-final" >}}，代號見 data/exams.json。 */}}
+{{ $main := slice }}{{ range split (.Get "main") "," }}{{ $main = $main | append (trim . " ") }}{{ end }}
+<div class="zz-xc-wrap not-prose">{{ partial "zz-exam-countdown.html" (dict "main" $main "minor" (.Get "minor")) }}</div>

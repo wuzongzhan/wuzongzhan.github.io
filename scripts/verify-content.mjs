@@ -298,4 +298,20 @@ for (const f of fs.readdirSync(path.join(ROOT, FIGS))) {
 }
 
 console.log(`檢查了 ${nProblems} 題、${Object.keys(answers).length} 筆答案、${nCh} 個闖關章節 ${nChQ} 題、${nSvg} 張 SVG`);
+// ---------- 考試倒數日期（data/exams.json） ----------
+{
+  const ex = json('data/exams.json');
+  const today = new Date().toISOString().slice(0, 10);
+  const soon = new Date(Date.now() + 365 * 86400000).toISOString().slice(0, 10);
+  for (const [k, v] of Object.entries(ex)) {
+    if (k.startsWith('_')) continue;
+    const ds = v.dates || [];
+    for (const d of ds) if (!/^\d{4}-\d{2}-\d{2}$/.test(d.start) || !/^\d{4}-\d{2}-\d{2}$/.test(d.end) || d.end < d.start) err(`data/exams.json ${k}「${d.label}」日期格式不對`);
+    const future = ds.filter((d) => d.end >= today);
+    if (!future.length) { warn(`data/exams.json ${k}（${v.short}）已經沒有還沒考的日期，倒數會整格藏起來，請補上下一年`); continue; }
+    if (future[future.length - 1].end < soon) warn(`data/exams.json ${k}（${v.short}）的日期只排到 ${future[future.length - 1].end}，請補上下一年`);
+    if (!v.approx && future[0].official === false) warn(`data/exams.json ${k}「${future[0].label}」還是預估日期，${v.source}公告後請改成正式日期`);
+  }
+}
+
 finish('題庫檢查');

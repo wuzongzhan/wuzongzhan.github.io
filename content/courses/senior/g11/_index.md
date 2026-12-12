@@ -15,6 +15,8 @@ tags:
 
 高二的十個單元，每個單元有十題要動腦的題目，每題都有兩種以上的解法，還有一張重點整理卡。單元名稱標「數A」的是數學 A 才有的內容，選數學 B 的同學可以先跳過。
 
+{{< exam-countdown main="gsat" >}}
+
 {{< unit-bank grade="g11" >}}
 
 {{< yiti data="yiti" grade="g11" >}}

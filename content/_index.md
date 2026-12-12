@@ -89,10 +89,10 @@ sections:
     content:
       title: 國中專區
       text: 每個年級都有段考一題多解：同一題，兩三種想法。
+      # 考試倒數：日期在 data/exams.json，會自動換到下一場
       countdown:
-        date: '2027-01-11'
-        label: 離期末考還有
-        note: 國中約 1/11～1/19 考，依學校而定
+        main: [cap]
+        minor: jh-final
       cards:
         - grade: 國一
           topic: 一元一次方程式
