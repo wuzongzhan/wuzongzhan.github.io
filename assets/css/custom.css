@@ -496,11 +496,11 @@ h1, h2, h3, .zz-hero__title, .zz-h2, .zz-h3, .zz-hook__title, .prose :where(h1, 
 .prose { --tw-prose-body: var(--zz-ink); --tw-prose-headings: var(--zz-ink); --tw-prose-links: var(--zz-primary); --tw-prose-bold: var(--zz-ink); --tw-prose-counters: var(--zz-muted); --tw-prose-bullets: var(--zz-muted); --tw-prose-hr: var(--zz-line); --tw-prose-quotes: var(--zz-ink); --tw-prose-quote-borders: var(--zz-line); --tw-prose-captions: var(--zz-muted); --tw-prose-th-borders: var(--zz-line); --tw-prose-td-borders: var(--zz-line);
   --tw-prose-invert-body: var(--zz-ink); --tw-prose-invert-headings: var(--zz-ink); --tw-prose-invert-links: var(--zz-primary); --tw-prose-invert-bold: var(--zz-ink); --tw-prose-invert-counters: var(--zz-muted); --tw-prose-invert-bullets: var(--zz-muted); --tw-prose-invert-hr: var(--zz-line); --tw-prose-invert-quotes: var(--zz-ink); --tw-prose-invert-quote-borders: var(--zz-line); --tw-prose-invert-captions: var(--zz-muted); --tw-prose-invert-th-borders: var(--zz-line); --tw-prose-invert-td-borders: var(--zz-line); }
 footer { color: var(--zz-muted) !important; }
-/* 筆記本：標語用螢光筆畫線；黑板：小標和標語用粉筆黃 */
+/* 筆記本：標語用螢光筆畫線；夜讀：小標和標語用檯燈黃 */
 html:not(.dark) .zz-mark { background-image: linear-gradient(transparent 60%, var(--zz-highlight) 60%); padding: 0 0.15em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 html.dark .zz-kicker, html.dark .zz-hero__slogan { color: var(--zz-highlight); }
 html.dark .zz-hero__title { letter-spacing: 0.04em; }
-/* 黑板上的卡片像貼在板子上的紙，邊框淡一點 */
+/* 夜讀：卡片邊框淡一點 */
 html.dark .zz-card, html.dark .zz-pic { border-color: color-mix(in srgb, var(--zz-line) 70%, transparent); }
 
 /* 外觀切換鈕：寫清楚切過去是哪一套 */
@@ -693,7 +693,7 @@ a.zz-tagchip--grade:hover { color: var(--zz-on-primary) !important; filter: brig
 
 /* 單元題庫連結：國小版本單元表的「題庫 N 題」、年級頁的依單元練習 */
 .zz-tag--bank { background: var(--zz-primary); color: #fff !important; }
-html.dark .zz-tag--bank { color: #0b1f17 !important; }
+html.dark .zz-tag--bank { color: var(--zz-on-primary) !important; }
 .zz-unitbank { margin: 1rem 0 1.5rem; }
 .zz-unitbank__label { font-weight: 700; margin: 0 0 0.4rem; }
 .zz-pindex__unit { scroll-margin-top: 5rem; }

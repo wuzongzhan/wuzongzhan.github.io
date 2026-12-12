@@ -1,5 +1,5 @@
 /* ===== 數學腦開發中：設計規格（2026-12 改版）=====
-   顏色在 config/_default/params.yaml 的 zz.themes（筆記本／黑板），這裡只放尺寸、字級、圓角和元件。
+   顏色在 config/_default/params.yaml 的 zz.themes（筆記本／夜讀），這裡只放尺寸、字級、圓角和元件。
    新的樣式寫在這裡；custom.css 是舊樣式，之後會慢慢搬過來。 */
 :root {
   --zz-r-sm: 10px;
@@ -13,7 +13,7 @@
 }
 html.dark { --zz-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 12px 32px -20px rgb(0 0 0 / 0.6); }
 
-/* 標題一律用主題的標題字型（筆記本＝思源宋體、黑板＝霞鶩文楷），首頁和內頁一致 */
+/* 標題一律用主題的標題字型（兩套外觀都是思源宋體），首頁和內頁一致 */
 .zz-today__title, .zz-page__title, .zz-path__title, .zz-quest__name, .zz-kids__h, .zz-quests__h, .zz-stats dd {
   font-family: var(--zz-heading-font, var(--zz-font));
 }
@@ -376,3 +376,54 @@ a.zz-gnav__g:hover, a.zz-gsheet__g:hover { border-color: var(--zz-primary); colo
 .zz-ns__acts { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
 .zz-ns__acts .zz-btn { cursor: pointer; }
 @media (min-width: 640px) { .zz-ns__card { padding: 1.75rem; } .zz-ns__cols { grid-template-columns: 1fr 1fr; } .zz-ns__opts { grid-template-columns: 1fr 1fr; } }
+
+/* ===== 夜讀（深色）：檯燈下的深藍筆記本 =====
+   顏色都在 params.yaml 的 zz.themes.dark，這裡只放深色才需要的光影和層次。 */
+html.dark {
+  --zz-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 1px 2px rgb(0 0 0 / 0.35), 0 18px 40px -24px rgb(0 0 0 / 0.75);
+  color-scheme: dark;
+}
+/* 頁面上方一圈很淡的暖光，像檯燈照在桌上 */
+html.dark > body {
+  background-color: var(--zz-background);
+  background-image:
+    radial-gradient(1200px 520px at 50% -160px, rgb(255 214 107 / 0.07), transparent 70%),
+    linear-gradient(var(--zz-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--zz-grid) 1px, transparent 1px);
+  background-size: auto, 24px 24px, 24px 24px;
+  background-attachment: fixed;
+}
+/* 導覽列：半透明毛玻璃＋細分隔線 */
+html.dark #site-header {
+  backdrop-filter: saturate(140%) blur(10px);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid rgb(255 255 255 / 0.06);
+}
+/* 大標題：跟筆記本一樣有螢光筆線，夜裡用半透明的黃 */
+html.dark .zz-today__title, html.dark .zz-page__title {
+  background-image: linear-gradient(transparent 70%, rgb(255 214 107 / 0.28) 70%, rgb(255 214 107 / 0.28) 92%, transparent 92%);
+  display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+html.dark .zz-mark { background-image: linear-gradient(transparent 62%, rgb(255 214 107 / 0.3) 62%); padding: 0 0.15em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+/* 卡片：比背景亮一階，頂邊一條細光，看得出層次 */
+html.dark .zz-card, html.dark .zz-today__card, html.dark .zz-teacher__card, html.dark .zz-path, html.dark .zz-ch {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--zz-card) 100%, #fff 3%), var(--zz-card));
+  border-color: var(--zz-line);
+}
+/* 年級鈕：未選是深色描邊，選中是藍筆實心，準備中更淡 */
+html.dark .zz-gradepick__b:not(.is-soon) { background: var(--zz-soft); border-color: var(--zz-line); color: var(--zz-ink); }
+html.dark button.zz-gradepick__b:hover { border-color: var(--zz-primary); color: var(--zz-primary-strong); }
+html.dark .zz-gradepick__b[aria-selected="true"], html.dark .zz-gradepick__b.is-on {
+  background: var(--zz-primary); border-color: var(--zz-primary); color: var(--zz-on-primary);
+  box-shadow: 0 6px 18px -8px rgb(157 180 255 / 0.6);
+}
+/* 實心按鈕在夜裡加一點光暈，描邊按鈕維持細線 */
+html.dark .zz-btn--primary { box-shadow: 0 6px 18px -10px rgb(157 180 255 / 0.7); }
+/* 答案框：深一階的底，虛線換成細實線 */
+html.dark .zz-ans { background: color-mix(in srgb, var(--zz-background) 55%, var(--zz-card)); border-style: solid; border-color: var(--zz-line); }
+html.dark .zz-ans input { background: var(--zz-background); border-color: var(--zz-line); color: var(--zz-ink); }
+html.dark .zz-ans input:focus { border-color: var(--zz-primary); outline: 2px solid rgb(157 180 255 / 0.35); outline-offset: 1px; }
+/* 題目圖：白底圖在夜裡改成柔白紙，不刺眼 */
+html.dark .zz-fig img { background: #eef1f8; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06); }
+/* 頁尾 */
+html.dark footer { border-top: 1px solid rgb(255 255 255 / 0.05); }
