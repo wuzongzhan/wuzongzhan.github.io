@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 220" class="zf" role="img" aria-label="小華每月零用錢 1200 元的用途圓形圖：存錢 40%、買書 25%、點心 20%、其他 15%">
+<path d="M110 110 L110.0 20.0 A90 90 0 0 1 162.9 182.8 Z" class="zf-ln zf-fill"/>
+<text x="163.1" y="96.8" text-anchor="middle" class="zf-s">40%</text>
+<path d="M110 110 L162.9 182.8 A90 90 0 0 1 37.2 162.9 Z" class="zf-ln zf-fill2"/>
+<text x="101.3" y="169.1" text-anchor="middle" class="zf-s">25%</text>
+<path d="M110 110 L37.2 162.9 A90 90 0 0 1 37.2 57.1 Z" class="zf-ln zf-bg"/>
+<text x="54.2" y="114.0" text-anchor="middle" class="zf-s">20%</text>
+<path d="M110 110 L37.2 57.1 A90 90 0 0 1 110.0 20.0 Z" class="zf-ln zf-fill"/>
+<text x="84.7" y="64.3" text-anchor="middle" class="zf-s">15%</text>
+<rect x="222" y="29" width="14" height="14" class="zf-ln zf-fill"/>
+<text x="242" y="40" text-anchor="start" class="zf-s">存錢 40%</text>
+<rect x="222" y="59" width="14" height="14" class="zf-ln zf-fill2"/>
+<text x="242" y="70" text-anchor="start" class="zf-s">買書 25%</text>
+<rect x="222" y="89" width="14" height="14" class="zf-ln zf-bg"/>
+<text x="242" y="100" text-anchor="start" class="zf-s">點心 20%</text>
+<rect x="222" y="119" width="14" height="14" class="zf-ln zf-fill"/>
+<text x="242" y="130" text-anchor="start" class="zf-s">其他 15%</text>
+</svg>
