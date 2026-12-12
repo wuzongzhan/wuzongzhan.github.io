@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150" class="zf" role="img" aria-label="大三角形從頂點畫兩條線到底邊">
+<polygon points="110,15 15,135 205,135" class="zf-ln zf-bg"/>
+<line x1="110" y1="15" x2="75" y2="135" class="zf-ln"/>
+<line x1="110" y1="15" x2="150" y2="135" class="zf-ln"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140" class="zf" role="img" aria-label="2 列 3 行的方格">
+<rect x="10" y="10" width="180" height="120" class="zf-ln zf-bg"/>
+<line x1="70" y1="10" x2="70" y2="130" class="zf-ln"/>
+<line x1="130" y1="10" x2="130" y2="130" class="zf-ln"/>
+<line x1="10" y1="70" x2="190" y2="70" class="zf-ln"/>
+</svg>

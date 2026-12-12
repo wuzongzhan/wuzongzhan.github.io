@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150" class="zf" role="img" aria-label="3 乘 3 的方格">
+<rect x="15" y="15" width="120" height="120" class="zf-ln zf-bg"/>
+<line x1="55" y1="15" x2="55" y2="135" class="zf-ln"/>
+<line x1="95" y1="15" x2="95" y2="135" class="zf-ln"/>
+<line x1="15" y1="55" x2="135" y2="55" class="zf-ln"/>
+<line x1="15" y1="95" x2="135" y2="95" class="zf-ln"/>
+<rect x="15" y="15" width="80" height="80" class="zf-acc zf-thick" fill="none"/>
+</svg>

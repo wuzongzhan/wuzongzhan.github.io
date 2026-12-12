@@ -15,7 +15,11 @@
 - id: g4
   label: 小四
   stage: 國小
-  status: soon
+  status: open
+  url: courses/elementary/g4/
+  data: elem
+  grade: g4
+  topics: 大數、分數小數、角度
 - id: g5
   label: 小五
   stage: 國小
