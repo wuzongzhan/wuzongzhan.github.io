@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 196" class="zf" role="img" aria-label="原來的長方形（虛線）與長增加 20%、寬減少 20% 後的新長方形">
+<rect x="60" y="61.2" width="312" height="124.8" class="zf-ln zf-fill zf-acc"/>
+<rect x="60" y="30" width="260" height="156" class="zf-ln zf-dash"/>
+<text x="190" y="22" text-anchor="middle" class="zf-s zf-m">原來</text>
+<text x="346" y="53.2" text-anchor="middle" class="zf-s zf-b zf-a">長 ×1.2</text>
+<text x="380" y="128.6" text-anchor="start" class="zf-s zf-b zf-a">寬 ×0.8</text>
+<text x="216" y="212" text-anchor="middle" class="zf-b">面積變大、變小，還是不變？</text>
+</svg>

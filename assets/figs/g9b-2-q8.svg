@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" class="zf" role="img" aria-label="三角形 ABC，DE 平行 BC，AD 比 DB 等於 2 比 1，梯形 DBCE 面積 15">
+<polygon points="76,136 40,190 310,190 256,136" class="zf-ln zf-fill"/>
+<polygon points="148,28 76,136 256,136" class="zf-ln zf-fill2 zf-trap"/>
+<polygon points="148,28 40,190 310,190" class="zf-ln"/>
+<text x="145.7" y="20.2" text-anchor="middle" class="zf-i zf-l">A</text>
+<text x="32.2" y="207.6" text-anchor="middle" class="zf-i zf-l">B</text>
+<text x="319.9" y="205.9" text-anchor="middle" class="zf-i zf-l">C</text>
+<text x="62.4" y="138.9" text-anchor="middle" class="zf-i zf-l">D</text>
+<text x="269.6" y="138.6" text-anchor="middle" class="zf-i zf-l">E</text>
+<text x="170.5" y="163" text-anchor="middle" class="zf-s zf-b">梯形 15</text>
+<text x="166" y="122" text-anchor="middle" class="zf-b zf-tr">？</text>
+<text x="370" y="80" text-anchor="middle" class="zf-s zf-b">AD : DB = 2 : 1</text>
+<text x="370" y="106" text-anchor="middle" class="zf-s zf-b">DE // BC</text>
+<text x="370" y="140" text-anchor="middle" class="zf-b zf-tr">△ADE = ？</text>
+</svg>

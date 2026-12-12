@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" class="zf" role="img" aria-label="直角三角形 ABC，角 C 是直角，AC 長 6、BC 長 8，三條中線交於重心 G，三角形 GAB 塗色">
+<polygon points="173.3,164 104,60 312,216" class="zf-nostroke zf-fill"/>
+<polygon points="104,60 312,216 104,216" class="zf-ln"/>
+<polyline points="104,204 116,204 116,216" class="zf-ln zf-thin"/>
+<text x="94" y="64" text-anchor="end" class="zf-i zf-l">A</text>
+<text x="322" y="222" text-anchor="start" class="zf-i zf-l">B</text>
+<text x="94" y="228" text-anchor="end" class="zf-i zf-l">C</text>
+<text x="92" y="143" text-anchor="end" class="zf-b">6</text>
+<text x="208" y="238" text-anchor="middle" class="zf-b">8</text>
+<line x1="104" y1="60" x2="208" y2="216" class="zf-ln zf-thin zf-acc zf-dash"/>
+<line x1="312" y1="216" x2="104" y2="138" class="zf-ln zf-thin zf-acc zf-dash"/>
+<line x1="104" y1="216" x2="208" y2="138" class="zf-ln zf-thin zf-acc zf-dash"/>
+<line x1="260" y1="222" x2="260" y2="210" class="zf-ln zf-thin"/>
+<line x1="156" y1="222" x2="156" y2="210" class="zf-ln zf-thin"/>
+<line x1="110" y1="97" x2="98" y2="97" class="zf-ln zf-thin"/>
+<line x1="110" y1="101" x2="98" y2="101" class="zf-ln zf-thin"/>
+<line x1="110" y1="175" x2="98" y2="175" class="zf-ln zf-thin"/>
+<line x1="110" y1="179" x2="98" y2="179" class="zf-ln zf-thin"/>
+<line x1="156.4" y1="91.8" x2="149.2" y2="101.4" class="zf-ln zf-thin"/>
+<line x1="159.6" y1="94.2" x2="152.4" y2="103.8" class="zf-ln zf-thin"/>
+<line x1="162.8" y1="96.6" x2="155.6" y2="106.2" class="zf-ln zf-thin"/>
+<line x1="260.4" y1="169.8" x2="253.2" y2="179.4" class="zf-ln zf-thin"/>
+<line x1="263.6" y1="172.2" x2="256.4" y2="181.8" class="zf-ln zf-thin"/>
+<line x1="266.8" y1="174.6" x2="259.6" y2="184.2" class="zf-ln zf-thin"/>
+<circle cx="173.3" cy="164" r="4" class="zf-solid zf-acc"/>
+<text x="177.3" y="186" text-anchor="start" class="zf-i zf-l zf-a">G</text>
+<text x="336" y="60" text-anchor="middle" class="zf-a zf-b">△GAB 面積 = ？</text>
+<text x="336" y="84" text-anchor="middle" class="zf-a zf-b">CG = ？</text>
+</svg>

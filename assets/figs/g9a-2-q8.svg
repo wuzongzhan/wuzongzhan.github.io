@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 228" class="zf" role="img" aria-label="圓 O，弦 AB 與半徑 OC 垂直於 M，OM 等於 6，AB 等於 16">
+<circle cx="170" cy="106" r="90" class="zf-ln"/>
+<line x1="98" y1="160" x2="242" y2="160" class="zf-ln"/>
+<line x1="170" y1="106" x2="170" y2="196" class="zf-ln"/>
+<line x1="98" y1="160" x2="170" y2="196" class="zf-ln zf-trap zf-thick"/>
+<polyline points="178,160 178,152 170,152" class="zf-ln zf-thin"/>
+<circle cx="170" cy="106" r="3" class="zf-solid zf-ink"/>
+<text x="158" y="108" text-anchor="middle" class="zf-i zf-l">O</text>
+<text x="86.8" y="174.4" text-anchor="middle" class="zf-i zf-l">A</text>
+<text x="253.2" y="174.4" text-anchor="middle" class="zf-i zf-l">B</text>
+<text x="170" y="214" text-anchor="middle" class="zf-i zf-l">C</text>
+<text x="182" y="156" text-anchor="middle" class="zf-i zf-l">M</text>
+<text x="160" y="138" text-anchor="end" class="zf-b">6</text>
+<text x="350" y="80" text-anchor="middle" class="zf-s zf-b">AB = 16</text>
+<text x="350" y="104" text-anchor="middle" class="zf-s zf-b">OM = 6</text>
+<text x="350" y="140" text-anchor="middle" class="zf-b zf-tr">AC = ？</text>
+</svg>

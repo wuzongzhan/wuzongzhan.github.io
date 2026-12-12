@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 186" class="zf" role="img" aria-label="長方形面積代表距離：速率乘時間；速率變成 1.2 倍，時間變短，面積不變">
+<rect x="40" y="30" width="130" height="117" class="zf-ln zf-fillm"/>
+<text x="105" y="22" text-anchor="middle" class="zf-s zf-m">原來</text>
+<text x="105" y="93.5" text-anchor="middle" class="zf-b">距離</text>
+<text x="105" y="165" text-anchor="middle" class="zf-s">速率</text>
+<text x="32" y="93.5" text-anchor="end" class="zf-s">時間</text>
+<rect x="200" y="49.5" width="156" height="97.5" class="zf-ln zf-fill zf-acc"/>
+<line x1="200" y1="30" x2="356" y2="30" class="zf-ln zf-thin zf-dash zf-mut"/>
+<text x="278" y="103.2" text-anchor="middle" class="zf-b zf-a">距離一樣</text>
+<text x="278" y="165" text-anchor="middle" class="zf-s zf-b zf-a">速率 ×1.2</text>
+<text x="364" y="94.2" text-anchor="start" class="zf-s">時間</text>
+<text x="364" y="114.2" text-anchor="start" class="zf-s zf-b zf-tr">少幾分之幾？</text>
+</svg>

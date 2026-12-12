@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 160" class="zf" role="img" aria-label="甲乙兩地，去程每小時 15 公里，回程每小時 10 公里，去程比回程少 40 分鐘">
+<circle cx="50" cy="80" r="6" class="zf-solid zf-ink"/>
+<circle cx="390" cy="80" r="6" class="zf-solid zf-ink"/>
+<text x="50" y="108" text-anchor="middle" class="zf-b">甲</text>
+<text x="390" y="108" text-anchor="middle" class="zf-b">乙</text>
+<line x1="50" y1="80" x2="390" y2="80" class="zf-ln zf-thin zf-mut"/>
+<line x1="60" y1="58" x2="380" y2="58" class="zf-ln zf-acc"/>
+<polygon points="380,58 372.8,61.5 372.8,54.5" class="zf-solid zf-acc"/>
+<text x="220" y="48" text-anchor="middle" class="zf-s zf-b zf-a">去程 每小時 15 公里</text>
+<line x1="380" y1="102" x2="60" y2="102" class="zf-ln zf-trap"/>
+<polygon points="60,102 67.2,98.5 67.2,105.5" class="zf-solid zf-trap"/>
+<text x="220" y="124" text-anchor="middle" class="zf-s zf-b zf-tr">回程 每小時 10 公里</text>
+<text x="220" y="152" text-anchor="middle" class="zf-b">去程比回程少 40 分鐘，相距幾公里？</text>
+</svg>

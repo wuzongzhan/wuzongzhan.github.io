@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 146" class="zf" role="img" aria-label="長條圖：整件工作，甲每天做六分之一，乙每天做三分之一">
+<text x="70" y="54" text-anchor="end" class="zf-b">甲 6 天</text>
+<rect x="80" y="36" width="330" height="28" class="zf-ln zf-bg"/>
+<rect x="80" y="36" width="55" height="28" class="zf-nostroke zf-fill"/>
+<line x1="135" y1="36" x2="135" y2="64" class="zf-ln zf-thin"/>
+<line x1="190" y1="36" x2="190" y2="64" class="zf-ln zf-thin"/>
+<line x1="245" y1="36" x2="245" y2="64" class="zf-ln zf-thin"/>
+<line x1="300" y1="36" x2="300" y2="64" class="zf-ln zf-thin"/>
+<line x1="355" y1="36" x2="355" y2="64" class="zf-ln zf-thin"/>
+<rect x="80" y="36" width="330" height="28" class="zf-ln"/>
+<text x="107.5" y="56" text-anchor="middle" class="zf-s zf-a">1 天</text>
+<text x="70" y="108" text-anchor="end" class="zf-b">乙 3 天</text>
+<rect x="80" y="90" width="330" height="28" class="zf-ln zf-bg"/>
+<rect x="80" y="90" width="110" height="28" class="zf-nostroke zf-fill2"/>
+<line x1="190" y1="90" x2="190" y2="118" class="zf-ln zf-thin"/>
+<line x1="300" y1="90" x2="300" y2="118" class="zf-ln zf-thin"/>
+<rect x="80" y="90" width="330" height="28" class="zf-ln"/>
+<text x="135" y="110" text-anchor="middle" class="zf-s zf-tr">1 天</text>
+<text x="245" y="20" text-anchor="middle" class="zf-s zf-m">整件工作</text>
+<text x="245" y="140" text-anchor="middle" class="zf-s zf-b">兩人一起做，幾天完成？</text>
+</svg>

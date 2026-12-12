@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" class="zf" role="img" aria-label="直角三角形兩股 9 公分與 12 公分，內切圓面積是問號">
+<polygon points="80,69 236,186 80,186" class="zf-ln zf-fill"/>
+<circle cx="119" cy="147" r="39" class="zf-ln zf-acc zf-fill2"/>
+<circle cx="119" cy="147" r="39" class="zf-ln zf-acc"/>
+<polyline points="80,176 90,176 90,186" class="zf-ln zf-thin"/>
+<text x="67" y="132.5" text-anchor="middle" class="zf-b">9</text>
+<text x="158" y="207" text-anchor="middle" class="zf-b">12</text>
+<text x="119" y="147" text-anchor="middle" class="zf-b zf-tr">？</text>
+<text x="350" y="90" text-anchor="middle" class="zf-s zf-b">內切圓面積</text>
+<text x="350" y="116" text-anchor="middle" class="zf-b zf-tr">= ？</text>
+</svg>

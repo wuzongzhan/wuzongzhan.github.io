@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 166" class="zf" role="img" aria-label="火車長 200 公尺，每秒 25 公尺，隧道長 800 公尺，從車頭進入到車尾離開">
+<rect x="170" y="48" width="240" height="52" rx="4" class="zf-ln zf-fillm"/>
+<text x="290" y="40" text-anchor="middle" class="zf-s zf-b">隧道 800 公尺</text>
+<rect x="111" y="72" width="18" height="20" rx="3" class="zf-ln zf-fill zf-acc"/>
+<rect x="131" y="72" width="18" height="20" rx="3" class="zf-ln zf-fill zf-acc"/>
+<rect x="151" y="72" width="18" height="20" rx="3" class="zf-ln zf-fill zf-acc"/>
+<polygon points="170,72 176,82 170,92" class="zf-ln zf-fill zf-acc"/>
+<circle cx="116" cy="95" r="3" class="zf-solid zf-ink"/>
+<circle cx="126" cy="95" r="3" class="zf-solid zf-ink"/>
+<circle cx="136" cy="95" r="3" class="zf-solid zf-ink"/>
+<circle cx="146" cy="95" r="3" class="zf-solid zf-ink"/>
+<circle cx="156" cy="95" r="3" class="zf-solid zf-ink"/>
+<circle cx="166" cy="95" r="3" class="zf-solid zf-ink"/>
+<line x1="30" y1="96" x2="430" y2="96" class="zf-ln zf-thin"/>
+<text x="140" y="66" text-anchor="middle" class="zf-s zf-b zf-a">火車 200 公尺</text>
+<line x1="180" y1="82" x2="202" y2="82" class="zf-ln zf-acc"/>
+<polygon points="202,82 196.6,84.6 196.6,79.4" class="zf-solid zf-acc"/>
+<text x="170" y="126" text-anchor="start" class="zf-s zf-m">車頭剛進入</text>
+<text x="410" y="126" text-anchor="end" class="zf-s zf-m">車尾剛離開</text>
+<text x="220" y="156" text-anchor="middle" class="zf-b">每秒 25 公尺，共要幾秒？</text>
+</svg>

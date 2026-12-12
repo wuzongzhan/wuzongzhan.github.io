@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 196" class="zf" role="img" aria-label="每間住 5 人時有 12 人沒房間；每間住 7 人時最後一間只住 3 人">
+<text x="20" y="26" text-anchor="start" class="zf-s zf-b">每間 5 人</text>
+<rect x="20" y="34" width="36" height="32" rx="4" class="zf-ln zf-fill"/>
+<text x="38" y="56" text-anchor="middle" class="zf-b">5</text>
+<rect x="62" y="34" width="36" height="32" rx="4" class="zf-ln zf-fill"/>
+<text x="80" y="56" text-anchor="middle" class="zf-b">5</text>
+<rect x="104" y="34" width="36" height="32" rx="4" class="zf-ln zf-fill"/>
+<text x="122" y="56" text-anchor="middle" class="zf-b">5</text>
+<rect x="146" y="34" width="36" height="32" rx="4" class="zf-ln zf-fill"/>
+<text x="164" y="56" text-anchor="middle" class="zf-b">5</text>
+<rect x="188" y="34" width="36" height="32" rx="4" class="zf-ln zf-fill"/>
+<text x="206" y="56" text-anchor="middle" class="zf-b">5</text>
+<text x="232" y="56" text-anchor="middle" class="zf-b zf-m">…</text>
+<rect x="260" y="34" width="64" height="32" rx="4" class="zf-ln zf-dash zf-trap zf-fill2"/>
+<text x="292" y="56" text-anchor="middle" class="zf-s zf-b zf-tr">12 人</text>
+<text x="340" y="56" text-anchor="start" class="zf-s zf-tr">沒房間</text>
+<text x="20" y="106" text-anchor="start" class="zf-s zf-b">每間 7 人</text>
+<rect x="20" y="114" width="36" height="32" rx="4" class="zf-ln zf-fill"/>
+<text x="38" y="136" text-anchor="middle" class="zf-b">7</text>
+<rect x="62" y="114" width="36" height="32" rx="4" class="zf-ln zf-fill"/>
+<text x="80" y="136" text-anchor="middle" class="zf-b">7</text>
+<rect x="104" y="114" width="36" height="32" rx="4" class="zf-ln zf-fill"/>
+<text x="122" y="136" text-anchor="middle" class="zf-b">7</text>
+<rect x="146" y="114" width="36" height="32" rx="4" class="zf-ln zf-fill"/>
+<text x="164" y="136" text-anchor="middle" class="zf-b">7</text>
+<text x="190" y="136" text-anchor="middle" class="zf-b zf-m">…</text>
+<rect x="218" y="114" width="36" height="32" rx="4" class="zf-ln zf-fill2 zf-trap"/>
+<text x="236" y="136" text-anchor="middle" class="zf-b zf-tr">3</text>
+<text x="266" y="136" text-anchor="start" class="zf-s zf-tr">最後一間</text>
+<text x="220" y="184" text-anchor="middle" class="zf-b zf-a">房間數一樣，學生共幾人？</text>
+</svg>

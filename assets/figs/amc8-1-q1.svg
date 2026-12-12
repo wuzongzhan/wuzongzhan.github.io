@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 196" class="zf" role="img" aria-label="文氏圖：1 到 100 的整數裡，2 的倍數和 3 的倍數兩個圈，兩個圈外面的部分塗色是問號">
+<rect x="40" y="14" width="360" height="172" rx="12" class="zf-ln zf-fill2 zf-trap"/>
+<circle cx="180" cy="100" r="66" class="zf-ln zf-bg"/>
+<circle cx="262" cy="100" r="66" class="zf-ln zf-bg"/>
+<circle cx="180" cy="100" r="66" class="zf-ln zf-acc"/>
+<circle cx="262" cy="100" r="66" class="zf-ln zf-acc"/>
+<text x="150" y="104" text-anchor="middle" class="zf-s zf-b zf-a">2 的倍數</text>
+<text x="294" y="104" text-anchor="middle" class="zf-s zf-b zf-a">3 的倍數</text>
+<text x="221" y="104" text-anchor="middle" class="zf-s zf-m">6 的</text>
+<text x="221" y="120" text-anchor="middle" class="zf-s zf-m">倍數</text>
+<text x="56" y="36" text-anchor="start" class="zf-b">1～100</text>
+<text x="386" y="176" text-anchor="end" class="zf-b zf-tr">圈外有幾個？</text>
+</svg>

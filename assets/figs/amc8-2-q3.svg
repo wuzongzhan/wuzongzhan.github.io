@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 186" class="zf" role="img" aria-label="五個數平均 12，拿掉一個數後剩下四個數平均 10">
+<rect x="30" y="54" width="26" height="96" rx="2" class="zf-ln zf-fill"/>
+<rect x="64" y="54" width="26" height="96" rx="2" class="zf-ln zf-fill"/>
+<rect x="98" y="54" width="26" height="96" rx="2" class="zf-ln zf-fill"/>
+<rect x="132" y="54" width="26" height="96" rx="2" class="zf-ln zf-fill"/>
+<rect x="166" y="54" width="26" height="96" rx="2" class="zf-ln zf-fill"/>
+<line x1="24" y1="54" x2="200" y2="54" class="zf-ln zf-acc zf-dash"/>
+<text x="115" y="170" text-anchor="middle" class="zf-s zf-b">5 個數 平均 12</text>
+<line x1="206" y1="100" x2="236" y2="100" class="zf-ln zf-acc"/>
+<polygon points="236,100 230.6,102.6 230.6,97.4" class="zf-solid zf-acc"/>
+<rect x="250" y="70" width="26" height="80" rx="2" class="zf-ln zf-fill"/>
+<rect x="284" y="70" width="26" height="80" rx="2" class="zf-ln zf-fill"/>
+<rect x="318" y="70" width="26" height="80" rx="2" class="zf-ln zf-fill"/>
+<rect x="352" y="70" width="26" height="80" rx="2" class="zf-ln zf-fill"/>
+<line x1="244" y1="70" x2="386" y2="70" class="zf-ln zf-acc zf-dash"/>
+<rect x="392" y="54" width="26" height="96" rx="2" class="zf-ln zf-dash zf-trap"/>
+<text x="405" y="46" text-anchor="middle" class="zf-s zf-tr">拿掉</text>
+<text x="405" y="110" text-anchor="middle" class="zf-b zf-tr">？</text>
+<text x="318" y="170" text-anchor="middle" class="zf-s zf-b">剩 4 個 平均 10</text>
+</svg>

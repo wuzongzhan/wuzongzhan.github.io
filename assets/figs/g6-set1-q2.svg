@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 168" class="zf" role="img" aria-label="線段圖：甲乙相距 30 公里，甲每小時 4 公里、乙每小時 6 公里，相向而行">
+<line x1="40" y1="90" x2="400" y2="90" class="zf-ln zf-thick"/>
+<circle cx="40" cy="90" r="5" class="zf-solid zf-ink"/>
+<circle cx="400" cy="90" r="5" class="zf-solid zf-ink"/>
+<text x="40" y="116" text-anchor="middle" class="zf-b">甲</text>
+<text x="400" y="116" text-anchor="middle" class="zf-b">乙</text>
+<line x1="48" y1="68" x2="150" y2="68" class="zf-ln zf-acc"/>
+<polygon points="150,68 142.8,71.5 142.8,64.5" class="zf-solid zf-acc"/>
+<text x="100" y="58" text-anchor="middle" class="zf-s zf-a">每小時 4 公里</text>
+<line x1="392" y1="68" x2="290" y2="68" class="zf-ln zf-trap"/>
+<polygon points="290,68 297.2,64.5 297.2,71.5" class="zf-solid zf-trap"/>
+<text x="340" y="58" text-anchor="middle" class="zf-s zf-tr">每小時 6 公里</text>
+<polyline points="40,124 40,132 400,132 400,124" class="zf-ln zf-thin"/>
+<line x1="220" y1="132" x2="220" y2="136.8" class="zf-ln zf-thin"/>
+<text x="220" y="153.8" text-anchor="middle" class="zf-b">相距 30 公里</text>
+<text x="220" y="84" text-anchor="middle" class="zf-b zf-l">？</text>
+</svg>

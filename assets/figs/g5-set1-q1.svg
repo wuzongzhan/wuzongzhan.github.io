@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 172" class="zf" role="img" aria-label="時間軸：7:00 兩路公車同時發車，甲路每 12 分鐘一班，乙路每 18 分鐘一班，下一次同時發車是問號">
+<line x1="60" y1="62" x2="409.6" y2="62" class="zf-ln zf-thin zf-mut"/>
+<line x1="60" y1="128" x2="409.6" y2="128" class="zf-ln zf-thin zf-mut"/>
+<text x="48" y="67" text-anchor="end" class="zf-b">甲路</text>
+<text x="48" y="133" text-anchor="end" class="zf-b">乙路</text>
+<circle cx="60" cy="62" r="7" class="zf-solid zf-acc"/>
+<text x="60" y="46" text-anchor="middle" class="zf-s">7:00</text>
+<circle cx="170.4" cy="62" r="7" class="zf-solid zf-acc"/>
+<text x="170.4" y="46" text-anchor="middle" class="zf-s">7:12</text>
+<circle cx="280.8" cy="62" r="7" class="zf-solid zf-acc"/>
+<text x="280.8" y="46" text-anchor="middle" class="zf-s">7:24</text>
+<circle cx="60" cy="128" r="7" class="zf-solid zf-trap"/>
+<text x="60" y="156" text-anchor="middle" class="zf-s">7:00</text>
+<circle cx="225.6" cy="128" r="7" class="zf-solid zf-trap"/>
+<text x="225.6" y="156" text-anchor="middle" class="zf-s">7:18</text>
+<text x="336" y="67" text-anchor="middle" class="zf-m">…</text>
+<text x="308.4" y="133" text-anchor="middle" class="zf-m">…</text>
+<line x1="66" y1="76" x2="164.4" y2="76" class="zf-ln zf-thin zf-acc"/>
+<polygon points="164.4,76 159.9,78.2 159.9,73.8" class="zf-solid zf-acc"/>
+<text x="115.2" y="92" text-anchor="middle" class="zf-s zf-a">12 分</text>
+<line x1="66" y1="114" x2="219.6" y2="114" class="zf-ln zf-thin zf-trap"/>
+<polygon points="219.6,114 215.1,116.2 215.1,111.8" class="zf-solid zf-trap"/>
+<text x="142.8" y="108" text-anchor="middle" class="zf-s zf-tr">18 分</text>
+<rect x="368.8" y="76" width="54" height="38" rx="8" class="zf-ln zf-dash zf-acc"/>
+<text x="395.8" y="101" text-anchor="middle" class="zf-b zf-l zf-a">？</text>
+<text x="220" y="18" text-anchor="middle" class="zf-b">下一次同時發車是幾點幾分？</text>
+</svg>

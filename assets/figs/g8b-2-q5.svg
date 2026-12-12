@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200" class="zf" role="img" aria-label="正多邊形的一部分，每個內角 156 度，邊數是問號">
+<polyline points="46,64 90.2,113 150.5,139.9 216.5,139.9 276.8,113 320.9,64" class="zf-ln zf-thick"/>
+<line x1="320.9" y1="64" x2="330.2" y2="35.5" class="zf-ln zf-dash"/>
+<line x1="46" y1="64" x2="36.7" y2="35.5" class="zf-ln zf-dash"/>
+<polyline points="134,132.6 134.9,130.9 135.9,129.3 137.1,127.8 138.4,126.5 139.9,125.3 141.5,124.3 143.1,123.4 144.9,122.8 146.7,122.3 148.6,122 150.5,121.9 152.3,122 154.2,122.3 156,122.8 157.8,123.4 159.5,124.3 161,125.3 162.5,126.5 163.8,127.8 165,129.3 166,130.9 166.9,132.6 167.6,134.3 168.1,136.1 168.4,138 168.5,139.9" class="zf-ln zf-thin zf-acc"/>
+<text x="157.9" y="109.7" text-anchor="middle" class="zf-s zf-b zf-a">156°</text>
+<line x1="216.5" y1="139.9" x2="266.5" y2="139.9" class="zf-ln zf-thin zf-trap zf-dash"/>
+<line x1="216.5" y1="139.9" x2="276.5" y2="139.9" class="zf-ln zf-thin zf-trap zf-dash"/>
+<polyline points="252.5,139.9 252.4,137.4 252.1,134.9 251.7,132.4 251.1,130 250.3,127.6 249.3,125.2" class="zf-ln zf-thin zf-trap"/>
+<text x="269.3" y="133.7" text-anchor="middle" class="zf-s zf-tr">外角</text>
+<text x="340" y="170" text-anchor="middle" class="zf-b zf-a">幾邊形？</text>
+<text x="340" y="192" text-anchor="middle" class="zf-b zf-a">對角線幾條？</text>
+</svg>

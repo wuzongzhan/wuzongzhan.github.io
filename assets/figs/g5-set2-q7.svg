@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 170" class="zf" role="img" aria-label="時鐘：電影下午 1:45 開始，片長 2 小時 38 分，結束時間是問號">
+<circle cx="80" cy="86" r="56" class="zf-ln zf-bg"/>
+<line x1="80" y1="37" x2="80" y2="31" class="zf-ln"/>
+<line x1="106" y1="41" x2="107.5" y2="38.4" class="zf-ln zf-thin"/>
+<line x1="125" y1="60" x2="127.6" y2="58.5" class="zf-ln zf-thin"/>
+<line x1="129" y1="86" x2="135" y2="86" class="zf-ln"/>
+<line x1="125" y1="112" x2="127.6" y2="113.5" class="zf-ln zf-thin"/>
+<line x1="106" y1="131" x2="107.5" y2="133.6" class="zf-ln zf-thin"/>
+<line x1="80" y1="135" x2="80" y2="141" class="zf-ln"/>
+<line x1="54" y1="131" x2="52.5" y2="133.6" class="zf-ln zf-thin"/>
+<line x1="35" y1="112" x2="32.4" y2="113.5" class="zf-ln zf-thin"/>
+<line x1="31" y1="86" x2="25" y2="86" class="zf-ln"/>
+<line x1="35" y1="60" x2="32.4" y2="58.5" class="zf-ln zf-thin"/>
+<line x1="54" y1="41" x2="52.5" y2="38.4" class="zf-ln zf-thin"/>
+<text x="80" y="51" text-anchor="middle" class="zf-s zf-m">12</text>
+<text x="119" y="90" text-anchor="middle" class="zf-s zf-m">3</text>
+<text x="80" y="129" text-anchor="middle" class="zf-s zf-m">6</text>
+<text x="41" y="90" text-anchor="middle" class="zf-s zf-m">9</text>
+<line x1="80" y1="86" x2="102.2" y2="69" class="zf-ln zf-thick"/>
+<line x1="80" y1="86" x2="36.3" y2="86" class="zf-ln zf-acc"/>
+<circle cx="80" cy="86" r="3" class="zf-solid zf-ink"/>
+<text x="80" y="164" text-anchor="middle" class="zf-s zf-b">開始 下午 1:45</text>
+<rect x="160" y="62" width="120" height="48" rx="6" class="zf-ln zf-fill"/>
+<rect x="166" y="66" width="10" height="7" class="zf-solid zf-mut"/>
+<rect x="166" y="99" width="10" height="7" class="zf-solid zf-mut"/>
+<rect x="185" y="66" width="10" height="7" class="zf-solid zf-mut"/>
+<rect x="185" y="99" width="10" height="7" class="zf-solid zf-mut"/>
+<rect x="204" y="66" width="10" height="7" class="zf-solid zf-mut"/>
+<rect x="204" y="99" width="10" height="7" class="zf-solid zf-mut"/>
+<rect x="223" y="66" width="10" height="7" class="zf-solid zf-mut"/>
+<rect x="223" y="99" width="10" height="7" class="zf-solid zf-mut"/>
+<rect x="242" y="66" width="10" height="7" class="zf-solid zf-mut"/>
+<rect x="242" y="99" width="10" height="7" class="zf-solid zf-mut"/>
+<rect x="261" y="66" width="10" height="7" class="zf-solid zf-mut"/>
+<rect x="261" y="99" width="10" height="7" class="zf-solid zf-mut"/>
+<text x="220" y="92" text-anchor="middle" class="zf-s zf-b">2 小時 38 分</text>
+<line x1="146" y1="86" x2="156" y2="86" class="zf-ln zf-acc"/>
+<polygon points="156,86 150.6,88.6 150.6,83.4" class="zf-solid zf-acc"/>
+<line x1="284" y1="86" x2="294" y2="86" class="zf-ln zf-acc"/>
+<polygon points="294,86 288.6,88.6 288.6,83.4" class="zf-solid zf-acc"/>
+<circle cx="360" cy="86" r="56" class="zf-ln zf-bg"/>
+<line x1="360" y1="37" x2="360" y2="31" class="zf-ln"/>
+<line x1="386" y1="41" x2="387.5" y2="38.4" class="zf-ln zf-thin"/>
+<line x1="405" y1="60" x2="407.6" y2="58.5" class="zf-ln zf-thin"/>
+<line x1="409" y1="86" x2="415" y2="86" class="zf-ln"/>
+<line x1="405" y1="112" x2="407.6" y2="113.5" class="zf-ln zf-thin"/>
+<line x1="386" y1="131" x2="387.5" y2="133.6" class="zf-ln zf-thin"/>
+<line x1="360" y1="135" x2="360" y2="141" class="zf-ln"/>
+<line x1="334" y1="131" x2="332.5" y2="133.6" class="zf-ln zf-thin"/>
+<line x1="315" y1="112" x2="312.4" y2="113.5" class="zf-ln zf-thin"/>
+<line x1="311" y1="86" x2="305" y2="86" class="zf-ln"/>
+<line x1="315" y1="60" x2="312.4" y2="58.5" class="zf-ln zf-thin"/>
+<line x1="334" y1="41" x2="332.5" y2="38.4" class="zf-ln zf-thin"/>
+<text x="360" y="51" text-anchor="middle" class="zf-s zf-m">12</text>
+<text x="399" y="90" text-anchor="middle" class="zf-s zf-m">3</text>
+<text x="360" y="129" text-anchor="middle" class="zf-s zf-m">6</text>
+<text x="321" y="90" text-anchor="middle" class="zf-s zf-m">9</text>
+<text x="360" y="94" text-anchor="middle" class="zf-b zf-l zf-a">？</text>
+<text x="360" y="164" text-anchor="middle" class="zf-s zf-b">結束 下午 ？</text>
+</svg>

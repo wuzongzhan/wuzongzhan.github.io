@@ -1,0 +1,2 @@
+{{/* 手寫 SVG 附圖：assets/figs/<名稱>.svg 直接內嵌，線條和文字吃網站的顏色變數，深淺色自動切換。用法 {{ partial "zz-pic.html" "g9-2026-12-q1" }} */}}
+{{ with resources.Get (printf "figs/%s.svg" .) }}<figure class="zz-pic">{{ .Content | safeHTML }}</figure>{{ else }}{{ warnf "找不到附圖 assets/figs/%s.svg" . }}{{ end }}

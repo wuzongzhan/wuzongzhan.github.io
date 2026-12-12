@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200" class="zf" role="img" aria-label="直角三角形 ABC，角 C 直角、角 A 30 度，斜邊 AB 12 公分，斜邊上的高是問號">
+<polygon points="46,169.2 358,169.2 280,34.1" class="zf-ln zf-fill"/>
+<polyline points="271.3,39.1 276.3,47.8 285,42.8" class="zf-ln zf-thin"/>
+<line x1="280" y1="34.1" x2="280" y2="169.2" class="zf-ln zf-acc zf-dash"/>
+<polyline points="288,169.2 288,161.2 280,161.2" class="zf-ln zf-thin zf-acc"/>
+<polyline points="76,169.2 75.9,166.6 75.5,164 75,161.4 74.2,158.9 73.2,156.5 72,154.2" class="zf-ln zf-thin zf-acc"/>
+<text x="90.4" y="162.3" text-anchor="middle" class="zf-s zf-b">30°</text>
+<text x="33.9" y="182.2" text-anchor="middle" class="zf-i zf-l">A</text>
+<text x="365" y="187.3" text-anchor="middle" class="zf-i zf-l">B</text>
+<text x="280" y="26.1" text-anchor="middle" class="zf-i zf-l">C</text>
+<text x="202" y="190.2" text-anchor="middle" class="zf-b">斜邊 12</text>
+<text x="288" y="106.7" text-anchor="start" class="zf-s zf-b zf-a">高 ？</text>
+</svg>

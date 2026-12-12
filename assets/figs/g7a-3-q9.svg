@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 140" class="zf" role="img" aria-label="小安把 −a 看成 +a，解出 x 等於 2">
+<rect x="20" y="24" width="190" height="66" rx="10" class="zf-ln zf-bg"/>
+<text x="115" y="51" text-anchor="middle" class="zf-s zf-m">原題</text>
+<text x="115" y="73" text-anchor="middle" class="zf-b">2(3x − a) = 4x + 8</text>
+<rect x="230" y="24" width="190" height="66" rx="10" class="zf-ln zf-fill2 zf-trap"/>
+<text x="325" y="51" text-anchor="middle" class="zf-s zf-tr">小安看成</text>
+<text x="325" y="73" text-anchor="middle" class="zf-b">2(3x + a) = 4x + 8</text>
+<text x="325" y="112" text-anchor="middle" class="zf-s zf-b zf-tr">解出 x = 2</text>
+<text x="115" y="112" text-anchor="middle" class="zf-s zf-b zf-a">正確的解 = ？</text>
+</svg>

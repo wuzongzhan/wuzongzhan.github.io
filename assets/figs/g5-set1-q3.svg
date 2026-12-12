@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 176" class="zf" role="img" aria-label="長條圖：一桶水先用掉三分之一，再用掉剩下的四分之一，最後剩 12 公升">
+<text x="34" y="52" text-anchor="end" class="zf-s zf-m">整桶</text>
+<rect x="40" y="34" width="360" height="30" class="zf-ln zf-bg"/>
+<rect x="40" y="34" width="120" height="30" class="zf-nostroke zf-fillm"/>
+<line x1="160" y1="34" x2="160" y2="64" class="zf-ln zf-thin"/>
+<line x1="280" y1="34" x2="280" y2="64" class="zf-ln zf-thin"/>
+<rect x="40" y="34" width="360" height="30" class="zf-ln"/>
+<text x="100" y="54" text-anchor="middle" class="zf-s zf-b">先用 1/3</text>
+<line x1="160" y1="64" x2="160" y2="96" class="zf-ln zf-thin zf-mut zf-dash"/>
+<line x1="400" y1="64" x2="400" y2="96" class="zf-ln zf-thin zf-mut zf-dash"/>
+<text x="154" y="116" text-anchor="end" class="zf-s zf-m">剩下</text>
+<rect x="160" y="96" width="240" height="30" class="zf-ln zf-bg"/>
+<rect x="160" y="96" width="60" height="30" class="zf-nostroke zf-fillm"/>
+<line x1="220" y1="96" x2="220" y2="126" class="zf-ln zf-thin"/>
+<line x1="280" y1="96" x2="280" y2="126" class="zf-ln zf-thin"/>
+<line x1="340" y1="96" x2="340" y2="126" class="zf-ln zf-thin"/>
+<rect x="160" y="96" width="240" height="30" class="zf-ln"/>
+<text x="190" y="116" text-anchor="middle" class="zf-s zf-b">再用 1/4</text>
+<rect x="220" y="96" width="180" height="30" class="zf-nostroke zf-fill"/>
+<rect x="160" y="96" width="240" height="30" class="zf-ln"/>
+<polyline points="220,132 220,140 400,140 400,132" class="zf-ln zf-thin"/>
+<line x1="310" y1="140" x2="310" y2="144.8" class="zf-ln zf-thin"/>
+<text x="310" y="161.8" text-anchor="middle" class="zf-b zf-a">還剩 12 公升</text>
+</svg>

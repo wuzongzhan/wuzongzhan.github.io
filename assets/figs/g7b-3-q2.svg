@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 120" class="zf" role="img" aria-label="數線：x ≤ −1，−1 是實心點，往左塗色">
+<line x1="30" y1="64" x2="414" y2="64" class="zf-ln"/>
+<polygon points="414,64 407.7,67 407.7,61" class="zf-solid zf-ink"/>
+<line x1="40" y1="59" x2="40" y2="69" class="zf-ln zf-thin"/>
+<text x="40" y="86" text-anchor="middle" class="zf-s zf-m">−5</text>
+<line x1="85" y1="59" x2="85" y2="69" class="zf-ln zf-thin"/>
+<text x="85" y="86" text-anchor="middle" class="zf-s zf-m">−4</text>
+<line x1="130" y1="59" x2="130" y2="69" class="zf-ln zf-thin"/>
+<text x="130" y="86" text-anchor="middle" class="zf-s zf-m">−3</text>
+<line x1="175" y1="59" x2="175" y2="69" class="zf-ln zf-thin"/>
+<text x="175" y="86" text-anchor="middle" class="zf-s zf-m">−2</text>
+<line x1="220" y1="59" x2="220" y2="69" class="zf-ln zf-thin"/>
+<text x="220" y="86" text-anchor="middle" class="zf-s zf-m">−1</text>
+<line x1="265" y1="59" x2="265" y2="69" class="zf-ln zf-thin"/>
+<text x="265" y="86" text-anchor="middle" class="zf-s zf-m">0</text>
+<line x1="310" y1="59" x2="310" y2="69" class="zf-ln zf-thin"/>
+<text x="310" y="86" text-anchor="middle" class="zf-s zf-m">1</text>
+<line x1="355" y1="59" x2="355" y2="69" class="zf-ln zf-thin"/>
+<text x="355" y="86" text-anchor="middle" class="zf-s zf-m">2</text>
+<line x1="400" y1="59" x2="400" y2="69" class="zf-ln zf-thin"/>
+<text x="400" y="86" text-anchor="middle" class="zf-s zf-m">3</text>
+<line x1="34" y1="64" x2="220" y2="64" class="zf-ln zf-acc zf-thick"/>
+<line x1="220" y1="64" x2="26" y2="64" class="zf-ln zf-acc zf-thick"/>
+<polygon points="26,64 33.2,60.5 33.2,67.5" class="zf-solid zf-acc"/>
+<circle cx="220" cy="64" r="6" class="zf-solid zf-acc"/>
+<text x="220" y="40" text-anchor="middle" class="zf-s zf-b zf-a">a − 3x ≥ 5 的解</text>
+<text x="220" y="112" text-anchor="middle" class="zf-s zf-b">2x + a &lt; 0 的最大整數解是？</text>
+</svg>

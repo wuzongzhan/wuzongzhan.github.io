@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 166" class="zf" role="img" aria-label="邊長 x 的正方形與邊長 3x − 2 的正方形面積相等">
+<rect x="70" y="30" width="100" height="100" class="zf-ln zf-fill"/>
+<text x="120" y="86" text-anchor="middle" class="zf-i zf-b zf-l">x²</text>
+<text x="120" y="150" text-anchor="middle" class="zf-s">邊長 x</text>
+<text x="220" y="86" text-anchor="middle" class="zf-b zf-l">=</text>
+<rect x="270" y="30" width="100" height="100" class="zf-ln zf-fill2 zf-trap"/>
+<text x="320" y="86" text-anchor="middle" class="zf-b">(3x−2)²</text>
+<text x="320" y="150" text-anchor="middle" class="zf-s">邊長 3x − 2</text>
+</svg>

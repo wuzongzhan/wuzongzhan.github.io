@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 170" class="zf" role="img" aria-label="甲糖每公斤 3 份、乙糖每公斤 2 份；買甲 2 公斤、乙 3 公斤，共 480 元">
+<polygon points="30,36 36,80 72,80 78,36" class="zf-ln zf-fill"/>
+<line x1="40" y1="30" x2="68" y2="30" class="zf-ln zf-thick"/>
+<text x="54" y="66" text-anchor="middle" class="zf-s zf-b">1 kg</text>
+<polygon points="90,36 96,80 132,80 138,36" class="zf-ln zf-fill"/>
+<line x1="100" y1="30" x2="128" y2="30" class="zf-ln zf-thick"/>
+<text x="114" y="66" text-anchor="middle" class="zf-s zf-b">1 kg</text>
+<text x="85" y="104" text-anchor="middle" class="zf-s zf-b zf-a">甲 2 公斤</text>
+<polygon points="170,36 176,80 212,80 218,36" class="zf-ln zf-fill2"/>
+<line x1="180" y1="30" x2="208" y2="30" class="zf-ln zf-thick"/>
+<text x="194" y="66" text-anchor="middle" class="zf-s zf-b">1 kg</text>
+<polygon points="230,36 236,80 272,80 278,36" class="zf-ln zf-fill2"/>
+<line x1="240" y1="30" x2="268" y2="30" class="zf-ln zf-thick"/>
+<text x="254" y="66" text-anchor="middle" class="zf-s zf-b">1 kg</text>
+<polygon points="290,36 296,80 332,80 338,36" class="zf-ln zf-fill2"/>
+<line x1="300" y1="30" x2="328" y2="30" class="zf-ln zf-thick"/>
+<text x="314" y="66" text-anchor="middle" class="zf-s zf-b">1 kg</text>
+<text x="255" y="104" text-anchor="middle" class="zf-s zf-b zf-tr">乙 3 公斤</text>
+<text x="220" y="136" text-anchor="middle" class="zf-s zf-m">每公斤價格 甲 : 乙 = 3 : 2，共付 480 元</text>
+<text x="220" y="160" text-anchor="middle" class="zf-b">乙種花了多少元？</text>
+</svg>

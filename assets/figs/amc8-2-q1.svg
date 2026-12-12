@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="面積圖：邊長 x 加 1/x 的正方形，切成 x 平方、1/x 平方和兩個面積是 1 的長方形">
+<rect x="90" y="20" width="120" height="120" class="zf-ln zf-fill"/>
+<rect x="210" y="20" width="60" height="120" class="zf-ln zf-bg"/>
+<rect x="90" y="140" width="120" height="60" class="zf-ln zf-bg"/>
+<rect x="210" y="140" width="60" height="60" class="zf-ln zf-fill2 zf-trap"/>
+<text x="150" y="86" text-anchor="middle" class="zf-i zf-l zf-b">x²</text>
+<text x="240" y="176" text-anchor="middle" class="zf-s zf-b zf-tr">1/x²</text>
+<text x="240" y="86" text-anchor="middle" class="zf-b zf-m">1</text>
+<text x="150" y="176" text-anchor="middle" class="zf-b zf-m">1</text>
+<text x="150" y="218" text-anchor="middle" class="zf-i">x</text>
+<text x="240" y="218" text-anchor="middle" class="zf-s">1/x</text>
+<text x="80" y="85" text-anchor="end" class="zf-i">x</text>
+<text x="80" y="175" text-anchor="end" class="zf-s">1/x</text>
+<text x="350" y="90" text-anchor="middle" class="zf-s zf-b zf-a">邊長 x + 1/x = 3</text>
+<text x="350" y="116" text-anchor="middle" class="zf-s zf-b">x² + 1/x² = ？</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200" class="zf" role="img" aria-label="長條寬度代表人數：及格 30 人平均 82 分，不及格 10 人；全班平均要從 75 提高到 77">
+<rect x="40" y="44.8" width="255" height="131.2" class="zf-ln zf-fill"/>
+<text x="167.5" y="112" text-anchor="middle" class="zf-b">及格 30 人</text>
+<text x="167.5" y="36.8" text-anchor="middle" class="zf-s zf-b zf-a">平均 82</text>
+<rect x="295" y="89.6" width="85" height="86.4" class="zf-ln zf-fillm"/>
+<rect x="295" y="76.8" width="85" height="12.8" class="zf-ln zf-dash zf-trap zf-fill2"/>
+<text x="337.5" y="144" text-anchor="middle" class="zf-s zf-b">不及格</text>
+<text x="337.5" y="163.2" text-anchor="middle" class="zf-s zf-b">10 人</text>
+<text x="337.5" y="68.8" text-anchor="middle" class="zf-b zf-tr">+？</text>
+<line x1="40" y1="176" x2="380" y2="176" class="zf-ln"/>
+<line x1="34" y1="56" x2="390" y2="56" class="zf-ln zf-mut zf-dash"/>
+<text x="394" y="61" text-anchor="start" class="zf-s zf-m">全班 75</text>
+<line x1="34" y1="52.8" x2="390" y2="52.8" class="zf-ln zf-acc zf-dash"/>
+<text x="394" y="44.8" text-anchor="start" class="zf-s zf-b zf-a">目標 77</text>
+</svg>

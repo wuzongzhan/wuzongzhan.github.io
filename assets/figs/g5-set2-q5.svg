@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200" class="zf" role="img" aria-label="水箱正面圖：底面長 50 公分、寬 40 公分，原來水深 18 公分，放進石頭後水深 21 公分">
+<text x="110" y="20" text-anchor="middle" class="zf-s zf-b">放石頭前</text>
+<rect x="10" y="78" width="200" height="72" class="zf-nostroke zf-fill"/>
+<line x1="10" y1="78" x2="210" y2="78" class="zf-ln zf-acc"/>
+<polyline points="10,30 10,150 210,150 210,30" class="zf-ln"/>
+<line x1="196" y1="150" x2="196" y2="78" class="zf-ln zf-thin"/>
+<polygon points="196,78 198.2,82.5 193.8,82.5" class="zf-solid zf-ink"/>
+<polygon points="196,150 193.8,145.5 198.2,145.5" class="zf-solid zf-ink"/>
+<text x="190" y="119" text-anchor="end" class="zf-s zf-b zf-a">水深 18</text>
+<text x="110" y="186" text-anchor="middle" class="zf-s zf-m">長 50、寬 40（公分）</text>
+<line x1="214" y1="100" x2="226" y2="100" class="zf-ln zf-thin zf-acc"/>
+<polygon points="226,100 220.6,102.6 220.6,97.4" class="zf-solid zf-acc"/>
+<text x="330" y="20" text-anchor="middle" class="zf-s zf-b">放進石頭後</text>
+<rect x="230" y="66" width="200" height="84" class="zf-nostroke zf-fill"/>
+<polygon points="300,150 312,128 342,124 358,142 352,150" class="zf-ln zf-fillm"/>
+<line x1="230" y1="66" x2="430" y2="66" class="zf-ln zf-acc"/>
+<polyline points="230,30 230,150 430,150 430,30" class="zf-ln"/>
+<line x1="416" y1="150" x2="416" y2="66" class="zf-ln zf-thin"/>
+<polygon points="416,66 418.2,70.5 413.8,70.5" class="zf-solid zf-ink"/>
+<polygon points="416,150 413.8,145.5 418.2,145.5" class="zf-solid zf-ink"/>
+<text x="410" y="113" text-anchor="end" class="zf-s zf-b zf-a">水深 21</text>
+<text x="330" y="186" text-anchor="middle" class="zf-s zf-b zf-tr">石頭體積 ？</text>
+</svg>

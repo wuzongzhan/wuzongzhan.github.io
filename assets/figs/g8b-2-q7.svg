@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 150" class="zf" role="img" aria-label="等腰梯形 ABCD，上底 AD 10、下底 BC 18、兩腰 5">
+<polygon points="130,66 310,66 382,120 58,120" class="zf-ln zf-fill"/>
+<text x="220" y="58" text-anchor="middle" class="zf-b">10</text>
+<text x="220" y="141" text-anchor="middle" class="zf-b">18</text>
+<text x="101.8" y="108.4" text-anchor="middle" class="zf-b">5</text>
+<text x="338.2" y="108.4" text-anchor="middle" class="zf-b">5</text>
+<text x="116.3" y="69.1" text-anchor="middle" class="zf-i zf-l">A</text>
+<text x="323.7" y="69.1" text-anchor="middle" class="zf-i zf-l">D</text>
+<text x="44.3" y="128.9" text-anchor="middle" class="zf-i zf-l">B</text>
+<text x="395.7" y="128.9" text-anchor="middle" class="zf-i zf-l">C</text>
+<line x1="90.4" y1="88.2" x2="97.6" y2="97.8" class="zf-ln zf-thin"/>
+<line x1="349.6" y1="88.2" x2="342.4" y2="97.8" class="zf-ln zf-thin"/>
+<text x="400" y="30" text-anchor="end" class="zf-b zf-a">面積 = ？</text>
+</svg>

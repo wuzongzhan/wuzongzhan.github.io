@@ -23,10 +23,11 @@
   <article class="zz-prob" id="{{ $sid }}-q{{ .no }}" data-key="{{ $sid }}-q{{ .no }}">
     <p class="zz-prob__no">{{ if .date }}{{ .date }} 新題{{ else if and (eq $data "yiti") $hasPdf }}原卷第 {{ .no }} 題{{ else }}第 {{ .no }} 題{{ end }}<span>{{ len .methods }} 種解法</span></p>
     <div class="zz-prob__q">{{ $p.RenderString (dict "display" "block") .q }}</div>
+    {{ with .pic }}{{ partial "zz-pic.html" . }}{{ end }}
     {{ range .figs }}<figure class="zz-fig"><img src="{{ . | relURL }}" alt="題目附圖" loading="lazy" decoding="async"></figure>{{ end }}
     {{ partial "zz-ans.html" (dict "key" (printf "%s-q%v" $sid .no) "page" $p "choices" .choices) }}
     {{ with .setup }}<details class="zz-sol"><summary>先整理已知</summary><div class="zz-sol__body">{{ $p.RenderString (dict "display" "block") . }}</div></details>{{ end }}
-    {{ range .methods }}<details class="zz-sol"><summary>{{ $p.RenderString .title }}</summary><div class="zz-sol__body">{{ $p.RenderString (dict "display" "block") .body }}</div></details>{{ end }}
+    {{ range .methods }}<details class="zz-sol"><summary>{{ $p.RenderString .title }}</summary><div class="zz-sol__body">{{ $p.RenderString (dict "display" "block") .body }}{{ with .pic }}{{ partial "zz-pic.html" . }}{{ end }}</div></details>{{ end }}
     <details class="zz-sol zz-sol--ans"><summary>看答案、驗算和想一想</summary><div class="zz-sol__body">
       <p><strong>答案：</strong>{{ $p.RenderString .answer }}</p>
       {{ with .check }}<p><strong>驗算：</strong>{{ $p.RenderString . }}</p>{{ end }}

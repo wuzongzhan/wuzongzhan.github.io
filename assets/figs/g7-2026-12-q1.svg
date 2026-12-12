@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 168" class="zf" role="img" aria-label="價格變化示意圖：成本加價百分之 40 當標價，再打八折賣出，售價比成本多 60 元，成本是問號">
+<polygon points="24,20 112,20 112,84 24,84 8,52" class="zf-ln zf-fill"/>
+<circle cx="22" cy="52" r="4" class="zf-ln zf-thin"/>
+<text x="68" y="46" text-anchor="middle" class="zf-m zf-s">成本</text>
+<text x="68" y="70" text-anchor="middle" class="zf-b zf-a zf-l">？ 元</text>
+<polygon points="184,20 272,20 272,84 184,84 168,52" class="zf-ln zf-fill"/>
+<circle cx="182" cy="52" r="4" class="zf-ln zf-thin"/>
+<text x="228" y="46" text-anchor="middle" class="zf-m zf-s">標價</text>
+<text x="228" y="70" text-anchor="middle" class="zf-b"></text>
+<polygon points="344,20 432,20 432,84 344,84 328,52" class="zf-ln zf-fill"/>
+<circle cx="342" cy="52" r="4" class="zf-ln zf-thin"/>
+<text x="388" y="46" text-anchor="middle" class="zf-m zf-s">售價</text>
+<text x="388" y="70" text-anchor="middle" class="zf-b"></text>
+<line x1="116" y1="52" x2="164" y2="52" class="zf-ln zf-acc"/>
+<polygon points="164,52 156.8,55.5 156.8,48.5" class="zf-solid zf-acc"/>
+<text x="140" y="32" text-anchor="middle" class="zf-s zf-a">加價</text>
+<text x="140" y="76" text-anchor="middle" class="zf-s zf-a">40%</text>
+<line x1="276" y1="52" x2="324" y2="52" class="zf-ln zf-acc"/>
+<polygon points="324,52 316.8,55.5 316.8,48.5" class="zf-solid zf-acc"/>
+<text x="300" y="32" text-anchor="middle" class="zf-s zf-a">打</text>
+<text x="300" y="76" text-anchor="middle" class="zf-s zf-a">八折</text>
+<text x="228" y="70" text-anchor="middle" class="zf-s zf-m">加價後</text>
+<text x="388" y="70" text-anchor="middle" class="zf-s zf-m">打折後</text>
+<polyline points="68,92 68,112 388,112 388,92" class="zf-ln zf-thin"/>
+<rect x="150" y="124" width="140" height="34" rx="10" class="zf-ln zf-fill2"/>
+<text x="220" y="146" text-anchor="middle" class="zf-b zf-tr">售價 − 成本 = 60 元</text>
+<line x1="220" y1="112" x2="220" y2="124" class="zf-ln zf-thin"/>
+</svg>

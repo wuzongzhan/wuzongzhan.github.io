@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 206" class="zf" role="img" aria-label="長條圖：假設成本 100 元，標價 140 元，售價 112 元，售價比成本多 12 元">
+<text x="220" y="20" text-anchor="middle" class="zf-b">先假設成本 100 元</text>
+<text x="50" y="58" text-anchor="end">成本</text>
+<rect x="60" y="36" width="240" height="30" rx="4" class="zf-ln zf-fillm"/>
+<text x="180" y="57" text-anchor="middle" class="zf-b">100 元</text>
+<text x="50" y="102" text-anchor="end">標價</text>
+<rect x="60" y="80" width="336" height="30" rx="4" class="zf-ln zf-fill"/>
+<text x="180" y="101" text-anchor="middle" class="zf-b">140 元</text>
+<text x="50" y="146" text-anchor="end">售價</text>
+<rect x="60" y="124" width="268.8" height="30" rx="4" class="zf-ln zf-fill"/>
+<text x="180" y="145" text-anchor="middle" class="zf-b">112 元</text>
+<rect x="300" y="124" width="28.8" height="30" class="zf-ln zf-fill2 zf-trap"/>
+<line x1="300" y1="66" x2="300" y2="154" class="zf-ln zf-thin zf-mut zf-dash"/>
+<text x="336.8" y="145" text-anchor="start" class="zf-b zf-tr">多 12 元</text>
+<text x="220" y="196" text-anchor="middle" class="zf-s zf-m">實際多 60 元，是 12 元的 5 倍</text>
+</svg>

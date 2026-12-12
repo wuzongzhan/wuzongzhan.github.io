@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 150" class="zf" role="img" aria-label="長條圖：甲乙錢數比 5 比 3，甲給乙 40 元後兩人一樣多">
+<text x="48" y="52" text-anchor="end" class="zf-b">甲</text>
+<rect x="60" y="34" width="220" height="28" class="zf-ln zf-bg"/>
+<line x1="104" y1="34" x2="104" y2="62" class="zf-ln zf-thin"/>
+<line x1="148" y1="34" x2="148" y2="62" class="zf-ln zf-thin"/>
+<line x1="192" y1="34" x2="192" y2="62" class="zf-ln zf-thin"/>
+<line x1="236" y1="34" x2="236" y2="62" class="zf-ln zf-thin"/>
+<rect x="60" y="34" width="220" height="28" class="zf-ln"/>
+<text x="48" y="112" text-anchor="end" class="zf-b">乙</text>
+<rect x="60" y="94" width="132" height="28" class="zf-ln zf-bg"/>
+<line x1="104" y1="94" x2="104" y2="122" class="zf-ln zf-thin"/>
+<line x1="148" y1="94" x2="148" y2="122" class="zf-ln zf-thin"/>
+<rect x="60" y="94" width="132" height="28" class="zf-ln"/>
+<polyline points="258,66 256.9,67.7 255.7,69.3 254.4,71 253.1,72.6 251.7,74.2 250.3,75.9 248.8,77.5 247.2,79.1 245.6,80.7 243.9,82.3 242.2,83.9 240.4,85.5 238.5,87.1 236.6,88.7 234.6,90.2 232.6,91.8 230.5,93.3 228.3,94.9 226.1,96.4 223.8,97.9 221.4,99.5 219,101 216.5,102.5 214,104" class="zf-ln zf-trap"/>
+<polygon points="214,104 217,95 223,101" class="zf-solid zf-trap"/>
+<text x="300" y="82" text-anchor="start" class="zf-s zf-b zf-tr">甲給乙 40 元</text>
+<text x="300" y="102" text-anchor="start" class="zf-s zf-b zf-tr">→ 一樣多</text>
+<text x="220" y="144" text-anchor="middle" class="zf-s zf-m">甲原來有多少元？</text>
+</svg>
