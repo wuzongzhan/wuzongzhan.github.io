@@ -429,3 +429,22 @@ html.dark .zz-ans input:focus { border-color: var(--zz-primary); outline: 2px so
 html.dark .zz-fig img { background: #eef1f8; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06); }
 /* 頁尾 */
 html.dark footer { border-top: 1px solid rgb(255 255 255 / 0.05); }
+
+/* ===== 行寬：正文一行大約 30～40 個字，寬螢幕不讓段落拉滿整排 ===== */
+:root { --zz-measure: 38em; }
+/* 內頁正文：電腦版不用 prose-xl 的 20px 大字，改 17px、行高 1.85（國小頁另外放大，不受影響） */
+@media (min-width: 1024px) {
+  .zz-page:not(.zz-page--kid) .zz-page__body.prose { font-size: 1.0625rem; line-height: 1.85; }
+}
+.zz-page__body > p, .zz-page__body > ul, .zz-page__body > ol,
+.zz-lead, .zz-today__lead, .zz-promise__text, .zz-note__intro, .zz-ns__lead,
+.zz-daily__q, .zz-prob__q, .zz-sol__body > p, .zz-cmp__note, .zz-parents__text {
+  max-width: var(--zz-measure);
+}
+/* 首頁區塊說明和頁首說明一樣用 17px，行高一致 */
+.zz-lead { font-size: 1.0625rem; line-height: 1.8; }
+/* 手機：長算式、網址不撐破版面 */
+@media (max-width: 640px) {
+  .zz-page__body, .zz-today__card, .zz-note { overflow-wrap: anywhere; }
+  .zz-page__body .katex-display, .zz-today__card .katex-display { overflow-x: auto; overflow-y: hidden; }
+}
