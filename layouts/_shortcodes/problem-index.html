@@ -1,0 +1,31 @@
+{{/* 題庫索引：依年級、單元列出每一題的頁面，上面放解法標籤。用在 content/problems/_index.md。 */}}
+{{ $pages := .Page.RegularPages }}
+{{ $grades := partial "zz-grades.html" . }}
+<div class="zz-pindex">
+  <nav class="zz-pindex__nav" aria-label="年級">
+    {{ range $grades }}{{ $n := len (where $pages "Params.grade" .id) }}{{ if $n }}<a href="#{{ .id }}">{{ .label }}<span>{{ $n }} 題</span></a>{{ end }}{{ end }}
+  </nav>
+  {{ $methods := slice }}{{ range $pages }}{{ range .Params.methods }}{{ $methods = $methods | append . }}{{ end }}{{ end }}
+  {{ with $methods | uniq }}
+  <div class="zz-pindex__methods">
+    <p class="zz-pindex__label">依解法找題目</p>
+    <p class="zz-tagrow">{{ range site.Data.problem_tags._解法 }}{{ if in $methods . }}{{ with site.GetPage (printf "/tags/%s" .) }}<a class="zz-tagchip zz-tagchip--method" href="{{ .RelPermalink }}">{{ .Title }}<span>{{ len .Pages }}</span></a>{{ end }}{{ end }}{{ end }}</p>
+  </div>
+  {{ end }}
+  {{ range $grades }}{{ $g := . }}
+  {{ $gp := sort (where $pages "Params.grade" .id) "Weight" }}
+  {{ if $gp }}
+  <section class="zz-pindex__grade" id="{{ .id }}">
+    <h2>{{ .label }}<a class="zz-pindex__more" href="{{ .url | relURL }}">{{ .label }}題組頁</a></h2>
+    {{ $units := slice }}{{ range $gp }}{{ if not (in $units .Params.unit) }}{{ $units = $units | append .Params.unit }}{{ end }}{{ end }}
+    <div class="zz-pindex__units">
+    {{ range $units }}{{ $u := . }}{{ $up := where $gp "Params.unit" $u }}
+      <div class="zz-pindex__unit">
+        <h3>{{ with site.GetPage (printf "/tags/%s" $u) }}<a href="{{ .RelPermalink }}">{{ $u }}</a>{{ else }}{{ $u }}{{ end }}<span>{{ len $up }} 題</span></h3>
+        <ul class="zz-problist">{{ range $up }}<li><a href="{{ .RelPermalink }}">{{ .Params.short }}</a>{{ with .Params.methods }}<small>{{ delimit . "、" }}</small>{{ end }}</li>{{ end }}</ul>
+      </div>
+    {{ end }}
+    </div>
+  </section>
+  {{ end }}{{ end }}
+</div>

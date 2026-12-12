@@ -32,7 +32,7 @@
         {{ with .pic }}{{ partial "zz-pic.html" . }}{{ end }}
         {{ range .figs }}<figure class="zz-fig"><img src="{{ . | relURL }}" alt="題目附圖" loading="lazy" decoding="async"></figure>{{ end }}
         {{ partial "zz-ans.html" (dict "key" (printf "%s-q%v" $set.id .no) "page" $page "choices" .choices "daily" true) }}
-        <a class="zz-btn zz-btn--sm zz-daily__sol" href="{{ printf "%s#%s-q%v" $gr.url $set.id .no | relURL }}">看 {{ len .methods }} 種解法</a>
+        <a class="zz-btn zz-btn--sm zz-daily__sol" href="{{ printf "problems/%s-q%v/" $set.id .no | relURL }}">看 {{ len .methods }} 種解法</a>
       </article>
       {{ $n = add $n 1 }}
       {{ end }}{{ end }}{{ end }}

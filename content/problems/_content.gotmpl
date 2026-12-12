@@ -1,0 +1,40 @@
+{{/* 題庫裡每一題產生自己的頁面 /problems/<題組id>-q<題號>/。題目內容來自 data/elem.json、yiti.json、comp.json，
+     單元和解法標籤來自 data/problem_tags.json（沒有標籤的題目用題組範圍當單元）。新增題目不用改這裡。 */}}
+{{ $tags := site.Data.problem_tags }}
+{{ $w := 0 }}
+{{ range $g := partial "zz-grades.html" . }}
+  {{ range index site.Data $g.data }}{{ if eq .grade $g.grade }}{{ $set := . }}
+    {{ range .problems }}
+      {{ $w = add $w 1 }}
+      {{ $key := printf "%s-q%v" $set.id .no }}
+      {{ $t := index $tags $key }}
+      {{ $unit := cond (and $t $t.unit) $t.unit (partial "zz-plain.html" $set.range) }}
+      {{ $methods := cond (and $t $t.methods) $t.methods slice }}
+      {{ $q := partial "zz-plain.html" .q }}
+      {{ $short := $q | truncate 26 "…" }}
+      {{ $tagList := slice $g.label $unit "一題多解" }}
+      {{ range $methods }}{{ $tagList = $tagList | append . }}{{ end }}
+      {{ $params := dict
+        "short" ($q | truncate 34 "…") "key" $key "set" $set.id "no" .no "data" $g.data "grade" $g.id "gradeLabel" $g.label "unit" $unit "methods" $methods
+        "tags" $tagList
+        "summary" (printf "%s%s一題多解：%s 共 %d 種解法，附答案、驗算和想一想。" $g.label $unit ($q | truncate 70 "…") (len .methods))
+        "seo" (dict "title" (printf "%s｜%s%s一題多解｜{brand}" ($q | truncate 30 "…") $g.label $unit))
+        "sidebar" (dict "hidden" true) "show_breadcrumb" true "math" true "pager" false
+      }}
+      {{ $page := dict
+        "kind" "page"
+        "weight" $w
+        "dates" (dict "date" (time.AsTime "2026-12-10"))
+        "path" $key
+        "title" (printf "%s・%s：%s" $g.label $unit $short)
+        "params" $params
+        "content" (dict "mediaType" "text/markdown" "value" (printf "{{< problem key=%q >}}" $key))
+      }}
+      {{/* 每日新題的 date 是「月/日」，年份取自題組 id 結尾的 年-月（例如 g7-2026-12） */}}
+      {{ with .date }}{{ $y := index (findRE `\d{4}` $set.id 1) 0 }}{{ $md := split . "/" }}{{ if and $y (eq (len $md) 2) }}
+        {{ $page = merge $page (dict "dates" (dict "date" (time.AsTime (printf "%s-%02d-%02d" $y (int (strings.TrimLeft "0" (index $md 0))) (int (strings.TrimLeft "0" (index $md 1))))))) }}
+      {{ end }}{{ end }}
+      {{ $.AddPage $page }}
+    {{ end }}
+  {{ end }}{{ end }}
+{{ end }}

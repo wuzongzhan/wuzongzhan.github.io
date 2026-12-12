@@ -1,0 +1,14 @@
+{{/* 把含 LaTeX 的題目文字轉成純文字（給頁面標題、搜尋描述用），例如 $\frac13$ → 1/3、\overline{AB} → AB。 */}}
+{{ $s := . }}
+{{ $s = replaceRE `\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}` "$1/$2" $s }}
+{{ $s = replaceRE `\\[dt]?frac(\d)(\d)` "$1/$2" $s }}
+{{ $s = replaceRE `\\sqrt\{([^{}]*)\}` "√$1" $s }}
+{{ $s = replaceRE `\\begin\{cases\}(.*?)\\end\{cases\}` "{$1}" $s }}
+{{ $s = replace $s `\\` "，" }}
+{{ $r := slice `\left` "" `\right` "" `^\circ` "°" `\circ` "°" `\times` "×" `\div` "÷" `\cdot` "·" `\parallel` "∥" `\angle` "∠" `\triangle` "△" `\leq` "≤" `\geq` "≥" `\le` "≤" `\ge` "≥" `\ne` "≠" `\pi` "π" `\sim` "～" `\Rightarrow` "⇒" `\%` "%" `\,` " " }}
+{{ range $i, $k := $r }}{{ if modBool $i 2 }}{{ $s = replace $s $k (index $r (add $i 1)) }}{{ end }}{{ end }}
+{{ $s = replaceRE `\\[a-zA-Z]+` "" $s }}
+{{ $s = replaceRE `[\$\{\}]` "" $s }}
+{{ $s = replaceRE `\^(\d+)` "^$1" $s }}
+{{ $s = replaceRE `\s+` " " $s }}
+{{ return trim $s " " }}
