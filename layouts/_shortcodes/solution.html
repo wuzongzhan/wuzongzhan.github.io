@@ -1,5 +1,5 @@
-{{/* 可展開的解法。用法 {{< solution title="解法一：設距離" >}}...{{< /solution >}} */}}
+{{/* 可展開的解法。用法 {{< solution title="解法一：設距離" >}}...{{< /solution >}}；pic="名稱" 在解法最後放附圖 */}}
 <details class="zz-sol"{{ with .Get "open" }} open{{ end }}>
   <summary>{{ .Get "title" }}</summary>
-  <div class="zz-sol__body">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>
+  <div class="zz-sol__body">{{ .Inner | .Page.RenderString (dict "display" "block") }}{{ with .Get "pic" }}{{ partial "zz-pic.html" . }}{{ end }}</div>
 </details>

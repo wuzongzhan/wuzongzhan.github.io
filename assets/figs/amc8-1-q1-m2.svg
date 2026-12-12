@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200" class="zf" role="img" aria-label="每連續 6 個數只有 2 個不是 2 也不是 3 的倍數，1 到 96 有 16 組共 32 個，再加 97">
+<rect x="40" y="24" width="40" height="40" rx="6" class="zf-ln zf-fill2 zf-trap"/>
+<text x="60" y="50" text-anchor="middle" class="zf-b zf-tr">1</text>
+<rect x="86" y="24" width="40" height="40" rx="6" class="zf-ln zf-bg"/>
+<text x="106" y="50" text-anchor="middle" class="zf-s zf-m">2</text>
+<rect x="132" y="24" width="40" height="40" rx="6" class="zf-ln zf-bg"/>
+<text x="152" y="50" text-anchor="middle" class="zf-s zf-m">3</text>
+<rect x="178" y="24" width="40" height="40" rx="6" class="zf-ln zf-bg"/>
+<text x="198" y="50" text-anchor="middle" class="zf-s zf-m">4</text>
+<rect x="224" y="24" width="40" height="40" rx="6" class="zf-ln zf-fill2 zf-trap"/>
+<text x="244" y="50" text-anchor="middle" class="zf-b zf-tr">5</text>
+<rect x="270" y="24" width="40" height="40" rx="6" class="zf-ln zf-bg"/>
+<text x="290" y="50" text-anchor="middle" class="zf-s zf-m">6</text>
+<rect x="40" y="74" width="40" height="40" rx="6" class="zf-ln zf-fill2 zf-trap"/>
+<text x="60" y="100" text-anchor="middle" class="zf-b zf-tr">7</text>
+<rect x="86" y="74" width="40" height="40" rx="6" class="zf-ln zf-bg"/>
+<text x="106" y="100" text-anchor="middle" class="zf-s zf-m">8</text>
+<rect x="132" y="74" width="40" height="40" rx="6" class="zf-ln zf-bg"/>
+<text x="152" y="100" text-anchor="middle" class="zf-s zf-m">9</text>
+<rect x="178" y="74" width="40" height="40" rx="6" class="zf-ln zf-bg"/>
+<text x="198" y="100" text-anchor="middle" class="zf-s zf-m">10</text>
+<rect x="224" y="74" width="40" height="40" rx="6" class="zf-ln zf-fill2 zf-trap"/>
+<text x="244" y="100" text-anchor="middle" class="zf-b zf-tr">11</text>
+<rect x="270" y="74" width="40" height="40" rx="6" class="zf-ln zf-bg"/>
+<text x="290" y="100" text-anchor="middle" class="zf-s zf-m">12</text>
+<text x="175" y="140" text-anchor="middle" class="zf-b">…</text>
+<text x="330" y="40" text-anchor="start" class="zf-s zf-b zf-tr">每 6 個有 2 個</text>
+<text x="330" y="66" text-anchor="start" class="zf-s zf-b">1～96：16 組</text>
+<text x="330" y="90" text-anchor="start" class="zf-s zf-b">16 × 2 = 32</text>
+<text x="330" y="118" text-anchor="start" class="zf-s zf-b">97～100 只有 97</text>
+<text x="220" y="184" text-anchor="middle" class="zf-b">32 + 1 = 33 個</text>
+</svg>

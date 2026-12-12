@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 226" class="zf" role="img" aria-label="長邊 84 公尺每 12 公尺一根共 8 根，寬邊 60 公尺共 6 根，四個頂點各被算了兩次">
+<rect x="40" y="30" width="182" height="130" class="zf-ln zf-bg"/>
+<circle cx="222" cy="82" r="4.5" class="zf-solid zf-acc"/>
+<circle cx="222" cy="30" r="8" class="zf-ln zf-trap zf-fill2"/>
+<circle cx="222" cy="30" r="3.5" class="zf-solid zf-trap"/>
+<circle cx="170" cy="160" r="4.5" class="zf-solid zf-acc"/>
+<circle cx="40" cy="160" r="8" class="zf-ln zf-trap zf-fill2"/>
+<circle cx="40" cy="160" r="3.5" class="zf-solid zf-trap"/>
+<circle cx="40" cy="108" r="4.5" class="zf-solid zf-acc"/>
+<circle cx="92" cy="30" r="4.5" class="zf-solid zf-acc"/>
+<circle cx="40" cy="56" r="4.5" class="zf-solid zf-acc"/>
+<circle cx="118" cy="30" r="4.5" class="zf-solid zf-acc"/>
+<circle cx="196" cy="160" r="4.5" class="zf-solid zf-acc"/>
+<circle cx="66" cy="160" r="4.5" class="zf-solid zf-acc"/>
+<circle cx="222" cy="160" r="8" class="zf-ln zf-trap zf-fill2"/>
+<circle cx="222" cy="160" r="3.5" class="zf-solid zf-trap"/>
+<circle cx="222" cy="108" r="4.5" class="zf-solid zf-acc"/>
+<circle cx="144" cy="30" r="4.5" class="zf-solid zf-acc"/>
+<circle cx="222" cy="56" r="4.5" class="zf-solid zf-acc"/>
+<circle cx="92" cy="160" r="4.5" class="zf-solid zf-acc"/>
+<circle cx="40" cy="134" r="4.5" class="zf-solid zf-acc"/>
+<circle cx="118" cy="160" r="4.5" class="zf-solid zf-acc"/>
+<circle cx="40" cy="82" r="4.5" class="zf-solid zf-acc"/>
+<circle cx="170" cy="30" r="4.5" class="zf-solid zf-acc"/>
+<circle cx="40" cy="30" r="8" class="zf-ln zf-trap zf-fill2"/>
+<circle cx="40" cy="30" r="3.5" class="zf-solid zf-trap"/>
+<circle cx="144" cy="160" r="4.5" class="zf-solid zf-acc"/>
+<circle cx="222" cy="134" r="4.5" class="zf-solid zf-acc"/>
+<circle cx="196" cy="30" r="4.5" class="zf-solid zf-acc"/>
+<circle cx="66" cy="30" r="4.5" class="zf-solid zf-acc"/>
+<text x="131" y="20" text-anchor="middle" class="zf-s zf-b zf-a">長邊 8 根</text>
+<text x="131" y="100" text-anchor="middle" class="zf-s zf-b zf-a">寬邊 6 根</text>
+<text x="131" y="186" text-anchor="middle" class="zf-s zf-m">每 12 公尺一根</text>
+<text x="330" y="72" text-anchor="start" class="zf-s zf-b">8 × 2 + 6 × 2 = 28</text>
+<text x="330" y="100" text-anchor="start" class="zf-s zf-b zf-tr">頂點各算了兩次</text>
+<text x="330" y="128" text-anchor="start" class="zf-b">28 − 4 = 24 根</text>
+</svg>

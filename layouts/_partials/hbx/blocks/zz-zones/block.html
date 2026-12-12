@@ -24,6 +24,7 @@
         </div>
         <p class="zz-card__tag">{{ with .tag }}{{ . }}{{ else }}{{ if .coming }}一題多解 整理中{{ else }}一題多解{{ end }}{{ end }}</p>
         <p class="zz-card__hook">{{ .hook }}</p>
+        {{ with .pic }}{{ partial "zz-pic.html" . }}{{ end }}
         <div class="zz-card__foot">
           {{ with .pdf }}<a class="zz-btn zz-btn--sm zz-btn--primary" href="{{ . | relURL }}" download>下載期末考樣卷</a>{{ end }}
           <a class="zz-card__go" href="{{ .url | relURL }}">{{ .cta }}</a>

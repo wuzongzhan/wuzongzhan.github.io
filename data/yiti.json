@@ -19,7 +19,8 @@
      },
      {
       "title": "解法二：兩端一起「同步移動」，不必找摺痕",
-      "body": "從 $-15$ 往右走 $6$ 單位到 $-9$；對摺後方向相反，所以從 $7$ 往左走 $6$ 單位：$7-6=1$。"
+      "body": "從 $-15$ 往右走 $6$ 單位到 $-9$；對摺後方向相反，所以從 $7$ 往左走 $6$ 單位：$7-6=1$。",
+      "pic": "g7a-1-q1-m2"
      },
      {
       "title": "解法三：重合兩點的坐標和固定",
@@ -47,7 +48,8 @@
      },
      {
       "title": "解法三：把基準換成平均 83 分",
-      "body": "前四次為 $85,72,76,92$，與 $83$ 的差是 $+2,-11,-7,+9$，合計 $-7$。平均 $83$ 表示多的與少的剛好抵消，第五次要比 $83$ 多 $7$，即 $90$ 分，$x=90-80=10$。"
+      "body": "前四次為 $85,72,76,92$，與 $83$ 的差是 $+2,-11,-7,+9$，合計 $-7$。平均 $83$ 表示多的與少的剛好抵消，第五次要比 $83$ 多 $7$，即 $90$ 分，$x=90-80=10$。",
+      "pic": "g7a-1-q4-m3"
      }
     ],
     "answer": "$x=10$",
@@ -96,7 +98,8 @@
      },
      {
       "title": "解法二：逐邊數，再扣掉重複的頂點",
-      "body": "長邊：$84\\div12+1=8$ 根；寬邊：$60\\div12+1=6$ 根。四邊相加 $8\\times2+6\\times2=28$，但 $4$ 個頂點各算了兩次，$28-4=24$ 根。"
+      "body": "長邊：$84\\div12+1=8$ 根；寬邊：$60\\div12+1=6$ 根。四邊相加 $8\\times2+6\\times2=28$，但 $4$ 個頂點各算了兩次，$28-4=24$ 根。",
+      "pic": "g7a-2-q3-m2"
      }
     ],
     "answer": "$24$ 根",
@@ -170,7 +173,8 @@
      },
      {
       "title": "解法三：不列方程式——每公里差幾分鐘",
-      "body": "去程每公里 $60\\div15=4$ 分，回程每公里 $60\\div10=6$ 分，每公里差 $2$ 分；共差 $40$ 分，得 $40\\div2=20$ 公里。"
+      "body": "去程每公里 $60\\div15=4$ 分，回程每公里 $60\\div10=6$ 分，每公里差 $2$ 分；共差 $40$ 分，得 $40\\div2=20$ 公里。",
+      "pic": "g7a-3-q8-m3"
      }
     ],
     "answer": "$20$ 公里",
@@ -188,7 +192,8 @@
      },
      {
       "title": "解法二：不求 $a$，直接比較兩個解",
-      "body": "把 $a$ 當已知數：原式 $6x-2a=4x+8$，得 $x=4+a$；看錯的式子 $6x+2a=4x+8$，得 $x=4-a$。兩解在數線上對稱於 $4$（和為 $8$），看錯的解是 $2$，正確解就是 $8-2=6$。"
+      "body": "把 $a$ 當已知數：原式 $6x-2a=4x+8$，得 $x=4+a$；看錯的式子 $6x+2a=4x+8$，得 $x=4-a$。兩解在數線上對稱於 $4$（和為 $8$），看錯的解是 $2$，正確解就是 $8-2=6$。",
+      "pic": "g7a-3-q9-m2"
      }
     ],
     "answer": "$x=6$",
@@ -210,7 +215,8 @@
      },
      {
       "title": "解法三：不列方程式——多出與不足一起看",
-      "body": "住 $5$ 人多出 $12$ 人，住 $7$ 人還差 $4$ 人才全滿。每間多住 $2$ 人，總共多容納 $12+4=16$ 人，故有 $16\\div2=8$ 間，學生 $5\\times8+12=52$ 人。"
+      "body": "住 $5$ 人多出 $12$ 人，住 $7$ 人還差 $4$ 人才全滿。每間多住 $2$ 人，總共多容納 $12+4=16$ 人，故有 $16\\div2=8$ 間，學生 $5\\times8+12=52$ 人。",
+      "pic": "g7a-3-q10-m3"
      }
     ],
     "answer": "$52$ 人",
@@ -244,7 +250,8 @@
      },
      {
       "title": "解法三：只看「變化量」，不必求張數",
-      "body": "第二場是把第一場的 20 張優待票「換成」20 張全票，每換一張多收 $250-180=70$ 元。\n\n所以第二場收入 $=43000+20\\times70=44400$（元）。"
+      "body": "第二場是把第一場的 20 張優待票「換成」20 張全票，每換一張多收 $250-180=70$ 元。\n\n所以第二場收入 $=43000+20\\times70=44400$（元）。",
+      "pic": "g7b-1-q6-m3"
      }
     ],
     "answer": "$44400$ 元",
@@ -262,7 +269,8 @@
      },
      {
       "title": "解法二：和差關係（不設未知數）",
-      "body": "速度和 $=180\\div2=90$，速度差 $=180\\div15=12$。快的 $A$ 車 $=(\\text{和}+\\text{差})\\div2=(90+12)\\div2=51$。"
+      "body": "速度和 $=180\\div2=90$，速度差 $=180\\div15=12$。快的 $A$ 車 $=(\\text{和}+\\text{差})\\div2=(90+12)\\div2=51$。",
+      "pic": "g7b-1-q7-m2"
      }
     ],
     "answer": "每小時 $51$ 公里",
@@ -328,7 +336,8 @@
      },
      {
       "title": "解法二：先觀察，不必求單價",
-      "body": "甲花的錢 $=2\\times3$ 份 $=6$ 份，乙花的錢 $=3\\times2$ 份 $=6$ 份，兩種花的錢一樣多！\n\n所以乙種花了 $480\\div2=240$（元）。"
+      "body": "甲花的錢 $=2\\times3$ 份 $=6$ 份，乙花的錢 $=3\\times2$ 份 $=6$ 份，兩種花的錢一樣多！\n\n所以乙種花了 $480\\div2=240$（元）。",
+      "pic": "g7b-2-q9-m2"
      }
     ],
     "answer": "$240$ 元",
@@ -350,7 +359,8 @@
      },
      {
       "title": "解法三：反比 $\\Rightarrow$ 比的前後項對調",
-      "body": "$\\text{新速率}:\\text{原速率}=120:100=6:5$，成反比，所以 $\\text{新時間}:\\text{原時間}=5:6$。\n\n原本 6 份變 5 份，少了 1 份，即 $\\tfrac{1}{6}$。"
+      "body": "$\\text{新速率}:\\text{原速率}=120:100=6:5$，成反比，所以 $\\text{新時間}:\\text{原時間}=5:6$。\n\n原本 6 份變 5 份，少了 1 份，即 $\\tfrac{1}{6}$。",
+      "pic": "g7b-2-q10-m3"
      }
     ],
     "answer": "減少 $\\tfrac{1}{6}$",
@@ -464,7 +474,8 @@
      },
      {
       "title": "解法二：以平均數為中心設數",
-      "body": "$a$、$b$ 的平均是 $\\tfrac72$，設 $a=\\tfrac72+d$、$b=\\tfrac72-d$。\n\n則 $ab=\\tfrac{49}{4}-d^2=10$，得 $d^2=\\tfrac94$，$d=\\pm\\tfrac32$。而 $a-b=2d=\\pm3$。"
+      "body": "$a$、$b$ 的平均是 $\\tfrac72$，設 $a=\\tfrac72+d$、$b=\\tfrac72-d$。\n\n則 $ab=\\tfrac{49}{4}-d^2=10$，得 $d^2=\\tfrac94$，$d=\\pm\\tfrac32$。而 $a-b=2d=\\pm3$。",
+      "pic": "g8a-1-q8-m2"
      }
     ],
     "answer": "$a-b=\\pm3$（兩個都要寫）",
@@ -516,7 +527,8 @@
      },
      {
       "title": "解法二：用兩次畢氏定理",
-      "body": "高把斜邊分成兩段，設靠近股 $8$ 的一段為 $p$，另一段為 $17-p$。高 $h$ 同時是兩個小直角三角形的股：\n\n$h^2=8^2-p^2=15^2-(17-p)^2$，即 $64-p^2=-64+34p-p^2$，得 $p=\\tfrac{64}{17}$。\n\n$h^2=64-\\left(\\tfrac{64}{17}\\right)^2=\\tfrac{64\\times(289-64)}{289}=\\tfrac{64\\times225}{289}$，所以 $h=\\tfrac{8\\times15}{17}=\\tfrac{120}{17}$。"
+      "body": "高把斜邊分成兩段，設靠近股 $8$ 的一段為 $p$，另一段為 $17-p$。高 $h$ 同時是兩個小直角三角形的股：\n\n$h^2=8^2-p^2=15^2-(17-p)^2$，即 $64-p^2=-64+34p-p^2$，得 $p=\\tfrac{64}{17}$。\n\n$h^2=64-\\left(\\tfrac{64}{17}\\right)^2=\\tfrac{64\\times(289-64)}{289}=\\tfrac{64\\times225}{289}$，所以 $h=\\tfrac{8\\times15}{17}=\\tfrac{120}{17}$。",
+      "pic": "g8a-2-q1-m2"
      }
     ],
     "answer": "$\\tfrac{120}{17}$",
@@ -632,7 +644,8 @@
      },
      {
       "title": "解法三：乘法公式直接求斜邊（不求兩股）",
-      "body": "設兩股 $a$、$b$、斜邊 $c$：$a-b=1$，$ab=420$，$c^2=a^2+b^2=(a-b)^2+2ab=1+840=841$，$c=29$。"
+      "body": "設兩股 $a$、$b$、斜邊 $c$：$a-b=1$，$ab=420$，$c^2=a^2+b^2=(a-b)^2+2ab=1+840=841$，$c=29$。",
+      "pic": "g8a-3-q10-m3"
      }
     ],
     "answer": "$29$ 公分",
@@ -736,7 +749,8 @@
     "methods": [
      {
       "title": "解法一：外角和",
-      "body": "每個外角 $=180^\\circ-156^\\circ=24^\\circ$，外角和一定是 $360^\\circ$，所以邊數 $=360\\div24=15$。\n\n對角線：每個頂點可連出 $15-3=12$ 條，每條被兩端點各算一次，共 $15\\times12\\div2=90$ 條。"
+      "body": "每個外角 $=180^\\circ-156^\\circ=24^\\circ$，外角和一定是 $360^\\circ$，所以邊數 $=360\\div24=15$。\n\n對角線：每個頂點可連出 $15-3=12$ 條，每條被兩端點各算一次，共 $15\\times12\\div2=90$ 條。",
+      "pic": "g8b-2-q5-m1"
      },
      {
       "title": "解法二：內角和列方程式",
@@ -754,11 +768,13 @@
     "methods": [
      {
       "title": "解法一：作高＋梯形公式",
-      "body": "自 $A$、$D$ 作 $\\overline{BC}$ 的垂線，垂足 $E$、$F$，$AEFD$ 為長方形，兩側 $\\overline{BE}=\\overline{FC}=(18-10)\\div2=4$。\n\n畢氏定理：高 $=\\sqrt{5^2-4^2}=3$，面積 $=(10+18)\\times3\\div2=42$。"
+      "body": "自 $A$、$D$ 作 $\\overline{BC}$ 的垂線，垂足 $E$、$F$，$AEFD$ 為長方形，兩側 $\\overline{BE}=\\overline{FC}=(18-10)\\div2=4$。\n\n畢氏定理：高 $=\\sqrt{5^2-4^2}=3$，面積 $=(10+18)\\times3\\div2=42$。",
+      "pic": "g8b-2-q7-m1"
      },
      {
       "title": "解法二：平移一腰",
-      "body": "過 $D$ 作 $\\overline{DG}\\parallel\\overline{AB}$ 交 $\\overline{BC}$ 於 $G$，則 $ABGD$ 是平行四邊形：$\\overline{BG}=10$、$\\overline{DG}=5$，剩下 $\\overline{GC}=8$。\n\n$\\triangle DGC$ 三邊 $5,5,8$ 是等腰三角形，底上的高 $=\\sqrt{5^2-4^2}=3$。面積 $=10\\times3+8\\times3\\div2=30+12=42$。"
+      "body": "過 $D$ 作 $\\overline{DG}\\parallel\\overline{AB}$ 交 $\\overline{BC}$ 於 $G$，則 $ABGD$ 是平行四邊形：$\\overline{BG}=10$、$\\overline{DG}=5$，剩下 $\\overline{GC}=8$。\n\n$\\triangle DGC$ 三邊 $5,5,8$ 是等腰三角形，底上的高 $=\\sqrt{5^2-4^2}=3$。面積 $=10\\times3+8\\times3\\div2=30+12=42$。",
+      "pic": "g8b-2-q7-m2"
      }
     ],
     "answer": "$42$",
@@ -776,7 +792,8 @@
      },
      {
       "title": "解法二：截取等長，造出全等",
-      "body": "在 $\\overline{AB}$ 上取 $E$ 使 $\\overline{AE}=\\overline{AC}=9$，則 $\\overline{EB}=6$。$\\overline{AE}=\\overline{AC}$、$\\angle EAD=\\angle CAD$、$\\overline{AD}$ 共用，\n\n由 SAS 得 $\\triangle AED\\cong\\triangle ACD$，所以兩塊面積的差就是 $\\triangle EBD=12$。\n\n$\\triangle AED$ 與 $\\triangle EBD$ 的底都在 $\\overline{AB}$ 上、頂點同為 $D$，面積比 $=9:6$，得 $\\triangle AED=18$。\n\n所以 $\\triangle ACD=18$、$\\triangle ABD=18+12=30$，$\\triangle ABC=48$。"
+      "body": "在 $\\overline{AB}$ 上取 $E$ 使 $\\overline{AE}=\\overline{AC}=9$，則 $\\overline{EB}=6$。$\\overline{AE}=\\overline{AC}$、$\\angle EAD=\\angle CAD$、$\\overline{AD}$ 共用，\n\n由 SAS 得 $\\triangle AED\\cong\\triangle ACD$，所以兩塊面積的差就是 $\\triangle EBD=12$。\n\n$\\triangle AED$ 與 $\\triangle EBD$ 的底都在 $\\overline{AB}$ 上、頂點同為 $D$，面積比 $=9:6$，得 $\\triangle AED=18$。\n\n所以 $\\triangle ACD=18$、$\\triangle ABD=18+12=30$，$\\triangle ABC=48$。",
+      "pic": "g8b-2-q9-m2"
      }
     ],
     "answer": "$48$",
@@ -866,7 +883,8 @@
      },
      {
       "title": "解法二：比例的性質，不求距離",
-      "body": "兩次都有「影長 : 影子尖端到燈柱的距離 $=1.6:H$」。人走近 2 公尺、影子又短了 $0.8$ 公尺，所以影子尖端共移近 $2.8$ 公尺。由 $\\dfrac{a}{b}=\\dfrac{c}{d}=\\dfrac{a-c}{b-d}$：$\\dfrac{1.6}{H}=\\dfrac{2.4-1.6}{2.8}=\\dfrac{2}{7}$，故 $H=1.6\\times\\frac{7}{2}=5.6$。"
+      "body": "兩次都有「影長 : 影子尖端到燈柱的距離 $=1.6:H$」。人走近 2 公尺、影子又短了 $0.8$ 公尺，所以影子尖端共移近 $2.8$ 公尺。由 $\\dfrac{a}{b}=\\dfrac{c}{d}=\\dfrac{a-c}{b-d}$：$\\dfrac{1.6}{H}=\\dfrac{2.4-1.6}{2.8}=\\dfrac{2}{7}$，故 $H=1.6\\times\\frac{7}{2}=5.6$。",
+      "pic": "g9a-1-q7-m2"
      }
     ],
     "answer": "路燈高 5.6 公尺",
@@ -880,7 +898,8 @@
     "methods": [
      {
       "title": "解法一：中點連線＋相似三角形",
-      "body": "$D$、$E$ 為中點 $\\Rightarrow$ $\\overline{DE}\\parallel\\overline{BC}$ 且 $DE=\\frac12BC$；又 $FC=\\frac23BC$。內錯角相等得 $\\triangle GDE\\sim\\triangle GCF$（AA），$DG:GC=DE:CF=\\frac12:\\frac23=3:4$，$CG=14\\times\\frac47=8$。"
+      "body": "$D$、$E$ 為中點 $\\Rightarrow$ $\\overline{DE}\\parallel\\overline{BC}$ 且 $DE=\\frac12BC$；又 $FC=\\frac23BC$。內錯角相等得 $\\triangle GDE\\sim\\triangle GCF$（AA），$DG:GC=DE:CF=\\frac12:\\frac23=3:4$，$CG=14\\times\\frac47=8$。",
+      "pic": "g9a-1-q9-m1"
      },
      {
       "title": "解法二：共底三角形的面積比",
@@ -902,7 +921,8 @@
      },
      {
       "title": "解法二：看出平行四邊形",
-      "body": "$\\overline{DM}\\parallel\\overline{BF}$、$\\overline{MF}\\parallel\\overline{DB}$，$DBFM$ 是平行四邊形，$DM=BF$。由 $CF:CB=EF:AB=4:5$ 得 $BF=\\frac15BC$，所以 $MG=DG-DM=\\frac34BC-\\frac15BC=\\frac{11}{20}BC$。"
+      "body": "$\\overline{DM}\\parallel\\overline{BF}$、$\\overline{MF}\\parallel\\overline{DB}$，$DBFM$ 是平行四邊形，$DM=BF$。由 $CF:CB=EF:AB=4:5$ 得 $BF=\\frac15BC$，所以 $MG=DG-DM=\\frac34BC-\\frac15BC=\\frac{11}{20}BC$。",
+      "pic": "g9a-1-q10-m2"
      }
     ],
     "answer": "$MG:BC=11:20$",
@@ -932,7 +952,8 @@
      },
      {
       "title": "解法二：同弧所對的圓周角相等",
-      "body": "連 $\\overline{BD}$。$\\overline{AB}$ 為直徑 $\\Rightarrow$ $\\angle ADB=90^\\circ$，所以 $\\angle BDC=130^\\circ-90^\\circ=40^\\circ$。$\\angle BAC$ 與 $\\angle BDC$ 都對弧 $BC$，故 $\\angle BAC=\\angle BDC=40^\\circ$。"
+      "body": "連 $\\overline{BD}$。$\\overline{AB}$ 為直徑 $\\Rightarrow$ $\\angle ADB=90^\\circ$，所以 $\\angle BDC=130^\\circ-90^\\circ=40^\\circ$。$\\angle BAC$ 與 $\\angle BDC$ 都對弧 $BC$，故 $\\angle BAC=\\angle BDC=40^\\circ$。",
+      "pic": "g9a-2-q1-m2"
      },
      {
       "title": "解法三：圓周角是所對弧的一半",
@@ -954,7 +975,8 @@
      },
      {
       "title": "解法二：作直徑，用子母相似",
-      "body": "延長 $\\overline{CO}$ 交圓於 $D$，$\\overline{CD}$ 為直徑，$\\angle CAD=90^\\circ$（半圓所對的圓周角），且 $\\overline{AM}\\perp\\overline{CD}$。設半徑 $r$，由子母相似 $AM^2=CM\\cdot MD$：$64=(r-6)(r+6)$，得 $r=10$，$CM=4$、$CD=20$。再由 $\\triangle CMA\\sim\\triangle CAD$：$AC^2=CM\\cdot CD=4\\times20=80$，$AC=4\\sqrt5$。"
+      "body": "延長 $\\overline{CO}$ 交圓於 $D$，$\\overline{CD}$ 為直徑，$\\angle CAD=90^\\circ$（半圓所對的圓周角），且 $\\overline{AM}\\perp\\overline{CD}$。設半徑 $r$，由子母相似 $AM^2=CM\\cdot MD$：$64=(r-6)(r+6)$，得 $r=10$，$CM=4$、$CD=20$。再由 $\\triangle CMA\\sim\\triangle CAD$：$AC^2=CM\\cdot CD=4\\times20=80$，$AC=4\\sqrt5$。",
+      "pic": "g9a-2-q8-m2"
      }
     ],
     "answer": "$\\overline{AC}=4\\sqrt5$",
@@ -998,7 +1020,8 @@
     "methods": [
      {
       "title": "解法一：角平分線＋平行線 $\\Rightarrow$ 等腰三角形",
-      "body": "$\\overline{BI}$ 平分 $\\angle B$，又 $\\overline{MN}\\parallel\\overline{BC}$，$\\angle MIB=\\angle IBC=\\angle MBI$，所以 $MI=MB$；同理 $NI=NC$。$\\triangle AMN$ 周長 $=AB+AC=28$。$\\triangle AMN\\sim\\triangle ABC$，周長比 $28:48=7:12$，$MN=20\\times\\frac{7}{12}=\\frac{35}{3}$。"
+      "body": "$\\overline{BI}$ 平分 $\\angle B$，又 $\\overline{MN}\\parallel\\overline{BC}$，$\\angle MIB=\\angle IBC=\\angle MBI$，所以 $MI=MB$；同理 $NI=NC$。$\\triangle AMN$ 周長 $=AB+AC=28$。$\\triangle AMN\\sim\\triangle ABC$，周長比 $28:48=7:12$，$MN=20\\times\\frac{7}{12}=\\frac{35}{3}$。",
+      "pic": "g9a-3-q2-m1"
      },
      {
       "title": "解法二：內切圓半徑＋高的比",
@@ -1039,7 +1062,8 @@
     "methods": [
      {
       "title": "解法一：全等（SAS）把 $\\overline{BD}$ 轉到 $\\overline{CE}$",
-      "body": "$AB=AC$、$AD=AE$，$\\angle BAD=90^\\circ-\\angle DAC=\\angle CAE$，故 $\\triangle ABD\\cong\\triangle ACE$（SAS），$CE=BD=5$。又 $\\angle ACE=\\angle B=45^\\circ$，$\\angle DCE=90^\\circ$，$DE=\\sqrt{12^2+5^2}=13$。"
+      "body": "$AB=AC$、$AD=AE$，$\\angle BAD=90^\\circ-\\angle DAC=\\angle CAE$，故 $\\triangle ABD\\cong\\triangle ACE$（SAS），$CE=BD=5$。又 $\\angle ACE=\\angle B=45^\\circ$，$\\angle DCE=90^\\circ$，$DE=\\sqrt{12^2+5^2}=13$。",
+      "pic": "g9a-3-q6-m1"
      },
      {
       "title": "解法二：作斜邊上的高，先求 $\\overline{AD}$",
@@ -1077,7 +1101,8 @@
      },
      {
       "title": "解法三：對稱點＋交點式",
-      "body": "$(0,-5)$ 對於對稱軸 $x=2$ 的對稱點是 $(4,-5)$。圖形與直線 $y=-5$ 交於 $x=0$、$x=4$，可設\n\n$y+5=a\\,x(x-4)$。代入頂點 $(2,3)$：$8=a\\times2\\times(-2)$，$a=-2$，於是 $y=-2x^2+8x-5$。"
+      "body": "$(0,-5)$ 對於對稱軸 $x=2$ 的對稱點是 $(4,-5)$。圖形與直線 $y=-5$ 交於 $x=0$、$x=4$，可設\n\n$y+5=a\\,x(x-4)$。代入頂點 $(2,3)$：$8=a\\times2\\times(-2)$，$a=-2$，於是 $y=-2x^2+8x-5$。",
+      "pic": "g9b-1-q4-m3"
      }
     ],
     "answer": "$abc=(-2)\\times8\\times(-5)=80$",
@@ -1091,7 +1116,8 @@
     "methods": [
      {
       "title": "解法一：樹狀圖直接加",
-      "body": "紅紅 $\\dfrac37\\times\\dfrac26=\\dfrac{6}{42}$，紅白 $\\dfrac37\\times\\dfrac46=\\dfrac{12}{42}$，白紅 $\\dfrac47\\times\\dfrac36=\\dfrac{12}{42}$，合計 $\\dfrac{30}{42}=\\dfrac57$。"
+      "body": "紅紅 $\\dfrac37\\times\\dfrac26=\\dfrac{6}{42}$，紅白 $\\dfrac37\\times\\dfrac46=\\dfrac{12}{42}$，白紅 $\\dfrac47\\times\\dfrac36=\\dfrac{12}{42}$，合計 $\\dfrac{30}{42}=\\dfrac57$。",
+      "pic": "g9b-1-q8-m1"
      },
      {
       "title": "解法二：餘事件",
@@ -1117,7 +1143,8 @@
      },
      {
       "title": "解法二：從展開圖推",
-      "body": "側面攤開是半徑 13 的扇形，弧長等於底圓周長 $2\\pi r$，占整圓周 $26\\pi$ 的 $\\dfrac{2\\pi r}{26\\pi}=\\dfrac{r}{13}$，\n\n側面積 $=$ 扇形面積 $=13^2\\pi\\times\\dfrac{r}{13}=13\\pi r$，列出同一條方程得 $r=5$，側面積 $=13\\pi\\times5=65\\pi$。"
+      "body": "側面攤開是半徑 13 的扇形，弧長等於底圓周長 $2\\pi r$，占整圓周 $26\\pi$ 的 $\\dfrac{2\\pi r}{26\\pi}=\\dfrac{r}{13}$，\n\n側面積 $=$ 扇形面積 $=13^2\\pi\\times\\dfrac{r}{13}=13\\pi r$，列出同一條方程得 $r=5$，側面積 $=13\\pi\\times5=65\\pi$。",
+      "pic": "g9b-1-q10-m2"
      }
     ],
     "answer": "側面積 $65\\pi$ 平方公分，高 12 公分",
@@ -1188,7 +1215,8 @@
      },
      {
       "title": "解法二：連 $\\overline{BE}$，用「等高三角形面積比＝底的比」",
-      "body": "$\\triangle ADE$ 與 $\\triangle DBE$ 同高，面積比 $=2:1$。設 $\\triangle DBE=s$，則 $\\triangle ADE=2s$，$\\triangle ABE=3s$。\n\n平行線截比例：$\\overline{AE}:\\overline{EC}=2:1$，$\\triangle ABE$ 與 $\\triangle CBE$ 同高，所以 $\\triangle CBE=\\dfrac{3s}{2}$。\n\n梯形 $=\\triangle DBE+\\triangle CBE=s+\\dfrac{3s}{2}=\\dfrac{5s}{2}=15$，$s=6$，$\\triangle ADE=12$。"
+      "body": "$\\triangle ADE$ 與 $\\triangle DBE$ 同高，面積比 $=2:1$。設 $\\triangle DBE=s$，則 $\\triangle ADE=2s$，$\\triangle ABE=3s$。\n\n平行線截比例：$\\overline{AE}:\\overline{EC}=2:1$，$\\triangle ABE$ 與 $\\triangle CBE$ 同高，所以 $\\triangle CBE=\\dfrac{3s}{2}$。\n\n梯形 $=\\triangle DBE+\\triangle CBE=s+\\dfrac{3s}{2}=\\dfrac{5s}{2}=15$，$s=6$，$\\triangle ADE=12$。",
+      "pic": "g9b-2-q8-m2"
      }
     ],
     "answer": "12 平方公分",
@@ -1234,7 +1262,8 @@
     "methods": [
      {
       "title": "解法一：切線段長相等",
-      "body": "直角頂點到兩切點的切線段都是 $r$，兩銳角頂點的切線段分別是 $9-r$、$12-r$，\n\n它們合起來正好是斜邊：$(9-r)+(12-r)=15$，$r=3$。"
+      "body": "直角頂點到兩切點的切線段都是 $r$，兩銳角頂點的切線段分別是 $9-r$、$12-r$，\n\n它們合起來正好是斜邊：$(9-r)+(12-r)=15$，$r=3$。",
+      "pic": "g9b-3-q8-m1"
      },
      {
       "title": "解法二：面積拆成三塊",

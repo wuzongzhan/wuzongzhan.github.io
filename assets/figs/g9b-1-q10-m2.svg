@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 262" class="zf" role="img" aria-label="圓錐側面攤開是半徑 13 的扇形，弧長等於底圓周長 2πr，扇形面積是 13πr">
+<polygon points="115,22 219.5,61.6 217,67.9 214,74 210.7,79.8 207,85.5 203,90.9 198.7,96.1 194.1,101.1 189.1,105.7 183.9,110 178.5,114 172.8,117.7 167,121 160.9,124 154.6,126.5 148.3,128.7 141.8,130.6 135.2,132 128.5,133 121.8,133.6 115,133.8 108.2,133.6 101.5,133 94.8,132 88.2,130.6 81.7,128.7 75.4,126.5 69.1,124 63,121 57.2,117.7 51.5,114 46.1,110 40.9,105.7 35.9,101.1 31.3,96.1 27,90.9 23,85.5 19.3,79.8 16,74 13,67.9 10.5,61.6" class="zf-ln zf-fill"/>
+<polyline points="219.5,61.6 214.8,72.4 209,82.6 202.1,92.1 194.3,100.8 185.6,108.7 176.1,115.6 165.9,121.5 155.2,126.3 144,130 132.5,132.4 120.9,133.6 109.1,133.6 97.5,132.4 86,130 74.8,126.3 64.1,121.5 53.9,115.6 44.4,108.7 35.7,100.8 27.9,92.1 21,82.6 15.2,72.4 10.5,61.6" class="zf-ln zf-acc zf-thick"/>
+<circle cx="115" cy="176.8" r="43" class="zf-ln zf-fill2"/>
+<line x1="115" y1="176.8" x2="158" y2="176.8" class="zf-ln zf-thin"/>
+<text x="136.5" y="171.8" text-anchor="middle" class="zf-i zf-b">r</text>
+<text x="171.5" y="35.6" text-anchor="middle" class="zf-b">13</text>
+<text x="177" y="131.8" text-anchor="start" class="zf-s zf-b zf-a">2πr</text>
+<text x="250" y="50" text-anchor="start" class="zf-s zf-b">扇形半徑 = 母線 13</text>
+<text x="250" y="76" text-anchor="start" class="zf-s zf-b zf-a">弧長 = 底圓周長 2πr</text>
+<text x="250" y="102" text-anchor="start" class="zf-s zf-b">占整圓 2πr ÷ 26π = r/13</text>
+<text x="250" y="130" text-anchor="start" class="zf-s zf-b">側面積 = 169π × r/13 = 13πr</text>
+<text x="250" y="162" text-anchor="start" class="zf-s zf-b">13πr + πr² = 90π</text>
+<text x="250" y="188" text-anchor="start" class="zf-b">r = 5，側面積 65π</text>
+</svg>

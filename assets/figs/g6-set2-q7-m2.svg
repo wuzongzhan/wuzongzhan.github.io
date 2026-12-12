@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 166" class="zf" role="img" aria-label="工作分成 6 份：甲每天做 1 份、乙每天做 2 份，一起每天 3 份，2 天做完">
+<rect x="40" y="56" width="60" height="34" class="zf-ln zf-fill"/>
+<text x="70" y="78" text-anchor="middle" class="zf-s zf-a">甲</text>
+<rect x="100" y="56" width="60" height="34" class="zf-ln zf-fill2"/>
+<text x="130" y="78" text-anchor="middle" class="zf-s zf-tr">乙</text>
+<rect x="160" y="56" width="60" height="34" class="zf-ln zf-fill2"/>
+<text x="190" y="78" text-anchor="middle" class="zf-s zf-tr">乙</text>
+<rect x="220" y="56" width="60" height="34" class="zf-ln zf-fill"/>
+<text x="250" y="78" text-anchor="middle" class="zf-s zf-a">甲</text>
+<rect x="280" y="56" width="60" height="34" class="zf-ln zf-fill2"/>
+<text x="310" y="78" text-anchor="middle" class="zf-s zf-tr">乙</text>
+<rect x="340" y="56" width="60" height="34" class="zf-ln zf-fill2"/>
+<text x="370" y="78" text-anchor="middle" class="zf-s zf-tr">乙</text>
+<line x1="220" y1="48" x2="220" y2="98" class="zf-ln zf-thick"/>
+<text x="220" y="34" text-anchor="middle" class="zf-s zf-m">整件工作 6 份</text>
+<polyline points="40,98 40,106 220,106 220,98" class="zf-ln zf-thin"/>
+<line x1="130" y1="106" x2="130" y2="110.8" class="zf-ln zf-thin"/>
+<text x="130" y="127.8" text-anchor="middle" class="zf-s">第 1 天 3 份</text>
+<polyline points="220,98 220,106 400,106 400,98" class="zf-ln zf-thin"/>
+<line x1="310" y1="106" x2="310" y2="110.8" class="zf-ln zf-thin"/>
+<text x="310" y="127.8" text-anchor="middle" class="zf-s">第 2 天 3 份</text>
+<text x="220" y="156" text-anchor="middle" class="zf-b">6 ÷ 3 = 2 天</text>
+</svg>

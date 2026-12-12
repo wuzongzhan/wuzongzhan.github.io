@@ -515,3 +515,5 @@ html.dark .zz-dj__fb.is-wrong { color: #fb923c; }
 .zz-consent[hidden] { display: none; }
 .zz-consent__text { flex: 1 1 16rem; margin: 0; color: var(--zz-muted); }
 .zz-consent__btns { display: flex; gap: 0.5rem; margin-left: auto; }
+/* 首頁專區卡片裡的附圖：貼緊題目，不要太大 */
+.zz-card .zz-pic { margin: 0.25rem 0 0; padding: 0.5rem; max-width: 100%; }
