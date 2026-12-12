@@ -32,9 +32,9 @@
         "params" $params
         "content" (dict "mediaType" "text/markdown" "value" (printf "{{< problem key=%q >}}" $key))
       }}
-      {{/* 每日新題的 date 是「月/日」，年份取自題組 id 結尾的 年-月（例如 g7-2026-12） */}}
+      {{/* 每日新題的 date 是「月/日」，年份取自題組 id 結尾的 年-月（例如 g7-2026-12）。用台灣時間：每日更新在早上 8 點前（UTC 還是前一天）也不會被當成未來的頁面而不產生 */}}
       {{ with .date }}{{ $y := index (findRE `\d{4}` $set.id 1) 0 }}{{ $md := split . "/" }}{{ if and $y (eq (len $md) 2) }}
-        {{ $page = merge $page (dict "dates" (dict "date" (time.AsTime (printf "%s-%02d-%02d" $y (int (strings.TrimLeft "0" (index $md 0))) (int (strings.TrimLeft "0" (index $md 1))))))) }}
+        {{ $page = merge $page (dict "dates" (dict "date" (time.AsTime (printf "%s-%02d-%02d" $y (int (strings.TrimLeft "0" (index $md 0))) (int (strings.TrimLeft "0" (index $md 1)))) "Asia/Taipei"))) }}
       {{ end }}{{ end }}
       {{ $.AddPage $page }}
     {{ end }}
