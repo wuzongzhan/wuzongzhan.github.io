@@ -3566,5 +3566,460 @@
     "answer": "$7$"
    }
   ]
+ },
+ {
+  "id": "g8-b3",
+  "grade": "g8",
+  "title": "國二題庫 3",
+  "range": "三角形與多邊形、平行四邊形與梯形、三角形的全等",
+  "bank": true,
+  "problems": [
+   {
+    "no": "1",
+    "q": "三角形的兩個內角是 $48^\\circ$ 和 $67^\\circ$，第三個內角是幾度？",
+    "methods": [
+     {
+      "title": "解法一：內角和 180°",
+      "body": "$180-48-67=65$ 度。"
+     },
+     {
+      "title": "解法二：用外角",
+      "body": "兩角和 $115^\\circ$ 就是第三角的外角，第三角 $=180-115=65$ 度。"
+     }
+    ],
+    "answer": "$65$ 度"
+   },
+   {
+    "no": "2",
+    "q": "正八邊形的一個內角是幾度？",
+    "methods": [
+     {
+      "title": "解法一：內角和平分",
+      "body": "內角和 $(8-2)\\times180=1080$，每個內角 $1080\\div8=135$ 度。"
+     },
+     {
+      "title": "解法二：先算外角",
+      "body": "外角和 $360^\\circ$，每個外角 $360\\div8=45$，內角 $180-45=135$ 度。"
+     }
+    ],
+    "answer": "$135$ 度"
+   },
+   {
+    "no": "3",
+    "q": "一個多邊形的內角和是 $1440^\\circ$，它是幾邊形？",
+    "methods": [
+     {
+      "title": "解法一：列方程式",
+      "body": "$(n-2)\\times180=1440$，$n-2=8$，$n=10$。"
+     },
+     {
+      "title": "解法二：倒推",
+      "body": "$1440\\div180=8$ 個三角形，邊數比三角形個數多 $2$：$10$ 邊形。"
+     }
+    ],
+    "answer": "$10$ 邊形"
+   },
+   {
+    "no": "4",
+    "q": "三角形的三邊長是 $5$、$9$、$x$，$x$ 是整數。$x$ 有幾種可能？",
+    "methods": [
+     {
+      "title": "解法一：兩邊和大於第三邊",
+      "body": "$9-5<x<9+5$，$4<x<14$，$x=5,6,\\dots,13$，共 $9$ 種。"
+     },
+     {
+      "title": "解法二：數線",
+      "body": "在數線上標出 $4$ 和 $14$，兩端都不能取，中間的整數 $5$ 到 $13$ 共 $13-5+1=9$ 個。"
+     }
+    ],
+    "answer": "$9$ 種",
+    "trap": "$x=4$ 時三邊 $4,5,9$ 會壓成一直線，不是三角形。"
+   },
+   {
+    "no": "5",
+    "q": "$\\triangle ABC$ 中，$\\angle A=50^\\circ$，$\\angle B$ 的外角是 $120^\\circ$。$\\angle C$ 是幾度？",
+    "methods": [
+     {
+      "title": "解法一：外角定理",
+      "body": "外角等於不相鄰兩內角的和：$120=50+\\angle C$，$\\angle C=70$ 度。"
+     },
+     {
+      "title": "解法二：先求 ∠B",
+      "body": "$\\angle B=180-120=60$，$\\angle C=180-50-60=70$ 度。"
+     }
+    ],
+    "answer": "$70$ 度",
+    "pic": "g8-b3-q5"
+   },
+   {
+    "no": "6",
+    "q": "一個等腰三角形有一個內角是 $40^\\circ$，它的頂角最大可能是幾度？",
+    "methods": [
+     {
+      "title": "解法一：分兩種情形",
+      "body": "$40^\\circ$ 是頂角：頂角 $40^\\circ$。$40^\\circ$ 是底角：頂角 $180-80=100^\\circ$。最大 $100$ 度。"
+     },
+     {
+      "title": "解法二：畫圖比較",
+      "body": "畫兩個等腰三角形，一個頂角很尖、一個兩底角都是 $40^\\circ$，後者頂角 $100^\\circ$ 比較大。"
+     }
+    ],
+    "answer": "$100$ 度",
+    "trap": "只想到一種情形，會漏掉另一個答案。"
+   },
+   {
+    "no": "7",
+    "q": "一個正多邊形的每個外角都是 $24^\\circ$，它是正幾邊形？",
+    "methods": [
+     {
+      "title": "解法一：外角和 360°",
+      "body": "$360\\div24=15$，正十五邊形。"
+     },
+     {
+      "title": "解法二：用內角",
+      "body": "內角 $156^\\circ$：$\\dfrac{(n-2)\\times180}{n}=156$，$180n-360=156n$，$n=15$。"
+     }
+    ],
+    "answer": "$15$ 邊形"
+   },
+   {
+    "no": "8",
+    "q": "五角星 $ABCDE$ 的五個尖角 $\\angle A+\\angle B+\\angle C+\\angle D+\\angle E$ 加起來是幾度？",
+    "methods": [
+     {
+      "title": "解法一：外角定理湊成一個三角形",
+      "body": "設 $\\overline{AD}$、$\\overline{AC}$ 和 $\\overline{BE}$ 分別交於 $Q$、$P$。$\\angle AQP$ 是 $\\triangle QBD$ 的外角，等於 $\\angle B+\\angle D$；$\\angle APQ$ 是 $\\triangle PCE$ 的外角，等於 $\\angle C+\\angle E$。\n\n$\\triangle APQ$ 內角和 $180^\\circ$，所以五個尖角加起來是 $180^\\circ$。"
+     },
+     {
+      "title": "解法二：正五角星直接算",
+      "body": "正五角星每個尖角是 $36^\\circ$，$5\\times36=180^\\circ$。一般五角星形狀會變，但和不變。"
+     }
+    ],
+    "answer": "$180$ 度",
+    "think": "解法二只用了特例，為什麼解法一才能說明每個五角星都一樣？",
+    "pic": "g8-b3-q8"
+   },
+   {
+    "no": "9",
+    "q": "一個多邊形每個內角都是 $156^\\circ$，它有幾條對角線？",
+    "methods": [
+     {
+      "title": "解法一：先求邊數",
+      "body": "外角 $24^\\circ$，$360\\div24=15$ 邊。對角線 $\\dfrac{15\\times(15-3)}{2}=90$ 條。"
+     },
+     {
+      "title": "解法二：從一個頂點數",
+      "body": "每個頂點可以連到 $15-3=12$ 個不相鄰的頂點，$15\\times12$ 每條算了兩次，$180\\div2=90$ 條。"
+     }
+    ],
+    "answer": "$90$ 條"
+   },
+   {
+    "no": "10",
+    "q": "三角形三個內角的比是 $3:4:5$，最大的角是幾度？",
+    "methods": [
+     {
+      "title": "解法一：比例分配",
+      "body": "共 $12$ 份，每份 $15^\\circ$，三個角是 $45^\\circ$、$60^\\circ$、$75^\\circ$，最大 $75$ 度，三個角都小於 $90^\\circ$，是銳角三角形。"
+     },
+     {
+      "title": "解法二：列方程式",
+      "body": "$3k+4k+5k=180$，$k=15$，最大角 $5k=75$ 度。"
+     }
+    ],
+    "answer": "$75$ 度",
+    "trap": "邊長比 $3:4:5$ 是直角三角形，但這裡是角度比，不一樣。"
+   },
+   {
+    "no": "11",
+    "q": "平行四邊形 $ABCD$ 中，$\\angle A=65^\\circ$，$\\angle B$ 是幾度？",
+    "methods": [
+     {
+      "title": "解法一：鄰角互補",
+      "body": "$\\overline{AD}\\parallel\\overline{BC}$，同側內角互補：$\\angle B=180-65=115$ 度。"
+     },
+     {
+      "title": "解法二：內角和",
+      "body": "對角相等：$\\angle C=65$，$\\angle B=\\angle D$，$2\\angle B=360-130$，$\\angle B=115$ 度。"
+     }
+    ],
+    "answer": "$115$ 度"
+   },
+   {
+    "no": "12",
+    "q": "平行四邊形 $ABCD$ 的周長是 $50$，$\\overline{AB}=10$，$\\overline{BC}$ 是多少？",
+    "methods": [
+     {
+      "title": "解法一：周長一半",
+      "body": "兩組對邊相等，$\\overline{AB}+\\overline{BC}=25$，$\\overline{BC}=15$。"
+     },
+     {
+      "title": "解法二：列方程式",
+      "body": "$2(10+x)=50$，$x=15$。"
+     }
+    ],
+    "answer": "$15$"
+   },
+   {
+    "no": "13",
+    "q": "梯形上底 $6$ 公分、下底 $14$ 公分、高 $5$ 公分，面積是多少平方公分？",
+    "methods": [
+     {
+      "title": "解法一：公式",
+      "body": "$\\dfrac{(6+14)\\times5}{2}=50$ 平方公分。"
+     },
+     {
+      "title": "解法二：兩個拼成平行四邊形",
+      "body": "再拿一個一樣的梯形倒過來拼，得到底 $20$、高 $5$ 的平行四邊形，面積 $100$，梯形是一半 $50$。"
+     }
+    ],
+    "answer": "$50$ 平方公分"
+   },
+   {
+    "no": "14",
+    "q": "梯形上底 $8$、下底 $20$，兩腰中點的連線長是多少？",
+    "methods": [
+     {
+      "title": "解法一：中線是兩底的平均",
+      "body": "$\\dfrac{8+20}{2}=14$。"
+     },
+     {
+      "title": "解法二：拆成兩個三角形",
+      "body": "畫一條對角線，兩個三角形的中點連線分別是 $8\\div2=4$ 和 $20\\div2=10$，接起來 $14$。"
+     }
+    ],
+    "answer": "$14$"
+   },
+   {
+    "no": "15",
+    "q": "菱形的兩條對角線長 $10$ 和 $24$，邊長是多少？",
+    "methods": [
+     {
+      "title": "解法一：對角線互相垂直平分",
+      "body": "半條對角線 $5$ 和 $12$ 組成直角三角形，邊長 $\\sqrt{25+144}=13$。"
+     },
+     {
+      "title": "解法二：5、12、13",
+      "body": "兩股 $5$、$12$，是常見的 $5$、$12$、$13$，邊長 $13$。"
+     }
+    ],
+    "answer": "$13$"
+   },
+   {
+    "no": "16",
+    "q": "菱形的兩條對角線長 $10$ 和 $24$，面積是多少？",
+    "methods": [
+     {
+      "title": "解法一：對角線乘積的一半",
+      "body": "$10\\times24\\div2=120$。"
+     },
+     {
+      "title": "解法二：切成四個直角三角形",
+      "body": "四個兩股 $5$、$12$ 的直角三角形：$4\\times\\dfrac{5\\times12}{2}=120$。"
+     }
+    ],
+    "answer": "$120$"
+   },
+   {
+    "no": "17",
+    "q": "平行四邊形 $ABCD$ 的對角線交於 $O$，$\\overline{AC}=16$、$\\overline{BD}=12$、$\\overline{AB}=10$。這個平行四邊形的周長是多少？",
+    "methods": [
+     {
+      "title": "解法一：證明對角線垂直",
+      "body": "對角線互相平分，$\\overline{AO}=8$、$\\overline{BO}=6$。$6^2+8^2=10^2$，所以 $\\angle AOB=90^\\circ$，對角線垂直，它是菱形，周長 $4\\times10=40$。"
+     },
+     {
+      "title": "解法二：用另一個三角形算 BC",
+      "body": "$\\overline{OC}=8$、$\\overline{OB}=6$，$\\angle BOC=180-90=90^\\circ$，$\\overline{BC}=\\sqrt{64+36}=10$。周長 $2\\times(10+10)=40$。"
+     }
+    ],
+    "answer": "$40$",
+    "trap": "不能直接假設 $\\overline{BC}$，要先算出來。"
+   },
+   {
+    "no": "18",
+    "q": "等腰梯形上底 $4$、下底 $10$、腰長 $5$，面積是多少？",
+    "methods": [
+     {
+      "title": "解法一：先求高",
+      "body": "下底比上底多 $6$，兩邊各多 $3$。高 $=\\sqrt{5^2-3^2}=4$，面積 $\\dfrac{(4+10)\\times4}{2}=28$。"
+     },
+     {
+      "title": "解法二：切成長方形和兩個三角形",
+      "body": "中間長方形 $4\\times4=16$，兩邊各一個兩股 $3$、$4$ 的直角三角形 $6$：$16+12=28$。"
+     }
+    ],
+    "answer": "$28$",
+    "pic": "g8-b3-q18"
+   },
+   {
+    "no": "19",
+    "q": "平行四邊形的兩邊長是 $12$ 和 $10$，面積是 $60$。長 $10$ 那一邊上的高是多少？",
+    "methods": [
+     {
+      "title": "解法一：面積除以底",
+      "body": "面積 $=$ 底 $\\times$ 高，$60\\div10=6$。"
+     },
+     {
+      "title": "解法二：反比",
+      "body": "面積固定時底和高成反比：底 $12$ 時高 $5$，底變成 $\\dfrac{10}{12}$ 倍，高變 $\\dfrac{12}{10}$ 倍，$5\\times1.2=6$。"
+     }
+    ],
+    "answer": "$6$"
+   },
+   {
+    "no": "20",
+    "q": "平行四邊形 $ABCD$ 面積 $80$，$P$ 是裡面任一點。已知 $\\triangle PAB$ 面積 $15$，$\\triangle PCD$ 面積是多少？",
+    "methods": [
+     {
+      "title": "解法一：兩個三角形的高加起來",
+      "body": "$\\triangle PAB$ 和 $\\triangle PCD$ 的底都是 $\\overline{AB}=\\overline{CD}$，兩個高加起來就是平行四邊形的高，所以兩塊面積和是整個的一半 $40$。$\\triangle PCD=40-15=25$。"
+     },
+     {
+      "title": "解法二：放到特殊位置檢查",
+      "body": "把 $P$ 放在正中心，上下兩塊各 $20$，和是 $40$。$P$ 往下移，下面變小多少，上面就變大多少，和還是 $40$。"
+     }
+    ],
+    "answer": "$25$",
+    "check": "$15+25=40$，正好一半。",
+    "pic": "g8-b3-q20"
+   },
+   {
+    "no": "21",
+    "q": "兩個三角形有兩組對應邊相等，而且這兩邊的夾角也相等。這是哪一種全等性質？",
+    "methods": [
+     {
+      "title": "解法一：看條件順序",
+      "body": "邊、角、邊，角夾在兩邊中間，是 SAS。"
+     },
+     {
+      "title": "解法二：畫畫看",
+      "body": "先畫一個角，在兩邊量好長度，第三邊就固定了，畫出來的三角形只有一種形狀。"
+     }
+    ],
+    "answer": "(B) SAS",
+    "choices": [
+     "SSS",
+     "SAS",
+     "ASA",
+     "AAS",
+     "RHS"
+    ]
+   },
+   {
+    "no": "22",
+    "q": "$\\triangle ABC\\cong\\triangle DEF$，$\\overline{AB}=7$，$\\overline{BC}=9$，$\\angle B=50^\\circ$。$\\overline{EF}$ 是多少？",
+    "methods": [
+     {
+      "title": "解法一：對應頂點",
+      "body": "寫法的順序表示 $A\\leftrightarrow D$、$B\\leftrightarrow E$、$C\\leftrightarrow F$，$\\overline{EF}$ 對應 $\\overline{BC}=9$。"
+     },
+     {
+      "title": "解法二：用角的位置確認",
+      "body": "$\\angle E=\\angle B=50^\\circ$，夾 $\\angle E$ 的兩邊是 $\\overline{DE}=7$ 和 $\\overline{EF}$，所以 $\\overline{EF}$ 對應 $\\overline{BC}$，等於 $9$。"
+     }
+    ],
+    "answer": "$9$"
+   },
+   {
+    "no": "23",
+    "q": "等腰三角形 $ABC$ 中 $\\overline{AB}=\\overline{AC}$，$\\angle A=40^\\circ$，$\\overline{AD}$ 是 $\\angle A$ 的角平分線，交 $\\overline{BC}$ 於 $D$。$\\angle ADB$ 是幾度？",
+    "methods": [
+     {
+      "title": "解法一：SAS 全等",
+      "body": "$\\overline{AB}=\\overline{AC}$、$\\angle BAD=\\angle CAD$、$\\overline{AD}$ 共用，$\\triangle ABD\\cong\\triangle ACD$。$\\angle ADB=\\angle ADC$，兩角和 $180^\\circ$，各 $90$ 度。"
+     },
+     {
+      "title": "解法二：直接算角",
+      "body": "$\\angle B=(180-40)\\div2=70$，$\\angle BAD=20$，$\\angle ADB=180-70-20=90$ 度。"
+     }
+    ],
+    "answer": "$90$ 度"
+   },
+   {
+    "no": "24",
+    "q": "點 $P$ 在線段 $\\overline{AB}$ 的中垂線上，$\\overline{PA}=8$，$\\overline{AB}=6$。$\\triangle PAB$ 的周長是多少？",
+    "methods": [
+     {
+      "title": "解法一：中垂線性質",
+      "body": "中垂線上的點到線段兩端一樣遠，$\\overline{PB}=8$，周長 $8+8+6=22$。"
+     },
+     {
+      "title": "解法二：SAS 全等",
+      "body": "設中點 $M$，$\\overline{AM}=\\overline{BM}$、直角相等、$\\overline{PM}$ 共用，$\\triangle PAM\\cong\\triangle PBM$，所以 $\\overline{PB}=\\overline{PA}=8$。"
+     }
+    ],
+    "answer": "$22$"
+   },
+   {
+    "no": "25",
+    "q": "$P$ 在 $\\angle AOB$ 的角平分線上，$P$ 到 $\\overrightarrow{OA}$、$\\overrightarrow{OB}$ 的垂足分別是 $M$、$N$。$\\overline{PM}=5$，$\\overline{OP}=13$，四邊形 $OMPN$ 的面積是多少？",
+    "methods": [
+     {
+      "title": "解法一：兩個全等直角三角形",
+      "body": "$\\overline{OM}=\\sqrt{13^2-5^2}=12$，$\\triangle OMP$ 面積 $30$。角平分線上的點到兩邊等距，$\\triangle ONP\\cong\\triangle OMP$（RHS），面積也是 $30$，合計 $60$。"
+     },
+     {
+      "title": "解法二：看成兩個 5、12、13",
+      "body": "$\\overline{OP}$ 把四邊形分成兩個斜邊 $13$、一股 $5$ 的直角三角形，另一股都是 $12$：$2\\times\\dfrac{12\\times5}{2}=60$。"
+     }
+    ],
+    "answer": "$60$",
+    "pic": "g8-b3-q25"
+   },
+   {
+    "no": "26",
+    "q": "甲是斜邊 $13$、一股 $5$ 的直角三角形，乙是斜邊 $13$、一股 $12$ 的直角三角形。甲和乙的關係是哪一個？",
+    "methods": [
+     {
+      "title": "解法一：補出另一股",
+      "body": "甲的另一股 $\\sqrt{169-25}=12$，三邊 $5,12,13$；乙的另一股 $\\sqrt{169-144}=5$，三邊也是 $5,12,13$。SSS 全等。"
+     },
+     {
+      "title": "解法二：RHS",
+      "body": "甲的 $12$ 那一股和乙的 $12$ 那一股對應，斜邊都是 $13$，RHS 全等。"
+     }
+    ],
+    "answer": "(A) 一定全等",
+    "choices": [
+     "一定全等",
+     "不一定全等",
+     "一定不全等"
+    ],
+    "trap": "給的那一股不一樣長，不代表不全等。"
+   },
+   {
+    "no": "27",
+    "q": "$\\triangle ABC$ 中 $\\overline{AB}=\\overline{AC}=10$，$\\overline{BC}=12$。$\\triangle ABC$ 的面積是多少？",
+    "methods": [
+     {
+      "title": "解法一：作高",
+      "body": "從 $A$ 作高 $\\overline{AD}$，RHS 全等得 $\\overline{BD}=\\overline{CD}=6$，高 $\\sqrt{100-36}=8$，面積 $12\\times8\\div2=48$。"
+     },
+     {
+      "title": "解法二：拆成兩個 6、8、10",
+      "body": "高把等腰三角形分成兩個斜邊 $10$、一股 $6$ 的直角三角形，另一股 $8$：$2\\times\\dfrac{6\\times8}{2}=48$。"
+     }
+    ],
+    "answer": "$48$"
+   },
+   {
+    "no": "28",
+    "q": "正方形 $ABCD$ 邊長 $8$，$E$ 在 $\\overline{BC}$ 上，$F$ 在 $\\overline{CD}$ 上，$\\overline{BE}=\\overline{CF}=6$。$\\overline{BF}$ 長是多少？",
+    "methods": [
+     {
+      "title": "解法一：直角三角形 BCF",
+      "body": "$\\overline{BC}=8$、$\\overline{CF}=6$，$\\overline{BF}=\\sqrt{64+36}=10$。"
+     },
+     {
+      "title": "解法二：全等",
+      "body": "$\\triangle ABE$ 和 $\\triangle BCF$：$\\overline{AB}=\\overline{BC}$、直角相等、$\\overline{BE}=\\overline{CF}$，SAS 全等，所以 $\\overline{BF}=\\overline{AE}=\\sqrt{8^2+6^2}=10$。"
+     }
+    ],
+    "answer": "$10$",
+    "think": "由全等還能看出 $\\overline{AE}\\perp\\overline{BF}$，想想為什麼。",
+    "pic": "g8-b3-q28"
+   }
+  ]
  }
 ]
