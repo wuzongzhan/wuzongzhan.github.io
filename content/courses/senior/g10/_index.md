@@ -15,6 +15,8 @@ tags:
 
 高一的十個單元，每個單元有十題要動腦的題目，每題都有兩種以上的解法，還有一張重點整理卡。先看重點整理抓觀念，再到題庫挑題目練，最後看「常見陷阱」檢查自己。
 
+{{< exam-countdown main="gsat" >}}
+
 {{< unit-bank grade="g10" >}}
 
 {{< yiti data="yiti" grade="g10" >}}

@@ -698,3 +698,12 @@ html.dark .zz-tag--bank { color: var(--zz-on-primary) !important; }
 .zz-unitbank__label { font-weight: 700; margin: 0 0 0.4rem; }
 .zz-pindex__unit { scroll-margin-top: 5rem; }
 .zz-pindex__unit:target { outline: 2px solid var(--zz-primary); outline-offset: 4px; border-radius: 8px; }
+
+/* 考試倒數（會考、學測、分科＋學校期末考小字），日期在 data/exams.json */
+.zz-xc__item--2 { margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid color-mix(in srgb, var(--zz-primary) 25%, transparent); }
+.zz-xc__item--2 .zz-countdown__days { font-size: 1.6rem; }
+.zz-xc__name { font-weight: 800; }
+.zz-xc__minor { margin: 0.6rem 0 0 !important; padding-top: 0.5rem; border-top: 1px dashed color-mix(in srgb, var(--zz-primary) 25%, transparent); font-size: 0.8rem; color: var(--zz-muted); line-height: 1.5; }
+.zz-countdown { max-width: 22rem; }
+.zz-xc-wrap { margin: 1rem 0 1.5rem; }
+.zz-xc-wrap .zz-countdown__label, .zz-xc-wrap p { margin: 0; }

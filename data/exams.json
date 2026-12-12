@@ -1,0 +1,47 @@
+{
+  "_說明": "考試倒數用的日期。official 為 true 是官方已公告；false 是照往年規律預估，網站會標「預估」。approx 為 true 是學校期末考這種各校不同的大約日期。網頁會自動挑還沒考完的下一場。日期快用完或下一場還是預估時，CI 會出「注意」提醒更新。",
+  "cap": {
+    "name": "國中教育會考",
+    "short": "會考",
+    "source": "國中教育會考全國試務會",
+    "url": "https://cap.rcpet.edu.tw/",
+    "dates": [
+      { "label": "116 年會考", "start": "2027-05-15", "end": "2027-05-16", "official": true },
+      { "label": "117 年會考", "start": "2028-05-20", "end": "2028-05-21", "official": false },
+      { "label": "118 年會考", "start": "2029-05-19", "end": "2029-05-20", "official": false }
+    ]
+  },
+  "gsat": {
+    "name": "學科能力測驗",
+    "short": "學測",
+    "source": "大學入學考試中心",
+    "url": "https://www.ceec.edu.tw/",
+    "dates": [
+      { "label": "116 學年度學測", "start": "2027-01-22", "end": "2027-01-24", "official": true },
+      { "label": "117 學年度學測", "start": "2028-01-21", "end": "2028-01-23", "official": false },
+      { "label": "118 學年度學測", "start": "2029-01-19", "end": "2029-01-21", "official": false }
+    ]
+  },
+  "ast": {
+    "name": "分科測驗",
+    "short": "分科",
+    "source": "大學入學考試中心",
+    "url": "https://www.ceec.edu.tw/",
+    "dates": [
+      { "label": "116 學年度分科", "start": "2027-07-10", "end": "2027-07-11", "official": true },
+      { "label": "117 學年度分科", "start": "2028-07-08", "end": "2028-07-09", "official": false },
+      { "label": "118 學年度分科", "start": "2029-07-14", "end": "2029-07-15", "official": false }
+    ]
+  },
+  "jh-final": {
+    "name": "國中期末考",
+    "short": "期末考",
+    "approx": true,
+    "dates": [
+      { "label": "上學期期末考", "start": "2027-01-11", "end": "2027-01-19" },
+      { "label": "下學期期末考", "start": "2027-06-21", "end": "2027-06-30" },
+      { "label": "上學期期末考", "start": "2028-01-10", "end": "2028-01-19" },
+      { "label": "下學期期末考", "start": "2028-06-19", "end": "2028-06-30" }
+    ]
+  }
+}
