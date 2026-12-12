@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 206" class="zf" role="img" aria-label="甲乙相距 30 公里，每過 1 小時甲走 4 公里、乙走 6 公里，3 小時後相遇">
+<text x="58" y="41" text-anchor="end" class="zf-s">0 時</text>
+<line x1="74" y1="36" x2="362" y2="36" class="zf-ln zf-thin zf-mut"/>
+<circle cx="74" cy="36" r="5" class="zf-solid zf-acc"/>
+<circle cx="362" cy="36" r="5" class="zf-solid zf-trap"/>
+<text x="374" y="41" text-anchor="start" class="zf-s">相距 30</text>
+<text x="58" y="85" text-anchor="end" class="zf-s">1 時</text>
+<line x1="74" y1="80" x2="362" y2="80" class="zf-ln zf-thin zf-mut"/>
+<line x1="74" y1="80" x2="112.4" y2="80" class="zf-ln zf-thick zf-acc"/>
+<line x1="304.4" y1="80" x2="362" y2="80" class="zf-ln zf-thick zf-trap"/>
+<circle cx="112.4" cy="80" r="5" class="zf-solid zf-acc"/>
+<circle cx="304.4" cy="80" r="5" class="zf-solid zf-trap"/>
+<text x="374" y="85" text-anchor="start" class="zf-s">相距 20</text>
+<text x="58" y="129" text-anchor="end" class="zf-s">2 時</text>
+<line x1="74" y1="124" x2="362" y2="124" class="zf-ln zf-thin zf-mut"/>
+<line x1="74" y1="124" x2="150.8" y2="124" class="zf-ln zf-thick zf-acc"/>
+<line x1="246.8" y1="124" x2="362" y2="124" class="zf-ln zf-thick zf-trap"/>
+<circle cx="150.8" cy="124" r="5" class="zf-solid zf-acc"/>
+<circle cx="246.8" cy="124" r="5" class="zf-solid zf-trap"/>
+<text x="374" y="129" text-anchor="start" class="zf-s">相距 10</text>
+<text x="58" y="173" text-anchor="end" class="zf-s">3 時</text>
+<line x1="74" y1="168" x2="362" y2="168" class="zf-ln zf-thin zf-mut"/>
+<line x1="74" y1="168" x2="189.2" y2="168" class="zf-ln zf-thick zf-acc"/>
+<line x1="189.2" y1="168" x2="362" y2="168" class="zf-ln zf-thick zf-trap"/>
+<circle cx="189.2" cy="168" r="5" class="zf-solid zf-acc"/>
+<circle cx="189.2" cy="168" r="5" class="zf-solid zf-trap"/>
+<text x="374" y="173" text-anchor="start" class="zf-s zf-b">相遇</text>
+<text x="74" y="22" text-anchor="middle" class="zf-s zf-a">甲</text>
+<text x="362" y="22" text-anchor="middle" class="zf-s zf-tr">乙</text>
+<text x="189.2" y="190" text-anchor="middle" class="zf-s zf-a">甲走了 12 公里</text>
+</svg>

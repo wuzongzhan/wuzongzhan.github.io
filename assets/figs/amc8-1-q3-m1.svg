@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" class="zf" role="img" aria-label="2 的次方個位數 2、4、8、6 四個一循環，2026 除以 4 餘 2，個位數和 2 的平方一樣是 4">
+<line x1="137" y1="56" x2="169" y2="88" class="zf-ln zf-acc"/>
+<polygon points="169,88 162.4,85.7 166.7,81.4" class="zf-solid zf-acc"/>
+<line x1="169" y1="122" x2="137" y2="154" class="zf-ln zf-acc"/>
+<polygon points="137,154 139.3,147.4 143.6,151.7" class="zf-solid zf-acc"/>
+<line x1="103" y1="154" x2="71" y2="122" class="zf-ln zf-acc"/>
+<polygon points="71,122 77.6,124.3 73.3,128.6" class="zf-solid zf-acc"/>
+<line x1="71" y1="88" x2="103" y2="56" class="zf-ln zf-acc"/>
+<polygon points="103,56 100.7,62.6 96.4,58.3" class="zf-solid zf-acc"/>
+<circle cx="120" cy="39" r="20" class="zf-ln zf-fill"/>
+<text x="120" y="45" text-anchor="middle" class="zf-b">2</text>
+<text x="120" y="18" text-anchor="middle" class="zf-s zf-m">2¹</text>
+<circle cx="186" cy="105" r="20" class="zf-ln zf-fill2 zf-trap"/>
+<text x="186" y="111" text-anchor="middle" class="zf-b zf-tr">4</text>
+<text x="220" y="110" text-anchor="middle" class="zf-s zf-m">2²</text>
+<circle cx="120" cy="171" r="20" class="zf-ln zf-fill"/>
+<text x="120" y="177" text-anchor="middle" class="zf-b">8</text>
+<text x="120" y="210" text-anchor="middle" class="zf-s zf-m">2³</text>
+<circle cx="54" cy="105" r="20" class="zf-ln zf-fill"/>
+<text x="54" y="111" text-anchor="middle" class="zf-b">6</text>
+<text x="20" y="110" text-anchor="middle" class="zf-s zf-m">2⁴</text>
+<text x="120" y="110" text-anchor="middle" class="zf-s zf-a">循環</text>
+<text x="250" y="72" text-anchor="start" class="zf-s zf-b">2026 ÷ 4 = 506 餘 2</text>
+<text x="250" y="100" text-anchor="start" class="zf-s zf-b zf-tr">停在第 2 個，和 2² 一樣</text>
+<text x="250" y="136" text-anchor="start" class="zf-b">個位數是 4</text>
+</svg>

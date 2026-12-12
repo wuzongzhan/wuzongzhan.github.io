@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 236" class="zf" role="img" aria-label="每間從住 5 人改成住 7 人，每間多 2 個位子；多出的 12 人加上空的 4 位共 16，16 除以 2 得 8 間">
+<rect x="34" y="30" width="40" height="112" rx="6" class="zf-ln zf-bg"/>
+<circle cx="54" cy="130" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="54" cy="116" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="54" cy="102" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="54" cy="88" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="54" cy="74" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="54" cy="60" r="6.5" class="zf-ln zf-trap zf-fill2"/>
+<circle cx="54" cy="46" r="6.5" class="zf-ln zf-trap zf-fill2"/>
+<rect x="80" y="30" width="40" height="112" rx="6" class="zf-ln zf-bg"/>
+<circle cx="100" cy="130" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="100" cy="116" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="100" cy="102" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="100" cy="88" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="100" cy="74" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="100" cy="60" r="6.5" class="zf-ln zf-trap zf-fill2"/>
+<circle cx="100" cy="46" r="6.5" class="zf-ln zf-trap zf-fill2"/>
+<rect x="126" y="30" width="40" height="112" rx="6" class="zf-ln zf-bg"/>
+<circle cx="146" cy="130" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="146" cy="116" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="146" cy="102" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="146" cy="88" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="146" cy="74" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="146" cy="60" r="6.5" class="zf-ln zf-trap zf-fill2"/>
+<circle cx="146" cy="46" r="6.5" class="zf-ln zf-trap zf-fill2"/>
+<rect x="172" y="30" width="40" height="112" rx="6" class="zf-ln zf-bg"/>
+<circle cx="192" cy="130" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="192" cy="116" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="192" cy="102" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="192" cy="88" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="192" cy="74" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="192" cy="60" r="6.5" class="zf-ln zf-trap zf-fill2"/>
+<circle cx="192" cy="46" r="6.5" class="zf-ln zf-trap zf-fill2"/>
+<rect x="218" y="30" width="40" height="112" rx="6" class="zf-ln zf-bg"/>
+<circle cx="238" cy="130" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="238" cy="116" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="238" cy="102" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="238" cy="88" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="238" cy="74" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="238" cy="60" r="6.5" class="zf-ln zf-trap zf-fill2"/>
+<circle cx="238" cy="46" r="6.5" class="zf-ln zf-trap zf-fill2"/>
+<rect x="264" y="30" width="40" height="112" rx="6" class="zf-ln zf-bg"/>
+<circle cx="284" cy="130" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="284" cy="116" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="284" cy="102" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="284" cy="88" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="284" cy="74" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="284" cy="60" r="6.5" class="zf-ln zf-trap zf-fill2"/>
+<circle cx="284" cy="46" r="6.5" class="zf-ln zf-trap zf-fill2"/>
+<rect x="310" y="30" width="40" height="112" rx="6" class="zf-ln zf-bg"/>
+<circle cx="330" cy="130" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="330" cy="116" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="330" cy="102" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="330" cy="88" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="330" cy="74" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="330" cy="60" r="6.5" class="zf-ln zf-trap zf-fill2"/>
+<circle cx="330" cy="46" r="6.5" class="zf-ln zf-trap zf-fill2"/>
+<rect x="356" y="30" width="40" height="112" rx="6" class="zf-ln zf-bg"/>
+<circle cx="376" cy="130" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="376" cy="116" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="376" cy="102" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="376" cy="88" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="376" cy="74" r="6.5" class="zf-ln zf-acc zf-fill"/>
+<circle cx="376" cy="60" r="6.5" class="zf-ln zf-trap zf-fill2"/>
+<circle cx="376" cy="46" r="6.5" class="zf-ln zf-trap zf-fill2"/>
+<rect x="30" y="36" width="368" height="34" rx="6" class="zf-ln zf-thin zf-trap zf-dash"/>
+<text x="215" y="160" text-anchor="middle" class="zf-s zf-m">原本每間 5 人，再多住 2 人</text>
+<text x="220" y="186" text-anchor="middle" class="zf-s zf-b zf-tr">多出的 12 人 + 最後一間空的 4 位 = 16</text>
+<text x="220" y="212" text-anchor="middle" class="zf-b">每間多 2 位：16 ÷ 2 = 8 間，學生 5 × 8 + 12 = 52 人</text>
+</svg>

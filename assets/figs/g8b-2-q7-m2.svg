@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" class="zf" role="img" aria-label="過 D 作 AB 的平行線交 BC 於 G，切成平行四邊形和三邊 5、5、8 的等腰三角形">
+<polygon points="120,90 40,150 240,150 320,90" class="zf-ln zf-fill"/>
+<polygon points="320,90 240,150 400,150" class="zf-ln zf-trap zf-fill2"/>
+<line x1="320" y1="90" x2="240" y2="150" class="zf-ln zf-trap zf-thick"/>
+<text x="131.2" y="87.6" text-anchor="middle" class="zf-i zf-l">A</text>
+<text x="331.2" y="87.6" text-anchor="middle" class="zf-i zf-l">D</text>
+<text x="28.8" y="164.4" text-anchor="middle" class="zf-i zf-l">B</text>
+<text x="411.2" y="164.4" text-anchor="middle" class="zf-i zf-l">C</text>
+<text x="240" y="170" text-anchor="middle" class="zf-i zf-l">G</text>
+<text x="220" y="82" text-anchor="middle" class="zf-b">10</text>
+<text x="74" y="117" text-anchor="middle" class="zf-b">5</text>
+<text x="366" y="117" text-anchor="middle" class="zf-b">5</text>
+<text x="286" y="133" text-anchor="middle" class="zf-b zf-tr">5</text>
+<text x="140" y="170" text-anchor="middle" class="zf-s zf-b">10</text>
+<text x="320" y="170" text-anchor="middle" class="zf-s zf-b zf-tr">8</text>
+<text x="180" y="125" text-anchor="middle" class="zf-b zf-a">30</text>
+<text x="390" y="30" text-anchor="middle" class="zf-s zf-b zf-tr">5、5、8 等腰</text>
+<text x="390" y="52" text-anchor="middle" class="zf-s zf-b zf-tr">高 3，面積 12</text>
+<text x="220" y="200" text-anchor="middle" class="zf-b">10 × 3 + 8 × 3 ÷ 2 = 42</text>
+</svg>

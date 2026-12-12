@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200" class="zf" role="img" aria-label="爸爸是兒子的 3 倍時，爸爸比兒子多 2 份，這 2 份就是不變的年齡差 28 歲">
+<text x="76" y="54" text-anchor="end" class="zf-b">兒子</text>
+<rect x="90" y="36" width="90" height="30" class="zf-ln zf-fill"/>
+<text x="135" y="56" text-anchor="middle" class="zf-s zf-a">1 份</text>
+<text x="76" y="120" text-anchor="end" class="zf-b">爸爸</text>
+<rect x="90" y="102" width="90" height="30" class="zf-ln zf-fill"/>
+<rect x="180" y="102" width="180" height="30" class="zf-ln zf-fill2"/>
+<line x1="270" y1="102" x2="270" y2="132" class="zf-ln zf-thin"/>
+<text x="135" y="122" text-anchor="middle" class="zf-s zf-a">1 份</text>
+<text x="270" y="122" text-anchor="middle" class="zf-s zf-tr zf-b">多 2 份</text>
+<polyline points="180,136 180,144 360,144 360,136" class="zf-ln zf-thin"/>
+<line x1="270" y1="144" x2="270" y2="148.8" class="zf-ln zf-thin"/>
+<text x="270" y="165.8" text-anchor="middle" class="zf-b zf-tr">2 份 = 28 歲（年齡差不變）</text>
+<text x="220" y="192" text-anchor="middle" class="zf-s">1 份 = 14 歲：兒子 14 歲時，也就是 2 年後</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 150" class="zf" role="img" aria-label="1 公尺切成 8 份，每份 1/8 公尺，3/4 公尺就是其中的 6 份">
+<rect x="30" y="46" width="380" height="34" class="zf-ln zf-bg"/>
+<rect x="30" y="46" width="285" height="34" class="zf-nostroke zf-fill"/>
+<line x1="77.5" y1="46" x2="77.5" y2="80" class="zf-ln zf-thin"/>
+<line x1="125" y1="46" x2="125" y2="80" class="zf-ln zf-thin"/>
+<line x1="172.5" y1="46" x2="172.5" y2="80" class="zf-ln zf-thin"/>
+<line x1="220" y1="46" x2="220" y2="80" class="zf-ln zf-thin"/>
+<line x1="267.5" y1="46" x2="267.5" y2="80" class="zf-ln zf-thin"/>
+<line x1="315" y1="46" x2="315" y2="80" class="zf-ln zf-thin"/>
+<line x1="362.5" y1="46" x2="362.5" y2="80" class="zf-ln zf-thin"/>
+<rect x="30" y="46" width="380" height="34" class="zf-ln"/>
+<text x="53.8" y="69" text-anchor="middle" class="zf-s zf-a">1/8</text>
+<text x="101.2" y="69" text-anchor="middle" class="zf-s zf-a">1/8</text>
+<text x="148.8" y="69" text-anchor="middle" class="zf-s zf-a">1/8</text>
+<text x="196.2" y="69" text-anchor="middle" class="zf-s zf-a">1/8</text>
+<text x="243.8" y="69" text-anchor="middle" class="zf-s zf-a">1/8</text>
+<text x="291.2" y="69" text-anchor="middle" class="zf-s zf-a">1/8</text>
+<text x="338.8" y="69" text-anchor="middle" class="zf-s zf-m">1/8</text>
+<text x="386.2" y="69" text-anchor="middle" class="zf-s zf-m">1/8</text>
+<text x="220" y="34" text-anchor="middle" class="zf-s zf-m">1 公尺</text>
+<polyline points="30,86 30,94 315,94 315,86" class="zf-ln zf-thin"/>
+<line x1="172.5" y1="94" x2="172.5" y2="98.8" class="zf-ln zf-thin"/>
+<text x="172.5" y="115.8" text-anchor="middle" class="zf-b zf-a">3/4 = 6/8，剪成 6 段</text>
+</svg>

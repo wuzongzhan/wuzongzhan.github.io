@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 160" class="zf" role="img" aria-label="16 公尺的路每隔 8 公尺種一棵，兩端都種：2 個間隔、3 棵樹，樹比間隔多 1">
+<line x1="90" y1="92" x2="330" y2="92" class="zf-ln zf-thick"/>
+<line x1="90" y1="92" x2="90" y2="66" class="zf-ln"/>
+<circle cx="90" cy="56" r="12" class="zf-ln zf-fill"/>
+<text x="90" y="114" text-anchor="middle" class="zf-s zf-m">0</text>
+<line x1="210" y1="92" x2="210" y2="66" class="zf-ln"/>
+<circle cx="210" cy="56" r="12" class="zf-ln zf-fill"/>
+<text x="210" y="114" text-anchor="middle" class="zf-s zf-m">8</text>
+<line x1="330" y1="92" x2="330" y2="66" class="zf-ln"/>
+<circle cx="330" cy="56" r="12" class="zf-ln zf-fill"/>
+<text x="330" y="114" text-anchor="middle" class="zf-s zf-m">16</text>
+<text x="150" y="84" text-anchor="middle" class="zf-s zf-a">8 公尺</text>
+<text x="270" y="84" text-anchor="middle" class="zf-s zf-a">8 公尺</text>
+<text x="352" y="62" text-anchor="start" class="zf-b">3 棵樹</text>
+<text x="352" y="88" text-anchor="start" class="zf-s zf-a">2 個間隔</text>
+<text x="220" y="148" text-anchor="middle" class="zf-b">樹 = 間隔 + 1：120 ÷ 8 = 15 個間隔 → 16 棵</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 186" class="zf" role="img" aria-label="72 公分減掉 48 公分剩 24 公分，48 公分再用 24 公分量剛好 2 段">
+<text x="60" y="50" text-anchor="end" class="zf-b">72</text>
+<rect x="70" y="34" width="211.2" height="26" class="zf-ln zf-fill"/>
+<rect x="281.2" y="34" width="105.6" height="26" class="zf-ln zf-fill2"/>
+<text x="175.6" y="52" text-anchor="middle" class="zf-s zf-a">48</text>
+<text x="334" y="52" text-anchor="middle" class="zf-s zf-tr zf-b">差 24</text>
+<text x="60" y="116" text-anchor="end" class="zf-b">48</text>
+<rect x="70" y="100" width="105.6" height="26" class="zf-ln zf-fill2"/>
+<rect x="175.6" y="100" width="105.6" height="26" class="zf-ln zf-fill2"/>
+<text x="122.8" y="118" text-anchor="middle" class="zf-s zf-tr">24</text>
+<text x="228.4" y="118" text-anchor="middle" class="zf-s zf-tr">24</text>
+<line x1="281.2" y1="60" x2="281.2" y2="100" class="zf-ln zf-thin zf-dash zf-mut"/>
+<text x="290" y="90" text-anchor="start" class="zf-s zf-m">48 剛好切成 2 段 24</text>
+<text x="220" y="166" text-anchor="middle" class="zf-b">24 量得盡 48，也量得盡 72，每段最長 24 公分</text>
+</svg>

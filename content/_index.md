@@ -84,11 +84,13 @@ sections:
           hook: 一桶水先用掉三分之一，再用掉剩下的四分之一，還剩 12 公升。原來有幾公升？
           cta: 看三種解法
           url: courses/elementary/g5/#g5-set1-q3
+          pic: g5-set1-q3
         - grade: 小六
           topic: 比、速率、圓面積
           hook: 雞和兔共 20 隻，腳共有 56 隻。雞和兔各有幾隻？
           cta: 看三種解法
           url: courses/elementary/g6/#g6-set1-q1
+          pic: g6-set1-q1
         - grade: 依版本
           topic: 康軒・南一・翰林
           tag: 單元對照
@@ -118,17 +120,20 @@ sections:
           cta: 看三種解法
           url: courses/g7-math/
           pdf: /uploads/quiz-samples/g7/g7a-3.pdf
+          pic: g7-trip
         - grade: 國二
           topic: 梯形
           hook: 等腰梯形三邊都是 6 公分，底角 60°，面積是多少？
           cta: 看三種解法
           url: courses/g8-math/#g8b-3-q7
+          pic: card-g8-trap
           pdf: /uploads/quiz-samples/g8/g8a-3.pdf
         - grade: 國三
           topic: 相似形
           hook: 身高 1.6 公尺的人走近路燈 2 公尺，影子從 2.4 公尺變成 1.6 公尺，路燈多高？
           cta: 看兩種解法
           url: courses/g9-math/#g9a-1-q7
+          pic: g9a-1-q7
           pdf: /uploads/quiz-samples/g9/g9a-3.pdf
   - block: zz-more
     content:

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 196" class="zf" role="img" aria-label="去程每公里 4 分鐘，回程每公里 6 分鐘，每公里差 2 分，共差 40 分，所以 20 公里">
+<text x="60" y="52" text-anchor="end" class="zf-s zf-b zf-a">去程</text>
+<text x="60" y="104" text-anchor="end" class="zf-s zf-b zf-tr">回程</text>
+<rect x="70" y="34" width="52" height="28" class="zf-ln zf-fill"/>
+<text x="96" y="53" text-anchor="middle" class="zf-s">4 分</text>
+<rect x="70" y="86" width="78" height="28" class="zf-ln zf-fill2"/>
+<text x="109" y="105" text-anchor="middle" class="zf-s">6 分</text>
+<rect x="122" y="34" width="52" height="28" class="zf-ln zf-fill"/>
+<text x="148" y="53" text-anchor="middle" class="zf-s">4 分</text>
+<rect x="148" y="86" width="78" height="28" class="zf-ln zf-fill2"/>
+<text x="187" y="105" text-anchor="middle" class="zf-s">6 分</text>
+<rect x="174" y="34" width="52" height="28" class="zf-ln zf-fill"/>
+<text x="200" y="53" text-anchor="middle" class="zf-s">4 分</text>
+<rect x="226" y="86" width="78" height="28" class="zf-ln zf-fill2"/>
+<text x="265" y="105" text-anchor="middle" class="zf-s">6 分</text>
+<text x="242" y="53" text-anchor="middle" class="zf-b">…</text>
+<text x="320" y="105" text-anchor="middle" class="zf-b">…</text>
+<line x1="122" y1="62" x2="122" y2="86" class="zf-ln zf-thin zf-dash zf-mut"/>
+<text x="130" y="80" text-anchor="start" class="zf-s zf-b zf-tr">差 2</text>
+<text x="96" y="26" text-anchor="middle" class="zf-s zf-m">第 1 公里</text>
+<text x="220" y="150" text-anchor="middle" class="zf-s zf-b">每走 1 公里，回程多花 2 分</text>
+<text x="220" y="176" text-anchor="middle" class="zf-b">共多 40 分：40 ÷ 2 = 20 公里</text>
+</svg>

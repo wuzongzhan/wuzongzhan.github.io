@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 206" class="zf" role="img" aria-label="長方形：28 位同學每人 45 元，其中 18 元買自己的飲料，每人剩 27 元">
+<rect x="90" y="50" width="115.2" height="104" class="zf-ln zf-fill2"/>
+<rect x="205.2" y="50" width="172.8" height="104" class="zf-ln zf-fill"/>
+<text x="147.6" y="100" text-anchor="middle" class="zf-b zf-tr">飲料</text>
+<text x="147.6" y="122" text-anchor="middle" class="zf-s zf-tr">18 元</text>
+<text x="291.6" y="100" text-anchor="middle" class="zf-b zf-a">每人剩</text>
+<text x="291.6" y="122" text-anchor="middle" class="zf-s zf-a">27 元</text>
+<polyline points="90,46 90,38 378,38 378,46" class="zf-ln zf-thin"/>
+<line x1="234" y1="38" x2="234" y2="33.2" class="zf-ln zf-thin"/>
+<text x="234" y="27.2" text-anchor="middle" class="zf-b">每人交 45 元</text>
+<text x="78" y="107" text-anchor="end" class="zf-b">28 人</text>
+<text x="220" y="182" text-anchor="middle" class="zf-s">28 × 27 = 756，再扣蛋糕 375</text>
+<text x="220" y="204" text-anchor="middle" class="zf-b">756 − 375 = 381 元</text>
+</svg>

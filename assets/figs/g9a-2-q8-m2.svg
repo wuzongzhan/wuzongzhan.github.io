@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 228" class="zf" role="img" aria-label="延長 CO 交圓於 D，CD 是直徑，角 CAD 是直角，AM 平方等於 CM 乘 MD">
+<circle cx="170" cy="112" r="90" class="zf-ln"/>
+<polygon points="170,202 98,166 170,22" class="zf-ln zf-fill"/>
+<line x1="98" y1="166" x2="242" y2="166" class="zf-ln"/>
+<line x1="170" y1="22" x2="170" y2="202" class="zf-ln zf-acc"/>
+<line x1="98" y1="166" x2="170" y2="202" class="zf-ln zf-trap zf-thick"/>
+<polyline points="106,170 110.1,162 102,158" class="zf-ln zf-thin zf-acc"/>
+<polyline points="177,166 177,159 170,159" class="zf-ln zf-thin"/>
+<circle cx="170" cy="112" r="3" class="zf-solid zf-ink"/>
+<text x="182" y="114" text-anchor="middle" class="zf-i zf-l">O</text>
+<text x="86.8" y="180.4" text-anchor="middle" class="zf-i zf-l">A</text>
+<text x="253.2" y="180.4" text-anchor="middle" class="zf-i zf-l">B</text>
+<text x="170" y="220" text-anchor="middle" class="zf-i zf-l">C</text>
+<text x="170" y="18" text-anchor="middle" class="zf-i zf-l">D</text>
+<text x="182" y="162" text-anchor="middle" class="zf-i zf-l">M</text>
+<text x="345" y="70" text-anchor="middle" class="zf-s zf-b zf-a">∠CAD = 90°</text>
+<text x="345" y="96" text-anchor="middle" class="zf-s zf-b">AM² = CM × MD</text>
+<text x="345" y="120" text-anchor="middle" class="zf-s zf-b">64 = (r − 6)(r + 6)</text>
+<text x="345" y="144" text-anchor="middle" class="zf-s zf-b">r = 10，CM = 4</text>
+<text x="345" y="176" text-anchor="middle" class="zf-b zf-tr">AC² = CM × CD = 80</text>
+</svg>

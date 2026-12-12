@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 214" class="zf" role="img" aria-label="百位先給 1，剩下 4 顆糖用 2 塊隔板分給三個位數，6 個位置選 2 個放隔板">
+<text x="140" y="28" text-anchor="middle" class="zf-s zf-m">6 個位置</text>
+<circle cx="58" cy="64" r="12" class="zf-ln zf-fill2 zf-trap"/>
+<rect x="94" y="46" width="8" height="36" class="zf-solid zf-acc"/>
+<circle cx="138" cy="64" r="12" class="zf-ln zf-fill2 zf-trap"/>
+<circle cx="178" cy="64" r="12" class="zf-ln zf-fill2 zf-trap"/>
+<rect x="214" y="46" width="8" height="36" class="zf-solid zf-acc"/>
+<circle cx="258" cy="64" r="12" class="zf-ln zf-fill2 zf-trap"/>
+<text x="300" y="69" text-anchor="start" class="zf-s zf-b">→ 1+1、2、1 → 221</text>
+<rect x="54" y="106" width="8" height="36" class="zf-solid zf-acc"/>
+<circle cx="98" cy="124" r="12" class="zf-ln zf-fill2 zf-trap"/>
+<circle cx="138" cy="124" r="12" class="zf-ln zf-fill2 zf-trap"/>
+<circle cx="178" cy="124" r="12" class="zf-ln zf-fill2 zf-trap"/>
+<circle cx="218" cy="124" r="12" class="zf-ln zf-fill2 zf-trap"/>
+<rect x="254" y="106" width="8" height="36" class="zf-solid zf-acc"/>
+<text x="300" y="129" text-anchor="start" class="zf-s zf-b">→ 1+0、4、0 → 140</text>
+<text x="220" y="190" text-anchor="middle" class="zf-b">6 個位置選 2 個放隔板：6 × 5 ÷ 2 = 15</text>
+</svg>

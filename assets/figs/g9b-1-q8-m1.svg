@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 246" class="zf" role="img" aria-label="樹狀圖：第一球紅 3/7、白 4/7，第二球不放回，有紅的三條路合計 30/42">
+<circle cx="40" cy="123" r="4" class="zf-solid zf-ink"/>
+<line x1="40" y1="123" x2="127" y2="63" class="zf-ln"/>
+<text x="84" y="87" text-anchor="middle" class="zf-s zf-b">3/7</text>
+<circle cx="140" cy="63" r="13" class="zf-ln zf-fill2 zf-trap"/>
+<text x="140" y="68" text-anchor="middle" class="zf-s zf-b zf-tr">紅</text>
+<line x1="153" y1="63" x2="237" y2="33" class="zf-ln"/>
+<text x="199" y="42" text-anchor="middle" class="zf-s">2/6</text>
+<circle cx="250" cy="33" r="13" class="zf-ln zf-fill2 zf-trap"/>
+<text x="250" y="38" text-anchor="middle" class="zf-s zf-b zf-tr">紅</text>
+<text x="276" y="38" text-anchor="start" class="zf-s zf-b zf-tr">紅紅  6/42</text>
+<line x1="153" y1="63" x2="237" y2="93" class="zf-ln"/>
+<text x="199" y="94" text-anchor="middle" class="zf-s">4/6</text>
+<circle cx="250" cy="93" r="13" class="zf-ln zf-bg"/>
+<text x="250" y="98" text-anchor="middle" class="zf-s zf-b">白</text>
+<text x="276" y="98" text-anchor="start" class="zf-s zf-b zf-tr">紅白  12/42</text>
+<line x1="40" y1="123" x2="127" y2="183" class="zf-ln"/>
+<text x="84" y="169" text-anchor="middle" class="zf-s zf-b">4/7</text>
+<circle cx="140" cy="183" r="13" class="zf-ln zf-bg"/>
+<text x="140" y="188" text-anchor="middle" class="zf-s zf-b">白</text>
+<line x1="153" y1="183" x2="237" y2="153" class="zf-ln"/>
+<text x="199" y="162" text-anchor="middle" class="zf-s">3/6</text>
+<circle cx="250" cy="153" r="13" class="zf-ln zf-fill2 zf-trap"/>
+<text x="250" y="158" text-anchor="middle" class="zf-s zf-b zf-tr">紅</text>
+<text x="276" y="158" text-anchor="start" class="zf-s zf-b zf-tr">白紅  12/42</text>
+<line x1="153" y1="183" x2="237" y2="213" class="zf-ln"/>
+<text x="199" y="214" text-anchor="middle" class="zf-s">3/6</text>
+<circle cx="250" cy="213" r="13" class="zf-ln zf-bg"/>
+<text x="250" y="218" text-anchor="middle" class="zf-s zf-b">白</text>
+<text x="276" y="218" text-anchor="start" class="zf-s zf-m">白白  12/42</text>
+<text x="395" y="108" text-anchor="middle" class="zf-s zf-b zf-tr">有紅的</text>
+<text x="395" y="134" text-anchor="middle" class="zf-b zf-tr">30/42 = 5/7</text>
+</svg>

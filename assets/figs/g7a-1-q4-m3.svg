@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 246" class="zf" role="img" aria-label="以 83 分為基準，前四次差加 2、減 11、減 7、加 9，合計減 7，第五次要多 7">
+<line x1="40" y1="116" x2="410" y2="116" class="zf-ln"/>
+<text x="34" y="121" text-anchor="end" class="zf-s zf-b">83</text>
+<rect x="60" y="105.6" width="46" height="10.4" class="zf-ln zf-fill"/>
+<text x="83" y="97.6" text-anchor="middle" class="zf-s zf-b">+2</text>
+<text x="83" y="232" text-anchor="middle" class="zf-s zf-m">85 分</text>
+<rect x="126" y="116" width="46" height="57.2" class="zf-ln zf-fillm"/>
+<text x="149" y="191.2" text-anchor="middle" class="zf-s zf-b">−11</text>
+<text x="149" y="232" text-anchor="middle" class="zf-s zf-m">72 分</text>
+<rect x="192" y="116" width="46" height="36.4" class="zf-ln zf-fillm"/>
+<text x="215" y="170.4" text-anchor="middle" class="zf-s zf-b">−7</text>
+<text x="215" y="232" text-anchor="middle" class="zf-s zf-m">76 分</text>
+<rect x="258" y="69.2" width="46" height="46.8" class="zf-ln zf-fill"/>
+<text x="281" y="61.2" text-anchor="middle" class="zf-s zf-b">+9</text>
+<text x="281" y="232" text-anchor="middle" class="zf-s zf-m">92 分</text>
+<rect x="324" y="79.6" width="46" height="36.4" class="zf-ln zf-fill2 zf-dash zf-trap"/>
+<text x="347" y="71.6" text-anchor="middle" class="zf-b zf-tr">+7</text>
+<text x="347" y="232" text-anchor="middle" class="zf-s zf-b zf-tr">90 分</text>
+<text x="225" y="22" text-anchor="middle" class="zf-s zf-b">多的 +2、+9，少的 −11、−7，合計 −7</text>
+<text x="225" y="44" text-anchor="middle" class="zf-s zf-b zf-tr">第 5 次補上 +7，平均才剛好 83</text>
+</svg>

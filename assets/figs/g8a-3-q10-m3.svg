@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 226" class="zf" role="img" aria-label="斜邊 c 的正方形裡有四個兩股 a、b 的直角三角形，中間是邊長 a 減 b 的小正方形">
+<polygon points="109,208 109,139 224,139" class="zf-ln zf-fill"/>
+<polygon points="224,139 155,139 155,24" class="zf-ln zf-fill"/>
+<polygon points="155,24 155,93 40,93" class="zf-ln zf-fill"/>
+<polygon points="40,93 109,93 109,208" class="zf-ln zf-fill"/>
+<polygon points="109,139 155,139 155,93 109,93" class="zf-ln zf-trap zf-fill2"/>
+<polygon points="109,208 224,139 155,24 40,93" class="zf-ln zf-thick"/>
+<text x="132" y="121" text-anchor="middle" class="zf-s zf-b zf-tr">(a−b)²</text>
+<text x="147.3" y="167" text-anchor="middle" class="zf-s zf-a">ab/2</text>
+<text x="178" y="105.7" text-anchor="middle" class="zf-s zf-a">ab/2</text>
+<text x="116.7" y="75" text-anchor="middle" class="zf-s zf-a">ab/2</text>
+<text x="86" y="136.3" text-anchor="middle" class="zf-s zf-a">ab/2</text>
+<text x="99" y="178.5" text-anchor="middle" class="zf-i zf-s">b</text>
+<text x="166.5" y="134" text-anchor="middle" class="zf-i zf-s">a</text>
+<text x="173.7" y="190.5" text-anchor="middle" class="zf-i zf-b">c</text>
+<text x="250" y="78" text-anchor="start" class="zf-s zf-b">c² = 4 × ab/2 + (a − b)²</text>
+<text x="250" y="104" text-anchor="start" class="zf-s zf-b">   = 2ab + (a − b)²</text>
+<text x="250" y="130" text-anchor="start" class="zf-s zf-b zf-a">   = 840 + 1 = 841</text>
+<text x="250" y="164" text-anchor="start" class="zf-b">c = 29</text>
+</svg>

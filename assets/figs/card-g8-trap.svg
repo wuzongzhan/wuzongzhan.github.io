@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 196" class="zf" role="img" aria-label="等腰梯形：上底和兩腰都是 6 公分，底角 60 度，面積是問號">
+<polygon points="88,168 352,168 286,53.7 154,53.7" class="zf-ln zf-fill"/>
+<text x="220" y="45.7" text-anchor="middle" class="zf-b">6</text>
+<text x="108.9" y="108.8" text-anchor="middle" class="zf-b">6</text>
+<text x="331.1" y="108.8" text-anchor="middle" class="zf-b">6</text>
+<line x1="220" y1="47.7" x2="220" y2="59.7" class="zf-ln zf-thin"/>
+<line x1="115.8" y1="107.8" x2="126.2" y2="113.8" class="zf-ln zf-thin"/>
+<line x1="324.2" y1="107.8" x2="313.8" y2="113.8" class="zf-ln zf-thin"/>
+<polyline points="110,168 109.9,165.7 109.5,163.4 108.9,161.2 108.1,159.1 107.1,157 105.8,155.1 104.3,153.3 102.7,151.7 100.9,150.2 99,148.9" class="zf-ln zf-thin zf-acc"/>
+<text x="122.6" y="153" text-anchor="middle" class="zf-s zf-a">60°</text>
+<text x="390" y="100" text-anchor="middle" class="zf-b zf-a">面積 = ？</text>
+</svg>
