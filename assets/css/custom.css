@@ -459,8 +459,9 @@ html.dark .zz-dj__badge.is-got { background: #422006; }
 .zz-pic text.zf-m { fill: var(--zz-muted); }
 .zz-pic text.zf-tr { fill: var(--zz-trap); }
 .zf-ln { fill: none; stroke: var(--zz-ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.zf-thin { stroke-width: 1.25; }
-.zf-thick { stroke-width: 3; }
+/* 只寫 zf-thin / zf-thick 的線也要看得到：細線用淡色當輔助線，粗線用墨水色 */
+.zf-thin { stroke: var(--zz-muted); stroke-width: 1.25; }
+.zf-thick { stroke: var(--zz-ink); stroke-width: 3; stroke-linecap: round; }
 .zf-dash { stroke-dasharray: 6 5; }
 .zf-acc { stroke: var(--zz-primary); }
 .zf-mut { stroke: var(--zz-muted); }
