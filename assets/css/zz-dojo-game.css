@@ -1,0 +1,99 @@
+/* 國小基礎練功房：遊戲化的部分（夥伴、每日任務、計時賽、復仇關、連擊、煙火）。
+   基本版面在 custom.css 的「國小基礎練功房」；這支只在練功房頁面載入。 */
+
+/* 上方：稱號＋夥伴 */
+.zz-dj__herotxt { flex: 1 1 14rem; min-width: 0; }
+.zz-dj__herotxt .zz-dj__bar { max-width: none; margin: 0.6rem 0 0.7rem; }
+.zz-dj__snd { padding: 0.25rem 0.7rem; border: 1px solid rgba(255,255,255,0.6); border-radius: 999px; background: rgba(255,255,255,0.15); color: #fff; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+.zz-dj__snd:hover { background: rgba(255,255,255,0.28); }
+.zz-dj__top .zz-dj__snd { border-color: var(--zz-line); background: var(--zz-soft); color: var(--zz-ink); }
+.zz-dj__pet { flex: 1 1 19rem; display: flex; align-items: center; gap: 0.8rem; padding: 0.6rem 0.8rem; border-radius: 14px; background: rgba(255,255,255,0.16); }
+.zz-dj__petpic { flex: none; }
+.zz-pet { display: block; width: 6.5rem; height: 6.5rem; color: #042f2e; overflow: visible; }
+.zz-dj__petpic .zz-pet { animation: zz-float 3s ease-in-out infinite; }
+.zz-pet__led { animation: zz-blink 1.6s ease-in-out infinite; }
+@keyframes zz-float { 50% { transform: translateY(-4px); } }
+@keyframes zz-blink { 50% { opacity: 0.45; } }
+.zz-dj__petinfo { flex: 1; min-width: 0; }
+.prose .zz-dj__petname, .zz-dj__petname, .prose .zz-dj__petlv, .zz-dj__petlv, .prose .zz-dj__xpt, .zz-dj__xpt { margin: 0 !important; }
+.zz-dj__rename { padding: 0; border: 0; background: none; color: #fff; font-size: 1.2rem; font-weight: 900; cursor: pointer; }
+.zz-dj__nameform { display: flex; gap: 0.35rem; }
+.zz-dj__nameform input { width: 7.5rem; padding: 0.2rem 0.45rem; border: 0; border-radius: 8px; font-size: 1rem; color: #1c1917; background: #fff; }
+.zz-dj__nameform .zz-btn { border: 1px solid #fff; background: #fff; color: #0f766e !important; cursor: pointer; }
+.zz-dj__petlv { font-weight: 700; color: #ecfeff; }
+.zz-dj__xp { height: 0.6rem; margin: 0.35rem 0 0.2rem; border-radius: 999px; background: rgba(255,255,255,0.3); overflow: hidden; }
+.zz-dj__xp span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #a7f3d0, #fde68a); transition: width 0.6s; }
+.zz-dj__xpt { font-size: 0.8rem; color: #ecfeff; }
+.zz-dj__accs { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.45rem; }
+.zz-dj__acc { padding: 0.12rem 0.55rem; border: 1px solid rgba(255,255,255,0.55); border-radius: 999px; background: transparent; color: #fff; font-size: 0.75rem; cursor: pointer; }
+.zz-dj__acc.is-on { background: #fff; color: #0f766e; font-weight: 800; }
+.zz-dj__acc[disabled] { opacity: 0.55; cursor: not-allowed; border-style: dashed; }
+
+/* 三個玩法卡 */
+.zz-dj__modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.9rem; margin: 1rem 0 0.5rem; }
+.zz-dj__mode { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; padding: 0.9rem 1rem 1rem; border: 1px solid var(--zz-line); border-top: 4px solid var(--zz-primary); border-radius: var(--zz-radius); background: var(--zz-card); }
+.zz-dj__mode--mission { border-top-color: #f97316; }
+.zz-dj__mode--timed { border-top-color: #6366f1; }
+.zz-dj__mode--revenge { border-top-color: #e11d48; }
+.prose .zz-dj__mode h3, .zz-dj__mode h3 { margin: 0 !important; font-size: 1.15rem; }
+.prose .zz-dj__mode p, .zz-dj__mode p { margin: 0 !important; font-size: 0.88rem; color: var(--zz-muted); flex: 1; }
+.zz-dj__mode small { font-size: 0.75rem; color: var(--zz-muted); }
+.zz-dj__mode .zz-btn { margin-top: 0.3rem; border: 1px solid var(--zz-primary); cursor: pointer; }
+.zz-dj__mode .zz-btn:not(.zz-btn--primary) { background: var(--zz-card); color: var(--zz-primary) !important; }
+.zz-dj__mode .zz-btn[disabled] { opacity: 0.5; cursor: default; }
+.zz-dj__modeic { position: absolute; top: 0.7rem; right: 0.9rem; font-size: 1.7rem; line-height: 1; }
+.zz-dj__mode .zz-dj__flame { position: absolute; top: 0.55rem; right: 0.8rem; }
+.zz-dj__flame { display: inline-flex; align-items: center; gap: 0.1rem; font-weight: 900; color: #ea580c; }
+.zz-dj__flame span { font-size: 1.8rem; line-height: 1; }
+.zz-dj__flame b { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.zz-dj__flame.is-out { filter: grayscale(1); opacity: 0.45; }
+.zz-dj__mode--mission:not(.is-done) .zz-dj__flame:not(.is-out) span { animation: zz-flick 1.2s ease-in-out infinite; display: inline-block; }
+.zz-dj__flame.is-big { justify-content: center; }
+.zz-dj__flame.is-big span { font-size: 3.4rem; animation: zz-grow 0.7s ease; display: inline-block; }
+.zz-dj__flame.is-big b { font-size: 2.8rem; }
+@keyframes zz-flick { 50% { transform: scale(1.12) rotate(-4deg); } }
+@keyframes zz-grow { 0% { transform: scale(0.3); } 70% { transform: scale(1.25); } }
+.zz-dj__mode--revenge.is-empty { border-top-color: var(--zz-line); }
+html.dark .zz-dj__flame { color: #fb923c; }
+
+/* 作答畫面：連擊、計時 */
+.zz-dj__top { flex-wrap: wrap; row-gap: 0.4rem; }
+.zz-dj__status { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 1.7rem; }
+.zz-dj__combo { padding: 0.1rem 0.6rem; border-radius: 999px; font-weight: 900; font-size: 0.95rem; color: var(--zz-primary); background: var(--zz-primary-soft); }
+.zz-dj__combo:empty { display: none; }
+.zz-dj__combo.is-gold { color: #78350f; background: linear-gradient(135deg, #fde68a, #f59e0b); box-shadow: 0 0 0 2px #fcd34d, 0 0 14px rgba(245,158,11,0.55); }
+.zz-dj__combo.is-pop { animation: zz-pop2 0.35s ease; }
+@keyframes zz-pop2 { 50% { transform: scale(1.3); } }
+.zz-dj__play--timed .zz-dj__time { font-weight: 900; color: #4f46e5; font-size: 1.1rem; }
+html.dark .zz-dj__play--timed .zz-dj__time { color: #a5b4fc; }
+.zz-dj__play--revenge { border-color: #e11d48; }
+.zz-dj__play--revenge .zz-dj__lvname { color: #e11d48; }
+.zz-dj__play--mission { border-color: #f97316; }
+.zz-dj__play--mission .zz-dj__lvname { color: #ea580c; }
+html.dark .zz-dj__play--revenge .zz-dj__lvname { color: #fb7185; }
+html.dark .zz-dj__play--mission .zz-dj__lvname { color: #fb923c; }
+
+/* 結果畫面 */
+.prose .zz-dj__gain, .zz-dj__gain { margin: 0.5rem 0 0 !important; font-weight: 800; color: #0d9488; }
+html.dark .zz-dj__gain { color: #5eead4; }
+.prose .zz-dj__time-big, .zz-dj__time-big { margin: 0.1rem 0 0.4rem !important; font-size: 2.6rem; font-weight: 900; color: #4f46e5; font-variant-numeric: tabular-nums; }
+html.dark .zz-dj__time-big { color: #a5b4fc; }
+.zz-dj__lvup { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin: 0.8rem auto 0; padding: 0.6rem 0.8rem; max-width: 24rem; border-radius: 14px; background: var(--zz-primary-soft); text-align: left; }
+.zz-dj__lvup .zz-pet { width: 5.5rem; height: 5.5rem; color: var(--zz-ink); }
+.zz-dj__lvup p { margin: 0 !important; }
+.zz-pet.is-pop { animation: zz-grow 0.8s ease; }
+.zz-dj__pick { max-width: 60rem; margin: 0 auto; }
+.zz-dj__pick .zz-dj__count { margin: 0.6rem 0 0 !important; }
+.zz-dj__pb { font-variant-numeric: tabular-nums; letter-spacing: 0 !important; color: #4f46e5 !important; }
+html.dark .zz-dj__pb { color: #a5b4fc !important; }
+.zz-dj__lv.is-locked .zz-dj__pb { color: var(--zz-muted) !important; }
+.zz-dj__fx { position: fixed; inset: 0; z-index: 9999; pointer-events: none; }
+
+@media (max-width: 480px) {
+  .zz-pet { width: 5.2rem; height: 5.2rem; }
+  .zz-dj__pet { padding: 0.5rem; gap: 0.5rem; }
+  .zz-dj__time-big { font-size: 2.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zz-dj__petpic .zz-pet, .zz-pet__led, .zz-dj__flame span, .zz-dj__combo.is-pop, .zz-pet.is-pop { animation: none !important; }
+}
