@@ -10124,10 +10124,10 @@
 "choice": "D"
 },
 "amc12-b1-q5": {
-"choice": "A"
+"choice": "D"
 },
 "amc12-b1-q6": {
-"choice": "E"
+"choice": "D"
 },
 "amc12-b1-q7": {
 "choice": "B"
@@ -10139,13 +10139,13 @@
 "choice": "E"
 },
 "amc12-b1-q10": {
-"choice": "C"
+"choice": "D"
 },
 "amc12-b1-q11": {
 "choice": "E"
 },
 "amc12-b1-q12": {
-"choice": "B"
+"choice": "D"
 },
 "amc12-b1-q13": {
 "choice": "D"
@@ -10193,16 +10193,16 @@
 "choice": "B"
 },
 "amc12-b2-q3": {
-"choice": "E"
+"choice": "C"
 },
 "amc12-b2-q4": {
-"choice": "B"
+"choice": "D"
 },
 "amc12-b2-q5": {
 "choice": "E"
 },
 "amc12-b2-q6": {
-"choice": "D"
+"choice": "C"
 },
 "amc12-b2-q7": {
 "choice": "D"
@@ -10241,13 +10241,13 @@
 "choice": "B"
 },
 "amc12-b2-q19": {
-"choice": "E"
+"choice": "B"
 },
 "amc12-b2-q20": {
 "choice": "C"
 },
 "amc12-b2-q21": {
-"choice": "D"
+"choice": "B"
 },
 "amc12-b2-q22": {
 "choice": "B"
@@ -10268,7 +10268,7 @@
 "choice": "A"
 },
 "amc12-b3-q3": {
-"choice": "D"
+"choice": "E"
 },
 "amc12-b3-q4": {
 "choice": "E"
@@ -10289,10 +10289,10 @@
 "choice": "B"
 },
 "amc12-b3-q10": {
-"choice": "A"
+"choice": "D"
 },
 "amc12-b3-q11": {
-"choice": "B"
+"choice": "D"
 },
 "amc12-b3-q12": {
 "choice": "D"
@@ -10301,7 +10301,7 @@
 "choice": "A"
 },
 "amc12-b3-q14": {
-"choice": "E"
+"choice": "C"
 },
 "amc12-b3-q15": {
 "choice": "C"
@@ -10340,7 +10340,7 @@
 "choice": "C"
 },
 "amc12-b4-q2": {
-"choice": "A"
+"choice": "B"
 },
 "amc12-b4-q3": {
 "choice": "D"
@@ -10397,10 +10397,10 @@
 "choice": "C"
 },
 "amc12-b4-q21": {
-"choice": "A"
+"choice": "C"
 },
 "amc12-b4-q22": {
-"choice": "E"
+"choice": "C"
 },
 "amc12-b4-q23": {
 "choice": "B"

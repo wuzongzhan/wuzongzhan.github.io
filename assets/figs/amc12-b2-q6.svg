@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 175 170" class="zf" role="img" aria-label="正方形 ABCD 內一點 P，PA=1、PB=2、PC=3">
+<polygon points="20,150 150.6,150 150.6,19.4 20,19.4" class="zf-ln zf-bg"/>
+<line x1="56.6" y1="116" x2="20" y2="150" class="zf-ln"/>
+<line x1="56.6" y1="116" x2="150.6" y2="150" class="zf-ln"/>
+<line x1="56.6" y1="116" x2="150.6" y2="19.4" class="zf-ln"/>
+<circle cx="56.6" cy="116" r="2.5" class="zf-ln zf-fill"/>
+<text x="8" y="164" class="zf-s">A</text>
+<text x="154" y="164" class="zf-s">B</text>
+<text x="154" y="16" class="zf-s">C</text>
+<text x="8" y="16" class="zf-s">D</text>
+<text x="48" y="108" class="zf-s">P</text>
+</svg>

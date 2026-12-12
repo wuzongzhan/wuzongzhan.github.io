@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" class="zf" role="img" aria-label="圓周上三點連成的三角形包住圓心">
+<circle cx="70" cy="70" r="55" class="zf-ln zf-bg"/>
+<polygon points="60.4,15.8 27.9,105.4 121.7,88.8" class="zf-ln zf-fill"/>
+<circle cx="70" cy="70" r="2.5" class="zf-ln"/>
+<text x="74" y="66" class="zf-s">O</text>
+</svg>
