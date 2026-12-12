@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="zf" role="img" aria-label="弦圖：大正方形由四個全等直角三角形和中間的小正方形拼成">
+<rect x="25" y="25" width="150" height="150" class="zf-ln zf-bg"/>
+<polygon points="25,25 175,25 121.0,97.0" class="zf-ln zf-fill"/>
+<polygon points="175,25 175,175 103.0,121.0" class="zf-ln zf-fill2"/>
+<polygon points="175,175 25,175 79.0,103.0" class="zf-ln zf-fill"/>
+<polygon points="25,175 25,25 97.0,79.0" class="zf-ln zf-fill2"/>
+<text x="100.0" y="105.0" text-anchor="middle" class="zf-s">2</text>
+<text x="100.0" y="19" text-anchor="middle" class="zf-s">大正方形面積 50</text>
+</svg>

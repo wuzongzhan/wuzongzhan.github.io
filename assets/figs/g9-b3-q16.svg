@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" class="zf" role="img" aria-label="長方形 ABCD 沿 AE 摺，D 落到 BC 上的 F">
+<rect x="20" y="10" width="200" height="160" class="zf-ln zf-bg"/>
+<polygon points="20,10 140,170 220,110" class="zf-ln zf-fill"/>
+<polyline points="20,10 220,10 220,110" class="zf-ln zf-dash zf-acc"/>
+<line x1="20" y1="10" x2="220" y2="110" class="zf-ln zf-acc"/>
+<text x="12" y="10" text-anchor="end" class="zf-b">A</text>
+<text x="12" y="180" text-anchor="end" class="zf-b">B</text>
+<text x="228" y="182" text-anchor="start" class="zf-b">C</text>
+<text x="228" y="14" text-anchor="start" class="zf-b">D</text>
+<text x="228" y="114" text-anchor="start" class="zf-b">E</text>
+<text x="140" y="186" text-anchor="middle" class="zf-b">F</text>
+<text x="8" y="96" text-anchor="middle" class="zf-s">8</text>
+<text x="120" y="6" text-anchor="middle" class="zf-s">10</text>
+</svg>

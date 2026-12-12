@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210" class="zf" role="img" aria-label="四邊形 A(0,0)、B(6,0)、C(5,4)、D(1,5)，外面框一個長方形">
+<rect x="30" y="40" width="180" height="150" class="zf-thin zf-dash"/>
+<polygon points="30,190 210,190 180,70 60,40" class="zf-ln zf-fill"/>
+<line x1="60" y1="40" x2="210" y2="190" class="zf-thin zf-dash zf-acc"/>
+<text x="24" y="204" text-anchor="middle" class="zf-b">A</text>
+<text x="216" y="204" text-anchor="middle" class="zf-b">B</text>
+<text x="190" y="66" text-anchor="start" class="zf-b">C</text>
+<text x="60" y="32" text-anchor="middle" class="zf-b">D</text>
+</svg>
