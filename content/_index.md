@@ -19,6 +19,17 @@ sections:
       spacing:
         padding: ['0', '0', '0', '0']
   # 三種練法：練功房、闖關冒險、題庫（題數、章節數自動算）
+  - block: zz-teacher
+    id: teacher
+    content:
+      photo: media/photos/suit.jpg
+      name: 吳宗展老師
+      line: 成大半導體博士生，晚上教數學。每一題都給兩三種想法。
+      tags:
+        - 前台積電設備工程師
+        - 交大應用數學系
+      link_text: 給家長
+      link_url: "#parents"
   - block: zz-paths
     id: paths
     content:
