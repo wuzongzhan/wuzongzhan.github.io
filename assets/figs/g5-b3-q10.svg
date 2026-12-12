@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" class="zf" role="img" aria-label="洗衣精價格：1.2 公升 156 元、2.5 公升 300 元、0.8 公升 108 元">
+<rect x="10" y="10" width="70" height="30" class="zf-ln zf-fill2" fill="none"/>
+<text x="45" y="30" text-anchor="middle" class="zf-s">容量</text>
+<rect x="80" y="10" width="90" height="30" class="zf-ln zf-fill2" fill="none"/>
+<text x="125" y="30" text-anchor="middle" class="zf-s">1.2 公升</text>
+<rect x="170" y="10" width="90" height="30" class="zf-ln zf-fill2" fill="none"/>
+<text x="215" y="30" text-anchor="middle" class="zf-s">2.5 公升</text>
+<rect x="260" y="10" width="90" height="30" class="zf-ln zf-fill2" fill="none"/>
+<text x="305" y="30" text-anchor="middle" class="zf-s">0.8 公升</text>
+<rect x="10" y="40" width="70" height="30" class="zf-ln" fill="none"/>
+<text x="45" y="60" text-anchor="middle" class="zf-s">價錢</text>
+<rect x="80" y="40" width="90" height="30" class="zf-ln" fill="none"/>
+<text x="125" y="60" text-anchor="middle" class="zf-s">156 元</text>
+<rect x="170" y="40" width="90" height="30" class="zf-ln" fill="none"/>
+<text x="215" y="60" text-anchor="middle" class="zf-s">300 元</text>
+<rect x="260" y="40" width="90" height="30" class="zf-ln" fill="none"/>
+<text x="305" y="60" text-anchor="middle" class="zf-s">108 元</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 110" class="zf" role="img" aria-label="五種由 4 個正方形拼成的圖形：甲（一直線）、乙（田字）、丙（T 形）、丁（L 形）、戊（S 形）">
+<rect x="10" y="15" width="16" height="16" class="zf-ln zf-fill"/>
+<rect x="26" y="15" width="16" height="16" class="zf-ln zf-fill"/>
+<rect x="42" y="15" width="16" height="16" class="zf-ln zf-fill"/>
+<rect x="58" y="15" width="16" height="16" class="zf-ln zf-fill"/>
+<text x="42.0" y="100" text-anchor="middle" class="zf-s">甲</text>
+<rect x="96" y="15" width="16" height="16" class="zf-ln zf-fill"/>
+<rect x="112" y="15" width="16" height="16" class="zf-ln zf-fill"/>
+<rect x="96" y="31" width="16" height="16" class="zf-ln zf-fill"/>
+<rect x="112" y="31" width="16" height="16" class="zf-ln zf-fill"/>
+<text x="112.0" y="100" text-anchor="middle" class="zf-s">乙</text>
+<rect x="150" y="15" width="16" height="16" class="zf-ln zf-fill"/>
+<rect x="166" y="15" width="16" height="16" class="zf-ln zf-fill"/>
+<rect x="182" y="15" width="16" height="16" class="zf-ln zf-fill"/>
+<rect x="166" y="31" width="16" height="16" class="zf-ln zf-fill"/>
+<text x="174.0" y="100" text-anchor="middle" class="zf-s">丙</text>
+<rect x="220" y="15" width="16" height="16" class="zf-ln zf-fill"/>
+<rect x="220" y="31" width="16" height="16" class="zf-ln zf-fill"/>
+<rect x="220" y="47" width="16" height="16" class="zf-ln zf-fill"/>
+<rect x="236" y="47" width="16" height="16" class="zf-ln zf-fill"/>
+<text x="236.0" y="100" text-anchor="middle" class="zf-s">丁</text>
+<rect x="290" y="15" width="16" height="16" class="zf-ln zf-fill"/>
+<rect x="306" y="15" width="16" height="16" class="zf-ln zf-fill"/>
+<rect x="274" y="31" width="16" height="16" class="zf-ln zf-fill"/>
+<rect x="290" y="31" width="16" height="16" class="zf-ln zf-fill"/>
+<text x="298.0" y="100" text-anchor="middle" class="zf-s">戊</text>
+</svg>
