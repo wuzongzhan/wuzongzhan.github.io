@@ -132,11 +132,35 @@ sections:
           links:
             - text: 看 YouTube 頻道
               url: https://www.youtube.com/@ZONG-JHANWu
-  # 給家長：老師介紹、網站規模、聯絡方式（聯絡方式在 config/_default/params.yaml 的 zz.contact）
+  # 給家長：承諾＋數感檢測、一題兩種想法、老師介紹、聯絡方式（聯絡方式在 config/_default/params.yaml 的 zz.contact）
   - block: zz-parents
     id: parents
     content:
       kicker: 給家長
+      promise_title: 不是多寫幾題，是養出會想的數學腦
+      promise_text: 我想帶孩子練的是數感：還沒算就知道答案大概多大，看到題目先想「有沒有更聰明的路」。會這樣想的孩子，段考碰到沒看過的題型也不慌。
+      cta:
+        text: 3 分鐘測孩子的數感
+        url: check/
+        note: 小五到國三・6 題・不用登入
+      compare:
+        title: 同一題，兩種想法
+        question: 1 + 2 + 3 + … + 100 等於多少？
+        brute:
+          label: 多數孩子的做法
+          steps:
+            - 1 + 2 = 3，3 + 3 = 6，6 + 4 = 10……
+            - 一個一個加，要加 99 次。
+            - 中間錯一次，後面全錯，也看不出哪裡錯。
+          result: 算很久，還不一定對。
+        sense:
+          label: 有數感的做法
+          steps:
+            - 把 1 到 100 的階梯，和倒過來的一份拼在一起。
+            - 拼成 100 欄、每欄 101 格的長方形，共 10100 格。
+            - 只要一半：10100 ÷ 2 = 5050。
+          result: 一分鐘算完，還知道為什麼。
+        note: 圖是 1 到 6 的小版本：兩份階梯拼成 6 × 7 = 42 格，一份就是 21。網站上每一題都像這樣，至少給兩種想法。
       title: 嗨，我是吳宗展
       photo: media/photos/suit.jpg
       text: 我在成大讀半導體博士，晚上教數學，現在主要帶小五到國三。之前在台積電做過離子佈植設備工程師，課餘玩鐵人三項。我相信數學跟耐力一樣，是一天一天練出來的。這個網站的每一題都至少有兩種解法，讓孩子看到「原來還可以這樣想」。

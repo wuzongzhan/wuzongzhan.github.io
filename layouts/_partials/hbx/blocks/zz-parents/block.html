@@ -1,30 +1,56 @@
-{{/* 首頁「給家長」：老師介紹、照片、網站規模（自動算）、聯絡方式。
+{{/* 首頁「給家長」：先說孩子會得到什麼（承諾＋數感檢測按鈕），再用一題對照「硬算」和「數感」，最後才是老師介紹和聯絡方式。
      聯絡方式來自 config/_default/params.yaml 的 zz.contact（line、line_url、email、form_url），有填的才顯示。 */}}
 {{ $page := .wcPage }}
 {{ $c := .wcBlock.content }}
 {{ $ct := site.Params.zz.contact | default dict }}
-{{ $total := 0 }}{{ $mMin := 99 }}{{ $mMax := 0 }}{{ $ng := 0 }}
-{{ range partial "zz-grades.html" . }}{{ $g := . }}{{ $ng = add $ng 1 }}{{ range index site.Data $g.data }}{{ if eq .grade $g.grade }}{{ $total = add $total (len .problems) }}{{ range .problems }}{{ with .methods }}{{ $m := len . }}{{ if lt $m $mMin }}{{ $mMin = $m }}{{ end }}{{ if gt $m $mMax }}{{ $mMax = $m }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}
 {{ $photo := "" }}
 {{ with $c.photo }}{{ with resources.Get . }}{{ $photo = .Fill "640x760 Top webp q82" }}{{ end }}{{ end }}
 <div class="zz-wrap zz-parents">
+  <section class="zz-promise">
+    {{ with $c.kicker }}<p class="zz-kicker">{{ . }}</p>{{ end }}
+    <h2 class="zz-h2">{{ $c.promise_title }}</h2>
+    {{ with $c.promise_text }}<p class="zz-promise__text">{{ . }}</p>{{ end }}
+    {{ with $c.cta }}
+      <p class="zz-promise__cta"><a class="zz-btn zz-btn--primary zz-promise__btn" href="{{ .url | relURL }}">{{ .text }}</a>{{ with .note }}<span class="zz-promise__note">{{ . }}</span>{{ end }}</p>
+    {{ end }}
+  </section>
+
+  {{ with $c.compare }}
+  <section class="zz-cmp" aria-labelledby="zz-cmp-h">
+    <h3 class="zz-h3" id="zz-cmp-h">{{ .title }}</h3>
+    {{ with .question }}<p class="zz-cmp__q">{{ . }}</p>{{ end }}
+    <div class="zz-cmp__grid">
+      {{ with .brute }}
+      <div class="zz-cmp__col zz-cmp__col--brute">
+        <p class="zz-cmp__label">{{ .label }}</p>
+        <ol class="zz-cmp__steps">{{ range .steps }}<li>{{ . }}</li>{{ end }}</ol>
+        {{ with .result }}<p class="zz-cmp__res">{{ . }}</p>{{ end }}
+      </div>
+      {{ end }}
+      {{ with .sense }}
+      <div class="zz-cmp__col zz-cmp__col--sense">
+        <p class="zz-cmp__label">{{ .label }}</p>
+        <figure class="zz-pic zz-cmp__fig">{{ partial "zz-fig-stairs.html" . }}</figure>
+        <ol class="zz-cmp__steps">{{ range .steps }}<li>{{ . }}</li>{{ end }}</ol>
+        {{ with .result }}<p class="zz-cmp__res">{{ . }}</p>{{ end }}
+      </div>
+      {{ end }}
+    </div>
+    {{ with .note }}<p class="zz-cmp__note">{{ . }}</p>{{ end }}
+  </section>
+  {{ end }}
+
   <div class="zz-parents__card">
     {{ with $photo }}
       <figure class="zz-parents__photo"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ site.Params.zz.teacher | default site.Title }}" loading="lazy" decoding="async"></figure>
     {{ end }}
     <div class="zz-parents__body">
-      {{ with $c.kicker }}<p class="zz-kicker">{{ . }}</p>{{ end }}
-      <h2 class="zz-h2">{{ $c.title }}</h2>
+      <h3 class="zz-h3">{{ $c.title }}</h3>
       <div class="zz-parents__text">{{ $c.text | $page.RenderString }}</div>
-      {{ with $c.tags }}<ul class="zz-tags" aria-label="老師簡介">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
-      <dl class="zz-stats">
-        <div><dt>題庫</dt><dd>{{ $total }}<small> 題</small></dd></div>
-        <div><dt>每題解法</dt><dd>{{ if eq $mMin $mMax }}{{ $mMin }}{{ else }}{{ $mMin }}～{{ $mMax }}{{ end }}<small> 種</small></dd></div>
-        <div><dt>年級</dt><dd>{{ $ng }}<small> 個專區</small></dd></div>
-      </dl>
       {{ with $c.links }}
         <p class="zz-parents__links">{{ range . }}<a href="{{ if hasPrefix .url "http" }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}">{{ .text }}</a>{{ end }}</p>
       {{ end }}
+      {{ with $c.tags }}<ul class="zz-tags zz-tags--sm" aria-label="老師簡介">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
     </div>
   </div>
   <div class="zz-parents__contact" id="contact">

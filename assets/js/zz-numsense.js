@@ -1,0 +1,127 @@
+/* 3 分鐘數感檢測：選年級 → 6 題 → 馬上出報告。
+   題目在 data/numsense.json。不存、不送任何資料，重新整理就清空。 */
+(function () {
+  var root = document.getElementById('zz-ns');
+  var src = document.getElementById('zz-ns-data');
+  if (!root || !src) return;
+  var D = JSON.parse(src.textContent);
+  var LEVEL = [
+    { name: '打底', l: '基礎', text: '先把觀念和基本題做熟，再往上走。從基礎題開始，每天幾題就好。' },
+    { name: '主線', l: '標準', text: '基本觀念有了，接下來練段考常見的標準題，把卡住的地方補起來。' },
+    { name: '挑戰', l: '挑戰', text: '想法很靈活，可以直接挑戰比較難的題目，多看一題多解。' }
+  ];
+  var st = { g: null, i: 0, picks: [] };
+
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function bankUrl(g, extra) { return '/problems/?g=' + g + extra; }
+  function show(node) { root.innerHTML = ''; root.appendChild(node); var top = root.getBoundingClientRect().top + window.scrollY - 90; if (window.scrollY > top) window.scrollTo(0, top); }
+
+  function start() {
+    var box = el('div', 'zz-ns__card');
+    box.appendChild(el('p', 'zz-ns__kicker', '6 題・大約 3 分鐘'));
+    box.appendChild(el('h2', 'zz-ns__h', '孩子現在讀幾年級？'));
+    box.appendChild(el('p', 'zz-ns__lead', '不用計算紙，憑想法選答案。看的是怎麼想，不是算多快。'));
+    var row = el('div', 'zz-ns__grades');
+    D.order.forEach(function (g) {
+      var b = el('button', 'zz-btn zz-btn--primary zz-ns__g', esc(D.grades[g].label));
+      b.type = 'button';
+      b.addEventListener('click', function () { st = { g: g, i: 0, picks: [] }; ask(); });
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+    box.appendChild(el('p', 'zz-ns__fine', '做完馬上出報告。答案只留在這個畫面，不會存起來或送出去。'));
+    show(box);
+  }
+
+  function ask() {
+    var G = D.grades[st.g], q = G.qs[st.i], n = G.qs.length;
+    var box = el('div', 'zz-ns__card');
+    var top = el('div', 'zz-ns__top');
+    top.appendChild(el('span', 'zz-ns__grade', esc(G.label)));
+    top.appendChild(el('span', 'zz-ns__count', '第 ' + (st.i + 1) + ' / ' + n + ' 題'));
+    box.appendChild(top);
+    var bar = el('div', 'zz-ns__bar'); var fill = el('span'); fill.style.width = (st.i / n * 100) + '%'; bar.appendChild(fill); box.appendChild(bar);
+    box.appendChild(el('p', 'zz-ns__q', esc(q.q)));
+    if (q.fig) box.appendChild(el('figure', 'zz-pic zz-ns__fig', q.fig));
+    var opts = el('div', 'zz-ns__opts');
+    q.opts.forEach(function (o, k) {
+      var b = el('button', 'zz-ns__opt', '<b>' + 'ABCD'.charAt(k) + '</b><span>' + esc(o) + '</span>');
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        st.picks[st.i] = k;
+        if (st.i + 1 < n) { st.i++; ask(); } else report();
+      });
+      opts.appendChild(b);
+    });
+    box.appendChild(opts);
+    if (st.i > 0) {
+      var back = el('button', 'zz-ns__back', '← 上一題'); back.type = 'button';
+      back.addEventListener('click', function () { st.i--; ask(); });
+      box.appendChild(back);
+    }
+    show(box);
+    var first = opts.querySelector('button'); if (first) first.focus({ preventScroll: true });
+  }
+
+  function report() {
+    var G = D.grades[st.g], qs = G.qs, right = 0, bySkill = {}, wrong = [];
+    qs.forEach(function (q, i) {
+      var ok = st.picks[i] === q.ans; if (ok) right++; else wrong.push(i);
+      var s = bySkill[q.skill] || (bySkill[q.skill] = { ok: 0, n: 0 }); s.n++; if (ok) s.ok++;
+    });
+    var lv = LEVEL[right <= 2 ? 0 : right <= 4 ? 1 : 2];
+    var box = el('div', 'zz-ns__card zz-ns__report');
+    box.appendChild(el('p', 'zz-ns__kicker', esc(G.label) + '・數感小報告'));
+    box.appendChild(el('h2', 'zz-ns__h', '答對 ' + right + ' / ' + qs.length + ' 題，建議從「' + lv.name + '」開始'));
+    box.appendChild(el('p', 'zz-ns__lead', esc(lv.text)));
+
+    var skills = Object.keys(D.skills);
+    var good = skills.filter(function (s) { return bySkill[s] && bySkill[s].ok === bySkill[s].n; });
+    var stuck = skills.filter(function (s) { return bySkill[s] && bySkill[s].ok < bySkill[s].n; });
+    var grid = el('div', 'zz-ns__cols');
+    var g1 = el('section', 'zz-ns__col zz-ns__col--good');
+    g1.appendChild(el('h3', null, '強項'));
+    g1.appendChild(good.length ? list(good, 'good') : el('p', null, '這次還沒有全對的能力，沒關係，下面告訴你從哪裡補起。'));
+    var g2 = el('section', 'zz-ns__col zz-ns__col--stuck');
+    g2.appendChild(el('h3', null, '卡住的地方'));
+    g2.appendChild(stuck.length ? list(stuck, 'stuck') : el('p', null, '這次每一種想法都答對了。'));
+    grid.appendChild(g1); grid.appendChild(g2); box.appendChild(grid);
+
+    if (wrong.length) {
+      box.appendChild(el('h3', 'zz-ns__sub', '答錯的題目，錯在哪裡'));
+      wrong.forEach(function (i) {
+        var q = qs[i], p = st.picks[i];
+        var it = el('details', 'zz-ns__miss');
+        it.appendChild(el('summary', null, '<span class="zz-ns__tag">' + esc(q.skill) + '</span>' + esc(q.q)));
+        var body = el('div', 'zz-ns__missbody');
+        body.appendChild(el('p', null, '<b>選了：</b>' + esc(q.opts[p]) + '。' + esc(q.miss[p] || '')));
+        body.appendChild(el('p', null, '<b>正確答案：</b>' + esc(q.opts[q.ans]) + '。' + esc(q.why)));
+        body.appendChild(el('p', null, '<a href="' + bankUrl(st.g, '&q=' + encodeURIComponent(q.unit)) + '">練「' + esc(q.unit) + '」的題目 →</a>'));
+        it.appendChild(body); box.appendChild(it);
+      });
+    }
+
+    // 預留：之後用真實段考分析的數字（例如「段考裡有 X% 學生也錯這類題」）。現在不放任何數字。
+    var real = el('aside', 'zz-ns__real');
+    real.setAttribute('data-ns-real', '');
+    real.appendChild(el('h3', null, '和真實段考比一比（整理中）'));
+    real.appendChild(el('p', null, '我正在分析國中段考題，整理好之後，這裡會告訴你：孩子卡住的這類題，在段考裡有多少學生也錯、通常錯在哪一步。'));
+    box.appendChild(real);
+
+    var act = el('div', 'zz-ns__acts');
+    act.appendChild(link('zz-btn zz-btn--primary', bankUrl(st.g, '&l=' + encodeURIComponent(lv.l)), '從「' + lv.name + '」題目開始練'));
+    var again = el('button', 'zz-btn zz-btn--ghost', '換年級再測一次'); again.type = 'button';
+    again.addEventListener('click', start); act.appendChild(again);
+    box.appendChild(act);
+    box.appendChild(el('p', 'zz-ns__fine', '6 題只能看出大方向，不是考試成績。每一題的想法，在題庫裡都有兩三種解法可以看。'));
+    show(box);
+  }
+  function list(arr, kind) {
+    var ul = el('ul');
+    arr.forEach(function (s) { ul.appendChild(el('li', null, '<b>' + esc(s) + '</b>：' + esc(D.skills[s][kind]))); });
+    return ul;
+  }
+  function link(cls, href, text) { var a = el('a', cls, esc(text)); a.href = href; return a; }
+  start();
+})();
