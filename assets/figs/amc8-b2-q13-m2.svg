@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" class="zf" role="img" aria-label="從 P 往下切，左右兩塊各被三角形占一半">
+<rect x="20" y="20" width="50" height="120" class="zf-ln zf-bg"/>
+<rect x="70" y="20" width="110" height="120" class="zf-ln zf-bg"/>
+<polygon points="70,20 20,140 70,140" class="zf-ln zf-fill"/>
+<polygon points="70,20 70,140 180,140" class="zf-ln zf-fill2"/>
+<text x="66" y="14" class="zf-a">P</text>
+</svg>
