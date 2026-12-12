@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 230" class="zf" role="img" aria-label="半徑 10 的圓，弦 16 在上方，弦 12 可能在圓心同側（虛線）或另一側">
+<circle cx="110" cy="110" r="100" class="zf-ln zf-bg"/>
+<line x1="30" y1="50" x2="190" y2="50" class="zf-ln zf-acc"/>
+<line x1="50" y1="190" x2="170" y2="190" class="zf-ln"/>
+<line x1="50" y1="30" x2="170" y2="30" class="zf-ln zf-dash"/>
+<circle cx="110" cy="110" r="3" class="zf-solid"/>
+<line x1="110" y1="110" x2="110" y2="50" class="zf-thin zf-dash"/>
+<line x1="110" y1="110" x2="110" y2="190" class="zf-thin zf-dash"/>
+<text x="118" y="114" text-anchor="start" class="zf-b">O</text>
+<text x="196" y="54" text-anchor="start" class="zf-s">16</text>
+<text x="176" y="194" text-anchor="start" class="zf-s">12</text>
+<text x="176" y="34" text-anchor="start" class="zf-s">12</text>
+</svg>

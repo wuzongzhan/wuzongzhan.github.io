@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 190" class="zf" role="img" aria-label="三角形 ABC 裡有一個正方形，下邊貼在 BC 上">
+<polygon points="100,10 20,170 260,170" class="zf-ln zf-bg"/>
+<rect x="68" y="74" width="96" height="96" class="zf-ln zf-fill"/>
+<line x1="100" y1="10" x2="100" y2="170" class="zf-thin zf-dash"/>
+<text x="100" y="6" text-anchor="middle" class="zf-b">A</text>
+<text x="12" y="184" text-anchor="middle" class="zf-b">B</text>
+<text x="268" y="184" text-anchor="middle" class="zf-b">C</text>
+<text x="140" y="186" text-anchor="middle" class="zf-s">12</text>
+<text x="108" y="50" text-anchor="start" class="zf-s">高 8</text>
+<text x="116" y="126" text-anchor="middle" class="zf-s zf-a">x</text>
+</svg>

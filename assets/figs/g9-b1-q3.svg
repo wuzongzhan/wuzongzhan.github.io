@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 170" class="zf" role="img" aria-label="直角三角形 ABC，C 是直角，CD 垂直斜邊 AB，AD=4、DB=9">
+<polygon points="20,150 254,150 92,42" class="zf-ln zf-fill"/>
+<line x1="92" y1="42" x2="92" y2="150" class="zf-ln zf-dash"/>
+<polyline points="92,138 104,138 104,150" class="zf-thin"/>
+<text x="12" y="164" text-anchor="middle" class="zf-b">A</text>
+<text x="92" y="166" text-anchor="middle" class="zf-b">D</text>
+<text x="262" y="164" text-anchor="middle" class="zf-b">B</text>
+<text x="92" y="32" text-anchor="middle" class="zf-b">C</text>
+<text x="56" y="166" text-anchor="middle" class="zf-s">4</text>
+<text x="172" y="166" text-anchor="middle" class="zf-s">9</text>
+</svg>

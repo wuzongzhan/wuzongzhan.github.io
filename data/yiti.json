@@ -4338,5 +4338,471 @@
     "trap": "$14$ 公分不是原長，掛了 $2$ 公斤已經拉長了。"
    }
   ]
+ },
+ {
+  "id": "g9-b1",
+  "grade": "g9",
+  "title": "國三題庫 1",
+  "range": "相似形、三角形的心、圓、推理證明",
+  "bank": true,
+  "problems": [
+   {
+    "no": "1",
+    "q": "兩個相似三角形的對應邊長比是 $2:3$。小三角形的周長是 $24$、面積是 $32$，大三角形的周長和面積各是多少？",
+    "methods": [
+     {
+      "title": "解法一：周長比等於邊長比，面積比是平方",
+      "body": "周長 $24\\times\\dfrac{3}{2}=36$。面積比 $2^2:3^2=4:9$，面積 $32\\times\\dfrac{9}{4}=72$。"
+     },
+     {
+      "title": "解法二：切成小格子",
+      "body": "邊長 $2$ 份的三角形可以切成 $2\\times2=4$ 個一樣的小三角形，邊長 $3$ 份的可以切成 $3\\times3=9$ 個。\n\n每個小三角形 $32\\div4=8$，大三角形 $9\\times8=72$。"
+     }
+    ],
+    "answer": "周長 $36$；面積 $72$",
+    "trap": "面積比不是 $2:3$，邊長放大幾倍，面積要放大平方倍。"
+   },
+   {
+    "no": "2",
+    "q": "小明把鏡子平放在地上，往後退到剛好從鏡中看到樹頂。他的眼睛離地 $1.5$ 公尺，人到鏡子 $2$ 公尺，鏡子到樹 $12$ 公尺。樹高幾公尺？",
+    "methods": [
+     {
+      "title": "解法一：兩個相似的直角三角形",
+      "body": "入射角等於反射角，人和樹都和地面垂直，兩個直角三角形相似。\n\n$\\dfrac{\\text{樹高}}{1.5}=\\dfrac{12}{2}$，樹高 $1.5\\times6=9$ 公尺。"
+     },
+     {
+      "title": "解法二：用放大倍數",
+      "body": "樹到鏡子的距離是人到鏡子的 $12\\div2=6$ 倍，樹高也是眼高的 $6$ 倍：$1.5\\times6=9$ 公尺。"
+     }
+    ],
+    "answer": "$9$ 公尺",
+    "pic": "g9-b1-q2"
+   },
+   {
+    "no": "3",
+    "q": "直角 $\\triangle ABC$ 中 $\\angle C=90^\\circ$，$\\overline{CD}\\perp\\overline{AB}$ 於 $D$。$\\overline{AD}=4$，$\\overline{DB}=9$，求 $\\overline{CD}$ 和 $\\overline{AC}$。",
+    "methods": [
+     {
+      "title": "解法一：母子相似",
+      "body": "$\\triangle ACD\\sim\\triangle CBD$，所以 $\\dfrac{\\overline{CD}}{4}=\\dfrac{9}{\\overline{CD}}$，$\\overline{CD}^2=36$，$\\overline{CD}=6$。\n\n$\\overline{AC}=\\sqrt{4^2+6^2}=\\sqrt{52}=2\\sqrt{13}$。"
+     },
+     {
+      "title": "解法二：大三角形和小三角形相似",
+      "body": "$\\triangle ACD\\sim\\triangle ABC$，$\\dfrac{\\overline{AC}}{\\overline{AB}}=\\dfrac{\\overline{AD}}{\\overline{AC}}$，$\\overline{AC}^2=4\\times13=52$，$\\overline{AC}=2\\sqrt{13}$。\n\n$\\overline{CD}=\\sqrt{52-16}=6$。"
+     }
+    ],
+    "answer": "CD $6$；AC $2\\sqrt{13}$",
+    "think": "斜邊上的高把直角三角形分成三個彼此相似的三角形，記住 $\\overline{CD}^2=\\overline{AD}\\times\\overline{DB}$ 很好用。",
+    "pic": "g9-b1-q3"
+   },
+   {
+    "no": "4",
+    "q": "梯形 $ABCD$ 中 $\\overline{AD}\\parallel\\overline{BC}$，$\\overline{AD}=4$，$\\overline{BC}=10$，對角線交於 $O$。$\\triangle AOD$ 的面積是 $8$，求 $\\triangle BOC$ 的面積和梯形的面積。",
+    "methods": [
+     {
+      "title": "解法一：相似再算面積比",
+      "body": "$\\triangle AOD\\sim\\triangle COB$，邊長比 $4:10=2:5$，面積比 $4:25$，$\\triangle BOC=8\\times\\dfrac{25}{4}=50$。\n\n$\\overline{AO}:\\overline{OC}=2:5$，$\\triangle AOB$ 和 $\\triangle AOD$ 同高，所以 $\\triangle COD=8\\times\\dfrac{5}{2}=20$，$\\triangle AOB$ 也是 $20$。梯形 $8+50+20+20=98$。"
+     },
+     {
+      "title": "解法二：用梯形公式驗算",
+      "body": "$\\triangle AOD$ 的高 $h_1$：$\\dfrac{4h_1}{2}=8$，$h_1=4$。上下兩個三角形高的比 $2:5$，梯形高 $4\\times\\dfrac{7}{2}=14$。\n\n梯形 $\\dfrac{(4+10)\\times14}{2}=98$；$\\triangle BOC=\\dfrac{10\\times10}{2}=50$。"
+     }
+    ],
+    "answer": "△BOC $50$；梯形 $98$",
+    "trap": "旁邊兩塊 $\\triangle AOB$、$\\triangle COD$ 面積相等，但不是相似三角形。",
+    "pic": "g9-b1-q4"
+   },
+   {
+    "no": "5",
+    "q": "$\\triangle ABC$ 的底 $\\overline{BC}=12$，高是 $8$。一個正方形的一邊在 $\\overline{BC}$ 上，另外兩個頂點分別在 $\\overline{AB}$、$\\overline{AC}$ 上。正方形的邊長是多少？",
+    "methods": [
+     {
+      "title": "解法一：上面的小三角形和原三角形相似",
+      "body": "設邊長 $x$。上面的小三角形底是 $x$、高是 $8-x$，和 $\\triangle ABC$ 相似：$\\dfrac{x}{12}=\\dfrac{8-x}{8}$。\n\n$8x=96-12x$，$x=4.8$。"
+     },
+     {
+      "title": "解法二：面積拼起來",
+      "body": "$\\triangle ABC$ 面積 $48$，等於上面小三角形、正方形、左右兩個小三角形的和：\n\n$\\dfrac{x(8-x)}{2}+x^2+\\dfrac{(12-x)x}{2}=48$，整理得 $10x=48$，$x=4.8$。"
+     }
+    ],
+    "answer": "$4.8$",
+    "think": "解法二算到最後，$x^2$ 會全部消掉，答案就是 $\\dfrac{\\text{底}\\times\\text{高}}{\\text{底}+\\text{高}}$。",
+    "pic": "g9-b1-q5"
+   },
+   {
+    "no": "6",
+    "q": "$\\triangle ABC$ 中，$D$ 在 $\\overline{BC}$ 上且 $\\overline{BD}:\\overline{DC}=2:1$，$E$ 是 $\\overline{AD}$ 的中點，$\\overline{BE}$ 延長交 $\\overline{AC}$ 於 $F$。若 $\\overline{AC}=15$，$\\overline{AF}$ 是多少？",
+    "methods": [
+     {
+      "title": "解法一：作平行線",
+      "body": "過 $D$ 作 $\\overline{DG}\\parallel\\overline{BF}$，交 $\\overline{AC}$ 於 $G$。\n\n在 $\\triangle CBF$ 中，$\\overline{CG}:\\overline{GF}=\\overline{CD}:\\overline{DB}=1:2$。在 $\\triangle ADG$ 中，$E$ 是 $\\overline{AD}$ 中點且 $\\overline{EF}\\parallel\\overline{DG}$，所以 $\\overline{AF}=\\overline{FG}$。\n\n$\\overline{AF}:\\overline{FG}:\\overline{GC}=2:2:1$，$\\overline{AF}=15\\times\\dfrac{2}{5}=6$。"
+     },
+     {
+      "title": "解法二：放到坐標上",
+      "body": "因為比例不會因為三角形形狀改變，取 $B(0,0)$、$C(3,0)$、$D(2,0)$、$A(0,3)$，$E(1,1.5)$。\n\n直線 $BE$：$y=1.5x$；直線 $AC$：$x+y=3$。交點 $F(1.2,1.8)$，$\\overline{AF}:\\overline{FC}=1.2:1.8=2:3$，$\\overline{AF}=6$。"
+     }
+    ],
+    "answer": "$6$"
+   },
+   {
+    "no": "7",
+    "q": "$\\triangle ABC$ 的面積是 $60$，$G$ 是重心，$E$ 是 $\\overline{AC}$ 的中點。$\\triangle GBC$ 和 $\\triangle AGE$ 的面積各是多少？",
+    "methods": [
+     {
+      "title": "解法一：三條中線切成六塊",
+      "body": "三條中線把三角形切成 $6$ 個面積相等的小三角形，每塊 $60\\div6=10$。\n\n$\\triangle GBC$ 是 $2$ 塊，面積 $20$；$\\triangle AGE$ 是 $1$ 塊，面積 $10$。"
+     },
+     {
+      "title": "解法二：用重心分中線 2:1",
+      "body": "$G$ 到 $\\overline{BC}$ 的距離是 $A$ 到 $\\overline{BC}$ 的 $\\dfrac{1}{3}$，$\\triangle GBC=60\\times\\dfrac{1}{3}=20$。\n\n$\\triangle ABE=30$，$\\overline{BG}:\\overline{GE}=2:1$，$\\triangle AGE=30\\times\\dfrac{1}{3}=10$。"
+     }
+    ],
+    "answer": "△GBC $20$；△AGE $10$"
+   },
+   {
+    "no": "8",
+    "q": "$I$ 是 $\\triangle ABC$ 的內心，$\\angle A=70^\\circ$。$\\angle BIC$ 是幾度？",
+    "methods": [
+     {
+      "title": "解法一：角平分線各取一半",
+      "body": "$\\angle B+\\angle C=110^\\circ$，各取一半加起來 $55^\\circ$。$\\angle BIC=180-55=125$ 度。"
+     },
+     {
+      "title": "解法二：公式",
+      "body": "內心的角 $\\angle BIC=90^\\circ+\\dfrac{1}{2}\\angle A=90+35=125$ 度。"
+     }
+    ],
+    "answer": "$125$ 度",
+    "trap": "外心的公式是 $\\angle BOC=2\\angle A$，不要和內心搞混。"
+   },
+   {
+    "no": "9",
+    "q": "銳角 $\\triangle ABC$ 的外心是 $O$，$\\angle A=50^\\circ$。$\\angle BOC$ 和 $\\angle OBC$ 各是幾度？",
+    "methods": [
+     {
+      "title": "解法一：外接圓的圓心角",
+      "body": "$O$ 是外接圓圓心，$\\angle BOC$ 是 $\\overset{\\frown}{BC}$ 的圓心角，等於圓周角 $\\angle A$ 的 $2$ 倍：$100$ 度。\n\n$\\overline{OB}=\\overline{OC}$，$\\angle OBC=(180-100)\\div2=40$ 度。"
+     },
+     {
+      "title": "解法二：三個等腰三角形",
+      "body": "$\\overline{OA}=\\overline{OB}=\\overline{OC}$，設 $\\angle OAB=\\angle OBA=x$、$\\angle OBC=\\angle OCB=y$、$\\angle OCA=\\angle OAC=z$。\n\n$2(x+y+z)=180$，$x+y+z=90$；$\\angle A=x+z=50$，所以 $y=40$，$\\angle BOC=180-80=100$ 度。"
+     }
+    ],
+    "answer": "∠BOC $100$ 度；∠OBC $40$ 度"
+   },
+   {
+    "no": "10",
+    "q": "$\\triangle ABC$ 三邊長是 $13$、$14$、$15$。它的內切圓半徑是多少？",
+    "methods": [
+     {
+      "title": "解法一：先求高再用面積",
+      "body": "以 $14$ 為底，高把底分成 $x$ 和 $14-x$：$13^2-x^2=15^2-(14-x)^2$，$x=5$，高 $12$，面積 $84$。\n\n連內心到三頂點切成三塊，每塊的高都是 $r$：$\\dfrac{r(13+14+15)}{2}=84$，$r=4$。"
+     },
+     {
+      "title": "解法二：拼兩個熟悉的直角三角形",
+      "body": "$5$、$12$、$13$ 和 $9$、$12$、$15$ 兩個直角三角形，沿著長 $12$ 的股拼起來，底是 $5+9=14$，剛好是這個三角形。\n\n面積 $30+54=84$，周長 $42$，$r=\\dfrac{2\\times84}{42}=4$。"
+     }
+    ],
+    "answer": "$4$"
+   },
+   {
+    "no": "11",
+    "q": "坐標平面上 $A(2,7)$、$B(-3,1)$、$C(7,-2)$。$\\triangle ABC$ 的重心坐標是多少？",
+    "methods": [
+     {
+      "title": "解法一：三點坐標平均",
+      "body": "$x=\\dfrac{2-3+7}{3}=2$，$y=\\dfrac{7+1-2}{3}=2$，重心 $(2,2)$。"
+     },
+     {
+      "title": "解法二：中線三等分",
+      "body": "$\\overline{BC}$ 的中點 $D(2,-0.5)$。重心在 $\\overline{AD}$ 上，$\\overline{AG}:\\overline{GD}=2:1$。\n\n$A$ 到 $D$ 的 $y$ 坐標往下 $7.5$，走 $\\dfrac{2}{3}$ 是 $5$：$G(2,7-5)=(2,2)$。"
+     }
+    ],
+    "answer": "x 坐標 $2$；y 坐標 $2$"
+   },
+   {
+    "no": "12",
+    "q": "直角 $\\triangle ABC$ 中 $\\angle C=90^\\circ$，$\\overline{BC}=6$，$\\overline{AC}=8$。外心是 $O$，內心是 $I$，$\\overline{OI}$ 是多少？",
+    "methods": [
+     {
+      "title": "解法一：坐標法",
+      "body": "$C(0,0)$、$A(8,0)$、$B(0,6)$。外心是斜邊中點 $O(4,3)$。\n\n內切圓半徑 $r=\\dfrac{6+8-10}{2}=2$，內心 $I(2,2)$。$\\overline{OI}=\\sqrt{2^2+1^2}=\\sqrt{5}$。"
+     },
+     {
+      "title": "解法二：從切點算",
+      "body": "內切圓切斜邊 $\\overline{AB}$ 於 $T$，$\\overline{AT}=\\dfrac{8+10-6}{2}=6$，而 $\\overline{AO}=5$，所以 $\\overline{OT}=1$。\n\n$\\overline{IT}\\perp\\overline{AB}$ 且 $\\overline{IT}=2$，$\\overline{OI}=\\sqrt{1^2+2^2}=\\sqrt{5}$。"
+     }
+    ],
+    "answer": "$\\sqrt{5}$"
+   },
+   {
+    "no": "13",
+    "q": "$\\overline{AB}$ 是圓 $O$ 的直徑，$C$ 在圓上，$\\angle CAB=35^\\circ$。$\\angle ABC$ 是幾度？",
+    "methods": [
+     {
+      "title": "解法一：直徑所對的圓周角是直角",
+      "body": "$\\angle ACB=90^\\circ$，$\\angle ABC=180-90-35=55$ 度。"
+     },
+     {
+      "title": "解法二：連 OC",
+      "body": "$\\overline{OA}=\\overline{OC}$，$\\angle OCA=35^\\circ$；$\\overline{OB}=\\overline{OC}$，設 $\\angle OBC=\\angle OCB=x$。\n\n$\\triangle ABC$ 內角和：$35+35+x+x=180$，$x=55$ 度。"
+     }
+    ],
+    "answer": "$55$ 度"
+   },
+   {
+    "no": "14",
+    "q": "$\\overline{PA}$、$\\overline{PB}$ 是圓 $O$ 的兩條切線，切點 $A$、$B$，$\\angle APB=50^\\circ$。$C$ 在優弧 $AB$ 上，$\\angle ACB$ 是幾度？",
+    "methods": [
+     {
+      "title": "解法一：四邊形內角和",
+      "body": "$\\angle OAP=\\angle OBP=90^\\circ$，四邊形 $OAPB$ 中 $\\angle AOB=360-90-90-50=130^\\circ$。\n\n$\\angle ACB$ 是圓周角，等於 $130\\div2=65$ 度。"
+     },
+     {
+      "title": "解法二：連 OP 看對稱",
+      "body": "$\\overline{OP}$ 平分 $\\angle APB$，$\\angle APO=25^\\circ$，$\\angle AOP=90-25=65^\\circ$。\n\n$\\angle AOB=2\\times65^\\circ$，圓周角 $\\angle ACB$ 是它的一半，剛好是 $65$ 度。"
+     }
+    ],
+    "answer": "$65$ 度"
+   },
+   {
+    "no": "15",
+    "q": "圓的半徑是 $10$，圓內有兩條平行弦，長分別是 $12$ 和 $16$。兩弦之間的距離可能是多少？",
+    "methods": [
+     {
+      "title": "解法一：先求弦心距",
+      "body": "弦 $16$：弦心距 $\\sqrt{10^2-8^2}=6$。弦 $12$：弦心距 $\\sqrt{10^2-6^2}=8$。\n\n兩弦在圓心同側，距離 $8-6=2$；在兩側，距離 $8+6=14$。"
+     },
+     {
+      "title": "解法二：放到坐標上",
+      "body": "圓心在原點，弦 $16$ 的兩端在 $y=\\pm6$，弦 $12$ 的兩端在 $y=\\pm8$。\n\n取 $y=6$ 那條，和 $y=8$ 相距 $2$，和 $y=-8$ 相距 $14$。"
+     }
+    ],
+    "answer": "較近 $2$；較遠 $14$",
+    "trap": "只畫一種圖會漏掉另一個答案。",
+    "pic": "g9-b1-q15"
+   },
+   {
+    "no": "16",
+    "q": "圓內接四邊形 $ABCD$ 中，$\\angle A:\\angle B:\\angle C=2:3:7$。$\\angle D$ 是幾度？",
+    "methods": [
+     {
+      "title": "解法一：對角互補",
+      "body": "$\\angle A+\\angle C=180^\\circ$，$2+7=9$ 份是 $180^\\circ$，每份 $20^\\circ$。$\\angle B=60^\\circ$，$\\angle D=180-60=120$ 度。"
+     },
+     {
+      "title": "解法二：四個角加起來",
+      "body": "$\\angle A=40^\\circ$、$\\angle B=60^\\circ$、$\\angle C=140^\\circ$，四邊形內角和 $360^\\circ$，$\\angle D=360-240=120$ 度。"
+     }
+    ],
+    "answer": "$120$ 度"
+   },
+   {
+    "no": "17",
+    "q": "正六邊形內接於半徑 $6$ 的圓。正六邊形的周長和面積各是多少？",
+    "methods": [
+     {
+      "title": "解法一：切成六個正三角形",
+      "body": "連圓心到六個頂點，切成 $6$ 個邊長 $6$ 的正三角形，所以邊長 $6$、周長 $36$。\n\n正三角形高 $3\\sqrt{3}$，面積 $\\dfrac{6\\times3\\sqrt{3}}{2}=9\\sqrt{3}$，六個是 $54\\sqrt{3}$。"
+     },
+     {
+      "title": "解法二：中間長方形加兩邊",
+      "body": "六邊形可以切成中間一個長方形和左右兩個等腰三角形。長方形長 $6$、寬 $6\\sqrt{3}$，面積 $36\\sqrt{3}$。\n\n兩個等腰三角形底 $6\\sqrt{3}$、高 $3$，共 $2\\times\\dfrac{6\\sqrt{3}\\times3}{2}=18\\sqrt{3}$。合計 $54\\sqrt{3}$。"
+     }
+    ],
+    "answer": "周長 $36$；面積 $54\\sqrt{3}$"
+   },
+   {
+    "no": "18",
+    "q": "坐標平面上，圓心 $(3,4)$、半徑 $5$ 的圓和 $x$ 軸交於兩點。這兩點之間的距離是多少？",
+    "methods": [
+     {
+      "title": "解法一：弦心距",
+      "body": "圓心到 $x$ 軸的距離是 $4$，半弦長 $\\sqrt{5^2-4^2}=3$，弦長 $6$。"
+     },
+     {
+      "title": "解法二：找出交點",
+      "body": "原點到 $(3,4)$ 的距離是 $5$，所以原點在圓上。圓對直線 $x=3$ 左右對稱，另一個交點是 $(6,0)$，距離 $6$。"
+     }
+    ],
+    "answer": "$6$"
+   },
+   {
+    "no": "19",
+    "q": "兩圓半徑分別是 $9$ 和 $4$，兩圓外切。它們的外公切線（兩圓在同一側被切到的那條）在兩個切點之間的長度是多少？",
+    "methods": [
+     {
+      "title": "解法一：畫出直角三角形",
+      "body": "連兩圓心，長 $9+4=13$。從小圓圓心作平行公切線的線，和大圓半徑形成直角三角形，一股 $9-4=5$。\n\n另一股就是公切線長：$\\sqrt{13^2-5^2}=12$。"
+     },
+     {
+      "title": "解法二：整理成公式",
+      "body": "長度 $=\\sqrt{(R+r)^2-(R-r)^2}=\\sqrt{4Rr}=2\\sqrt{Rr}=2\\sqrt{36}=12$。"
+     }
+    ],
+    "answer": "$12$",
+    "think": "外切時外公切線長是 $2\\sqrt{Rr}$，記得這個結果可以快速驗算。",
+    "pic": "g9-b1-q19"
+   },
+   {
+    "no": "20",
+    "q": "下列哪一個敘述一定正確？",
+    "methods": [
+     {
+      "title": "解法一：用代數證明",
+      "body": "奇數寫成 $2m+1$、$2n+1$，相加 $2m+2n+2=2(m+n+1)$，是偶數，選 (D)。"
+     },
+     {
+      "title": "解法二：用點陣配對",
+      "body": "奇數排成兩兩一對，會剩下一個點。兩個奇數放在一起，兩個剩下的點剛好配成一對，全部配完，是偶數。\n\n其他選項舉例就能推翻，例如 $3+5=8$、$3\\times5=15$、$3+4=7$。"
+     }
+    ],
+    "answer": "(D) 兩個奇數的和是偶數",
+    "choices": [
+     "兩個奇數的和是奇數",
+     "兩個奇數的積是偶數",
+     "一個奇數加一個偶數是偶數",
+     "兩個奇數的和是偶數"
+    ],
+    "trap": "舉例只能推翻錯的敘述，要說明「一定正確」需要用代數證明。"
+   },
+   {
+    "no": "21",
+    "q": "任意連續三個整數的和，一定是哪一個最大的正整數的倍數？",
+    "methods": [
+     {
+      "title": "解法一：設中間數",
+      "body": "設三數是 $n-1$、$n$、$n+1$，和是 $3n$，一定是 $3$ 的倍數。"
+     },
+     {
+      "title": "解法二：試幾組",
+      "body": "$1+2+3=6$、$2+3+4=9$、$3+4+5=12$，三個和的最大公因數是 $3$。再用解法一說明一定成立。"
+     }
+    ],
+    "answer": "$3$",
+    "trap": "$6$ 是第一組的和，但 $9$ 不是 $6$ 的倍數，所以答案不是 $6$。"
+   },
+   {
+    "no": "22",
+    "q": "任意兩個連續奇數的平方差（大減小），一定是哪一個最大的正整數的倍數？",
+    "methods": [
+     {
+      "title": "解法一：用乘法公式",
+      "body": "設兩奇數 $2n-1$、$2n+1$，$(2n+1)^2-(2n-1)^2=8n$，一定是 $8$ 的倍數。"
+     },
+     {
+      "title": "解法二：試幾組",
+      "body": "$3^2-1^2=8$、$5^2-3^2=16$、$7^2-5^2=24$，最大公因數是 $8$。"
+     }
+    ],
+    "answer": "$8$"
+   },
+   {
+    "no": "23",
+    "q": "想說明「若 $a^2>b^2$，則 $a>b$」是錯的，下列哪一組 $a$、$b$ 可以當反例？",
+    "methods": [
+     {
+      "title": "解法一：反例要前提對、結論錯",
+      "body": "(B)：$9>4$ 成立，但 $-3>2$ 不成立，是反例。"
+     },
+     {
+      "title": "解法二：逐一檢查",
+      "body": "(A)、(C) 前提和結論都成立；(D) $1>4$ 不成立，前提錯就不能當反例。只剩 (B)。"
+     }
+    ],
+    "answer": "(B) $a=-3,\\ b=2$",
+    "choices": [
+     "$a=3,\\ b=2$",
+     "$a=-3,\\ b=2$",
+     "$a=2,\\ b=-1$",
+     "$a=-1,\\ b=-2$"
+    ],
+    "trap": "反例一定要先滿足「若」的條件。"
+   },
+   {
+    "no": "24",
+    "q": "如圖，$\\overleftrightarrow{AB}\\parallel\\overleftrightarrow{CD}$，$E$ 在兩平行線之間，$\\angle ABE=40^\\circ$，$\\angle CDE=30^\\circ$。$\\angle BED$ 是幾度？",
+    "methods": [
+     {
+      "title": "解法一：過 E 作平行線",
+      "body": "過 $E$ 作直線平行 $\\overleftrightarrow{AB}$（圖中虛線），也平行 $\\overleftrightarrow{CD}$。內錯角把 $\\angle BED$ 分成 $40^\\circ$ 和 $30^\\circ$，共 $70$ 度。"
+     },
+     {
+      "title": "解法二：延長成三角形",
+      "body": "延長 $\\overline{BE}$ 交 $\\overleftrightarrow{CD}$ 於 $F$，內錯角 $\\angle EFD=\\angle ABE=40^\\circ$。\n\n$\\angle BED$ 是 $\\triangle EFD$ 的外角，$=40+30=70$ 度。"
+     }
+    ],
+    "answer": "$70$ 度",
+    "pic": "g9-b1-q24"
+   },
+   {
+    "no": "25",
+    "q": "一個二位數，十位和個位數字不同。把它的十位和個位交換，得到新的二位數。原數和新數的差（大減小）一定是哪一個最大的正整數的倍數？",
+    "methods": [
+     {
+      "title": "解法一：用代數",
+      "body": "原數 $10a+b$，新數 $10b+a$，差 $9a-9b=9(a-b)$，一定是 $9$ 的倍數。"
+     },
+     {
+      "title": "解法二：試幾組",
+      "body": "$21-12=9$、$31-13=18$、$52-25=27$，最大公因數是 $9$。"
+     }
+    ],
+    "answer": "$9$"
+   },
+   {
+    "no": "26",
+    "q": "下列哪一個數不可能是某個整數的平方？",
+    "methods": [
+     {
+      "title": "解法一：看除以 4 的餘數",
+      "body": "偶數的平方是 $4$ 的倍數；奇數 $(2k+1)^2=4k^2+4k+1$，除以 $4$ 餘 $1$。平方數除以 $4$ 只會餘 $0$ 或 $1$。\n\n$3027=4\\times756+3$，餘 $3$，不可能是平方數。"
+     },
+     {
+      "title": "解法二：看個位數",
+      "body": "平方數的個位只可能是 $0$、$1$、$4$、$5$、$6$、$9$。$3027$ 個位是 $7$，不可能。\n\n其他三個是 $45^2$、$44^2$、$64^2$。"
+     }
+    ],
+    "answer": "(C) $3027$",
+    "choices": [
+     "$2025$",
+     "$1936$",
+     "$3027$",
+     "$4096$"
+    ]
+   },
+   {
+    "no": "27",
+    "q": "$\\triangle ABC$ 中，$\\angle B$、$\\angle C$ 的角平分線交於 $I$。過 $I$ 作 $\\overline{DE}\\parallel\\overline{BC}$，交 $\\overline{AB}$ 於 $D$、交 $\\overline{AC}$ 於 $E$。$\\overline{AB}=9$，$\\overline{AC}=7$，$\\triangle ADE$ 的周長是多少？",
+    "methods": [
+     {
+      "title": "解法一：找等腰三角形",
+      "body": "$\\angle DBI=\\angle IBC$（角平分線），$\\angle DIB=\\angle IBC$（平行線內錯角），所以 $\\angle DBI=\\angle DIB$，$\\overline{DI}=\\overline{DB}$。同理 $\\overline{EI}=\\overline{EC}$。\n\n周長 $=\\overline{AD}+\\overline{DI}+\\overline{IE}+\\overline{EA}=\\overline{AD}+\\overline{DB}+\\overline{EC}+\\overline{EA}=9+7=16$。"
+     },
+     {
+      "title": "解法二：用外角找等腰",
+      "body": "$\\overline{DE}\\parallel\\overline{BC}$，同位角 $\\angle ADE=\\angle ABC=2\\angle DBI$。$\\angle ADE$ 又是 $\\triangle DBI$ 的外角，等於 $\\angle DBI+\\angle DIB$，所以 $\\angle DIB=\\angle DBI$，$\\overline{DI}=\\overline{DB}$。\n\n同樣 $\\overline{EI}=\\overline{EC}$，周長是兩腰的和 $9+7=16$，和 $\\overline{BC}$ 多長無關。"
+     }
+    ],
+    "answer": "$16$",
+    "think": "「角平分線加平行線」通常會做出等腰三角形。"
+   },
+   {
+    "no": "28",
+    "q": "等腰 $\\triangle ABC$ 中 $\\overline{AB}=\\overline{AC}=10$，$\\overline{BC}=12$。$P$ 是 $\\overline{BC}$ 上任意一點，$P$ 到 $\\overline{AB}$、$\\overline{AC}$ 的距離和是多少？",
+    "methods": [
+     {
+      "title": "解法一：面積法",
+      "body": "$\\triangle ABC$ 底 $12$、高 $\\sqrt{10^2-6^2}=8$，面積 $48$。\n\n連 $\\overline{AP}$，$\\triangle ABP+\\triangle ACP=48$：$\\dfrac{10d_1}{2}+\\dfrac{10d_2}{2}=48$，$d_1+d_2=9.6$，不管 $P$ 在哪裡都一樣。"
+     },
+     {
+      "title": "解法二：把 P 移到端點",
+      "body": "既然和 $P$ 的位置無關，讓 $P=B$：到 $\\overline{AB}$ 的距離是 $0$，到 $\\overline{AC}$ 的距離就是 $\\overline{AC}$ 上的高。\n\n$\\dfrac{10h}{2}=48$，$h=9.6$。"
+     }
+    ],
+    "answer": "$9.6$",
+    "think": "解法二只是驗算，「和位置無關」要靠解法一的面積法來證明。"
+   }
+  ]
  }
 ]

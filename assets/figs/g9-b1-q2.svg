@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 190" class="zf" role="img" aria-label="人眼、地上的鏡子、樹頂，光線在鏡面反射">
+<line x1="10" y1="170" x2="270" y2="170" class="zf-ln"/>
+<line x1="30" y1="170" x2="30" y2="147.5" class="zf-thick"/>
+<line x1="240" y1="170" x2="240" y2="35" class="zf-thick"/>
+<line x1="30" y1="147.5" x2="60" y2="170" class="zf-ln zf-acc"/>
+<line x1="60" y1="170" x2="240" y2="35" class="zf-ln zf-acc"/>
+<rect x="52" y="168" width="16" height="4" class="zf-solid"/>
+<text x="18" y="162" text-anchor="middle" class="zf-s">1.5</text>
+<text x="45" y="186" text-anchor="middle" class="zf-s">2</text>
+<text x="150" y="186" text-anchor="middle" class="zf-s">12</text>
+<text x="256" y="105" text-anchor="middle" class="zf-s zf-a">?</text>
+<text x="60" y="160" text-anchor="middle" class="zf-s">鏡</text>
+</svg>
