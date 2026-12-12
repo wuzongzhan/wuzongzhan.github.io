@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 80" class="zf" role="img" aria-label="四種水果一顆的重量：蘋果 250 公克、橘子 150 公克、梨 300 公克、奇異果 100 公克">
+<rect x="10" y="10" width="110" height="30" class="zf-ln zf-fill2" fill="none"/>
+<text x="65" y="30" text-anchor="middle" class="zf-s">水果</text>
+<rect x="120" y="10" width="60" height="30" class="zf-ln zf-fill2" fill="none"/>
+<text x="150" y="30" text-anchor="middle" class="zf-s">蘋果</text>
+<rect x="180" y="10" width="60" height="30" class="zf-ln zf-fill2" fill="none"/>
+<text x="210" y="30" text-anchor="middle" class="zf-s">橘子</text>
+<rect x="240" y="10" width="60" height="30" class="zf-ln zf-fill2" fill="none"/>
+<text x="270" y="30" text-anchor="middle" class="zf-s">梨</text>
+<rect x="300" y="10" width="70" height="30" class="zf-ln zf-fill2" fill="none"/>
+<text x="335" y="30" text-anchor="middle" class="zf-s">奇異果</text>
+<rect x="10" y="40" width="110" height="30" class="zf-ln" fill="none"/>
+<text x="65" y="60" text-anchor="middle" class="zf-s">一顆重（公克）</text>
+<rect x="120" y="40" width="60" height="30" class="zf-ln" fill="none"/>
+<text x="150" y="60" text-anchor="middle" class="zf-s">250</text>
+<rect x="180" y="40" width="60" height="30" class="zf-ln" fill="none"/>
+<text x="210" y="60" text-anchor="middle" class="zf-s">150</text>
+<rect x="240" y="40" width="60" height="30" class="zf-ln" fill="none"/>
+<text x="270" y="60" text-anchor="middle" class="zf-s">300</text>
+<rect x="300" y="40" width="70" height="30" class="zf-ln" fill="none"/>
+<text x="335" y="60" text-anchor="middle" class="zf-s">100</text>
+</svg>
