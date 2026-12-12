@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" class="zf" role="img" aria-label="長方形上邊的點 P 和下邊兩個頂點連成三角形">
+<rect x="20" y="20" width="160" height="120" class="zf-ln zf-bg"/>
+<polygon points="70,20 20,140 180,140" class="zf-ln zf-fill"/>
+<text x="12" y="16" class="zf-l">A</text><text x="182" y="16" class="zf-l">D</text>
+<text x="8" y="150" class="zf-l">B</text><text x="184" y="150" class="zf-l">C</text>
+<text x="66" y="14" class="zf-a">P</text>
+<line x1="70" y1="20" x2="70" y2="140" class="zf-thin zf-dash"/>
+</svg>
