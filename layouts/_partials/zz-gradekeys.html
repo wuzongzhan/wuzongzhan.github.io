@@ -1,0 +1,13 @@
+{{/* 某個年級（data/grades.yaml 的 id）在題庫裡的所有題號（problem_tags 的 key）。
+     依題組的 grade 欄位找，所以 g7a-1、g7-b1 這些不同開頭的題組都算進國一。
+     不是 grades.yaml 的 id 時，當成題號開頭比對（舊用法）。用 partialCached 呼叫。 */}}
+{{ $g := . }}
+{{ $ge := false }}{{ range site.Data.grades }}{{ if eq .id $g }}{{ $ge = . }}{{ end }}{{ end }}
+{{ $keys := slice }}
+{{ if and $ge $ge.data }}
+  {{ $ids := slice }}{{ range index site.Data $ge.data }}{{ if eq .grade $ge.grade }}{{ $ids = $ids | append .id }}{{ end }}{{ end }}
+  {{ range $k, $t := site.Data.problem_tags }}{{ if reflect.IsMap $t }}{{ if in $ids (replaceRE `-q\d+$` "" $k) }}{{ $keys = $keys | append $k }}{{ end }}{{ end }}{{ end }}
+{{ else }}
+  {{ range $k, $t := site.Data.problem_tags }}{{ if and (hasPrefix $k $g) (reflect.IsMap $t) }}{{ $keys = $keys | append $k }}{{ end }}{{ end }}
+{{ end }}
+{{ return $keys }}

@@ -1,16 +1,15 @@
 {{/* 年級頁的「依單元練習」：列出這個年級題庫裡每個單元和題數，點了到題庫索引那個單元。
-     用法 {{< unit-bank grade="g7" >}}；題號開頭和年級 id 不一樣時加 prefix，例如 AMC 8：{{< unit-bank grade="amc" prefix="amc8-" >}}。
+     用法 {{< unit-bank grade="g7" >}}，grade 是 data/grades.yaml 的年級 id；題目依題組的 grade 欄位歸到年級。
      這個年級有單元重點整理卡（data/notes.json 有 order 的卡）時，下面再列一排「單元重點整理」連到卡片。 */}}
 {{ $g := .Get "grade" }}
-{{ $pre := .Get "prefix" | default (printf "%s-" $g) }}
 {{ $units := slice }}
-{{ range $k, $t := site.Data.problem_tags }}{{ if and (hasPrefix $k $pre) (reflect.IsMap $t) }}{{ with $t.unit }}{{ if not (in $units .) }}{{ $units = $units | append . }}{{ end }}{{ end }}{{ end }}{{ end }}
+{{ range partialCached "zz-gradekeys.html" $g $g }}{{ with (index site.Data.problem_tags .).unit }}{{ if not (in $units .) }}{{ $units = $units | append . }}{{ end }}{{ end }}{{ end }}
 {{ $cards := slice }}
 {{ range site.Data.notes }}{{ if and (eq .grade $g) (isset . "order") }}{{ $cards = $cards | append . }}{{ end }}{{ end }}
 {{ with $units }}
 <div class="zz-unitbank">
   <p class="zz-unitbank__label">依單元練習</p>
-  <p class="zz-tagrow">{{ range sort . }}{{ $n := partial "zz-unitcount.html" (dict "g" $pre "u" .) }}<a class="zz-tagchip zz-tagchip--unit" href="{{ "problems/" | relURL }}#{{ printf "%s-%s" $g . | anchorize }}">{{ . }}<span>{{ $n }}</span></a>{{ end }}</p>
+  <p class="zz-tagrow">{{ range sort . }}{{ $n := partial "zz-unitcount.html" (dict "g" $g "u" .) }}<a class="zz-tagchip zz-tagchip--unit" href="{{ "problems/" | relURL }}#{{ printf "%s-%s" $g . | anchorize }}">{{ . }}<span>{{ $n }}</span></a>{{ end }}</p>
   {{ with $cards }}
   <p class="zz-unitbank__label">單元重點整理</p>
   <p class="zz-tagrow">{{ range sort . "order" }}<a class="zz-tagchip zz-tagchip--note" href="#{{ .id }}">{{ .unit }}</a>{{ end }}</p>
