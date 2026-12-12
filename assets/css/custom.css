@@ -130,6 +130,9 @@ p, li, dd, td { text-wrap: pretty; line-break: strict; }
 .zz-callout { margin: 1rem 0; padding: 1rem 1.25rem; border-radius: 12px; border-left: 4px solid var(--zz-primary); background: var(--zz-primary-soft); }
 .zz-callout--trap { border-left-color: var(--zz-trap); background: var(--zz-trap-soft); }
 .zz-callout__title { margin: 0 0 0.4rem !important; font-weight: 800; color: var(--zz-ink); }
+.zz-callout--use { border-left-color: var(--zz-muted); background: var(--zz-soft); }
+.zz-callout__kicker { margin: 0 0 0.15rem !important; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; color: var(--zz-primary); }
+.zz-callout--use .zz-pic { margin: 0.75rem 0 0.25rem; }
 .zz-callout--trap .zz-callout__title { color: var(--zz-trap); }
 .zz-callout ol, .zz-callout ul { margin: 0.25rem 0 0; padding-left: 1.25rem; }
 .zz-callout li { margin: 0.35rem 0; line-height: 1.8; }

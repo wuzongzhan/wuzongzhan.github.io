@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 230" class="zf" role="img" aria-label="YBC 7289 泥板示意圖：正方形和兩條對角線，邊長寫 30，對角線上寫 1;24,51,10（約 1.414213，即根號 2），下方寫 42;25,35（約 42.426，等於 30 乘根號 2）">
+<polygon points="40,40 190,40 190,190 40,190" class="zf-fill zf-nostroke"/>
+<polygon points="40,40 190,40 190,190 40,190" class="zf-ln"/>
+<line x1="40" y1="40" x2="190" y2="190" class="zf-ln zf-thick zf-acc"/>
+<line x1="190" y1="40" x2="40" y2="190" class="zf-ln zf-thin"/>
+<text x="115" y="30" text-anchor="middle" class="zf-b">30</text>
+<text x="88" y="72" text-anchor="middle" transform="rotate(45 88 72)" class="zf-s zf-b zf-a">1;24,51,10</text>
+<text x="148" y="162" text-anchor="middle" transform="rotate(45 148 162)" class="zf-s">42;25,35</text>
+<text x="222" y="62" class="zf-b">泥板上寫的數（六十進位）</text>
+<text x="222" y="96" class="zf-s">邊長：30</text>
+<text x="222" y="124" class="zf-s zf-a zf-b">1;24,51,10 ≈ 1.414213（√2）</text>
+<text x="222" y="152" class="zf-s">42;25,35 ≈ 42.426（30 × √2）</text>
+<text x="222" y="186" class="zf-s zf-m">對角線 = 邊長 × √2（畢氏定理）</text>
+</svg>

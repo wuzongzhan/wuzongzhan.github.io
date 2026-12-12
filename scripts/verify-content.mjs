@@ -199,6 +199,7 @@ for (const x of shortUnits) warn(`題庫單元 ${x} 不到 10 題，版本單元
 
 // 重點整理卡與首頁、頁面裡用到的附圖
 for (const c of json('data/notes.json')) if (c.pic) needPic(c.pic, `notes.json ${c.id}`);
+for (const c of json('data/notes.json')) if (c.use?.pic) needPic(c.use.pic, `notes.json ${c.id} use`);
 (function walk(d) {
   for (const f of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) {
     const p = path.join(d, f.name);
