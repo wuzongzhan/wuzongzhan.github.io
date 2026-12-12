@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200" class="zf" role="img" aria-label="一個三角形和一個一樣的三角形倒過來拼成平行四邊形，所以三角形面積是底乘以高除以 2">
+<polygon points="70,150 270,150 130,60" class="zf-ln zf-thick zf-fill"/>
+<polygon points="270,150 330,60 130,60" class="zf-ln zf-dash"/>
+<line x1="130" y1="60" x2="130" y2="150" class="zf-ln zf-acc zf-dash"/>
+<text x="170" y="172" text-anchor="middle" class="zf-b">底</text>
+<text x="116" y="110" text-anchor="end" class="zf-a zf-b">高</text>
+<text x="270" y="100" text-anchor="middle" class="zf-s">一樣的三角形</text>
+<text x="220" y="36" text-anchor="middle" class="zf-s">兩個一樣的三角形拼成平行四邊形</text>
+</svg>

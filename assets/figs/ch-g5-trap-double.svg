@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" class="zf" role="img" aria-label="梯形和一個一樣的梯形倒過來拼成平行四邊形，底是上底加下底">
+<polygon points="40,150 200,150 160,60 80,60" class="zf-ln zf-thick zf-fill"/>
+<polygon points="200,150 280,150 320,60 160,60" class="zf-ln zf-dash"/>
+<line x1="80" y1="60" x2="80" y2="150" class="zf-ln zf-acc zf-dash"/>
+<text x="120" y="52" text-anchor="middle" class="zf-s">上底</text>
+<text x="120" y="172" text-anchor="middle" class="zf-s">下底</text>
+<text x="240" y="172" text-anchor="middle" class="zf-s">上底</text>
+<text x="240" y="52" text-anchor="middle" class="zf-s">下底</text>
+<text x="66" y="110" text-anchor="end" class="zf-a zf-b">高</text>
+<text x="180" y="196" text-anchor="middle" class="zf-a">拼起來的底 = 上底 + 下底</text>
+<text x="245" y="112" text-anchor="middle" class="zf-s">一樣的梯形</text>
+</svg>

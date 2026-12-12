@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 230" class="zf" role="img" aria-label="長 10 公分、寬 8 公分的長方形，右上角缺一塊長 4 公分、寬 3 公分的長方形">
+<polygon points="60,30 180,30 180,90 260,90 260,190 60,190" class="zf-ln zf-thick zf-fill"/>
+<rect x="180" y="30" width="80" height="60" class="zf-ln zf-thin zf-dash"/>
+<text x="160.0" y="214" text-anchor="middle" class="zf-b">10 公分</text>
+<text x="50" y="116.0" text-anchor="end" class="zf-b">8 公分</text>
+<text x="220.0" y="22" text-anchor="middle" class="zf-a zf-b">4</text>
+<text x="270" y="66.0" text-anchor="start" class="zf-a zf-b">3</text>
+</svg>

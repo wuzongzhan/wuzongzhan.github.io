@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" class="zf" role="img" aria-label="天平左邊是 2 個 x 盒子和 3 個砝碼，右邊是 9 個砝碼，表示 2x + 3 = 9">
+<polygon points="220,170 205,195 235,195" class="zf-solid"/>
+<line x1="70" y1="170" x2="370" y2="170" class="zf-ln zf-thick"/>
+<line x1="60" y1="140" x2="180" y2="140" class="zf-ln zf-thick"/>
+<line x1="260" y1="140" x2="380" y2="140" class="zf-ln zf-thick"/>
+<line x1="120" y1="140" x2="120" y2="170" class="zf-ln"/>
+<line x1="320" y1="140" x2="320" y2="170" class="zf-ln"/>
+<rect x="66" y="114" width="26" height="26" rx="3" class="zf-ln zf-fill"/><text x="79" y="133" text-anchor="middle" class="zf-b">x</text>
+<rect x="96" y="114" width="26" height="26" rx="3" class="zf-ln zf-fill"/><text x="109" y="133" text-anchor="middle" class="zf-b">x</text>
+<circle cx="136" cy="129" r="9" class="zf-ln zf-fill2"/>
+<circle cx="156" cy="129" r="9" class="zf-ln zf-fill2"/>
+<circle cx="146" cy="113" r="9" class="zf-ln zf-fill2"/>
+<circle cx="276" cy="129" r="9" class="zf-ln zf-fill2"/>
+<circle cx="296" cy="129" r="9" class="zf-ln zf-fill2"/>
+<circle cx="316" cy="129" r="9" class="zf-ln zf-fill2"/>
+<circle cx="336" cy="129" r="9" class="zf-ln zf-fill2"/>
+<circle cx="356" cy="129" r="9" class="zf-ln zf-fill2"/>
+<circle cx="286" cy="113" r="9" class="zf-ln zf-fill2"/>
+<circle cx="306" cy="113" r="9" class="zf-ln zf-fill2"/>
+<circle cx="326" cy="113" r="9" class="zf-ln zf-fill2"/>
+<circle cx="346" cy="113" r="9" class="zf-ln zf-fill2"/>
+<text x="120" y="40" text-anchor="middle" class="zf-b">2x + 3</text>
+<text x="320" y="40" text-anchor="middle" class="zf-b">9</text>
+<text x="220" y="40" text-anchor="middle" class="zf-b">=</text>
+<text x="220" y="70" text-anchor="middle" class="zf-a zf-s">兩邊同時拿走 3 個砝碼，天平還是平的：2x = 6</text>
+</svg>

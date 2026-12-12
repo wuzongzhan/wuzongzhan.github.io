@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" class="zf" role="img" aria-label="L 形可以切成兩個長方形相加，也可以補成大長方形再扣掉缺的角">
+<polygon points="40,40 128,40 128,84 172,84 172,150 40,150" class="zf-ln zf-thick zf-fill"/>
+<line x1="128" y1="84" x2="128" y2="150" class="zf-ln zf-acc zf-dash"/>
+<text x="84" y="112" text-anchor="middle" class="zf-b">4×5</text>
+<text x="150" y="123.0" text-anchor="middle" class="zf-b">2×3</text>
+<text x="106" y="174" text-anchor="middle" class="zf-a">切開：20 + 6 = 26</text>
+<rect x="348" y="40" width="44" height="44" class="zf-ln zf-dash zf-fill2"/>
+<polygon points="260,40 348,40 348,84 392,84 392,150 260,150" class="zf-ln zf-thick zf-fill"/>
+<text x="370" y="68" text-anchor="middle" class="zf-s">2×2</text>
+<text x="326" y="174" text-anchor="middle" class="zf-a">補起來：30 − 4 = 26</text>
+<text x="106" y="30" text-anchor="middle" class="zf-s">6 × 5 缺一角</text>
+<text x="326" y="30" text-anchor="middle" class="zf-s">6 × 5 缺一角</text>
+</svg>

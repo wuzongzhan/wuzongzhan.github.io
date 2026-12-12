@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" class="zf" role="img" aria-label="平行四邊形左邊剪下一個三角形，移到右邊，拼成長方形，所以面積是底乘以高">
+<polygon points="70,150 270,150 330,60 130,60" class="zf-ln zf-thick zf-fill"/>
+<polygon points="70,150 130,150 130,60" class="zf-ln zf-fill2"/>
+<polygon points="270,150 330,150 330,60" class="zf-ln zf-dash"/>
+<line x1="130" y1="60" x2="130" y2="150" class="zf-ln zf-acc zf-dash"/>
+<path d="M100,170 Q200,200 300,170" class="zf-ln zf-acc"/>
+<polygon points="304,166 294,166 300,176" class="zf-solid"/>
+<text x="200" y="140" text-anchor="middle" class="zf-b">底</text>
+<text x="144" y="110" text-anchor="start" class="zf-a zf-b">高</text>
+<text x="220" y="36" text-anchor="middle" class="zf-s">左邊的三角形剪下來，移到右邊，變成長方形</text>
+</svg>
