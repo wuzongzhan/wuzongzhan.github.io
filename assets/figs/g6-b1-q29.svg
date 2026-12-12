@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" class="zf" role="img" aria-label="邊長 8 的正方形，以兩個對角為圓心畫兩個四分之一圓，中間重疊成葉子形">
+<rect x="30" y="30" width="160" height="160" class="zf-ln zf-bg"/>
+<path d="M30,30 A160,160 0 0 1 190,190 A160,160 0 0 1 30,30 Z" class="zf-ln zf-fill"/>
+<line x1="30" y1="30" x2="190" y2="190" class="zf-thin zf-dash"/>
+<text x="110" y="210" text-anchor="middle" class="zf-s">邊長 8</text>
+</svg>

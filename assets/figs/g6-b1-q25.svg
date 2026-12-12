@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180" class="zf" role="img" aria-label="跑道：中間直線長 80，兩端半圓直徑 50">
+<path d="M120,40 L280,40 A50,50 0 0 1 280,140 L120,140 A50,50 0 0 1 120,40 Z" class="zf-ln zf-fill"/>
+<line x1="280" y1="40" x2="280" y2="140" class="zf-thin zf-dash"/>
+<text x="200" y="32" text-anchor="middle" class="zf-b">80</text>
+<text x="290" y="94" text-anchor="start" class="zf-b">直徑 50</text>
+</svg>
