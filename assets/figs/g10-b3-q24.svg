@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" class="zf" role="img" aria-label="5 乘 3 的方格路，起點在左下，終點在右上，點 (2,2) 被打叉">
+<g class="zf-ln zf-thin"><line x1="40" y1="170" x2="265" y2="170"/><line x1="40" y1="125" x2="265" y2="125"/><line x1="40" y1="80" x2="265" y2="80"/><line x1="40" y1="35" x2="265" y2="35"/><line x1="40" y1="35" x2="40" y2="170"/><line x1="85" y1="35" x2="85" y2="170"/><line x1="130" y1="35" x2="130" y2="170"/><line x1="175" y1="35" x2="175" y2="170"/><line x1="220" y1="35" x2="220" y2="170"/><line x1="265" y1="35" x2="265" y2="170"/></g>
+<circle class="zf-acc" cx="40" cy="170" r="5"/><circle class="zf-acc" cx="265" cy="35" r="5"/>
+<g class="zf-trap zf-thick"><line x1="122" y1="72" x2="138" y2="88"/><line x1="138" y1="72" x2="122" y2="88"/></g>
+<text class="zf-s" x="40" y="192" text-anchor="middle">(0,0)</text><text class="zf-s" x="265" y="25" text-anchor="middle">(5,3)</text><text class="zf-s zf-trap" x="150" y="72">(2,2)</text>
+</svg>

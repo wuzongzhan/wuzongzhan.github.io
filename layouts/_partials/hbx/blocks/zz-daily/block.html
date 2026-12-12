@@ -33,7 +33,10 @@
       {{ range $k, $gr := $groups }}
       <div class="zz-daily__grp" data-g="{{ $gr.id }}"{{ if ne $k 0 }} hidden{{ end }}>
         {{ $n := 0 }}
-        {{ range index site.Data $gr.data }}{{ if and (eq .grade $gr.grade) (not .bank) }}{{ $set := . }}{{ range .problems }}
+        {{/* 這個年級還沒有每日新題或段考題時，改從題庫輪播 */}}
+        {{ $useBank := true }}
+        {{ range index site.Data $gr.data }}{{ if and (eq .grade $gr.grade) (not .bank) }}{{ $useBank = false }}{{ end }}{{ end }}
+        {{ range index site.Data $gr.data }}{{ if and (eq .grade $gr.grade) (or $useBank (not .bank)) }}{{ $set := . }}{{ range .problems }}
         {{ $title := strings.TrimSpace (strings.TrimPrefix $gr.label $set.title) }}
         <article class="zz-daily__item" data-i="{{ $n }}"{{ with .date }} data-date="{{ . }}"{{ end }}{{ if ne $n 0 }} hidden{{ end }}>
           <p class="zz-daily__label"><span>{{ $gr.short }}</span>{{ $title }}・第 {{ .no }} 題</p>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" class="zf" role="img" aria-label="圓心到直線的距離 d 和半徑 r 比較">
+<circle cx="90" cy="70" r="45" class="zf-ln zf-bg"/>
+<line x1="160" y1="10" x2="160" y2="130" class="zf-ln zf-thick"/>
+<line x1="90" y1="70" x2="160" y2="70" class="zf-acc zf-dash"/>
+<line x1="90" y1="70" x2="58" y2="38" class="zf-ln"/>
+<circle cx="90" cy="70" r="3" class="zf-b"/>
+<text x="125" y="64" text-anchor="middle" class="zf-s">d</text>
+<text x="66" y="62" class="zf-s">r</text>
+<text x="200" y="74" text-anchor="middle" class="zf-s">d＞r 不相交</text>
+</svg>
