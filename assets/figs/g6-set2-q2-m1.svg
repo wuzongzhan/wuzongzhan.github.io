@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 186" class="zf" role="img" aria-label="甲 5 份、乙 3 份，甲給乙 1 份後兩人都是 4 份，這 1 份就是 40 元">
+<text x="66" y="54" text-anchor="end" class="zf-b">甲</text>
+<rect x="80" y="36" width="260" height="30" class="zf-ln zf-bg"/>
+<rect x="80" y="36" width="52" height="30" class="zf-nostroke zf-fill"/>
+<rect x="132" y="36" width="52" height="30" class="zf-nostroke zf-fill"/>
+<rect x="184" y="36" width="52" height="30" class="zf-nostroke zf-fill"/>
+<rect x="236" y="36" width="52" height="30" class="zf-nostroke zf-fill"/>
+<line x1="132" y1="36" x2="132" y2="66" class="zf-ln zf-thin"/>
+<line x1="184" y1="36" x2="184" y2="66" class="zf-ln zf-thin"/>
+<line x1="236" y1="36" x2="236" y2="66" class="zf-ln zf-thin"/>
+<line x1="288" y1="36" x2="288" y2="66" class="zf-ln zf-thin"/>
+<rect x="80" y="36" width="260" height="30" class="zf-ln"/>
+<rect x="288" y="36" width="52" height="30" class="zf-ln zf-fill2"/>
+<text x="314" y="56" text-anchor="middle" class="zf-s zf-tr zf-b">40 元</text>
+<text x="66" y="128" text-anchor="end" class="zf-b">乙</text>
+<rect x="80" y="110" width="156" height="30" class="zf-ln zf-bg"/>
+<rect x="80" y="110" width="52" height="30" class="zf-nostroke zf-fill"/>
+<rect x="132" y="110" width="52" height="30" class="zf-nostroke zf-fill"/>
+<rect x="184" y="110" width="52" height="30" class="zf-nostroke zf-fill"/>
+<line x1="132" y1="110" x2="132" y2="140" class="zf-ln zf-thin"/>
+<line x1="184" y1="110" x2="184" y2="140" class="zf-ln zf-thin"/>
+<rect x="80" y="110" width="156" height="30" class="zf-ln"/>
+<rect x="236" y="110" width="52" height="30" class="zf-ln zf-fill2 zf-dash"/>
+<polyline points="314,70 313.5,71.8 312.9,73.6 312.1,75.4 311.3,77.1 310.3,78.8 309.1,80.5 307.9,82.2 306.5,83.8 305,85.4 303.3,86.9 301.6,88.5 299.7,90 297.7,91.5 295.5,92.9 293.3,94.4 290.9,95.8 288.4,97.2 285.7,98.5 283,99.8 280.1,101.1 277,102.4 273.9,103.6 270.6,104.8 267.2,106" class="zf-ln zf-thin zf-trap"/>
+<polygon points="267.2,107 276.2,101 268.2,98" class="zf-solid zf-trap"/>
+<text x="302" y="130" text-anchor="start" class="zf-s">一樣多：各 4 份</text>
+<text x="220" y="172" text-anchor="middle" class="zf-b">1 份 = 40 元，甲原來 5 份 = 200 元</text>
+</svg>

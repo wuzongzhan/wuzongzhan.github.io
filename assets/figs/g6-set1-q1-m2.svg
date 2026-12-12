@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 196" class="zf" role="img" aria-label="每隻抬起一半的腳，地上剩 28 隻腳：每隻先算 1 隻，共 20 隻，多出來的 8 隻是兔的">
+<circle cx="110" cy="34" r="11" class="zf-ln zf-fill"/>
+<line x1="110" y1="45" x2="110" y2="62" class="zf-ln"/>
+<text x="110" y="84" text-anchor="middle" class="zf-s zf-a">雞：剩 1 隻腳</text>
+<circle cx="310" cy="34" r="11" class="zf-ln zf-fill2"/>
+<line x1="305" y1="45" x2="305" y2="62" class="zf-ln"/>
+<line x1="315" y1="45" x2="315" y2="62" class="zf-ln"/>
+<text x="310" y="84" text-anchor="middle" class="zf-s zf-tr">兔：剩 2 隻腳</text>
+<rect x="40" y="104" width="257.1" height="28" class="zf-ln zf-fill"/>
+<rect x="297.1" y="104" width="102.9" height="28" class="zf-ln zf-fill2"/>
+<text x="168.6" y="123" text-anchor="middle" class="zf-s zf-a">每隻 1 隻腳：20</text>
+<text x="348.6" y="123" text-anchor="middle" class="zf-s zf-tr zf-b">多 8</text>
+<polyline points="40,136 40,144 400,144 400,136" class="zf-ln zf-thin"/>
+<line x1="220" y1="144" x2="220" y2="148.8" class="zf-ln zf-thin"/>
+<text x="220" y="165.8" text-anchor="middle" class="zf-b">地上的腳 56 ÷ 2 = 28 隻</text>
+<text x="220" y="188" text-anchor="middle" class="zf-s zf-m">多出來的 8 隻腳，每隻兔多 1 隻，所以兔有 8 隻</text>
+</svg>

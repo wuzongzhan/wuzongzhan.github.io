@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 156" class="zf" role="img" aria-label="同一段路，速率比 3:2，時間比就是 2:3，把 50 分鐘分成 5 份，去程 2 份 20 分鐘、回程 3 份 30 分鐘">
+<rect x="40" y="52" width="72" height="34" class="zf-ln zf-fill"/>
+<text x="76" y="74" text-anchor="middle" class="zf-s zf-a">10 分</text>
+<rect x="112" y="52" width="72" height="34" class="zf-ln zf-fill"/>
+<text x="148" y="74" text-anchor="middle" class="zf-s zf-a">10 分</text>
+<rect x="184" y="52" width="72" height="34" class="zf-ln zf-fill2"/>
+<text x="220" y="74" text-anchor="middle" class="zf-s zf-tr">10 分</text>
+<rect x="256" y="52" width="72" height="34" class="zf-ln zf-fill2"/>
+<text x="292" y="74" text-anchor="middle" class="zf-s zf-tr">10 分</text>
+<rect x="328" y="52" width="72" height="34" class="zf-ln zf-fill2"/>
+<text x="364" y="74" text-anchor="middle" class="zf-s zf-tr">10 分</text>
+<text x="220" y="30" text-anchor="middle" class="zf-s">速率比 18 : 12 = 3 : 2　→　時間比 2 : 3</text>
+<polyline points="40,92 40,100 184,100 184,92" class="zf-ln zf-thin"/>
+<line x1="112" y1="100" x2="112" y2="104.8" class="zf-ln zf-thin"/>
+<text x="112" y="121.8" text-anchor="middle" class="zf-b zf-a">去程 2 份 = 20 分</text>
+<polyline points="184,92 184,100 400,100 400,92" class="zf-ln zf-thin"/>
+<line x1="292" y1="100" x2="292" y2="104.8" class="zf-ln zf-thin"/>
+<text x="292" y="121.8" text-anchor="middle" class="zf-b zf-tr">回程 3 份 = 30 分</text>
+</svg>

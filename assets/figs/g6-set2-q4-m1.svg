@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" class="zf" role="img" aria-label="車頭從隧道入口走到車尾離開隧道，車頭走了隧道 800 公尺加車身 200 公尺">
+<rect x="110" y="40" width="210" height="120" rx="6" class="zf-ln zf-fillm"/>
+<text x="215" y="32" text-anchor="middle" class="zf-b">隧道 800 公尺</text>
+<rect x="50" y="58" width="60" height="24" rx="4" class="zf-ln zf-fill"/>
+<circle cx="110" cy="70" r="5" class="zf-solid zf-acc"/>
+<text x="80" y="98" text-anchor="middle" class="zf-s zf-m">開始：車頭剛進入</text>
+<rect x="320" y="118" width="60" height="24" rx="4" class="zf-ln zf-fill2"/>
+<circle cx="380" cy="130" r="5" class="zf-solid zf-acc"/>
+<text x="350" y="158" text-anchor="middle" class="zf-s zf-m">結束：車尾剛離開</text>
+<line x1="110" y1="52" x2="110" y2="176" class="zf-ln zf-thin zf-dash zf-mut"/>
+<line x1="320" y1="52" x2="320" y2="176" class="zf-ln zf-thin zf-dash zf-mut"/>
+<line x1="110" y1="184" x2="380" y2="184" class="zf-ln zf-acc"/>
+<polygon points="380,184 373.7,187 373.7,181" class="zf-solid zf-acc"/>
+<text x="245" y="204" text-anchor="middle" class="zf-b zf-a">車頭走了 800 + 200 = 1000 公尺</text>
+</svg>

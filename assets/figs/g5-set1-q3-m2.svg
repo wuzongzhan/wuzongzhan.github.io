@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 160" class="zf" role="img" aria-label="一桶水切成 6 小份：先用掉 2 份，再用掉 1 份，剩下 3 份是 12 公升">
+<rect x="40" y="50" width="360" height="36" class="zf-ln zf-bg"/>
+<rect x="40" y="50" width="120" height="36" class="zf-nostroke zf-fillm"/>
+<rect x="160" y="50" width="60" height="36" class="zf-nostroke zf-fill2"/>
+<rect x="220" y="50" width="180" height="36" class="zf-nostroke zf-fill"/>
+<line x1="100" y1="50" x2="100" y2="86" class="zf-ln zf-thin"/>
+<line x1="160" y1="50" x2="160" y2="86" class="zf-ln zf-thin"/>
+<line x1="220" y1="50" x2="220" y2="86" class="zf-ln zf-thin"/>
+<line x1="280" y1="50" x2="280" y2="86" class="zf-ln zf-thin"/>
+<line x1="340" y1="50" x2="340" y2="86" class="zf-ln zf-thin"/>
+<rect x="40" y="50" width="360" height="36" class="zf-ln"/>
+<text x="100" y="38" text-anchor="middle" class="zf-s zf-m">先用 1/3 = 2 份</text>
+<text x="190" y="38" text-anchor="middle" class="zf-s zf-tr">再用 1 份</text>
+<text x="310" y="38" text-anchor="middle" class="zf-s zf-a">剩 3 份</text>
+<polyline points="220,92 220,100 400,100 400,92" class="zf-ln zf-thin"/>
+<line x1="310" y1="100" x2="310" y2="104.8" class="zf-ln zf-thin"/>
+<text x="310" y="121.8" text-anchor="middle" class="zf-b zf-a">3 份 = 12 公升</text>
+<text x="130" y="118" text-anchor="middle" class="zf-s zf-m">剩 4 份的 1/4 就是 1 份</text>
+<text x="220" y="150" text-anchor="middle" class="zf-b">1 份 = 4 公升，6 份 = 24 公升</text>
+</svg>

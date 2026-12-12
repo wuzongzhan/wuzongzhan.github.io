@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 170" class="zf" role="img" aria-label="甲地到乙地：去程時速 18 公里，回程時速 12 公里，來回共 50 分鐘，距離是問號">
+<circle cx="60" cy="86" r="6" class="zf-solid zf-ink"/>
+<circle cx="380" cy="86" r="6" class="zf-solid zf-ink"/>
+<line x1="60" y1="86" x2="380" y2="86" class="zf-ln"/>
+<text x="60" y="114" text-anchor="middle" class="zf-b">甲地</text>
+<text x="380" y="114" text-anchor="middle" class="zf-b">乙地</text>
+<line x1="70" y1="58" x2="370" y2="58" class="zf-ln zf-acc"/>
+<polygon points="370,58 363.7,61 363.7,55" class="zf-solid zf-acc"/>
+<text x="220" y="46" text-anchor="middle" class="zf-s zf-a">去程　時速 18 公里</text>
+<line x1="370" y1="136" x2="70" y2="136" class="zf-ln zf-trap"/>
+<polygon points="70,136 76.3,133 76.3,139" class="zf-solid zf-trap"/>
+<text x="220" y="156" text-anchor="middle" class="zf-s zf-tr">回程　時速 12 公里</text>
+<text x="220" y="104" text-anchor="middle" class="zf-b zf-l">距離 ？</text>
+<text x="220" y="18" text-anchor="middle" class="zf-b">來回共 50 分鐘</text>
+</svg>
