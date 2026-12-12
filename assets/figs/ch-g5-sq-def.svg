@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" class="zf" role="img" aria-label="正方形 ABCD 邊長 12 公分，E 是 AB 中點，F 是 BC 中點，連成三角形 DEF">
+<rect x="120" y="30" width="156" height="156" class="zf-ln zf-thick zf-bg"/>
+<polygon points="120,186 198,30 276,108" class="zf-ln zf-fill"/>
+<text x="112" y="24" text-anchor="middle" class="zf-l">A</text>
+<text x="284" y="24" text-anchor="middle" class="zf-l">B</text>
+<text x="284" y="202" text-anchor="middle" class="zf-l">C</text>
+<text x="112" y="202" text-anchor="middle" class="zf-l">D</text>
+<text x="198" y="22" text-anchor="middle" class="zf-a zf-b">E</text>
+<text x="290" y="114" text-anchor="middle" class="zf-a zf-b">F</text>
+<text x="198" y="210" text-anchor="middle" class="zf-b">12 公分</text>
+</svg>
