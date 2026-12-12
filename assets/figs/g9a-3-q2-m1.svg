@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 228" class="zf" role="img" aria-label="BI 平分角 B 且 MN 平行 BC，所以 MI 等於 MB；同理 NI 等於 NC，三角形 AMN 周長是 28">
+<polygon points="70,200 70,74 238,200" class="zf-ln"/>
+<polygon points="70,126.5 70,74 112,158" class="zf-ln zf-fill2 zf-trap"/>
+<polygon points="168,200 112,158 238,200" class="zf-ln zf-fill2 zf-trap"/>
+<line x1="70" y1="74" x2="112" y2="158" class="zf-ln zf-acc"/>
+<line x1="238" y1="200" x2="112" y2="158" class="zf-ln zf-acc"/>
+<line x1="70" y1="126.5" x2="168" y2="200" class="zf-ln zf-thick"/>
+<polyline points="70,190 80,190 80,200" class="zf-ln zf-thin"/>
+<line x1="64" y1="100.3" x2="76" y2="100.3" class="zf-ln zf-thin"/>
+<line x1="94.6" y1="137.5" x2="87.4" y2="147.1" class="zf-ln zf-thin"/>
+<line x1="138" y1="185" x2="145.2" y2="175.4" class="zf-ln zf-thin"/>
+<line x1="134.8" y1="182.6" x2="142" y2="173" class="zf-ln zf-thin"/>
+<line x1="201" y1="194" x2="201" y2="206" class="zf-ln zf-thin"/>
+<line x1="205" y1="194" x2="205" y2="206" class="zf-ln zf-thin"/>
+<circle cx="112" cy="158" r="3.5" class="zf-solid zf-acc"/>
+<text x="114" y="148" text-anchor="middle" class="zf-i zf-l">I</text>
+<text x="60.1" y="215.9" text-anchor="middle" class="zf-i zf-l">A</text>
+<text x="58.8" y="71.6" text-anchor="middle" class="zf-i zf-l">B</text>
+<text x="249.2" y="214.4" text-anchor="middle" class="zf-i zf-l">C</text>
+<text x="58.8" y="124.1" text-anchor="middle" class="zf-i zf-l">M</text>
+<text x="176.6" y="217.1" text-anchor="middle" class="zf-i zf-l">N</text>
+<text x="340" y="70" text-anchor="middle" class="zf-s zf-b zf-tr">MI = MB，NI = NC</text>
+<text x="340" y="96" text-anchor="middle" class="zf-s zf-b">△AMN 周長 = 12 + 16 = 28</text>
+<text x="340" y="124" text-anchor="middle" class="zf-s zf-b">相似比 28 : 48 = 7 : 12</text>
+<text x="340" y="156" text-anchor="middle" class="zf-b">MN = 20 × 7/12 = 35/3</text>
+</svg>

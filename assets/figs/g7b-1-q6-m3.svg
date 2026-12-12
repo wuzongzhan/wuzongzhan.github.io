@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 176" class="zf" role="img" aria-label="第二場把 20 張優待票換成全票，每張多 70 元，收入多 1400 元">
+<rect x="20" y="30" width="120" height="70" rx="10" class="zf-ln zf-fill2"/>
+<text x="80" y="59" text-anchor="middle" class="zf-s">優待票</text>
+<text x="80" y="81" text-anchor="middle" class="zf-b">180 元</text>
+<rect x="300" y="30" width="120" height="70" rx="10" class="zf-ln zf-fill"/>
+<text x="360" y="59" text-anchor="middle" class="zf-s">全票</text>
+<text x="360" y="81" text-anchor="middle" class="zf-b">250 元</text>
+<line x1="150" y1="65" x2="290" y2="65" class="zf-ln zf-acc zf-thick"/>
+<polygon points="290,65 281.9,68.9 281.9,61.1" class="zf-solid zf-acc"/>
+<text x="220" y="54" text-anchor="middle" class="zf-s zf-b">換 20 張</text>
+<text x="220" y="88" text-anchor="middle" class="zf-s zf-b zf-a">每張 +70</text>
+<text x="220" y="132" text-anchor="middle" class="zf-b">43000 + 20 × 70 = 44400 元</text>
+<text x="220" y="158" text-anchor="middle" class="zf-s zf-m">不必先求張數</text>
+</svg>

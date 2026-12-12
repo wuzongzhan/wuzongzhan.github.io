@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 234" class="zf" role="img" aria-label="DM 平行 BF、MF 平行 DB，DBFM 是平行四邊形，DM 等於 BF 等於 BC 的五分之一">
+<polygon points="135,32 30,212 330,212" class="zf-ln"/>
+<polygon points="56.2,167 30,212 90,212 116.2,167" class="zf-ln zf-fill2 zf-trap"/>
+<line x1="174" y1="68" x2="90" y2="212" class="zf-ln"/>
+<line x1="56.2" y1="167" x2="281.2" y2="167" class="zf-ln"/>
+<line x1="116.2" y1="167" x2="281.2" y2="167" class="zf-ln zf-acc zf-thick"/>
+<text x="136.9" y="24.1" text-anchor="middle" class="zf-i zf-l">A</text>
+<text x="22.9" y="230.1" text-anchor="middle" class="zf-i zf-l">B</text>
+<text x="340.3" y="227.5" text-anchor="middle" class="zf-i zf-l">C</text>
+<text x="42.4" y="170.7" text-anchor="middle" class="zf-i zf-l">D</text>
+<text x="183.9" y="64.1" text-anchor="middle" class="zf-i zf-l">E</text>
+<text x="86.6" y="231.6" text-anchor="middle" class="zf-i zf-l">F</text>
+<text x="295" y="170.5" text-anchor="middle" class="zf-i zf-l">G</text>
+<circle cx="116.2" cy="167" r="3.5" class="zf-solid zf-ink"/>
+<text x="130.9" y="167.4" text-anchor="middle" class="zf-i zf-l">M</text>
+<text x="370" y="60" text-anchor="middle" class="zf-s zf-b zf-tr">DBFM 是平行四邊形</text>
+<text x="370" y="84" text-anchor="middle" class="zf-s zf-b zf-tr">DM = BF = BC/5</text>
+<text x="370" y="116" text-anchor="middle" class="zf-s zf-b zf-a">MG = DG − DM</text>
+<text x="370" y="140" text-anchor="middle" class="zf-s zf-b zf-a">= 3/4 BC − 1/5 BC</text>
+<text x="370" y="172" text-anchor="middle" class="zf-b">= 11/20 BC</text>
+</svg>

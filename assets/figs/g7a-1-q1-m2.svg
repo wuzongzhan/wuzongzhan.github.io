@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 170" class="zf" role="img" aria-label="數線上負 15 往右走 6 到負 9；對摺後方向相反，7 往左走 6 到 1">
+<line x1="20" y1="92" x2="424" y2="92" class="zf-ln"/>
+<polygon points="424,92 417.7,95 417.7,89" class="zf-solid zf-ink"/>
+<line x1="30" y1="87" x2="30" y2="97" class="zf-ln zf-thin"/>
+<line x1="45.8" y1="87" x2="45.8" y2="97" class="zf-ln zf-thin"/>
+<text x="45.8" y="114" text-anchor="middle" class="zf-s zf-m">−15</text>
+<line x1="61.7" y1="87" x2="61.7" y2="97" class="zf-ln zf-thin"/>
+<line x1="77.5" y1="87" x2="77.5" y2="97" class="zf-ln zf-thin"/>
+<line x1="93.3" y1="87" x2="93.3" y2="97" class="zf-ln zf-thin"/>
+<line x1="109.2" y1="87" x2="109.2" y2="97" class="zf-ln zf-thin"/>
+<line x1="125" y1="87" x2="125" y2="97" class="zf-ln zf-thin"/>
+<line x1="140.8" y1="87" x2="140.8" y2="97" class="zf-ln zf-thin"/>
+<text x="140.8" y="114" text-anchor="middle" class="zf-s zf-m">−9</text>
+<line x1="156.7" y1="87" x2="156.7" y2="97" class="zf-ln zf-thin"/>
+<line x1="172.5" y1="87" x2="172.5" y2="97" class="zf-ln zf-thin"/>
+<line x1="188.3" y1="87" x2="188.3" y2="97" class="zf-ln zf-thin"/>
+<line x1="204.2" y1="87" x2="204.2" y2="97" class="zf-ln zf-thin"/>
+<line x1="220" y1="87" x2="220" y2="97" class="zf-ln zf-thin"/>
+<text x="220" y="114" text-anchor="middle" class="zf-s zf-m">−4</text>
+<line x1="235.8" y1="87" x2="235.8" y2="97" class="zf-ln zf-thin"/>
+<line x1="251.7" y1="87" x2="251.7" y2="97" class="zf-ln zf-thin"/>
+<line x1="267.5" y1="87" x2="267.5" y2="97" class="zf-ln zf-thin"/>
+<line x1="283.3" y1="87" x2="283.3" y2="97" class="zf-ln zf-thin"/>
+<line x1="299.2" y1="87" x2="299.2" y2="97" class="zf-ln zf-thin"/>
+<text x="299.2" y="114" text-anchor="middle" class="zf-s zf-m">1</text>
+<line x1="315" y1="87" x2="315" y2="97" class="zf-ln zf-thin"/>
+<line x1="330.8" y1="87" x2="330.8" y2="97" class="zf-ln zf-thin"/>
+<line x1="346.7" y1="87" x2="346.7" y2="97" class="zf-ln zf-thin"/>
+<line x1="362.5" y1="87" x2="362.5" y2="97" class="zf-ln zf-thin"/>
+<line x1="378.3" y1="87" x2="378.3" y2="97" class="zf-ln zf-thin"/>
+<line x1="394.2" y1="87" x2="394.2" y2="97" class="zf-ln zf-thin"/>
+<text x="394.2" y="114" text-anchor="middle" class="zf-s zf-m">7</text>
+<line x1="410" y1="87" x2="410" y2="97" class="zf-ln zf-thin"/>
+<line x1="220" y1="40" x2="220" y2="120" class="zf-ln zf-thin zf-dash zf-mut"/>
+<text x="220" y="34" text-anchor="middle" class="zf-s zf-m">摺痕</text>
+<circle cx="45.8" cy="92" r="4.5" class="zf-solid zf-acc"/>
+<circle cx="140.8" cy="92" r="4.5" class="zf-solid zf-acc"/>
+<circle cx="394.2" cy="92" r="4.5" class="zf-solid zf-trap"/>
+<circle cx="299.2" cy="92" r="4.5" class="zf-solid zf-trap"/>
+<line x1="45.8" y1="72" x2="140.8" y2="72" class="zf-ln zf-acc"/>
+<polygon points="140.8,72 134.5,75 134.5,69" class="zf-solid zf-acc"/>
+<text x="93.3" y="64" text-anchor="middle" class="zf-s zf-b zf-a">往右 6</text>
+<line x1="394.2" y1="72" x2="299.2" y2="72" class="zf-ln zf-trap"/>
+<polygon points="299.2,72 305.5,69 305.5,75" class="zf-solid zf-trap"/>
+<text x="346.7" y="64" text-anchor="middle" class="zf-s zf-b zf-tr">往左 6</text>
+<text x="220" y="152" text-anchor="middle" class="zf-b">對摺後方向相反、距離一樣：7 − 6 = 1</text>
+</svg>

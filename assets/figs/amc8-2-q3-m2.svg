@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 216" class="zf" role="img" aria-label="以 10 為基準，5 個數平均 12，共多 10；剩下 4 個剛好平均 10，多的 10 全在拿掉的數上，是 20">
+<line x1="30" y1="111" x2="410" y2="111" class="zf-ln zf-thin zf-dash zf-mut"/>
+<text x="24" y="116" text-anchor="end" class="zf-s zf-m">10</text>
+<rect x="40" y="111" width="30" height="75" class="zf-ln zf-fill"/>
+<rect x="40" y="96" width="30" height="15" class="zf-ln zf-trap zf-fill2"/>
+<text x="55" y="90" text-anchor="middle" class="zf-s zf-b zf-tr">+2</text>
+<rect x="78" y="111" width="30" height="75" class="zf-ln zf-fill"/>
+<rect x="78" y="96" width="30" height="15" class="zf-ln zf-trap zf-fill2"/>
+<text x="93" y="90" text-anchor="middle" class="zf-s zf-b zf-tr">+2</text>
+<rect x="116" y="111" width="30" height="75" class="zf-ln zf-fill"/>
+<rect x="116" y="96" width="30" height="15" class="zf-ln zf-trap zf-fill2"/>
+<text x="131" y="90" text-anchor="middle" class="zf-s zf-b zf-tr">+2</text>
+<rect x="154" y="111" width="30" height="75" class="zf-ln zf-fill"/>
+<rect x="154" y="96" width="30" height="15" class="zf-ln zf-trap zf-fill2"/>
+<text x="169" y="90" text-anchor="middle" class="zf-s zf-b zf-tr">+2</text>
+<rect x="192" y="111" width="30" height="75" class="zf-ln zf-fill"/>
+<rect x="192" y="96" width="30" height="15" class="zf-ln zf-trap zf-fill2"/>
+<text x="207" y="90" text-anchor="middle" class="zf-s zf-b zf-tr">+2</text>
+<text x="131" y="30" text-anchor="middle" class="zf-s zf-b">平均 12：比 10 共多 5 × 2 = 10</text>
+<line x1="240" y1="103.5" x2="280" y2="103.5" class="zf-ln zf-acc"/>
+<polygon points="280,103.5 273.7,106.5 273.7,100.5" class="zf-solid zf-acc"/>
+<rect x="290" y="111" width="20" height="75" class="zf-ln zf-fill"/>
+<rect x="316" y="111" width="20" height="75" class="zf-ln zf-fill"/>
+<rect x="342" y="111" width="20" height="75" class="zf-ln zf-fill"/>
+<rect x="368" y="111" width="20" height="75" class="zf-ln zf-fill"/>
+<rect x="394" y="111" width="20" height="75" class="zf-ln zf-fill"/>
+<rect x="394" y="36" width="20" height="75" class="zf-ln zf-trap zf-fill2"/>
+<text x="404" y="28" text-anchor="middle" class="zf-b zf-tr">20</text>
+<text x="328" y="206" text-anchor="middle" class="zf-s zf-m">剩 4 個</text>
+<text x="404" y="206" text-anchor="middle" class="zf-s zf-b zf-tr">拿掉</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 226" class="zf" role="img" aria-label="斜邊上的高 h 把斜邊 17 分成 p 和 17 減 p，兩個小直角三角形都用 h 當股">
+<polygon points="40,88 40,200 86.5,112.8" class="zf-ln zf-fill"/>
+<polygon points="250,200 40,200 86.5,112.8" class="zf-ln zf-fill2"/>
+<line x1="40" y1="200" x2="86.5" y2="112.8" class="zf-ln zf-acc zf-thick"/>
+<polyline points="79.4,109 75.7,116.1 82.7,119.9" class="zf-ln zf-thin"/>
+<polyline points="40,191 49,191 49,200" class="zf-ln zf-thin"/>
+<text x="27.6" y="87.4" text-anchor="middle" class="zf-i zf-l">A</text>
+<text x="262.4" y="212.6" text-anchor="middle" class="zf-i zf-l">B</text>
+<text x="33.4" y="218.4" text-anchor="middle" class="zf-i zf-l">C</text>
+<text x="93.1" y="106.4" text-anchor="middle" class="zf-i zf-l">H</text>
+<text x="26" y="149" text-anchor="middle" class="zf-b">8</text>
+<text x="145" y="221" text-anchor="middle" class="zf-b">15</text>
+<text x="69.4" y="93.9" text-anchor="middle" class="zf-i zf-b zf-a">p</text>
+<text x="174.8" y="149" text-anchor="middle" class="zf-s zf-b zf-tr">17 − p</text>
+<text x="73.3" y="170.4" text-anchor="middle" class="zf-i zf-b zf-a">h</text>
+<text x="285" y="80" text-anchor="start" class="zf-s zf-b zf-a">h² = 8² − p²</text>
+<text x="285" y="106" text-anchor="start" class="zf-s zf-b zf-tr">h² = 15² − (17 − p)²</text>
+<text x="285" y="140" text-anchor="start" class="zf-s zf-b">兩式相等 → p = 64/17</text>
+<text x="285" y="164" text-anchor="start" class="zf-b">再求 h = 120/17</text>
+</svg>

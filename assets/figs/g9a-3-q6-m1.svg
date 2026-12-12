@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 214" class="zf" role="img" aria-label="三角形 ABD 與 ACE 全等，CE 等於 BD 等於 5，角 DCE 是直角，DE 等於 13">
+<polygon points="132,80 30,182 234,182" class="zf-ln"/>
+<polygon points="132,80 30,182 90,182" class="zf-ln zf-fill"/>
+<polygon points="132,80 234,182 234,122" class="zf-ln zf-fill"/>
+<line x1="90" y1="182" x2="234" y2="122" class="zf-ln zf-trap zf-thick"/>
+<line x1="132" y1="80" x2="90" y2="182" class="zf-ln"/>
+<line x1="132" y1="80" x2="234" y2="122" class="zf-ln"/>
+<polyline points="225,182 225,173 234,173" class="zf-ln zf-thin zf-trap"/>
+<text x="132" y="72" text-anchor="middle" class="zf-i zf-l">A</text>
+<text x="20.1" y="197.9" text-anchor="middle" class="zf-i zf-l">B</text>
+<text x="243.9" y="197.9" text-anchor="middle" class="zf-i zf-l">C</text>
+<text x="84.7" y="200.9" text-anchor="middle" class="zf-i zf-l">D</text>
+<text x="246.9" y="133.3" text-anchor="middle" class="zf-i zf-l">E</text>
+<text x="60" y="201" text-anchor="middle" class="zf-b zf-a">5</text>
+<text x="162" y="201" text-anchor="middle" class="zf-b">12</text>
+<text x="246" y="157" text-anchor="middle" class="zf-b zf-a">5</text>
+<text x="345" y="64" text-anchor="middle" class="zf-s zf-b zf-a">△ABD ≅ △ACE</text>
+<text x="345" y="88" text-anchor="middle" class="zf-s zf-m">(SAS)</text>
+<text x="345" y="116" text-anchor="middle" class="zf-s zf-b zf-a">CE = BD = 5</text>
+<text x="345" y="140" text-anchor="middle" class="zf-s zf-b zf-tr">∠DCE = 45° + 45° = 90°</text>
+<text x="345" y="172" text-anchor="middle" class="zf-b">DE = √(12² + 5²) = 13</text>
+</svg>

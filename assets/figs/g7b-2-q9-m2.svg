@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200" class="zf" role="img" aria-label="甲每公斤 3 份錢、買 2 公斤是 6 份；乙每公斤 2 份錢、買 3 公斤也是 6 份，所以各一半">
+<text x="78" y="56" text-anchor="end" class="zf-b zf-a">甲</text>
+<text x="78" y="116" text-anchor="end" class="zf-b zf-tr">乙</text>
+<rect x="90" y="36" width="34" height="30" class="zf-ln zf-fill"/>
+<rect x="124" y="36" width="34" height="30" class="zf-ln zf-fill"/>
+<rect x="158" y="36" width="34" height="30" class="zf-ln zf-fill"/>
+<rect x="90" y="36" width="102" height="30" class="zf-ln zf-thick zf-acc"/>
+<rect x="192" y="36" width="34" height="30" class="zf-ln zf-fill"/>
+<rect x="226" y="36" width="34" height="30" class="zf-ln zf-fill"/>
+<rect x="260" y="36" width="34" height="30" class="zf-ln zf-fill"/>
+<rect x="192" y="36" width="102" height="30" class="zf-ln zf-thick zf-acc"/>
+<rect x="90" y="96" width="34" height="30" class="zf-ln zf-fill2"/>
+<rect x="124" y="96" width="34" height="30" class="zf-ln zf-fill2"/>
+<rect x="90" y="96" width="68" height="30" class="zf-ln zf-thick zf-trap"/>
+<rect x="158" y="96" width="34" height="30" class="zf-ln zf-fill2"/>
+<rect x="192" y="96" width="34" height="30" class="zf-ln zf-fill2"/>
+<rect x="158" y="96" width="68" height="30" class="zf-ln zf-thick zf-trap"/>
+<rect x="226" y="96" width="34" height="30" class="zf-ln zf-fill2"/>
+<rect x="260" y="96" width="34" height="30" class="zf-ln zf-fill2"/>
+<rect x="226" y="96" width="68" height="30" class="zf-ln zf-thick zf-trap"/>
+<text x="192" y="28" text-anchor="middle" class="zf-s zf-a">每公斤 3 份，2 公斤</text>
+<text x="192" y="146" text-anchor="middle" class="zf-s zf-tr">每公斤 2 份，3 公斤</text>
+<text x="306" y="56" text-anchor="start" class="zf-b">6 份</text>
+<text x="306" y="116" text-anchor="start" class="zf-b">6 份</text>
+<text x="220" y="184" text-anchor="middle" class="zf-b">兩種花的錢一樣多：480 ÷ 2 = 240 元</text>
+</svg>

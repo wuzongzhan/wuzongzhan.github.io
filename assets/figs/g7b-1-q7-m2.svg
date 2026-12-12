@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" class="zf" role="img" aria-label="A 車速度比 B 車多 12，兩車速度和 90；B 補上 12 就是兩個 A，A 等於 102 除以 2">
+<text x="50" y="52" text-anchor="end" class="zf-i zf-b">A</text>
+<text x="50" y="100" text-anchor="end" class="zf-i zf-b">B</text>
+<rect x="60" y="34" width="163.2" height="28" class="zf-ln zf-fill"/>
+<text x="141.6" y="53" text-anchor="middle" class="zf-i">A</text>
+<rect x="60" y="82" width="124.8" height="28" class="zf-ln zf-fill2"/>
+<text x="122.4" y="101" text-anchor="middle" class="zf-i">B</text>
+<rect x="184.8" y="82" width="38.4" height="28" class="zf-ln zf-trap zf-dash"/>
+<text x="204" y="101" text-anchor="middle" class="zf-s zf-b zf-tr">+12</text>
+<text x="204" y="128" text-anchor="middle" class="zf-s zf-tr">速度差</text>
+<text x="250" y="50" text-anchor="start" class="zf-s zf-b">A + B = 180 ÷ 2 = 90</text>
+<text x="250" y="76" text-anchor="start" class="zf-s zf-b zf-tr">A − B = 180 ÷ 15 = 12</text>
+<text x="220" y="166" text-anchor="middle" class="zf-s zf-b">B 補上 12，就變成兩個 A：</text>
+<text x="220" y="192" text-anchor="middle" class="zf-b">A = (90 + 12) ÷ 2 = 51</text>
+</svg>
