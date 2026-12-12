@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 220" class="zf" role="img" aria-label="圓 O 和圓外一點 P 的兩條切線 PA、PB">
+<polygon points="200,110 89.2,63.8 70,110 89.2,156.2" class="zf-ln zf-fill"/>
+<circle cx="70" cy="110" r="50" class="zf-ln"/>
+<line x1="200" y1="110" x2="89.2" y2="63.8" class="zf-acc zf-thick"/>
+<line x1="200" y1="110" x2="89.2" y2="156.2" class="zf-acc zf-thick"/>
+<line x1="70" y1="110" x2="200" y2="110" class="zf-ln zf-dash"/>
+<text x="56" y="114" class="zf-s">O</text>
+<text x="205" y="114" class="zf-s">P</text>
+<text x="82" y="56" class="zf-s">A</text>
+<text x="82" y="176" class="zf-s">B</text>
+</svg>

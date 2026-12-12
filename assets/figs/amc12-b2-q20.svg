@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" class="zf" role="img" aria-label="正方形 ABCD 和一個與 AB、AD 相切、通過 C 的圓">
+<rect x="30" y="35" width="160" height="160" class="zf-ln zf-bg"/>
+<circle cx="123.7" cy="101.3" r="93.7" class="zf-acc zf-thick"/>
+<line x1="30" y1="195" x2="190" y2="35" class="zf-ln zf-dash"/>
+<circle cx="123.7" cy="101.3" r="3" class="zf-b"/>
+<text x="16" y="210" class="zf-s">A</text>
+<text x="194" y="210" class="zf-s">B</text>
+<text x="196" y="32" class="zf-s">C</text>
+<text x="14" y="32" class="zf-s">D</text>
+</svg>

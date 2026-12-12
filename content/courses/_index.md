@@ -19,7 +19,7 @@ sections:
       text: |
         小三到高三，每個年級都有一題多解：同一題，兩三種想法，每個單元還有重點整理。
 
-        依年級分專區：[小三](elementary/g3/)、[小四](elementary/g4/)、[小五](elementary/g5/)、[小六](elementary/g6/)、[國一](g7-math/)、[國二](g8-math/)、[國三](g9-math/)、[高一](senior/g10/)、[高二](senior/g11/)、[高三](senior/g12/)，另外有[資優競賽](competition/)（AMC 8、[AMC 10](competition/amc10/)）。國一到國三每次段考都有一份樣卷，[全部 18 份一起看](exam-notes/)。
+        依年級分專區：[小三](elementary/g3/)、[小四](elementary/g4/)、[小五](elementary/g5/)、[小六](elementary/g6/)、[國一](g7-math/)、[國二](g8-math/)、[國三](g9-math/)、[高一](senior/g10/)、[高二](senior/g11/)、[高三](senior/g12/)，另外有[資優競賽](competition/)（AMC 8、[AMC 10](competition/amc10/)、[AMC 12](competition/amc12/)）。國一到國三每次段考都有一份樣卷，[全部 18 份一起看](exam-notes/)。
   - block: collection
     id: courses
     content:
