@@ -1,7 +1,16 @@
 {{/* 作答框。傳入 dict "key" 題目代號（題組id-q題號）、"page" 頁面、"choices" 選項（選擇題才有）、"daily" 是否為首頁每日一題 */}}
 {{ $spec := index site.Data.answers .key }}
 {{ with $spec }}
-{{ if .choice }}
+{{ if .multi }}
+<div class="zz-ans zz-ans--choice zz-ans--multi" data-key="{{ $.key }}" data-ans="{{ . | jsonify }}"{{ if $.daily }} data-daily{{ end }}>
+  <p class="zz-ans__title">多選題：選出所有正確的選項，再按「送出」</p>
+  <div class="zz-choices zz-choices--list">
+    {{ range $i, $c := $.choices }}<button type="button" class="zz-choice" aria-pressed="false" data-c="{{ index (slice "A" "B" "C" "D" "E") $i }}"><b>({{ index (slice "A" "B" "C" "D" "E") $i }})</b> {{ $.page.RenderString $c }}</button>{{ end }}
+  </div>
+  <button type="button" class="zz-btn zz-btn--sm zz-btn--primary zz-ans__go">送出</button>
+  <p class="zz-ans__msg" aria-live="polite"></p>
+</div>
+{{ else if .choice }}
 <div class="zz-ans zz-ans--choice" data-key="{{ $.key }}" data-ans="{{ . | jsonify }}"{{ if $.daily }} data-daily{{ end }}>
   <p class="zz-ans__title">選出你的答案</p>
   <div class="zz-choices">

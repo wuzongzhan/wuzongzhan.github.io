@@ -128,6 +128,14 @@ for (const fn of ['elem', 'yiti', 'comp']) {
       // 答案資料
       const a = answers[key];
       if (!a) { err(`${where}：data/answers.json 沒有這題的答案`); continue; }
+      if (a.multi) {
+        const n = (p.choices || []).length;
+        const ls = String(a.choice || '');
+        if (n < 4) err(`${where}：多選題選項少於 4 個`);
+        else if (!ls || [...ls].some((c) => 'ABCDE'.indexOf(c) < 0 || 'ABCDE'.indexOf(c) >= n) || [...ls].sort().join('') !== ls || new Set(ls).size !== ls.length) err(`${where}：多選答案 ${ls} 不對`);
+        else if ([...ls].some((c) => !(p.answer || '').includes(`(${c})`))) err(`${where}：多選答案 ${ls} 和答案文字「${p.answer}」對不上`);
+        continue;
+      }
       if (a.choice !== undefined) {
         const n = (p.choices || []).length;
         const idx = 'ABCDE'.indexOf(a.choice);

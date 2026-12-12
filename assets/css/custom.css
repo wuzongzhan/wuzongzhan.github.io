@@ -341,6 +341,9 @@ a[data-hbx="poweredby_cta"] { display: none !important; }
 .zz-choice { display: flex; align-items: center; gap: 0.4rem; padding: 0.55rem 0.75rem; border: 1px solid var(--zz-line); border-radius: 10px; background: var(--zz-soft); color: var(--zz-ink); font-size: 1rem; text-align: left; cursor: pointer; }
 .zz-choice b { color: var(--zz-primary); }
 .zz-choice:hover { border-color: var(--zz-primary); }
+.zz-choices--list { grid-template-columns: 1fr; }
+.zz-choice.is-picked { border-color: var(--zz-primary); background: color-mix(in srgb, var(--zz-primary) 14%, var(--zz-card)); }
+.zz-ans--multi .zz-ans__go { margin-top: 0.6rem; }
 .zz-choice.is-right { border-color: var(--zz-right); background: color-mix(in srgb, var(--zz-right) 16%, var(--zz-card)); }
 .zz-choice.is-wrong { border-color: var(--zz-wrong); background: color-mix(in srgb, var(--zz-wrong) 16%, var(--zz-card)); opacity: 0.7; }
 
