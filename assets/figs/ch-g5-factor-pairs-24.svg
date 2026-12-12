@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="24 個小方塊排成 1×24、2×12、3×8、4×6 四種長方形，所以 24 的因數是 1、2、3、4、6、8、12、24">
+<text x="220" y="22" text-anchor="middle" class="zf-b">24 個方塊排成長方形，有幾種排法？</text>
+<rect x="52" y="40" width="336" height="14" class="zf-ln zf-fill"/>
+<line x1="66" y1="40" x2="66" y2="54" class="zf-ln zf-thin"/>
+<line x1="80" y1="40" x2="80" y2="54" class="zf-ln zf-thin"/>
+<line x1="94" y1="40" x2="94" y2="54" class="zf-ln zf-thin"/>
+<line x1="108" y1="40" x2="108" y2="54" class="zf-ln zf-thin"/>
+<line x1="122" y1="40" x2="122" y2="54" class="zf-ln zf-thin"/>
+<line x1="136" y1="40" x2="136" y2="54" class="zf-ln zf-thin"/>
+<line x1="150" y1="40" x2="150" y2="54" class="zf-ln zf-thin"/>
+<line x1="164" y1="40" x2="164" y2="54" class="zf-ln zf-thin"/>
+<line x1="178" y1="40" x2="178" y2="54" class="zf-ln zf-thin"/>
+<line x1="192" y1="40" x2="192" y2="54" class="zf-ln zf-thin"/>
+<line x1="206" y1="40" x2="206" y2="54" class="zf-ln zf-thin"/>
+<line x1="220" y1="40" x2="220" y2="54" class="zf-ln zf-thin"/>
+<line x1="234" y1="40" x2="234" y2="54" class="zf-ln zf-thin"/>
+<line x1="248" y1="40" x2="248" y2="54" class="zf-ln zf-thin"/>
+<line x1="262" y1="40" x2="262" y2="54" class="zf-ln zf-thin"/>
+<line x1="276" y1="40" x2="276" y2="54" class="zf-ln zf-thin"/>
+<line x1="290" y1="40" x2="290" y2="54" class="zf-ln zf-thin"/>
+<line x1="304" y1="40" x2="304" y2="54" class="zf-ln zf-thin"/>
+<line x1="318" y1="40" x2="318" y2="54" class="zf-ln zf-thin"/>
+<line x1="332" y1="40" x2="332" y2="54" class="zf-ln zf-thin"/>
+<line x1="346" y1="40" x2="346" y2="54" class="zf-ln zf-thin"/>
+<line x1="360" y1="40" x2="360" y2="54" class="zf-ln zf-thin"/>
+<line x1="374" y1="40" x2="374" y2="54" class="zf-ln zf-thin"/>
+<text x="220" y="78" text-anchor="middle" class="zf-a zf-b">1 × 24</text>
+<rect x="30" y="100" width="168" height="28" class="zf-ln zf-fill"/>
+<line x1="44" y1="100" x2="44" y2="128" class="zf-ln zf-thin"/>
+<line x1="58" y1="100" x2="58" y2="128" class="zf-ln zf-thin"/>
+<line x1="72" y1="100" x2="72" y2="128" class="zf-ln zf-thin"/>
+<line x1="86" y1="100" x2="86" y2="128" class="zf-ln zf-thin"/>
+<line x1="100" y1="100" x2="100" y2="128" class="zf-ln zf-thin"/>
+<line x1="114" y1="100" x2="114" y2="128" class="zf-ln zf-thin"/>
+<line x1="128" y1="100" x2="128" y2="128" class="zf-ln zf-thin"/>
+<line x1="142" y1="100" x2="142" y2="128" class="zf-ln zf-thin"/>
+<line x1="156" y1="100" x2="156" y2="128" class="zf-ln zf-thin"/>
+<line x1="170" y1="100" x2="170" y2="128" class="zf-ln zf-thin"/>
+<line x1="184" y1="100" x2="184" y2="128" class="zf-ln zf-thin"/>
+<line x1="30" y1="114" x2="198" y2="114" class="zf-ln zf-thin"/>
+<text x="114" y="150" text-anchor="middle" class="zf-a zf-b">2 × 12</text>
+<rect x="222" y="100" width="112" height="42" class="zf-ln zf-fill"/>
+<line x1="236" y1="100" x2="236" y2="142" class="zf-ln zf-thin"/>
+<line x1="250" y1="100" x2="250" y2="142" class="zf-ln zf-thin"/>
+<line x1="264" y1="100" x2="264" y2="142" class="zf-ln zf-thin"/>
+<line x1="278" y1="100" x2="278" y2="142" class="zf-ln zf-thin"/>
+<line x1="292" y1="100" x2="292" y2="142" class="zf-ln zf-thin"/>
+<line x1="306" y1="100" x2="306" y2="142" class="zf-ln zf-thin"/>
+<line x1="320" y1="100" x2="320" y2="142" class="zf-ln zf-thin"/>
+<line x1="222" y1="114" x2="334" y2="114" class="zf-ln zf-thin"/>
+<line x1="222" y1="128" x2="334" y2="128" class="zf-ln zf-thin"/>
+<text x="278" y="164" text-anchor="middle" class="zf-a zf-b">3 × 8</text>
+<rect x="352" y="100" width="84" height="56" class="zf-ln zf-fill"/>
+<line x1="366" y1="100" x2="366" y2="156" class="zf-ln zf-thin"/>
+<line x1="380" y1="100" x2="380" y2="156" class="zf-ln zf-thin"/>
+<line x1="394" y1="100" x2="394" y2="156" class="zf-ln zf-thin"/>
+<line x1="408" y1="100" x2="408" y2="156" class="zf-ln zf-thin"/>
+<line x1="422" y1="100" x2="422" y2="156" class="zf-ln zf-thin"/>
+<line x1="352" y1="114" x2="436" y2="114" class="zf-ln zf-thin"/>
+<line x1="352" y1="128" x2="436" y2="128" class="zf-ln zf-thin"/>
+<line x1="352" y1="142" x2="436" y2="142" class="zf-ln zf-thin"/>
+<text x="394" y="178" text-anchor="middle" class="zf-a zf-b">4 × 6</text>
+<text x="220" y="206" text-anchor="middle">因數：1、2、3、4、6、8、12、24</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 160" class="zf" role="img" aria-label="數線上 −9 和 3 兩點相距 12，中點在正中間 −3">
+<line x1="16" y1="92" x2="416" y2="92" class="zf-ln"/>
+<polygon points="422,92 413,87 413,97" class="zf-solid"/>
+<line x1="30" y1="86" x2="30" y2="98" class="zf-ln zf-thin"/>
+<text x="30" y="116" text-anchor="middle" class="zf-s">−10</text>
+<line x1="56.4286" y1="86" x2="56.4286" y2="98" class="zf-ln zf-thin"/>
+<text x="56.4286" y="116" text-anchor="middle" class="zf-s">−9</text>
+<line x1="82.8571" y1="86" x2="82.8571" y2="98" class="zf-ln zf-thin"/>
+<text x="82.8571" y="116" text-anchor="middle" class="zf-s">−8</text>
+<line x1="109.286" y1="86" x2="109.286" y2="98" class="zf-ln zf-thin"/>
+<text x="109.286" y="116" text-anchor="middle" class="zf-s">−7</text>
+<line x1="135.714" y1="86" x2="135.714" y2="98" class="zf-ln zf-thin"/>
+<text x="135.714" y="116" text-anchor="middle" class="zf-s">−6</text>
+<line x1="162.143" y1="86" x2="162.143" y2="98" class="zf-ln zf-thin"/>
+<text x="162.143" y="116" text-anchor="middle" class="zf-s">−5</text>
+<line x1="188.571" y1="86" x2="188.571" y2="98" class="zf-ln zf-thin"/>
+<text x="188.571" y="116" text-anchor="middle" class="zf-s">−4</text>
+<line x1="215" y1="86" x2="215" y2="98" class="zf-ln zf-thin"/>
+<text x="215" y="116" text-anchor="middle" class="zf-s">−3</text>
+<line x1="241.429" y1="86" x2="241.429" y2="98" class="zf-ln zf-thin"/>
+<text x="241.429" y="116" text-anchor="middle" class="zf-s">−2</text>
+<line x1="267.857" y1="86" x2="267.857" y2="98" class="zf-ln zf-thin"/>
+<text x="267.857" y="116" text-anchor="middle" class="zf-s">−1</text>
+<line x1="294.286" y1="86" x2="294.286" y2="98" class="zf-ln zf-thin"/>
+<text x="294.286" y="116" text-anchor="middle" class="zf-s zf-b">0</text>
+<line x1="320.714" y1="86" x2="320.714" y2="98" class="zf-ln zf-thin"/>
+<text x="320.714" y="116" text-anchor="middle" class="zf-s">1</text>
+<line x1="347.143" y1="86" x2="347.143" y2="98" class="zf-ln zf-thin"/>
+<text x="347.143" y="116" text-anchor="middle" class="zf-s">2</text>
+<line x1="373.571" y1="86" x2="373.571" y2="98" class="zf-ln zf-thin"/>
+<text x="373.571" y="116" text-anchor="middle" class="zf-s">3</text>
+<line x1="400" y1="86" x2="400" y2="98" class="zf-ln zf-thin"/>
+<text x="400" y="116" text-anchor="middle" class="zf-s">4</text>
+<circle cx="56.4286" cy="92" r="7" class="zf-solid zf-trap"/>
+<text x="56.4286" y="66" text-anchor="middle" class="zf-b zf-tr">−9</text>
+<circle cx="373.571" cy="92" r="7" class="zf-solid zf-trap"/>
+<text x="373.571" y="66" text-anchor="middle" class="zf-b zf-tr">3</text>
+<path d="M56.4286,56 Q56.4286,42 66.4286,42 L205,42 Q215,42 215,30 Q215,42 225,42 L363.571,42 Q373.571,42 373.571,56" class="zf-ln zf-thin zf-acc"/>
+<text x="215" y="22" text-anchor="middle" class="zf-a zf-s">相距 12，一半是 6</text>
+<circle cx="215" cy="92" r="7" class="zf-solid zf-acc"/>
+<text x="215" y="146" text-anchor="middle" class="zf-a zf-b">中點 (−9 + 3) ÷ 2 = −3</text>
+</svg>

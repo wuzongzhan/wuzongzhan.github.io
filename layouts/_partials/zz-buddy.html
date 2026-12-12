@@ -1,0 +1,5 @@
+{{/* 糰糰和點點的共用程式和圖檔路徑。練功房和闖關章節都會用到，一頁只載入一次。 */}}
+{{ if not (.Page.Scratch.Get "zz-buddy") }}{{ .Page.Scratch.Set "zz-buddy" true }}
+<script>window.ZZ_CHARS = {{ "media/characters/" | relURL }}; window.ZZ_DOJO = {{ "courses/elementary/dojo/" | relURL }};</script>
+{{ with resources.Get "js/zz-buddy.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}"></script>{{ end }}
+{{ end }}

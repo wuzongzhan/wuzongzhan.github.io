@@ -1,5 +1,5 @@
 /* 國小基礎練功房：七種計算、每種五關。每回合 10 題，答對 8 題過關（8 題一顆星、9 題兩顆、10 題三顆），過關才開下一關。
-   另外有每日任務（3 題，算連續天數）、計時賽（跟自己的紀錄比）、復仇關（答錯的題目），答對得經驗值，養大晶片夥伴。
+   另外有每日任務（3 題，算連續天數）、計時賽（跟自己的紀錄比）、復仇關（答錯的題目），答對得經驗值，養大夥伴糰糰或點點。
    紀錄只存在這台裝置的瀏覽器（localStorage），不用登入。 */
 (function () {
   var root = document.getElementById('zz-dojo');
@@ -178,7 +178,7 @@
   /* ===== 舊紀錄升級：星星、徽章都保留，已經拿到的星星換成起始經驗值 ===== */
   if (!data.v) { data.xp = (data.xp || 0) + total() * 10; data.v = 2; }
   data.xp = data.xp || 0;
-  data.pet = data.pet || { name: '小晶', acc: '' };
+  window.ZZBuddy.fix(data);
   data.streak = data.streak || { n: 0, last: '', best: 0 };
   data.mission = data.mission || { date: '', done: false };
   data.best = data.best || {};
@@ -230,76 +230,10 @@
     try { window.gtag('event', name, params || {}); } catch (e) {}
   }
 
-  /* ===== 夥伴：小晶片怪物，答對一題 +10 經驗，升級會長大、解鎖配件 ===== */
-  function need(L) { return 25 * (L - 1) * L; } /* 升到第 L 級要的累積經驗：0、50、150、300、500… */
-  function lvOf(xp) { var L = 1; while (xp >= need(L + 1)) L++; return L; }
-  var STAGES = [[1, '晶片蛋'], [3, '小晶寶寶'], [6, '晶片少年'], [10, '晶片戰士'], [15, '傳說晶片王']];
-  function stageOf(L) { var s = 0; STAGES.forEach(function (x, i) { if (L >= x[0]) s = i; }); return s; }
-  var ACCS = [
-    { id: 'glasses', name: '圓眼鏡', lv: 2 },
-    { id: 'cap', name: '學士帽', lv: 4 },
-    { id: 'scarf', name: '紅圍巾', lv: 7 },
-    { id: 'phones', name: '耳機', lv: 10 },
-    { id: 'crown', name: '皇冠', lv: 13 }
-  ];
-
-  function petSVG(L, acc, cls) {
-    var s = stageOf(L);
-    var B = [{ x: 38, y: 52, w: 44, h: 40 }, { x: 33, y: 44, w: 54, h: 48 }, { x: 30, y: 40, w: 60, h: 52 }, { x: 28, y: 36, w: 64, h: 56 }, { x: 27, y: 34, w: 66, h: 58 }][s];
-    var fill = ['#ccfbf1', '#99f6e4', '#5eead4', '#2dd4bf', '#fcd34d'][s], ink = s === 4 ? '#92400e' : '#115e59';
-    var cx = 60, ey = B.y + B.h * 0.42, ex = B.w * 0.2, h = '';
-    h += '<svg class="zz-pet ' + (cls || '') + '" viewBox="0 0 120 120" role="img" aria-label="' + STAGES[s][1] + '"><g stroke-linecap="round" stroke-linejoin="round">';
-    h += '<ellipse cx="60" cy="' + (B.y + B.h + 13) + '" rx="' + (B.w * 0.45) + '" ry="4" fill="currentColor" opacity="0.12"/>';
-    if (s === 4) for (var r = 0; r < 8; r++) { var a = r * Math.PI / 4, x1 = 60 + Math.cos(a) * 50, y1 = 63 + Math.sin(a) * 50; h += '<circle cx="' + x1.toFixed(1) + '" cy="' + y1.toFixed(1) + '" r="2.2" fill="#fbbf24"/>'; }
-    /* 接腳 */
-    var pins = s === 0 ? 2 : 3, pin = '';
-    for (var i = 0; i < pins; i++) {
-      var py = B.y + B.h * (pins === 2 ? 0.35 + i * 0.3 : 0.25 + i * 0.25), px = B.x + B.w * (pins === 2 ? 0.35 + i * 0.3 : 0.25 + i * 0.25);
-      if (s < 2) pin += 'M' + (B.x - 6) + ',' + py + 'H' + B.x + 'M' + (B.x + B.w) + ',' + py + 'H' + (B.x + B.w + 6);
-      pin += 'M' + px + ',' + (B.y + B.h) + 'V' + (B.y + B.h + (s >= 3 ? 4 : 6));
-    }
-    h += '<path d="' + pin + '" stroke="' + ink + '" stroke-width="3" fill="none"/>';
-    /* 手、腳、天線 */
-    if (s >= 2) {
-      var ay = B.y + B.h * 0.55;
-      h += '<path d="M' + B.x + ',' + ay + ' q-12,-2 -14,-14 M' + (B.x + B.w) + ',' + ay + ' q12,-2 14,-14" stroke="' + ink + '" stroke-width="4" fill="none"/>';
-      h += '<circle cx="' + (B.x - 14) + '" cy="' + (ay - 15) + '" r="4" fill="' + fill + '" stroke="' + ink + '" stroke-width="2.5"/><circle cx="' + (B.x + B.w + 14) + '" cy="' + (ay - 15) + '" r="4" fill="' + fill + '" stroke="' + ink + '" stroke-width="2.5"/>';
-      if (acc !== 'cap' && acc !== 'crown') h += '<path d="M60,' + B.y + 'V' + (B.y - 12) + '" stroke="' + ink + '" stroke-width="3"/><circle class="zz-pet__led" cx="60" cy="' + (B.y - 15) + '" r="5" fill="#f59e0b" stroke="' + ink + '" stroke-width="2"/>';
-    }
-    if (s >= 3) {
-      var fy = B.y + B.h + 4;
-      h += '<rect x="' + (cx - 20) + '" y="' + fy + '" width="13" height="8" rx="4" fill="' + ink + '"/><rect x="' + (cx + 7) + '" y="' + fy + '" width="13" height="8" rx="4" fill="' + ink + '"/>';
-    }
-    /* 身體 */
-    h += '<rect x="' + B.x + '" y="' + B.y + '" width="' + B.w + '" height="' + B.h + '" rx="' + (s === 0 ? 14 : 11) + '" fill="' + fill + '" stroke="' + ink + '" stroke-width="3"/>';
-    if (s >= 3) {
-      var cy2 = B.y + B.h * 0.82;
-      h += '<path d="M' + (B.x + 6) + ',' + cy2 + 'h8l4,-5h6 M' + (B.x + B.w - 6) + ',' + cy2 + 'h-8l-4,-5h-6" stroke="' + (s === 4 ? '#b45309' : '#f59e0b') + '" stroke-width="2" fill="none"/>';
-      h += '<circle cx="' + (B.x + 24) + '" cy="' + (cy2 - 5) + '" r="1.8" fill="' + (s === 4 ? '#b45309' : '#f59e0b') + '"/><circle cx="' + (B.x + B.w - 24) + '" cy="' + (cy2 - 5) + '" r="1.8" fill="' + (s === 4 ? '#b45309' : '#f59e0b') + '"/>';
-    }
-    if (s === 4) h += '<text x="60" y="' + (B.y + B.h * 0.9) + '" text-anchor="middle" font-size="11" font-weight="900" fill="#92400e" font-family="serif">π</text>';
-    /* 臉 */
-    if (s === 0) {
-      h += '<path d="M' + (cx - ex - 4) + ',' + ey + 'q4,4 8,0 M' + (cx + ex - 4) + ',' + ey + 'q4,4 8,0" stroke="' + ink + '" stroke-width="2.5" fill="none"/>';
-    } else {
-      var er = s >= 3 ? 6.5 : 6;
-      [cx - ex, cx + ex].forEach(function (x) {
-        h += '<circle cx="' + x + '" cy="' + ey + '" r="' + er + '" fill="#fff" stroke="' + ink + '" stroke-width="2"/><circle class="zz-pet__eye" cx="' + (x + 1) + '" cy="' + (ey + 1) + '" r="' + (er * 0.5) + '" fill="#1c1917"/><circle cx="' + (x + 2.4) + '" cy="' + (ey - 1.2) + '" r="1.3" fill="#fff"/>';
-      });
-    }
-    var my = ey + B.h * 0.2;
-    h += '<path d="M' + (cx - 6) + ',' + my + 'q6,' + (s === 0 ? 3 : 6) + ' 12,0" stroke="' + ink + '" stroke-width="2.5" fill="' + (s === 0 ? 'none' : '#fb7185') + '"/>';
-    h += '<circle cx="' + (cx - ex - 6) + '" cy="' + (my - 1) + '" r="3.5" fill="#fb7185" opacity="0.45"/><circle cx="' + (cx + ex + 6) + '" cy="' + (my - 1) + '" r="3.5" fill="#fb7185" opacity="0.45"/>';
-    /* 配件 */
-    var top = B.y;
-    if (acc === 'glasses') h += '<g fill="none" stroke="#1c1917" stroke-width="2"><circle cx="' + (cx - ex) + '" cy="' + ey + '" r="9"/><circle cx="' + (cx + ex) + '" cy="' + ey + '" r="9"/><path d="M' + (cx - ex + 9) + ',' + ey + 'H' + (cx + ex - 9) + '"/></g>';
-    if (acc === 'cap') h += '<path d="M' + (cx - 24) + ',' + (top - 3) + 'L60,' + (top - 13) + 'L' + (cx + 24) + ',' + (top - 3) + 'L60,' + (top + 7) + 'Z" fill="#1c1917"/><rect x="' + (cx - 12) + '" y="' + (top - 1) + '" width="24" height="7" rx="2" fill="#1c1917"/><path d="M' + (cx + 22) + ',' + (top - 3) + 'v12" stroke="#f59e0b" stroke-width="2"/><circle cx="' + (cx + 22) + '" cy="' + (top + 10) + '" r="2.5" fill="#f59e0b"/>';
-    if (acc === 'scarf') h += '<path d="M' + (B.x + 2) + ',' + (B.y + B.h * 0.8) + 'Q60,' + (B.y + B.h * 0.92) + ' ' + (B.x + B.w - 2) + ',' + (B.y + B.h * 0.8) + 'L' + (B.x + B.w - 2) + ',' + (B.y + B.h * 0.92) + 'Q60,' + (B.y + B.h + 4) + ' ' + (B.x + 2) + ',' + (B.y + B.h * 0.92) + 'Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/><path d="M' + (B.x + B.w - 14) + ',' + (B.y + B.h * 0.9) + 'l6,16 l7,-3 l-4,-14" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>';
-    if (acc === 'phones') h += '<path d="M' + (B.x - 2) + ',' + (ey + 2) + 'Q' + (B.x - 2) + ',' + (top - 16) + ' 60,' + (top - 16) + 'Q' + (B.x + B.w + 2) + ',' + (top - 16) + ' ' + (B.x + B.w + 2) + ',' + (ey + 2) + '" stroke="#7c3aed" stroke-width="4" fill="none"/><rect x="' + (B.x - 8) + '" y="' + (ey - 6) + '" width="10" height="16" rx="4" fill="#a78bfa" stroke="#5b21b6" stroke-width="2"/><rect x="' + (B.x + B.w - 2) + '" y="' + (ey - 6) + '" width="10" height="16" rx="4" fill="#a78bfa" stroke="#5b21b6" stroke-width="2"/>';
-    if (acc === 'crown') h += '<path d="M' + (cx - 16) + ',' + (top + 2) + 'L' + (cx - 18) + ',' + (top - 14) + 'L' + (cx - 8) + ',' + (top - 6) + 'L60,' + (top - 18) + 'L' + (cx + 8) + ',' + (top - 6) + 'L' + (cx + 18) + ',' + (top - 14) + 'L' + (cx + 16) + ',' + (top + 2) + 'Z" fill="#fbbf24" stroke="#b45309" stroke-width="2"/><circle cx="60" cy="' + (top - 5) + '" r="2.5" fill="#ef4444"/>';
-    h += '</g></svg>';
-    return h;
-  }
+  /* ===== 夥伴：糰糰或點點（圖和等級規則在 zz-buddy.js），答對一題 +10 經驗，升級解鎖新動作 ===== */
+  var B = window.ZZBuddy;
+  var need = B.need, lvOf = B.lvOf, stageOf = B.stageOf, STAGES = B.STAGES, ACCS = B.POSES;
+  function petSVG(L, acc, cls) { return B.petHTML({ who: data.pet.who, name: data.pet.name, acc: acc }, L, cls); }
   function addXP(n) {
     var b = lvOf(data.xp); data.xp += n; var a = lvOf(data.xp);
     if (a > b) track('dojo_level_up', { level: a });
@@ -345,16 +279,18 @@
   function petPanel() {
     var L = lvOf(data.xp), s = stageOf(L), lo = need(L), hi = need(L + 1), pct = Math.round((data.xp - lo) / (hi - lo) * 100);
     var h = '<div class="zz-dj__pet"><div class="zz-dj__petpic">' + petSVG(L, data.pet.acc) + '</div><div class="zz-dj__petinfo">' +
-      '<p class="zz-dj__petname"><button type="button" class="zz-dj__rename" title="幫夥伴改名字">' + esc(data.pet.name) + ' ✎</button></p>' +
+      '<p class="zz-dj__petname"><button type="button" class="zz-dj__rename" title="幫夥伴取名字">' + esc(data.pet.name) + ' ✎</button></p>' +
       '<p class="zz-dj__petlv">Lv ' + L + '・' + STAGES[s][1] + '</p>' +
       '<div class="zz-dj__xp" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div>' +
-      '<p class="zz-dj__xpt">經驗 ' + data.xp + '，再 ' + (hi - data.xp) + ' 升級' + (s < 4 && L + 1 >= STAGES[s + 1][0] ? '，下一級會進化！' : '') + '</p>' +
-      '<div class="zz-dj__accs"><button type="button" class="zz-dj__acc' + (!data.pet.acc ? ' is-on' : '') + '" data-acc="">不戴</button>';
+      '<p class="zz-dj__xpt">經驗 ' + data.xp + '，再 ' + (hi - data.xp) + ' 升級' + (s < 4 && L + 1 >= STAGES[s + 1][0] ? '，下一級會換新稱號！' : '') + '</p>' +
+      '<div class="zz-dj__accs"><button type="button" class="zz-dj__acc' + (!data.pet.acc ? ' is-on' : '') + '" data-acc="">揮手</button>';
     ACCS.forEach(function (a) {
       var ok = L >= a.lv;
       h += '<button type="button" class="zz-dj__acc' + (data.pet.acc === a.id ? ' is-on' : '') + '" data-acc="' + a.id + '"' + (ok ? '' : ' disabled') + '>' + (ok ? a.name : 'Lv' + a.lv + ' 解鎖') + '</button>';
     });
-    return h + '</div></div></div>';
+    var other = data.pet.who === 'tuan' ? 'dian' : 'tuan';
+    h += '</div><button type="button" class="zz-dj__swap" data-who="' + other + '">換成' + B.BUDDIES[other].name + '（' + B.BUDDIES[other].who + '）</button>';
+    return h + '</div></div>';
   }
   function home(newBadges) {
     var t = total(), sn = streakNow(), md = missionDone();
@@ -401,12 +337,18 @@
     view.querySelectorAll('.zz-dj__acc:not([disabled])').forEach(function (b) {
       b.addEventListener('click', function () { data.pet.acc = b.getAttribute('data-acc'); save(data); home(); });
     });
+    var sw = view.querySelector('.zz-dj__swap');
+    if (sw) sw.addEventListener('click', function () {
+      var to = sw.getAttribute('data-who'), was = B.BUDDIES[data.pet.who].name;
+      if (data.pet.name === was) data.pet.name = B.BUDDIES[to].name;
+      data.pet.who = to; save(data); home();
+    });
     var rn = view.querySelector('.zz-dj__rename');
     rn.addEventListener('click', function () {
       var p = rn.parentNode;
       p.innerHTML = '<form class="zz-dj__nameform"><input type="text" maxlength="8" aria-label="夥伴的名字" value="' + esc(data.pet.name) + '"><button type="submit" class="zz-btn zz-btn--sm">好了</button></form>';
       var f = p.querySelector('form'), i = f.querySelector('input'); i.focus(); i.select();
-      f.addEventListener('submit', function (ev) { ev.preventDefault(); var v = norm(i.value).slice(0, 8); data.pet.name = v || '小晶'; save(data); home(); });
+      f.addEventListener('submit', function (ev) { ev.preventDefault(); var v = norm(i.value).slice(0, 8); data.pet.name = v || B.BUDDIES[data.pet.who].name; save(data); home(); });
     });
   }
 
@@ -459,12 +401,12 @@
         if (q.revenge) removeWrong(q);
         (combo === 5 || combo === 10 ? SND.gold : SND.right)();
         showCombo(true);
-        fb.className = 'zz-dj__fb is-right'; fb.textContent = (q.revenge ? '復仇成功！' : combo >= 5 ? '太強了！' : '答對了！') + '＋' + g + ' 經驗';
+        fb.className = 'zz-dj__fb is-right'; fb.innerHTML = (o.kind === 'timed' ? '' : B.react(combo === 5 || combo === 10 ? 'combo' : 'right')) + '<span>' + (q.revenge ? '復仇成功！' : combo >= 5 ? '太強了！' : '答對了！') + '＋' + g + ' 經驗</span>';
         waiting = true; setTimeout(function () { if (waiting) next(); }, o.kind === 'timed' ? 380 : 650);
       } else {
         wrongN++; combo = 0; showCombo(false); SND.wrong();
         addWrong(q);
-        fb.className = 'zz-dj__fb is-wrong'; fb.innerHTML = (r.msg ? esc(r.msg) + ' ' : '') + '正確答案是 <b>' + esc(q.ans.t === 'num' ? q.ans.text : ansText(q.ans)) + '</b>' + (q.revenge ? '，這題先留著。' : '，收進復仇關了。');
+        fb.className = 'zz-dj__fb is-wrong'; fb.innerHTML = B.react(wrongN > 1 ? 'wrong2' : 'wrong') + (r.msg ? esc(r.msg) + ' ' : '') + '正確答案是 <b>' + esc(q.ans.t === 'num' ? q.ans.text : ansText(q.ans)) + '</b>' + (q.revenge ? '，這題先留著。' : '，收進復仇關了。');
         btn.textContent = '下一題'; waiting = true;
       }
     });
@@ -489,8 +431,8 @@
     var h = '<div class="zz-dj__result zz-dj__result--' + o.kind + '">' + r.head +
       '<p class="zz-dj__gain">＋' + r.xp + ' 經驗' + (r.maxCombo >= 3 ? '　最多連對 ' + r.maxCombo + ' 題' : '') + '</p>';
     if (lv.after > lv.before) {
-      h += '<div class="zz-dj__lvup">' + petSVG(lv.after, data.pet.acc, 'is-pop') + '<p><b>' + esc(data.pet.name) + (lv.evolved ? '進化成「' + STAGES[stageOf(lv.after)][1] + '」了！' : '升到 Lv ' + lv.after + ' 了！') + '</b>' +
-        (ACCS.filter(function (a) { return a.lv > lv.before && a.lv <= lv.after; }).map(function (a) { return '<br>解鎖新配件：' + a.name; }).join('')) + '</p></div>';
+      h += '<div class="zz-dj__lvup">' + petSVG(lv.after, data.pet.acc, 'is-pop') + '<p><b>' + esc(data.pet.name) + (lv.evolved ? '變成「' + STAGES[stageOf(lv.after)][1] + '」了！' : '升到 Lv ' + lv.after + ' 了！') + '</b>' +
+        (ACCS.filter(function (a) { return a.lv > lv.before && a.lv <= lv.after; }).map(function (a) { return '<br>解鎖新動作：' + a.name; }).join('')) + '</p></div>';
     }
     h += (names.length ? '<p class="zz-dj__newb">得到新徽章：' + names.join('、') + '</p>' : '') + '<div class="zz-dj__acts">' + r.acts +
       '<button type="button" class="zz-btn zz-dj__home">回練功房</button></div></div>';
@@ -604,7 +546,7 @@
     } });
   }
 
-  window.ZZDojo = { SKILLS: SKILLS, grade: grade, F: F, lvOf: lvOf, need: need, petSVG: petSVG, data: function () { return data; } };
+  window.ZZDojo = { SKILLS: SKILLS, grade: grade, F: F, lvOf: lvOf, need: need, petSVG: petSVG, petHTML: B.petHTML, data: function () { return data; } };
   home();
   var hs = (location.hash || '').slice(1), tgt = hs && document.getElementById('dj-' + hs);
   if (tgt) { tgt.classList.add('is-flash'); setTimeout(function () { tgt.scrollIntoView({ block: 'center' }); }, 60); }

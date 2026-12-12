@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="長 30 公分、寬 18 公分的長方形，左上角畫一個虛線正方形，邊長是問號">
+<rect x="90" y="34" width="240" height="144" class="zf-ln zf-thick"/>
+<rect x="90" y="34" width="48" height="48" class="zf-ln zf-dash zf-acc zf-fill"/>
+<text x="210" y="24" text-anchor="middle" class="zf-b">30 公分</text>
+<text x="78" y="111" text-anchor="end" class="zf-b">18 公分</text>
+<text x="114" y="63" text-anchor="middle" class="zf-a zf-b zf-l">?</text>
+<text x="220" y="204" text-anchor="middle" class="zf-m">正方形的邊長最長是多少？可以剪成幾個？</text>
+</svg>

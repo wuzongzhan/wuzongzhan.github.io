@@ -1,4 +1,5 @@
 {{/* 國小基礎練功房。用法 {{< dojo >}} */}}
 {{ with resources.Get "css/zz-dojo-game.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+{{ partial "zz-buddy.html" . }}
 <div id="zz-dojo" class="zz-dojo"><noscript><p>練功房要開啟瀏覽器的 JavaScript 才能玩。</p></noscript></div>
 {{ with resources.Get "js/zz-dojo.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}

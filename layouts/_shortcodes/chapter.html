@@ -1,0 +1,33 @@
+{{/* 闖關章節：起點測驗、打底／主線／挑戰三條路線、章末解謎密碼關。
+     用法 {{< chapter "g5_factors" >}}；題目在 data/chapters/<名稱>.json，程式在 assets/js/zz-chapter.js。
+     密碼關的答案不放進頁面：只放雜湊值（sha256），開鎖後才去讀另一個檔案裡的詳解。 */}}
+{{- $key := .Get 0 -}}
+{{- $d := index site.Data.chapters $key -}}
+{{- if not $d }}{{ errorf "找不到章節資料 data/chapters/%s.json" $key }}{{ end -}}
+{{- $salt := $d.salt -}}
+{{- /* 用到的附圖：題目、觀念卡 */ -}}
+{{- $names := slice -}}
+{{- range $k, $c := $d.cards }}{{ with $c.fig }}{{ $names = $names | append . }}{{ end }}{{ end -}}
+{{- range $t, $r := $d.routes }}{{ range $r.qs }}{{ with .fig }}{{ $names = $names | append . }}{{ end }}{{ end }}{{ end -}}
+{{- range $d.boss.qs }}{{ with .fig }}{{ $names = $names | append . }}{{ end }}{{ end -}}
+{{- $figs := dict -}}
+{{- range uniq $names -}}
+  {{- $n := . -}}
+  {{- with resources.Get (printf "figs/%s.svg" $n) }}{{ $figs = merge $figs (dict $n .Content) }}{{ else }}{{ errorf "章節 %s 找不到附圖 assets/figs/%s.svg" $key $n }}{{ end -}}
+{{- end -}}
+{{- /* 密碼關：題卡（不含答案）、每一格的雜湊、整組密碼的雜湊、常見錯誤的線索 */ -}}
+{{- $cards := slice -}}
+{{- $codes := slice -}}
+{{- $clues := dict -}}
+{{- range $i, $q := $d.boss.qs -}}
+  {{- $cards = $cards | append (dict "text" $q.text "fig" ($q.fig | default "") "card" ($q.card | default "") "cell" (sha256 (printf "%s|%d|%v" $salt $i $q.ans))) -}}
+  {{- $codes = $codes | append (printf "%v" $q.ans) -}}
+  {{- range $q.wrong }}{{ $clues = merge $clues (dict (sha256 (printf "%s|%d|%v" $salt $i .val)) .clue) }}{{ end -}}
+{{- end -}}
+{{- $solFile := resources.FromString (printf "chapters/%s-%s.json" $d.id (substr (sha256 (printf "%s|sol" $salt)) 0 10)) (jsonify (dict "sol" $d.boss.sol "bonus" $d.boss.bonus)) -}}
+{{- $boss := dict "type" $d.boss.type "intro" $d.boss.intro "cards" $cards "code" (sha256 (printf "%s|%s" $salt (delimit $codes ","))) "clues" $clues "table" ($d.boss.table | default dict) "sol" $solFile.RelPermalink -}}
+{{- $out := dict "id" $d.id "unit" $d.unit "title" $d.title "place" $d.place "guide" $d.guide "salt" $salt "story" $d.story "cards" $d.cards "placement" $d.placement "routes" $d.routes "boss" $boss "figs" $figs -}}
+{{ partial "zz-buddy.html" . }}
+<div class="zz-ch" id="zz-ch-{{ $d.id }}" data-ch="{{ $d.id }}"><noscript><p>這個闖關要開啟瀏覽器的 JavaScript 才能玩。</p></noscript></div>
+<script type="application/json" id="zz-ch-data-{{ $d.id }}">{{ jsonify $out | safeJS }}</script>
+{{ with resources.Get "js/zz-chapter.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
