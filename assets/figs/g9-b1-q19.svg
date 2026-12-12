@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 190" class="zf" role="img" aria-label="兩圓外切，下方一條公切線碰到兩圓">
+<line x1="10" y1="175" x2="220" y2="175" class="zf-ln"/>
+<circle cx="70" cy="112" r="63" class="zf-ln zf-bg"/>
+<circle cx="154" cy="147" r="28" class="zf-ln zf-bg"/>
+<line x1="70" y1="112" x2="154" y2="147" class="zf-thin zf-dash"/>
+<line x1="70" y1="112" x2="70" y2="175" class="zf-thin zf-dash"/>
+<line x1="154" y1="147" x2="154" y2="175" class="zf-thin zf-dash"/>
+<line x1="70" y1="147" x2="154" y2="147" class="zf-thin zf-dash zf-acc"/>
+<circle cx="70" cy="175" r="3" class="zf-solid"/>
+<circle cx="154" cy="175" r="3" class="zf-solid"/>
+<text x="60" y="146" text-anchor="middle" class="zf-s">9</text>
+<text x="164" y="166" text-anchor="middle" class="zf-s">4</text>
+<text x="112" y="188" text-anchor="middle" class="zf-s zf-a">?</text>
+</svg>

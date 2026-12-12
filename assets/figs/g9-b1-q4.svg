@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170" class="zf" role="img" aria-label="梯形 ABCD，上底 AD=4、下底 BC=10，對角線交於 O">
+<polygon points="70,50 150,50 220,150 20,150" class="zf-ln zf-bg"/>
+<polygon points="70,50 150,50 112.9,78.6" class="zf-ln zf-fill"/>
+<polygon points="20,150 220,150 112.9,78.6" class="zf-ln zf-fill2"/>
+<line x1="70" y1="50" x2="220" y2="150" class="zf-ln"/>
+<line x1="150" y1="50" x2="20" y2="150" class="zf-ln"/>
+<text x="64" y="42" text-anchor="middle" class="zf-b">A</text>
+<text x="156" y="42" text-anchor="middle" class="zf-b">D</text>
+<text x="14" y="164" text-anchor="middle" class="zf-b">B</text>
+<text x="226" y="164" text-anchor="middle" class="zf-b">C</text>
+<text x="113" y="100" text-anchor="middle" class="zf-b">O</text>
+<text x="110" y="64" text-anchor="middle" class="zf-s">8</text>
+</svg>
