@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" class="zf" role="img" aria-label="植物第 1 到 5 週高度的折線圖：2、3.5、5、6.5、8 公分">
+<line x1="50" y1="170" x2="290" y2="170" class="zf-ln"/>
+<line x1="50" y1="170" x2="50" y2="20" class="zf-ln"/>
+<line x1="50" y1="170" x2="290" y2="170" class="zf-thin"/>
+<text x="44" y="174" text-anchor="end" class="zf-s">0</text>
+<line x1="50" y1="142" x2="290" y2="142" class="zf-thin"/>
+<text x="44" y="146" text-anchor="end" class="zf-s">2</text>
+<line x1="50" y1="114" x2="290" y2="114" class="zf-thin"/>
+<text x="44" y="118" text-anchor="end" class="zf-s">4</text>
+<line x1="50" y1="86" x2="290" y2="86" class="zf-thin"/>
+<text x="44" y="90" text-anchor="end" class="zf-s">6</text>
+<line x1="50" y1="58" x2="290" y2="58" class="zf-thin"/>
+<text x="44" y="62" text-anchor="end" class="zf-s">8</text>
+<line x1="50" y1="30" x2="290" y2="30" class="zf-thin"/>
+<text x="44" y="34" text-anchor="end" class="zf-s">10</text>
+<polyline points="80,142 125,121 170,100 215,79 260,58" class="zf-ln zf-acc" fill="none"/>
+<circle cx="80" cy="142" r="4" class="zf-solid"/>
+<text x="80" y="133" text-anchor="middle" class="zf-s">2</text>
+<text x="80" y="188" text-anchor="middle" class="zf-s">第1週</text>
+<circle cx="125" cy="121" r="4" class="zf-solid"/>
+<text x="125" y="112" text-anchor="middle" class="zf-s">3.5</text>
+<text x="125" y="188" text-anchor="middle" class="zf-s">第2週</text>
+<circle cx="170" cy="100" r="4" class="zf-solid"/>
+<text x="170" y="91" text-anchor="middle" class="zf-s">5</text>
+<text x="170" y="188" text-anchor="middle" class="zf-s">第3週</text>
+<circle cx="215" cy="79" r="4" class="zf-solid"/>
+<text x="215" y="70" text-anchor="middle" class="zf-s">6.5</text>
+<text x="215" y="188" text-anchor="middle" class="zf-s">第4週</text>
+<circle cx="260" cy="58" r="4" class="zf-solid"/>
+<text x="260" y="49" text-anchor="middle" class="zf-s">8</text>
+<text x="260" y="188" text-anchor="middle" class="zf-s">第5週</text>
+<text x="12" y="16" text-anchor="start" class="zf-s">(公分)</text>
+</svg>

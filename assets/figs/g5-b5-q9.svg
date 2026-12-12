@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" class="zf" role="img" aria-label="兩個直角梯形沿著高拼成等腰梯形，中間虛線是對稱軸">
+<polygon points="20,120 120,120 120,40 60,40" class="zf-ln zf-fill"/>
+<polygon points="120,120 220,120 180,40 120,40" class="zf-ln zf-fill2"/>
+<line x1="120" y1="20" x2="120" y2="135" class="zf-ln zf-dash zf-acc"/>
+<text x="90" y="34" text-anchor="middle" class="zf-s">3</text>
+<text x="70" y="136" text-anchor="middle" class="zf-s">5</text>
+<text x="128" y="84" text-anchor="start" class="zf-s">4</text>
+</svg>
