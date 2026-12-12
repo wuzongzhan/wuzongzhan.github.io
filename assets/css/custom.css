@@ -686,3 +686,11 @@ a.zz-tagchip--grade:hover { color: var(--zz-on-primary) !important; filter: brig
 .zz-problist small.zz-lv { padding: 0 0.45rem; border: 1px dashed var(--zz-line); border-radius: 999px; }
 .zz-yiti__bank { margin: 0.3rem 0 1rem !important; padding: 0.6rem 0.9rem; border-radius: var(--zz-radius); background: var(--zz-primary-soft); color: var(--zz-ink); font-size: 0.92rem; }
 .zz-yiti__bank a { color: var(--zz-primary) !important; font-weight: 700; }
+
+/* 單元題庫連結：國小版本單元表的「題庫 N 題」、年級頁的依單元練習 */
+.zz-tag--bank { background: var(--zz-primary); color: #fff !important; }
+html.dark .zz-tag--bank { color: #0b1f17 !important; }
+.zz-unitbank { margin: 1rem 0 1.5rem; }
+.zz-unitbank__label { font-weight: 700; margin: 0 0 0.4rem; }
+.zz-pindex__unit { scroll-margin-top: 5rem; }
+.zz-pindex__unit:target { outline: 2px solid var(--zz-primary); outline-offset: 4px; border-radius: 8px; }
