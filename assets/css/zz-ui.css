@@ -134,6 +134,8 @@ a.zz-contact__v { color: var(--zz-primary) !important; text-decoration: none !im
 .zz-cmp__res { margin: 0.6rem 0 0; font-weight: 800; color: var(--zz-muted); }
 .zz-cmp__col--sense .zz-cmp__res { color: var(--zz-primary); }
 .zz-cmp__fig { margin: 0.75rem auto 0; max-width: 11rem; }
+.zz-cmp__fig .zf-fill { fill-opacity: 0.4; }
+.zz-cmp__fig .zf-fill2 { fill-opacity: 0.38; }
 .zz-cmp__note { margin: 0.9rem 0 0; font-size: 0.9rem; color: var(--zz-muted); line-height: 1.7; }
 .zz-parents__card { margin-top: var(--zz-gap); }
 .zz-parents__body .zz-h3 { margin: 0; }
