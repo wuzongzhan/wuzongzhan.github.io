@@ -15,7 +15,7 @@
 </nav>
 {{ end }}
 <p class="zz-yiti__hint">先自己算，寫下答案對一對，再點開解法看別的想法。</p>
-{{ if gt $bank 0 }}<p class="zz-yiti__bank">另外還有 {{ $bank }} 題練習題，依單元和難度整理在<a href="{{ "problems/" | relURL }}#{{ $g }}">題庫</a>。</p>{{ end }}
+{{ if gt $bank 0 }}<p class="zz-yiti__bank">另外還有 {{ $bank }} 題練習題，依單元和難度整理在<a href="{{ "problems/" | relURL }}#{{ cond (and (not $g) (eq $data "comp")) "amc" $g }}">題庫</a>。</p>{{ end }}
 {{ range $sets }}
 {{ $sid := .id }}{{ $set := . }}
 <section class="zz-set" id="{{ $sid }}">
