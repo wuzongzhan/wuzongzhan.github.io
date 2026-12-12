@@ -79,7 +79,11 @@
 - id: g12
   label: 高三
   stage: 高中
-  status: soon
+  status: open
+  url: courses/senior/g12/
+  data: yiti
+  grade: g12
+  topics: 極限、微積分、機率分布、二次曲線
 - id: amc
   label: AMC 8
   short: AMC
