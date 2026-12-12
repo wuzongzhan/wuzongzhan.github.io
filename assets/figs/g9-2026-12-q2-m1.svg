@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 236" class="zf" role="img" aria-label="切線長相等：CD 等於 CE 等於 2，CDIE 是正方形；AE 等於 AF，BD 等於 BF，所以 AE 加 BD 等於 AB 等於 13">
+<rect x="58" y="164" width="50" height="50" class="zf-nostroke zf-fill"/>
+<polygon points="58,89 358,214 58,214" class="zf-ln"/>
+<polyline points="58,204 68,204 68,214" class="zf-ln zf-thin"/>
+<text x="50" y="93" text-anchor="end" class="zf-i zf-l">A</text>
+<text x="366" y="220" text-anchor="start" class="zf-i zf-l">B</text>
+<text x="50" y="228" text-anchor="end" class="zf-i zf-l">C</text>
+<circle cx="108" cy="164" r="50" class="zf-ln zf-thin zf-mut"/>
+<line x1="108" y1="164" x2="108" y2="214" class="zf-ln zf-thin zf-acc"/>
+<line x1="108" y1="164" x2="58" y2="164" class="zf-ln zf-thin zf-acc"/>
+<line x1="108" y1="164" x2="127.2" y2="117.8" class="zf-ln zf-thin zf-acc"/>
+<circle cx="108" cy="214" r="3" class="zf-solid zf-ink"/>
+<text x="108" y="234" text-anchor="middle" class="zf-i">D</text>
+<circle cx="58" cy="164" r="3" class="zf-solid zf-ink"/>
+<text x="46" y="170" text-anchor="end" class="zf-i">E</text>
+<circle cx="127.2" cy="117.8" r="3" class="zf-solid zf-ink"/>
+<text x="135.2" y="111.8" text-anchor="start" class="zf-i">F</text>
+<circle cx="108" cy="164" r="3" class="zf-solid zf-acc"/>
+<text x="113" y="159" text-anchor="start" class="zf-i zf-a">I</text>
+<text x="83" y="232" text-anchor="middle" class="zf-s zf-b zf-a">2</text>
+<text x="48" y="194" text-anchor="end" class="zf-s zf-b zf-a">2</text>
+<line x1="58" y1="89" x2="58" y2="164" class="zf-ln zf-thick zf-trap"/>
+<line x1="58" y1="89" x2="127.2" y2="117.8" class="zf-ln zf-thick zf-trap"/>
+<line x1="358" y1="214" x2="108" y2="214" class="zf-ln zf-thick zf-acc"/>
+<line x1="358" y1="214" x2="127.2" y2="117.8" class="zf-ln zf-thick zf-acc"/>
+<text x="300" y="34" text-anchor="start" class="zf-b zf-tr">AE = AF</text>
+<text x="300" y="58" text-anchor="start" class="zf-b zf-a">BD = BF</text>
+<text x="300" y="86" text-anchor="start" class="zf-s">AE + BD</text>
+<text x="300" y="106" text-anchor="start" class="zf-s zf-b">= AF + BF = 13</text>
+</svg>

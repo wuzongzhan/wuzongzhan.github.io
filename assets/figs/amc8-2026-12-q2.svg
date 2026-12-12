@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 216" class="zf" role="img" aria-label="4 乘 4 的點陣，相鄰兩點距離 1；示範一個正放的正方形和一個斜放的正方形">
+<polygon points="72,186 124,186 124,134 72,134" class="zf-ln zf-fill zf-acc"/>
+<polygon points="176,134 228,82 176,30 124,82" class="zf-ln zf-fill2 zf-trap"/>
+<circle cx="72" cy="186" r="4.5" class="zf-solid zf-ink"/>
+<circle cx="72" cy="134" r="4.5" class="zf-solid zf-ink"/>
+<circle cx="72" cy="82" r="4.5" class="zf-solid zf-ink"/>
+<circle cx="72" cy="30" r="4.5" class="zf-solid zf-ink"/>
+<circle cx="124" cy="186" r="4.5" class="zf-solid zf-ink"/>
+<circle cx="124" cy="134" r="4.5" class="zf-solid zf-ink"/>
+<circle cx="124" cy="82" r="4.5" class="zf-solid zf-ink"/>
+<circle cx="124" cy="30" r="4.5" class="zf-solid zf-ink"/>
+<circle cx="176" cy="186" r="4.5" class="zf-solid zf-ink"/>
+<circle cx="176" cy="134" r="4.5" class="zf-solid zf-ink"/>
+<circle cx="176" cy="82" r="4.5" class="zf-solid zf-ink"/>
+<circle cx="176" cy="30" r="4.5" class="zf-solid zf-ink"/>
+<circle cx="228" cy="186" r="4.5" class="zf-solid zf-ink"/>
+<circle cx="228" cy="134" r="4.5" class="zf-solid zf-ink"/>
+<circle cx="228" cy="82" r="4.5" class="zf-solid zf-ink"/>
+<circle cx="228" cy="30" r="4.5" class="zf-solid zf-ink"/>
+<text x="310" y="70" text-anchor="start" class="zf-s zf-a">正放的</text>
+<text x="310" y="94" text-anchor="start" class="zf-s zf-tr zf-b">斜放的也算</text>
+<text x="310" y="140" text-anchor="start" class="zf-b">一共幾個？</text>
+</svg>
