@@ -1,5 +1,5 @@
 {{/* 題庫索引：上面是篩選列（搜尋、年級、難度、解法），下面依年級、單元列出每一題的頁面。
-     篩選在瀏覽器裡做，網址會記住條件（?g=g7&l=挑戰&m=畫圖&q=速率），可以直接傳給學生。
+     篩選在瀏覽器裡做，網址會記住條件（?g=g7&l=挑戰&type=單選&m=畫圖&q=速率），可以直接傳給學生。
      用在 content/problems/_index.md。 */}}
 {{ $pages := .Page.RegularPages }}
 {{ $grades := partial "zz-grades.html" . }}
@@ -34,6 +34,9 @@
       <label class="zz-pfilter__sel"><span>歷屆來源</span>
         <select name="past"><option value="">全部</option><option value="會考">會考類題</option><option value="段考">段考常考題型</option><option value="學測">學測類題</option><option value="分科">分科類題</option><option value="AMC">AMC類題</option></select>
       </label>
+      <label class="zz-pfilter__sel"><span>題型</span>
+        <select name="type"><option value="">全部</option><option value="單選">單選</option><option value="多選">多選</option><option value="填充">填充</option></select>
+      </label>
       <label class="zz-pfilter__sel"><span>解法</span>
         <select name="m"><option value="">全部</option>{{ range site.Data.problem_tags._解法 }}{{ if in $methods . }}<option value="{{ . }}">{{ . }}</option>{{ end }}{{ end }}</select>
       </label>
@@ -47,12 +50,14 @@
   {{ if $gp }}
   <section class="zz-pindex__grade" id="{{ .id }}" data-g="{{ .id }}">
     <h2>{{ .label }}<a class="zz-pindex__more" href="{{ .url | relURL }}">{{ .label }}專區</a></h2>
-    {{ $units := slice }}{{ range $gp }}{{ if not (in $units .Params.unit) }}{{ $units = $units | append .Params.unit }}{{ end }}{{ end }}
+    {{ $found := slice }}{{ range $gp }}{{ if not (in $found .Params.unit) }}{{ $found = $found | append .Params.unit }}{{ end }}{{ end }}
+    {{ $units := slice }}{{ range index site.Data.unit_order .id }}{{ if in $found . }}{{ $units = $units | append . }}{{ end }}{{ end }}
+    {{ range $found }}{{ if not (in $units .) }}{{ $units = $units | append . }}{{ end }}{{ end }}
     <div class="zz-pindex__units">
     {{ range $units }}{{ $u := . }}{{ $up := where $gp "Params.unit" $u }}
       <div class="zz-pindex__unit" id="{{ printf "%s-%s" $g.id $u | anchorize }}">
         <h3>{{ with site.GetPage (printf "/tags/%s" $u) }}<a href="{{ .RelPermalink }}">{{ $u }}</a>{{ else }}{{ $u }}{{ end }}<span><span data-zz-n>{{ len $up }}</span> 題</span></h3>
-        <ul class="zz-problist">{{ range $up }}{{ $l := strings.TrimSuffix "題" (.Params.level | default "") }}{{ $pastLabels := slice }}{{ range .Params.past }}{{ $pastLabels = $pastLabels | append .label }}{{ $pastLabels = $pastLabels | append .tag }}{{ end }}<li data-key="{{ .Params.key }}" data-l="{{ $l }}" data-m="{{ delimit (.Params.methods | default slice) "|" }}" data-past="{{ delimit $pastLabels "|" }}" data-t="{{ lower (printf "%s %s %s %s %s %s %s" .Params.short $u (delimit (.Params.methods | default slice) " ") $g.label $l (delimit $pastLabels " ") (delimit (.Params.tags | default slice) " ")) }}"><a href="{{ .RelPermalink }}">{{ .Params.short }}</a>{{ with .Params.level }}<small class="zz-lv">{{ . }}</small>{{ end }}{{ with .Params.methods }}<small>{{ delimit . "、" }}</small>{{ end }}</li>{{ end }}</ul>
+        <ul class="zz-problist">{{ range $up }}{{ $l := strings.TrimSuffix "題" (.Params.level | default "") }}{{ $pastLabels := slice }}{{ range .Params.past }}{{ $pastLabels = $pastLabels | append .label }}{{ $pastLabels = $pastLabels | append .tag }}{{ end }}{{ $spec := index site.Data.answers .Params.key }}{{ $type := "填充" }}{{ with $spec }}{{ with .choice }}{{ $type = cond (gt (len .) 1) "多選" "單選" }}{{ end }}{{ end }}<li data-key="{{ .Params.key }}" data-type="{{ $type }}" data-l="{{ $l }}" data-m="{{ delimit (.Params.methods | default slice) "|" }}" data-past="{{ delimit $pastLabels "|" }}" data-t="{{ lower (printf "%s %s %s %s %s %s %s" .Params.short $u (delimit (.Params.methods | default slice) " ") $g.label $l (delimit $pastLabels " ") (delimit (.Params.tags | default slice) " ")) }}"><a href="{{ .RelPermalink }}">{{ .Params.short }}</a>{{ with .Params.level }}<small class="zz-lv">{{ . }}</small>{{ end }}{{ with .Params.methods }}<small>{{ delimit . "、" }}</small>{{ end }}</li>{{ end }}</ul>
       </div>
     {{ end }}
     </div>
@@ -70,7 +75,7 @@
   var root = document.querySelector('[data-zz-pfilter]');
   if (!root) return;
   var form = root.querySelector('.zz-pfilter');
-  var q = form.elements.q, l = form.elements.l, m = form.elements.m, past = form.elements.past;
+  var q = form.elements.q, l = form.elements.l, m = form.elements.m, past = form.elements.past, type = form.elements.type;
   var gBtns = [].slice.call(form.querySelectorAll('.zz-pfilter__g'));
   var sections = [].slice.call(root.querySelectorAll('.zz-pindex__grade'));
   var count = root.querySelector('[data-zz-count]');
@@ -93,6 +98,7 @@
         var n = 0;
         u.querySelectorAll('.zz-problist li').forEach(function (li) {
           var ok = gOk && (!l.value || li.dataset.l === l.value) &&
+            (!type.value || li.dataset.type === type.value) &&
             (!past.value || (li.dataset.past || '').indexOf(past.value) > -1) &&
             (!m.value || ('|' + li.dataset.m + '|').indexOf('|' + m.value + '|') > -1) &&
             words.every(function (w) { return li.dataset.t.indexOf(w) > -1; });
@@ -104,11 +110,11 @@
     });
     count.textContent = total;
     empty.hidden = total > 0;
-    var any = g || l.value || m.value || past.value || q.value.trim();
+    var any = g || l.value || m.value || past.value || type.value || q.value.trim();
     clear.hidden = !any;
     if (save) {
       var p = new URLSearchParams();
-      if (g) p.set('g', g); if (l.value) p.set('l', l.value); if (m.value) p.set('m', m.value); if (past.value) p.set('past', past.value); if (q.value.trim()) p.set('q', q.value.trim());
+      if (g) p.set('g', g); if (l.value) p.set('l', l.value); if (m.value) p.set('m', m.value); if (past.value) p.set('past', past.value); if (type.value) p.set('type', type.value); if (q.value.trim()) p.set('q', q.value.trim());
       var s = p.toString();
       history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
     }
@@ -118,8 +124,9 @@
   l.addEventListener('change', function () { setRoute(l.value); try { localStorage.setItem('zz-route', l.value); } catch (e) {} apply(true); });
   m.addEventListener('change', function () { apply(true); });
   past.addEventListener('change', function () { apply(true); });
+  type.addEventListener('change', function () { apply(true); });
   var t; q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { apply(true); }, 150); });
-  clear.addEventListener('click', function () { q.value = ''; l.value = ''; m.value = ''; past.value = ''; setG(''); setRoute(''); try { localStorage.removeItem('zz-route'); } catch (e) {} apply(true); });
+  clear.addEventListener('click', function () { q.value = ''; l.value = ''; m.value = ''; past.value = ''; type.value = ''; setG(''); setRoute(''); try { localStorage.removeItem('zz-route'); } catch (e) {} apply(true); });
   // 讀網址：?g=&l=&m=&q=；舊連結 #g7 或 #g7-單元 也會先選好年級
   var p = new URLSearchParams(location.search);
   var hash = decodeURIComponent(location.hash.slice(1));
@@ -129,6 +136,7 @@
   setRoute(l.value);
   if (p.get('m')) m.value = p.get('m');
   if (p.get('past')) past.value = p.get('past');
+  if (p.get('type')) type.value = p.get('type');
   if (p.get('q')) q.value = p.get('q');
   (function () {
     var solved = {}, wrong = {};

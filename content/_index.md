@@ -140,7 +140,7 @@ sections:
     content:
       items:
         - title: 資優競賽
-          text: AMC 8、AMC 10、AMC 12 三個級別，各有 100 題：五選一，數論、計數、代數、幾何都有，先用自己的方法算，再看最漂亮的解法。
+          text: AMC 8、AMC 10、AMC 12 三個級別，各有百多題：五選一，數論、計數、代數、幾何都有，先用自己的方法算，再看最漂亮的解法。
           links:
             - text: AMC 8 入門
               url: courses/competition/

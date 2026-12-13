@@ -1,0 +1,40 @@
+{{/* 標籤總覽（/tags/）：依學段／主題分組顯示中文標籤，不平鋪。
+     分組：學段與年級、難度與歷屆、解法、單元與主題（其餘）。 */}}
+{{ define "main" }}
+{{ $grades := partial "zz-grades.html" . }}
+{{ $gradeLabels := slice }}{{ range $grades }}{{ $gradeLabels = $gradeLabels | append .label }}{{ end }}
+{{ $stageLabels := slice "國小" "國中" "高中" "競賽" "資優" "數學" "計算" "進階" "一題多解" "第三次段考" }}
+{{ $levelLabels := slice "基礎題" "標準題" "挑戰題" "會考類題" "段考常考題型" "學測類題" "分科類題" "AMC類題" }}
+{{ $methods := site.Data.problem_tags._解法 }}
+{{ $terms := .Pages }}
+<div class="max-w-5xl mx-auto px-4 py-10">
+  <article class="prose prose-slate lg:prose-lg dark:prose-invert max-w-none zz-pindex">
+    <p class="zz-probpage__src"><a href="{{ "problems/" | relURL }}">題庫</a> ・ 標籤</p>
+    <h1>標籤總覽</h1>
+    <p>依學段、年級、難度、解法和單元找題目，點標籤看這一類的題目。</p>
+    {{ $groups := slice
+      (dict "title" "學段與年級" "names" (append $stageLabels $gradeLabels))
+      (dict "title" "難度與歷屆來源" "names" $levelLabels)
+      (dict "title" "解法" "names" $methods)
+    }}
+    {{ $shown := slice }}
+    {{ range $groups }}{{ $g := . }}
+      {{ $items := slice }}{{ range $g.names }}{{ $n := . }}{{ range $terms }}{{ if eq .Title $n }}{{ $items = $items | append . }}{{ $shown = $shown | append $n }}{{ end }}{{ end }}{{ end }}
+      {{ with $items }}
+      <section class="zz-pindex__grade">
+        <h2>{{ $g.title }}</h2>
+        <p class="zz-tagrow">{{ range . }}<a class="zz-tagchip" href="{{ .RelPermalink }}">{{ .Title }}<span>{{ len .Pages }}</span></a>{{ end }}</p>
+      </section>
+      {{ end }}
+    {{ end }}
+    {{ $rest := slice }}{{ range $terms }}{{ if not (in $shown .Title) }}{{ $rest = $rest | append . }}{{ end }}{{ end }}
+    {{ with $rest }}
+    <section class="zz-pindex__grade">
+      <h2>單元與主題</h2>
+      <p class="zz-tagrow">{{ range sort . "Title" }}<a class="zz-tagchip" href="{{ .RelPermalink }}">{{ cond (eq .Title "Course") "課程" .Title }}<span>{{ len .Pages }}</span></a>{{ end }}</p>
+    </section>
+    {{ end }}
+    <p class="zz-probpage__back"><a href="{{ "problems/" | relURL }}">回題庫，依年級和單元找題</a></p>
+  </article>
+</div>
+{{ end }}
