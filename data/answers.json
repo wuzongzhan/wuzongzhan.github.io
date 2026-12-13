@@ -12743,5 +12743,275 @@
  },
  "g6-b7-q12": {
   "choice": "B"
+ },
+ "g3-b6-q1": {
+  "choice": "B"
+ },
+ "g3-b6-q2": {
+  "choice": "C"
+ },
+ "g3-b6-q3": {
+  "choice": "B"
+ },
+ "g3-b6-q4": {
+  "choice": "C"
+ },
+ "g3-b6-q5": {
+  "choice": "D"
+ },
+ "g3-b6-q6": {
+  "choice": "C"
+ },
+ "g3-b6-q7": {
+  "choice": "C"
+ },
+ "g3-b6-q8": {
+  "choice": "D"
+ },
+ "g3-b6-q9": {
+  "choice": "B"
+ },
+ "g3-b6-q10": {
+  "choice": "C"
+ },
+ "g3-b6-q11": {
+  "choice": "D"
+ },
+ "g3-b6-q12": {
+  "choice": "C"
+ },
+ "g3-b6-q13": {
+  "choice": "C"
+ },
+ "g3-b6-q14": {
+  "choice": "D"
+ },
+ "g3-b6-q15": {
+  "choice": "B"
+ },
+ "g3-b6-q16": {
+  "choice": "C"
+ },
+ "g3-b6-q17": {
+  "choice": "B"
+ },
+ "g4-b6-q1": {
+  "choice": "C"
+ },
+ "g4-b6-q2": {
+  "choice": "B"
+ },
+ "g4-b6-q3": {
+  "choice": "D"
+ },
+ "g4-b6-q4": {
+  "choice": "C"
+ },
+ "g4-b6-q5": {
+  "choice": "B"
+ },
+ "g4-b6-q6": {
+  "choice": "C"
+ },
+ "g4-b6-q7": {
+  "choice": "C"
+ },
+ "g4-b6-q8": {
+  "choice": "C"
+ },
+ "g4-b6-q9": {
+  "choice": "D"
+ },
+ "g4-b6-q10": {
+  "choice": "B"
+ },
+ "g4-b6-q11": {
+  "choice": "C"
+ },
+ "g4-b6-q12": {
+  "choice": "B"
+ },
+ "g4-b6-q13": {
+  "choice": "C"
+ },
+ "g4-b6-q14": {
+  "choice": "B"
+ },
+ "g4-b6-q15": {
+  "choice": "C"
+ },
+ "g4-b6-q16": {
+  "choice": "C"
+ },
+ "g4-b6-q17": {
+  "choice": "B"
+ },
+ "g7-b6-q1": {
+  "choice": "B"
+ },
+ "g7-b6-q2": {
+  "choice": "D"
+ },
+ "g7-b6-q3": {
+  "choice": "B"
+ },
+ "g7-b6-q4": {
+  "choice": "C"
+ },
+ "g8-b6-q1": {
+  "choice": "C"
+ },
+ "g8-b6-q2": {
+  "choice": "D"
+ },
+ "g8-b6-q3": {
+  "choice": "B"
+ },
+ "g8-b6-q4": {
+  "choice": "C"
+ },
+ "g8-b6-q5": {
+  "choice": "B"
+ },
+ "g8-b6-q6": {
+  "choice": "C"
+ },
+ "g8-b6-q7": {
+  "choice": "B"
+ },
+ "g8-b6-q8": {
+  "choice": "C"
+ },
+ "g8-b6-q9": {
+  "choice": "B"
+ },
+ "g10-b6-q1": {
+  "choice": "B"
+ },
+ "g10-b6-q2": {
+  "choice": "A"
+ },
+ "g10-b6-q3": {
+  "choice": "C"
+ },
+ "g10-b6-q4": {
+  "choice": "A"
+ },
+ "g10-b6-q5": {
+  "choice": "B"
+ },
+ "g10-b6-q6": {
+  "choice": "C"
+ },
+ "g10-b6-q7": {
+  "choice": "B"
+ },
+ "g10-b6-q8": {
+  "choice": "C"
+ },
+ "g10-b6-q9": {
+  "choice": "B"
+ },
+ "g10-b6-q10": {
+  "choice": "C"
+ },
+ "g10-b6-q11": {
+  "choice": "B"
+ },
+ "g11-b6-q1": {
+  "choice": "A"
+ },
+ "g11-b6-q2": {
+  "choice": "B"
+ },
+ "g11-b6-q3": {
+  "choice": "B"
+ },
+ "g11-b6-q4": {
+  "choice": "B"
+ },
+ "g11-b6-q5": {
+  "choice": "B"
+ },
+ "g11-b6-q6": {
+  "choice": "A"
+ },
+ "g11-b6-q7": {
+  "choice": "B"
+ },
+ "g12-b6-q1": {
+  "choice": "C"
+ },
+ "g12-b6-q2": {
+  "choice": "B"
+ },
+ "g12-b6-q3": {
+  "choice": "C"
+ },
+ "g12-b6-q4": {
+  "choice": "A"
+ },
+ "g12-b6-q5": {
+  "choice": "B"
+ },
+ "g12-b6-q6": {
+  "choice": "C"
+ },
+ "g12-b6-q7": {
+  "choice": "B"
+ },
+ "g12-b6-q8": {
+  "choice": "B"
+ },
+ "g12-b6-q9": {
+  "choice": "C"
+ },
+ "g12-b6-q10": {
+  "choice": "B"
+ },
+ "g12-b6-q11": {
+  "choice": "C"
+ },
+ "g12-b6-q12": {
+  "choice": "B"
+ },
+ "g12-b6-q13": {
+  "choice": "B"
+ },
+ "amc10-b6-q1": {
+  "choice": "B"
+ },
+ "amc10-b6-q2": {
+  "choice": "C"
+ },
+ "amc10-b6-q3": {
+  "choice": "C"
+ },
+ "amc10-b6-q4": {
+  "choice": "A"
+ },
+ "amc10-b6-q5": {
+  "choice": "B"
+ },
+ "amc10-b6-q6": {
+  "choice": "C"
+ },
+ "amc10-b6-q7": {
+  "choice": "C"
+ },
+ "amc12-b6-q1": {
+  "choice": "B"
+ },
+ "amc12-b6-q2": {
+  "choice": "B"
+ },
+ "amc12-b6-q3": {
+  "choice": "C"
+ },
+ "amc12-b6-q4": {
+  "choice": "B"
+ },
+ "amc12-b6-q5": {
+  "choice": "B"
  }
 }

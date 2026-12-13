@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="拋物線和 x 軸交於 A、B 兩點，頂點在 x 軸下方">
+<line x1="80" y1="120" x2="342.4" y2="120" class="zf-ln"/>
+<line x1="80" y1="120" x2="80" y2="24.400000000000006" class="zf-ln"/>
+<polygon points="342.4,120 332.4,116 332.4,124" class="zf-solid"/>
+<polygon points="80,24.400000000000006 76,34.400000000000006 84,34.400000000000006" class="zf-solid"/>
+<text x="344.4" y="136" text-anchor="middle" class="zf-i">x</text>
+<text x="68" y="30.400000000000006" text-anchor="middle" class="zf-i">y</text>
+<path d="M66.2,17.0 L70.8,27.8 L75.4,38.2 L80.0,48.0 L84.6,57.4 L89.2,66.2 L93.8,74.6 L98.4,82.6 L103.0,90.0 L107.6,97.0 L112.2,103.4 L116.8,109.4 L121.4,115.0 L126.0,120.0 L130.6,124.6 L135.2,128.6 L139.8,132.2 L144.4,135.4 L149.0,138.0 L153.6,140.2 L158.2,141.8 L162.8,143.0 L167.4,143.8 L172.0,144.0 L176.6,143.8 L181.2,143.0 L185.8,141.8 L190.4,140.2 L195.0,138.0 L199.6,135.4 L204.2,132.2 L208.8,128.6 L213.4,124.6 L218.0,120.0 L222.6,115.0 L227.2,109.4 L231.8,103.4 L236.4,97.0 L241.0,90.0 L245.6,82.6 L250.2,74.6 L254.8,66.2 L259.4,57.4 L264.0,48.0 L268.6,38.2 L273.2,27.8 L277.8,17.0" class="zf-ln zf-acc zf-thick"/>
+<circle cx="126" cy="120" r="4" class="zf-solid zf-acc"/>
+<circle cx="218" cy="120" r="4" class="zf-solid zf-acc"/>
+<circle cx="172" cy="144" r="4" class="zf-solid zf-acc"/>
+<text x="126" y="108" text-anchor="middle" class="zf-b">A</text>
+<text x="218" y="108" text-anchor="middle" class="zf-b">B</text>
+<text x="206" y="148" text-anchor="start" class="zf-a zf-b">頂點</text>
+<text x="220" y="208" text-anchor="middle" class="zf-b">和 x 軸交點：令 y = 0</text>
+</svg>

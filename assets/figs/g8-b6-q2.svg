@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="直角三角形斜邊13，兩股和是17">
+<polygon points="90,230 90,80 350,230" class="zf-ln zf-fill"/>
+<rect x="90" y="205" width="25" height="25" class="zf-ln"/>
+<text x="60" y="160" text-anchor="middle" class="zf-l">a</text>
+<text x="220" y="260" text-anchor="middle" class="zf-l">b</text>
+<text x="235" y="135" text-anchor="middle" class="zf-l">斜邊 13</text>
+<text x="220" y="45" text-anchor="middle" class="zf-l zf-b">a + b = 17</text>
+</svg>

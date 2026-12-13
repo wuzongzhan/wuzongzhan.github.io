@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="三次函數圖形在x等於負1有極大值、x等於3有極小值">
+<line x1="40" y1="160" x2="420" y2="160" class="zf-ln zf-thin"/>
+<line x1="150" y1="275" x2="150" y2="25" class="zf-ln zf-thin"/>
+<path d="M55,265 C100,180 125,80 165,75 C205,70 235,140 270,215 C300,280 360,240 405,60" class="zf-ln zf-acc" fill="none"/>
+<circle cx="165" cy="75" r="4" class="zf-solid zf-trap"/>
+<circle cx="270" cy="215" r="4" class="zf-solid zf-trap"/>
+<text x="165" y="55" text-anchor="middle" class="zf-s">極大 x=-1</text>
+<text x="270" y="245" text-anchor="middle" class="zf-s">極小 x=3</text>
+</svg>

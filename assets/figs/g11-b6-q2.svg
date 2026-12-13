@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="正弦函數圖形向右平移，起點在九分之pi處">
+<line x1="40" y1="160" x2="420" y2="160" class="zf-ln zf-thin"/>
+<line x1="90" y1="270" x2="90" y2="40" class="zf-ln zf-thin"/>
+<path d="M130,160 C165,70 200,70 235,160 C270,250 305,250 340,160 C365,95 390,80 415,105" class="zf-ln zf-acc" fill="none"/>
+<circle cx="130" cy="160" r="4" class="zf-solid zf-trap"/>
+<text x="130" y="190" text-anchor="middle" class="zf-s">π/9</text>
+<text x="235" y="190" text-anchor="middle" class="zf-s">週期 2π/3</text>
+<text x="415" y="150" text-anchor="middle" class="zf-s">x</text>
+<text x="75" y="50" text-anchor="middle" class="zf-s">y</text>
+</svg>

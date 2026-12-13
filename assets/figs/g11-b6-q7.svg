@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="樹狀圖：先選甲袋或乙袋，再抽紅球或白球">
+<line x1="70" y1="150" x2="190" y2="75" class="zf-ln"/>
+<line x1="70" y1="150" x2="190" y2="225" class="zf-ln"/>
+<line x1="215" y1="75" x2="330" y2="40" class="zf-ln"/>
+<line x1="215" y1="75" x2="330" y2="115" class="zf-ln"/>
+<line x1="215" y1="225" x2="330" y2="190" class="zf-ln"/>
+<line x1="215" y1="225" x2="330" y2="260" class="zf-ln"/>
+<circle cx="70" cy="150" r="4" class="zf-solid zf-acc"/>
+<text x="200" y="80" text-anchor="start" class="zf-s">甲袋 1/2</text>
+<text x="200" y="230" text-anchor="start" class="zf-s">乙袋 1/2</text>
+<text x="340" y="45" text-anchor="start" class="zf-s">紅 3/4</text>
+<text x="340" y="120" text-anchor="start" class="zf-s">白 1/4</text>
+<text x="340" y="195" text-anchor="start" class="zf-s">紅 1/4</text>
+<text x="340" y="265" text-anchor="start" class="zf-s">白 3/4</text>
+</svg>

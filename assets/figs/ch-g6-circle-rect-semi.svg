@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="長方形扣掉一個半圓，半圓的直徑等於長方形的長">
+<rect x="70" y="35" width="300" height="150" class="zf-ln zf-thick zf-fill2"/>
+<path d="M70,35 A150,150 0 0 0 370,35 Z" class="zf-ln zf-thick zf-fill"/>
+<text x="220" y="28" text-anchor="middle" class="zf-b">長 40</text>
+<text x="392" y="115" text-anchor="start" class="zf-b">寬 20</text>
+<text x="220" y="100" text-anchor="middle" class="zf-a zf-b">半圓 r = 20</text>
+<text x="220" y="208" text-anchor="middle" class="zf-b">剩下 = 長方形 − 半圓</text>
+</svg>

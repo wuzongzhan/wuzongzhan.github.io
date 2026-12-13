@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="噴泉水柱的高度是時間的二次函數，頂點是最高點，高度為零時落地">
+<line x1="70" y1="175" x2="468.40000000000003" y2="175" class="zf-ln"/>
+<line x1="70" y1="175" x2="70" y2="14.0" class="zf-ln"/>
+<polygon points="468.40000000000003,175 458.40000000000003,171 458.40000000000003,179" class="zf-solid"/>
+<polygon points="70,14.0 66,24.0 74,24.0" class="zf-solid"/>
+<text x="470.40000000000003" y="191" text-anchor="middle" class="zf-i">x</text>
+<text x="58" y="20.0" text-anchor="middle" class="zf-i">y</text>
+<path d="M70.0,175.0 L76.2,166.2 L82.4,157.6 L88.6,149.3 L94.8,141.4 L101.0,133.8 L107.2,126.4 L113.4,119.4 L119.6,112.6 L125.8,106.2 L132.0,100.0 L138.2,94.1 L144.4,88.6 L150.6,83.3 L156.8,78.4 L163.0,73.8 L169.2,69.4 L175.4,65.4 L181.6,61.6 L187.8,58.2 L194.0,55.0 L200.2,52.1 L206.4,49.6 L212.6,47.4 L218.8,45.4 L225.0,43.8 L231.2,42.4 L237.4,41.3 L243.6,40.6 L249.8,40.2 L256.0,40.0 L262.2,40.2 L268.4,40.6 L274.6,41.4 L280.8,42.4 L287.0,43.8 L293.2,45.4 L299.4,47.3 L305.6,49.6 L311.8,52.2 L318.0,55.0 L324.2,58.2 L330.4,61.6 L336.6,65.4 L342.8,69.4 L349.0,73.8 L355.2,78.4 L361.4,83.4 L367.6,88.6 L373.8,94.2 L380.0,100.0 L386.2,106.2 L392.4,112.6 L398.6,119.4 L404.8,126.4 L411.0,133.8 L417.2,141.4 L423.4,149.3 L429.6,157.6 L435.8,166.1 L442.0,175.0" class="zf-ln zf-acc zf-thick"/>
+<circle cx="256" cy="40" r="4" class="zf-solid zf-acc"/>
+<circle cx="442" cy="175" r="4" class="zf-solid zf-acc"/>
+<circle cx="70" cy="175" r="4" class="zf-solid zf-acc"/>
+<line x1="256" y1="40" x2="256" y2="175" class="zf-ln zf-dash"/>
+<text x="256" y="28" text-anchor="middle" class="zf-a zf-b">最高點</text>
+<text x="442" y="195" text-anchor="middle" class="zf-b">落地</text>
+<text x="256" y="195" text-anchor="middle" class="zf-s">t = 3</text>
+<text x="35" y="40" text-anchor="middle" class="zf-i">h</text>
+</svg>

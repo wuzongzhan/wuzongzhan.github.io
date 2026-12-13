@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="圓環是外面大圓減去裡面小圓">
+<path d="M105,110 a85,85 0 1,0 170,0 a85,85 0 1,0 -170,0 M145,110 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" fill-rule="evenodd" class="zf-ln zf-thick zf-fill"/>
+<line x1="190" y1="110" x2="190" y2="25" class="zf-ln zf-acc zf-thick"/>
+<line x1="190" y1="110" x2="235" y2="110" class="zf-ln zf-thick"/>
+<text x="205" y="60" text-anchor="start" class="zf-a zf-b">外圓半徑</text>
+<text x="240" y="132" text-anchor="start" class="zf-b">內圓半徑</text>
+<text x="190" y="212" text-anchor="middle" class="zf-b">圓環 = 大圓 − 小圓</text>
+</svg>

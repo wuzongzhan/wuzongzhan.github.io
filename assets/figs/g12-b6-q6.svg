@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="拋物線與直線圍成的區域，交於原點和x等於2處">
+<line x1="50" y1="250" x2="410" y2="250" class="zf-ln zf-thin"/>
+<line x1="110" y1="275" x2="110" y2="25" class="zf-ln zf-thin"/>
+<path d="M110,250 C170,245 240,190 300,60" class="zf-ln zf-acc" fill="none"/>
+<line x1="110" y1="250" x2="300" y2="60" class="zf-ln zf-trap"/>
+<polygon points="110,250 300,60 270,105 200,190 150,235" class="zf-fill"/>
+<text x="320" y="55" text-anchor="middle" class="zf-s">y = 2x</text>
+<text x="300" y="150" text-anchor="middle" class="zf-s">y = x²</text>
+<text x="300" y="272" text-anchor="middle" class="zf-s">2</text>
+<text x="95" y="268" text-anchor="middle" class="zf-s">0</text>
+</svg>

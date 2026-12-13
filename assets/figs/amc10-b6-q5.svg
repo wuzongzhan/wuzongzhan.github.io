@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="單位正方形中x加y小於等於1且y大於等於x的三角形區域">
+<rect x="110" y="40" width="220" height="220" class="zf-ln"/>
+<polygon points="110,260 110,40 220,150" class="zf-ln zf-fill"/>
+<line x1="110" y1="260" x2="330" y2="40" class="zf-ln zf-thin zf-dash"/>
+<line x1="110" y1="40" x2="330" y2="260" class="zf-ln zf-thin"/>
+<text x="105" y="285" text-anchor="middle" class="zf-s">(0,0)</text>
+<text x="335" y="285" text-anchor="middle" class="zf-s">(1,0)</text>
+<text x="105" y="30" text-anchor="middle" class="zf-s">(0,1)</text>
+<text x="150" y="120" text-anchor="middle" class="zf-s">符合區域</text>
+</svg>

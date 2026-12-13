@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="5個邊長2公分的正方形排成一列拼成長方形">
+<rect x="60" y="110" width="64" height="64" class="zf-ln zf-fill"/>
+<rect x="124" y="110" width="64" height="64" class="zf-ln zf-fill"/>
+<rect x="188" y="110" width="64" height="64" class="zf-ln zf-fill"/>
+<rect x="252" y="110" width="64" height="64" class="zf-ln zf-fill"/>
+<rect x="316" y="110" width="64" height="64" class="zf-ln zf-fill"/>
+<text x="220" y="90" text-anchor="middle" class="zf-l">5 個邊長 2 公分的正方形</text>
+<text x="220" y="205" text-anchor="middle" class="zf-s">拼成長方形</text>
+</svg>

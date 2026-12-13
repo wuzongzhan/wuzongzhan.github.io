@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="時鐘4時20分，分針指著4，時針在4和5之間">
+<circle cx="220" cy="150" r="105" class="zf-ln"/>
+<line x1="220" y1="150" x2="306" y2="200" class="zf-ln zf-acc"/>
+<line x1="220" y1="150" x2="274" y2="195" class="zf-ln zf-thick"/>
+<circle cx="220" cy="150" r="4" class="zf-solid zf-acc"/>
+<text x="220" y="70" text-anchor="middle" class="zf-l">12</text>
+<text x="335" y="160" text-anchor="middle" class="zf-l">3</text>
+<text x="220" y="275" text-anchor="middle" class="zf-l">6</text>
+<text x="105" y="160" text-anchor="middle" class="zf-l">9</text>
+<text x="320" y="235" text-anchor="middle" class="zf-s">分針</text>
+<text x="255" y="225" text-anchor="middle" class="zf-s">時針</text>
+</svg>

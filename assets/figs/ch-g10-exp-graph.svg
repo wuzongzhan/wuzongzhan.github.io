@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="指數函數 y 等於二的 x 次方的圖形，通過零一、一二、二四、三八">
+<line x1="150" y1="180" x2="351.0" y2="180" class="zf-ln"/>
+<line x1="150" y1="180" x2="150" y2="11.200000000000017" class="zf-ln"/>
+<polygon points="351.0,180 341.0,176 341.0,184" class="zf-solid"/>
+<polygon points="150,11.200000000000017 146,21.200000000000017 154,21.200000000000017" class="zf-solid"/>
+<text x="353.0" y="196" text-anchor="middle" class="zf-i">x</text>
+<text x="138" y="17.200000000000017" text-anchor="middle" class="zf-i">y</text>
+<path d="M40.0,175.5 L45.5,175.2 L51.0,174.8 L56.5,174.5 L62.0,174.1 L67.5,173.6 L73.0,173.2 L78.5,172.7 L84.0,172.2 L89.5,171.6 L95.0,171.0 L100.5,170.4 L106.0,169.7 L111.5,168.9 L117.0,168.1 L122.5,167.3 L128.0,166.4 L133.5,165.4 L139.0,164.3 L144.5,163.2 L150.0,162.0 L155.5,160.7 L161.0,159.3 L166.5,157.8 L172.0,156.2 L177.5,154.5 L183.0,152.7 L188.5,150.8 L194.0,148.7 L199.5,146.4 L205.0,144.0 L210.5,141.4 L216.0,138.6 L221.5,135.7 L227.0,132.5 L232.5,129.1 L238.0,125.4 L243.5,121.5 L249.0,117.3 L254.5,112.8 L260.0,108.0 L265.5,102.8 L271.0,97.3 L276.5,91.4 L282.0,85.0 L287.5,78.2 L293.0,70.9 L298.5,63.0 L304.0,54.6 L309.5,45.6 L315.0,36.0" class="zf-ln zf-acc zf-thick"/>
+<circle cx="150" cy="162" r="4" class="zf-solid zf-acc"/>
+<text x="150" y="198" text-anchor="middle" class="zf-s">0</text>
+<text x="166" y="156" text-anchor="middle" class="zf-s">1</text>
+<circle cx="205" cy="144" r="4" class="zf-solid zf-acc"/>
+<text x="205" y="198" text-anchor="middle" class="zf-s">1</text>
+<text x="221" y="138" text-anchor="middle" class="zf-s">2</text>
+<circle cx="260" cy="108" r="4" class="zf-solid zf-acc"/>
+<text x="260" y="198" text-anchor="middle" class="zf-s">2</text>
+<text x="276" y="102" text-anchor="middle" class="zf-s">4</text>
+<circle cx="315" cy="36" r="4" class="zf-solid zf-acc"/>
+<text x="315" y="198" text-anchor="middle" class="zf-s">3</text>
+<text x="331" y="30" text-anchor="middle" class="zf-s">8</text>
+<text x="330" y="40" text-anchor="middle" class="zf-a zf-b">y = 2^x</text>
+<text x="220" y="212" text-anchor="middle" class="zf-b">指數每加 1，值乘以 2</text>
+</svg>
