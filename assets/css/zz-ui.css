@@ -465,3 +465,8 @@ html.dark footer { border-top: 1px solid rgb(255 255 255 / 0.05); }
 .zz-next__row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .zz-next__row .zz-btn { display: inline-flex; align-items: center; padding: 0 1rem; border: 1.5px solid var(--zz-line); border-radius: 999px; color: var(--zz-ink); text-decoration: none; font-weight: 700; }
 .zz-next__row .zz-btn--primary { background: var(--zz-primary); border-color: var(--zz-primary); color: var(--zz-on-primary); }
+.zz-mine { margin: 0 0 1rem; padding: 1rem; border: 1.5px solid var(--zz-line); border-radius: var(--zz-r); background: var(--zz-card); }
+.zz-mine__stats { margin: 0; }
+.zz-mine__h { margin: 0.8rem 0 0.4rem; font-size: 1.05rem; }
+.zz-problist li.is-solved a::after { content: " ✓"; color: var(--zz-primary); font-weight: 800; }
+.zz-problist li.is-wrong a::after { content: " ●"; color: #c0392b; font-size: 0.7em; }
