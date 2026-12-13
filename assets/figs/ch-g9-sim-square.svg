@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="三角形 ABC 裡的正方形，一邊在 BC 上，另外兩個頂點在 AB 和 AC 上">
+<polygon points="220,30 70,190 370,190" class="zf-ln zf-thick"/>
+<rect x="168" y="86" width="104" height="104" class="zf-ln zf-acc zf-thick zf-fill"/>
+<line x1="220" y1="30" x2="220" y2="190" class="zf-ln zf-dash zf-mut"/>
+<text x="220" y="20" text-anchor="middle" class="zf-b">A</text>
+<text x="62" y="208" text-anchor="middle" class="zf-b">B</text>
+<text x="378" y="208" text-anchor="middle" class="zf-b">C</text>
+<text x="220" y="145" text-anchor="middle" class="zf-a">正方形</text>
+<text x="230" y="70" class="zf-s zf-m">高</text>
+</svg>

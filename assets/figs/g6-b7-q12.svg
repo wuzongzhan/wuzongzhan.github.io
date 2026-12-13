@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" class="zf" role="img" aria-label="長60公尺、寬40公尺的長方形花園，沿四周每隔5公尺種一棵樹，四個角都種">
+<rect x="90" y="55" width="300" height="160" class="zf-ln zf-fill"/>
+<circle cx="90" cy="55" r="5" class="zf-solid zf-acc"/>
+<circle cx="90" cy="215" r="5" class="zf-solid zf-acc"/>
+<circle cx="115" cy="55" r="5" class="zf-solid zf-acc"/>
+<circle cx="115" cy="215" r="5" class="zf-solid zf-acc"/>
+<circle cx="140" cy="55" r="5" class="zf-solid zf-acc"/>
+<circle cx="140" cy="215" r="5" class="zf-solid zf-acc"/>
+<circle cx="165" cy="55" r="5" class="zf-solid zf-acc"/>
+<circle cx="165" cy="215" r="5" class="zf-solid zf-acc"/>
+<circle cx="190" cy="55" r="5" class="zf-solid zf-acc"/>
+<circle cx="190" cy="215" r="5" class="zf-solid zf-acc"/>
+<circle cx="215" cy="55" r="5" class="zf-solid zf-acc"/>
+<circle cx="215" cy="215" r="5" class="zf-solid zf-acc"/>
+<circle cx="240" cy="55" r="5" class="zf-solid zf-acc"/>
+<circle cx="240" cy="215" r="5" class="zf-solid zf-acc"/>
+<circle cx="265" cy="55" r="5" class="zf-solid zf-acc"/>
+<circle cx="265" cy="215" r="5" class="zf-solid zf-acc"/>
+<circle cx="290" cy="55" r="5" class="zf-solid zf-acc"/>
+<circle cx="290" cy="215" r="5" class="zf-solid zf-acc"/>
+<circle cx="315" cy="55" r="5" class="zf-solid zf-acc"/>
+<circle cx="315" cy="215" r="5" class="zf-solid zf-acc"/>
+<circle cx="340" cy="55" r="5" class="zf-solid zf-acc"/>
+<circle cx="340" cy="215" r="5" class="zf-solid zf-acc"/>
+<circle cx="365" cy="55" r="5" class="zf-solid zf-acc"/>
+<circle cx="365" cy="215" r="5" class="zf-solid zf-acc"/>
+<circle cx="390" cy="55" r="5" class="zf-solid zf-acc"/>
+<circle cx="390" cy="215" r="5" class="zf-solid zf-acc"/>
+<circle cx="90" cy="75" r="5" class="zf-solid zf-acc"/>
+<circle cx="390" cy="75" r="5" class="zf-solid zf-acc"/>
+<circle cx="90" cy="95" r="5" class="zf-solid zf-acc"/>
+<circle cx="390" cy="95" r="5" class="zf-solid zf-acc"/>
+<circle cx="90" cy="115" r="5" class="zf-solid zf-acc"/>
+<circle cx="390" cy="115" r="5" class="zf-solid zf-acc"/>
+<circle cx="90" cy="135" r="5" class="zf-solid zf-acc"/>
+<circle cx="390" cy="135" r="5" class="zf-solid zf-acc"/>
+<circle cx="90" cy="155" r="5" class="zf-solid zf-acc"/>
+<circle cx="390" cy="155" r="5" class="zf-solid zf-acc"/>
+<circle cx="90" cy="175" r="5" class="zf-solid zf-acc"/>
+<circle cx="390" cy="175" r="5" class="zf-solid zf-acc"/>
+<circle cx="90" cy="195" r="5" class="zf-solid zf-acc"/>
+<circle cx="390" cy="195" r="5" class="zf-solid zf-acc"/>
+<text x="240" y="245" text-anchor="middle" class="zf-l">60公尺</text>
+<text x="412" y="140" text-anchor="middle" class="zf-l">40公尺</text>
+</svg>

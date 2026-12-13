@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" class="zf" role="img" aria-label="半徑10公分的大圓裡有直徑6公分和14公分的兩個小圓，陰影是大圓扣掉兩個小圓的部分">
+<circle cx="220" cy="125" r="95" class="zf-ln zf-fill"/>
+<circle cx="153.5" cy="125" r="28.5" class="zf-ln zf-bg"/>
+<circle cx="248.5" cy="125" r="66.5" class="zf-ln zf-bg"/>
+<line x1="125" y1="125" x2="182" y2="125" class="zf-ln zf-thin"/>
+<line x1="182" y1="125" x2="315" y2="125" class="zf-ln zf-thin"/>
+<text x="153" y="112" text-anchor="middle" class="zf-s">6公分</text>
+<text x="248" y="112" text-anchor="middle" class="zf-s">14公分</text>
+<text x="220" y="245" text-anchor="middle" class="zf-l">大圓半徑10公分</text>
+</svg>

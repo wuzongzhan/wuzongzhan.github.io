@@ -144,7 +144,7 @@
     var todayN = sk.filter(function (k) { return solved[k] === today; }).length;
     var html = '<p class="zz-mine__stats">今天完成 <b>' + todayN + '</b> 題・累計完成 <b>' + sk.length + '</b> 題・錯題本 <b>' + wk.length + '</b> 題</p>';
     if (wk.length) {
-      html += '<h2 class="zz-mine__h">錯題本，先把這些弄懂</h2><ul class="zz-problist">' + wk.map(function (k) {
+      html += '<h2 class="zz-mine__h">錯題本，先把這些弄懂</h2><p class="zz-mine__rule">規則：答錯自動收進來；之後在不同天、第一次就答對，累計 3 次才會移出（同一天連對只算 1 次，中間答錯重新計算）。</p><ul class="zz-problist">' + wk.map(function (k) {
         return '<li><a href="/problems/' + k + '/">' + (wrong[k].title || k) + '</a><small>錯 ' + wrong[k].n + ' 次・已答對 ' + (wrong[k].ok || 0) + '/3</small></li>';
       }).join('') + '</ul>';
     }

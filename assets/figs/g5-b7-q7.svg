@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" class="zf" role="img" aria-label="半徑12公分的圓形紙，剪下圓心角120度的扇形，剩下陰影部分的周長待求">
+<path d="M220 130 L302.3 177.5 A95 95 0 1 1 220.0 35.0 Z" class="zf-ln zf-fill"/>
+<path d="M220 130 L220.0 35.0 A95 95 0 0 1 302.3 177.5 Z" class="zf-ln zf-bg"/>
+<line x1="220" y1="130" x2="302.3" y2="177.5" class="zf-ln"/>
+<line x1="220" y1="130" x2="125" y2="130" class="zf-ln zf-thin zf-dash"/>
+<text x="255" y="112" text-anchor="middle" class="zf-l">120°</text>
+<text x="172" y="118" text-anchor="middle" class="zf-l">12公分</text>
+</svg>

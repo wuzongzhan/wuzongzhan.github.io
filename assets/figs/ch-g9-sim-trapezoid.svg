@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="三角形 ABC 中 DE 平行 BC，下方梯形 DBCE 塗色">
+<polygon points="150,85 70,185 350,185 243,85" class="zf-ln zf-fill2"/>
+<polygon points="190,35 70,185 350,185" class="zf-ln zf-thick"/>
+<line x1="150" y1="85" x2="243" y2="85" class="zf-ln zf-acc zf-thick"/>
+<text x="190" y="25" text-anchor="middle" class="zf-b">A</text>
+<text x="138" y="89" text-anchor="end" class="zf-b">D</text>
+<text x="62" y="205" text-anchor="middle" class="zf-b">B</text>
+<text x="254" y="89" class="zf-b">E</text>
+<text x="358" y="205" text-anchor="middle" class="zf-b">C</text>
+<text x="210" y="150" text-anchor="middle" class="zf-tr">梯形 DBCE</text>
+</svg>

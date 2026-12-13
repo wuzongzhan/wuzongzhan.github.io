@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="三角形 ABC 中 D 在 AB 上、E 在 AC 上，DE 平行 BC">
+<polygon points="200,30 70,180 340,180" class="zf-ln zf-thick zf-fill"/>
+<line x1="141" y1="98" x2="263" y2="98" class="zf-ln zf-acc zf-thick"/>
+<polygon points="196,98 206,93 206,103" class="zf-solid zf-acc"/>
+<polygon points="200,180 210,175 210,185" class="zf-solid"/>
+<text x="200" y="20" text-anchor="middle" class="zf-b">A</text>
+<text x="128" y="102" text-anchor="end" class="zf-b">D</text>
+<text x="62" y="200" text-anchor="middle" class="zf-b">B</text>
+<text x="274" y="102" class="zf-b">E</text>
+<text x="348" y="200" text-anchor="middle" class="zf-b">C</text>
+<text x="205" y="212" text-anchor="middle" class="zf-a">DE ∥ BC，△ADE ∽ △ABC</text>
+</svg>
