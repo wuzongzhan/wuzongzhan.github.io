@@ -10050,7 +10050,7 @@
   "choice": "E"
  },
  "amc10-b4-q5": {
-  "choice": "C"
+  "choice": "B"
  },
  "amc10-b4-q6": {
   "choice": "D"
@@ -12078,5 +12078,310 @@
     ]
    }
   ]
+ },
+ "g10-b5-q1": {
+  "choice": "C"
+ },
+ "g10-b5-q2": {
+  "choice": "ABE",
+  "multi": true
+ },
+ "g11-b5-q1": {
+  "choice": "C"
+ },
+ "g11-b5-q2": {
+  "choice": "A"
+ },
+ "g11-b5-q3": {
+  "choice": "B"
+ },
+ "g11-b5-q4": {
+  "choice": "B"
+ },
+ "g11-b5-q5": {
+  "parts": [
+   {
+    "label": "p",
+    "acc": [
+     "3/4"
+    ]
+   },
+   {
+    "label": "q",
+    "acc": [
+     "27/28"
+    ]
+   }
+  ]
+ },
+ "g11-b5-q6": {
+  "choice": "AC",
+  "multi": true
+ },
+ "g11-b5-q7": {
+  "parts": [
+   {
+    "acc": [
+     "42"
+    ]
+   }
+  ]
+ },
+ "g11-b5-q8": {
+  "choice": "C"
+ },
+ "g11-b5-q9": {
+  "parts": [
+   {
+    "label": "較小的 c",
+    "acc": [
+     "5"
+    ]
+   },
+   {
+    "label": "較大的 c",
+    "acc": [
+     "17"
+    ]
+   }
+  ]
+ },
+ "g11-b5-q10": {
+  "parts": [
+   {
+    "label": "高",
+    "acc": [
+     "2sqrt6"
+    ]
+   },
+   {
+    "label": "二面角餘弦",
+    "acc": [
+     "1/3"
+    ]
+   }
+  ]
+ },
+ "g11-b5-q11": {
+  "parts": [
+   {
+    "label": "正射影長",
+    "acc": [
+     "11/5"
+    ]
+   },
+   {
+    "label": "面積",
+    "acc": [
+     "2"
+    ]
+   }
+  ]
+ },
+ "g11-b5-q12": {
+  "choice": "ABCE",
+  "multi": true
+ },
+ "g11-b5-q13": {
+  "parts": [
+   {
+    "label": "恰為 20 克的天數",
+    "acc": [
+     "40"
+    ],
+    "unit": "天"
+   },
+   {
+    "label": "少於 15 克的整天數",
+    "acc": [
+     "44"
+    ],
+    "unit": "天"
+   }
+  ]
+ },
+ "g11-b5-q14": {
+  "parts": [
+   {
+    "label": "第 7 週高度",
+    "acc": [
+     "66"
+    ],
+    "unit": "公分"
+   },
+   {
+    "label": "達 102 公分的週數",
+    "acc": [
+     "31"
+    ],
+    "unit": "週"
+   }
+  ]
+ },
+ "g11-b5-q15": {
+  "choice": "C"
+ },
+ "g11-b5-q16": {
+  "parts": [
+   {
+    "label": "a",
+    "acc": [
+     "-1"
+    ]
+   },
+   {
+    "label": "b",
+    "acc": [
+     "2"
+    ]
+   },
+   {
+    "label": "c",
+    "acc": [
+     "6"
+    ]
+   }
+  ]
+ },
+ "g11-b5-q17": {
+  "parts": [
+   {
+    "acc": [
+     "sqrt2"
+    ]
+   }
+  ]
+ },
+ "g11-b5-q18": {
+  "parts": [
+   {
+    "label": "x 坐標",
+    "acc": [
+     "1"
+    ]
+   },
+   {
+    "label": "y 坐標",
+    "acc": [
+     "sqrt3"
+    ]
+   }
+  ]
+ },
+ "g11-b5-q19": {
+  "parts": [
+   {
+    "label": "x 坐標",
+    "acc": [
+     "sqrt3"
+    ]
+   },
+   {
+    "label": "y 坐標",
+    "acc": [
+     "-1"
+    ]
+   }
+  ]
+ },
+ "g11-b5-q20": {
+  "parts": [
+   {
+    "acc": [
+     "2/3"
+    ]
+   }
+  ]
+ },
+ "g11-b5-q21": {
+  "parts": [
+   {
+    "acc": [
+     "30"
+    ],
+    "unit": "公尺"
+   }
+  ]
+ },
+ "g12-b5-q1": {
+  "parts": [
+   {
+    "acc": [
+     "2/3"
+    ]
+   }
+  ]
+ },
+ "g12-b5-q2": {
+  "parts": [
+   {
+    "acc": [
+     "32/3"
+    ]
+   }
+  ]
+ },
+ "g12-b5-q3": {
+  "choice": "E"
+ },
+ "g12-b5-q4": {
+  "choice": "BCD",
+  "multi": true
+ },
+ "g12-b5-q5": {
+  "choice": "ABC",
+  "multi": true
+ },
+ "g12-b5-q6": {
+  "choice": "ACD",
+  "multi": true
+ },
+ "amc10-b5-q1": {
+  "choice": "A"
+ },
+ "amc10-b5-q2": {
+  "choice": "C"
+ },
+ "amc10-b5-q3": {
+  "choice": "B"
+ },
+ "amc10-b5-q4": {
+  "choice": "C"
+ },
+ "amc10-b5-q5": {
+  "choice": "E"
+ },
+ "amc10-b5-q6": {
+  "choice": "D"
+ },
+ "amc10-b5-q7": {
+  "choice": "B"
+ },
+ "amc10-b5-q8": {
+  "choice": "B"
+ },
+ "amc12-b5-q1": {
+  "choice": "E"
+ },
+ "amc12-b5-q2": {
+  "choice": "D"
+ },
+ "amc12-b5-q3": {
+  "choice": "B"
+ },
+ "amc12-b5-q4": {
+  "choice": "C"
+ },
+ "amc12-b5-q5": {
+  "choice": "C"
+ },
+ "amc12-b5-q6": {
+  "choice": "C"
+ },
+ "amc12-b5-q7": {
+  "choice": "D"
+ },
+ "amc12-b5-q8": {
+  "choice": "E"
  }
 }

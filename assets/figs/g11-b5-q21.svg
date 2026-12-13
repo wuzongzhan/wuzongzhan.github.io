@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" class="zf" role="img" aria-label="塔腳 H、地面兩點 A 與 B 及塔頂 T 的空間測量示意">
+<polygon points="110,215 330,215 220,150" class="zf-ln zf-thin"/><line x1="220" y1="150" x2="220" y2="40" class="zf-ln"/><line x1="110" y1="215" x2="220" y2="40" class="zf-ln zf-dash"/><line x1="330" y1="215" x2="220" y2="40" class="zf-ln zf-dash"/><text x="225" y="40" class="zf-l">T</text><text x="225" y="165" class="zf-l">H</text><text x="95" y="235" class="zf-l">A</text><text x="335" y="235" class="zf-l">B</text><text x="180" y="245" class="zf-s">AB=30√3，∠AHB=60°</text>
+</svg>

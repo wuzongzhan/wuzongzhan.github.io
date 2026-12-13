@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 300" class="zf" role="img" aria-label="6乘4長方形內撞球路徑：由左邊距底1處沿方向(3,2)出發反射三次回到出發點">
+<rect x="50" y="40" width="300" height="200" class="zf-ln" fill="none"/>
+<polyline points="50,190 275,40 350,90 125,240 50,190" class="zf-ln zf-thin" fill="none"/>
+<circle cx="50" cy="190" r="5" class="zf-ln"/>
+<text x="50" y="265" text-anchor="middle" class="zf-l">出發點（距底邊 1）</text>
+<text x="200" y="30" text-anchor="middle" class="zf-l">6</text><text x="365" y="145" class="zf-l">4</text>
+</svg>

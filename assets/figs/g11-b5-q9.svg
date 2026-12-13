@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" class="zf" role="img" aria-label="三個平面與第四個平面圍成正四面體的示意">
+<polygon points="220,40 90,220 350,220" class="zf-ln"/><line x1="220" y1="40" x2="220" y2="190" class="zf-ln zf-dash"/><line x1="90" y1="220" x2="220" y2="190" class="zf-ln"/><line x1="350" y1="220" x2="220" y2="190" class="zf-ln"/><text x="225" y="45" class="zf-l">P</text><text x="70" y="230" class="zf-s">E1、E2、E3 與 E4 圍成正四面體</text>
+</svg>

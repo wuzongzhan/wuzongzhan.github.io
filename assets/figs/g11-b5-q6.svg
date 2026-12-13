@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" class="zf" role="img" aria-label="點經對 x 軸鏡射與逆時針旋轉九十度的合成示意">
+<line x1="40" y1="220" x2="400" y2="220" class="zf-ln zf-thin"/><line x1="90" y1="240" x2="90" y2="30" class="zf-ln zf-thin"/><text x="405" y="225" class="zf-s">x</text><text x="80" y="25" class="zf-s">y</text><line x1="90" y1="220" x2="250" y2="220" class="zf-ln"/><line x1="90" y1="220" x2="90" y2="70" class="zf-ln"/><line x1="90" y1="220" x2="90" y2="370" class="zf-ln zf-dash" transform="translate(0,-140)"/><text x="255" y="215" class="zf-l">(1,0)</text><text x="100" y="75" class="zf-l">(0,1)</text><text x="100" y="245" class="zf-s">先鏡射、再旋轉與順序交換結果不同</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="邊長 6 的正四面體 ABCD，AB 與 CD 為一對對邊（異面直線），求兩直線的距離">
+<polygon points="220,36 84,248 356,248" fill="none" class="zf-ln"/>
+<line x1="220" y1="36" x2="232" y2="188" class="zf-ln zf-dash"/>
+<line x1="84" y1="248" x2="232" y2="188" class="zf-ln zf-dash"/>
+<line x1="356" y1="248" x2="232" y2="188" class="zf-acc zf-thick"/>
+<line x1="220" y1="36" x2="84" y2="248" class="zf-acc zf-thick"/>
+<text x="212" y="26" class="zf-l">A</text>
+<text x="66" y="262" class="zf-l">B</text>
+<text x="360" y="262" class="zf-l">C</text>
+<text x="238" y="184" class="zf-l">D</text>
+<text x="220" y="282" text-anchor="middle" class="zf-s">每邊長 6，AB 與 CD 為對邊</text>
+</svg>

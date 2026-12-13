@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" class="zf" role="img" aria-label="平面 E3 與交線 L 平行且包含一條直線的示意">
+<polygon points="70,200 280,200 360,90 150,90" class="zf-ln zf-thin"/><line x1="120" y1="180" x2="300" y2="115" class="zf-ln"/><line x1="120" y1="225" x2="300" y2="225" class="zf-ln zf-dash"/><text x="80" y="80" class="zf-l">E3</text><text x="305" y="112" class="zf-s">所含直線</text><text x="305" y="230" class="zf-l">L 方向</text>
+</svg>

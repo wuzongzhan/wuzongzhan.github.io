@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="中心在原點的橢圓 Γ，長軸沿直線 y=x 方向傾斜，短軸與其垂直">
+<line x1="40" y1="150" x2="410" y2="150" class="zf-ln zf-thin"/>
+<line x1="220" y1="285" x2="220" y2="20" class="zf-ln zf-thin"/>
+<line x1="115" y1="255" x2="325" y2="45" class="zf-ln zf-dash"/>
+<ellipse cx="220" cy="150" rx="135" ry="90" transform="rotate(-45 220 150)" fill="none" class="zf-ln"/>
+<text x="300" y="42" class="zf-s">長軸方向 y=x</text>
+<text x="330" y="190" class="zf-l">Γ</text>
+</svg>
