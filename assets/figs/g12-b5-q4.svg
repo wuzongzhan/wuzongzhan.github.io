@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="複數平面上四個解 2+2i、-2+2i、-2-2i、2-2i 位在半徑 2√2 的圓上四個對角方向">
+<line x1="40" y1="150" x2="410" y2="150" class="zf-ln zf-thin"/>
+<line x1="220" y1="285" x2="220" y2="20" class="zf-ln zf-thin"/>
+<circle cx="220" cy="150" r="127" fill="none" class="zf-ln zf-dash"/>
+<circle cx="310" cy="60" r="4" class="zf-ln"/>
+<circle cx="130" cy="60" r="4" class="zf-ln"/>
+<circle cx="130" cy="240" r="4" class="zf-ln"/>
+<circle cx="310" cy="240" r="4" class="zf-ln"/>
+<text x="318" y="58" class="zf-s">2+2i</text>
+<text x="72" y="58" class="zf-s">-2+2i</text>
+<text x="62" y="252" class="zf-s">-2-2i</text>
+<text x="318" y="252" class="zf-s">2-2i</text>
+<text x="330" y="130" class="zf-s">|z|=2√2</text>
+</svg>

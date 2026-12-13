@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 380" class="zf" role="img" aria-label="旋轉矩陣把點 P 繞原點旋轉到 R 的示意">
+<line x1="40" y1="220" x2="400" y2="220" class="zf-ln zf-thin"/><line x1="90" y1="240" x2="90" y2="30" class="zf-ln zf-thin"/><text x="405" y="225" class="zf-s">x</text><text x="80" y="25" class="zf-s">y</text><circle cx="90" cy="220" r="130" class="zf-ln zf-thin"/><line x1="90" y1="220" x2="220" y2="220" class="zf-ln"/><line x1="90" y1="220" x2="25" y2="332" class="zf-ln"/><text x="225" y="215" class="zf-l">P(2,0)</text><text x="10" y="350" class="zf-l">R</text><text x="70" y="240" class="zf-s">O</text>
+</svg>

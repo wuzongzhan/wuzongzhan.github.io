@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="左為圓形底面 x²+y²≤4 與垂直 x 軸的弦，右為以該弦為一邊的正三角形截面">
+<circle cx="140" cy="150" r="95" fill="none" class="zf-ln"/>
+<line x1="175" y1="62" x2="175" y2="238" class="zf-ln zf-dash"/>
+<line x1="45" y1="150" x2="235" y2="150" class="zf-ln zf-thin"/>
+<text x="105" y="35" class="zf-l">底面 x²+y²≤4</text>
+<text x="183" y="145" class="zf-s">弦</text>
+<text x="168" y="272" class="zf-s">x</text>
+<path d="M285,235 L405,235 L345,131 Z" fill="none" class="zf-ln"/>
+<text x="300" y="262" class="zf-s">正三角形截面</text>
+<text x="318" y="120" class="zf-s">邊長＝弦長</text>
+</svg>

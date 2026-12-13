@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 190" class="zf" role="img" aria-label="2列5行方格，每個2乘2子格四色各一">
+<rect x="30" y="30" width="72" height="72" class="zf-ln" fill="none"/><rect x="102" y="30" width="72" height="72" class="zf-ln" fill="none"/><rect x="174" y="30" width="72" height="72" class="zf-ln" fill="none"/><rect x="246" y="30" width="72" height="72" class="zf-ln" fill="none"/><rect x="318" y="30" width="72" height="72" class="zf-ln" fill="none"/><rect x="30" y="102" width="72" height="72" class="zf-ln" fill="none"/><rect x="102" y="102" width="72" height="72" class="zf-ln" fill="none"/><rect x="174" y="102" width="72" height="72" class="zf-ln" fill="none"/><rect x="246" y="102" width="72" height="72" class="zf-ln" fill="none"/><rect x="318" y="102" width="72" height="72" class="zf-ln" fill="none"/>
+<rect x="30" y="30" width="144" height="144" class="zf-dash" fill="none"/>
+<text x="210" y="185" text-anchor="middle" class="zf-l">每個 2×2 子格恰含四色各一</text>
+</svg>

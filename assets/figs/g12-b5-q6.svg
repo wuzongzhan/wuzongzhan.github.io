@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="雙曲線 Γ 的兩支與兩條互相垂直的漸近線，實軸略為傾斜">
+<line x1="30" y1="150" x2="420" y2="150" class="zf-ln zf-thin"/>
+<line x1="220" y1="290" x2="220" y2="15" class="zf-ln zf-thin"/>
+<line x1="40" y1="285" x2="400" y2="15" class="zf-ln zf-dash"/>
+<line x1="115" y1="10" x2="325" y2="290" class="zf-ln zf-dash"/>
+<g transform="translate(220,150) rotate(8.13)" fill="none" class="zf-ln">
+<path d="M115,-96 Q75,-41 64,0 Q75,41 115,96"/>
+<path d="M-115,-96 Q-75,-41 -64,0 Q-75,41 -115,96"/>
+</g>
+<text x="345" y="30" class="zf-s">漸近線</text>
+<text x="300" y="275" class="zf-s">漸近線</text>
+<text x="330" y="175" class="zf-l">Γ</text>
+</svg>
