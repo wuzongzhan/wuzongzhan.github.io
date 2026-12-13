@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 275" class="zf" role="img" aria-label="摺後小正方形上有4個孔：2個在內部、1個在鉛直摺線上、1個在兩摺線交點">
+<text x="200" y="24" text-anchor="middle" class="zf-l">對摺兩次後打孔（左邊與上邊為摺線）</text><rect x="110" y="50" width="180" height="180" class="zf-ln zf-thin"/><line x1="110" y1="50" x2="110" y2="230" class="zf-ln zf-dash"/><line x1="110" y1="50" x2="290" y2="50" class="zf-ln zf-dash"/><circle cx="170" cy="120" r="8" class="zf-acc zf-bg"/><circle cx="240" cy="180" r="8" class="zf-acc zf-bg"/><circle cx="110" cy="150" r="8" class="zf-acc zf-bg"/><circle cx="110" cy="50" r="8" class="zf-acc zf-bg"/><text x="200" y="258" text-anchor="middle" class="zf-s">摺後的小正方形</text>
+</svg>

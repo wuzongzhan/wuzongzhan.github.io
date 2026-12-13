@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 290" class="zf" role="img" aria-label="借書人數長條圖：星期一10人、星期二20人、星期三15人、星期四25人、星期五15人">
+<text x="220" y="26" text-anchor="middle" class="zf-l">借書人數</text>
+<line x1="70" y1="250" x2="400" y2="250" class="zf-thin"/>
+<text x="60" y="255" text-anchor="end" class="zf-s">0</text>
+<line x1="70" y1="210" x2="400" y2="210" class="zf-thin"/>
+<text x="60" y="215" text-anchor="end" class="zf-s">5</text>
+<line x1="70" y1="170" x2="400" y2="170" class="zf-thin"/>
+<text x="60" y="175" text-anchor="end" class="zf-s">10</text>
+<line x1="70" y1="130" x2="400" y2="130" class="zf-thin"/>
+<text x="60" y="135" text-anchor="end" class="zf-s">15</text>
+<line x1="70" y1="90" x2="400" y2="90" class="zf-thin"/>
+<text x="60" y="95" text-anchor="end" class="zf-s">20</text>
+<line x1="70" y1="50" x2="400" y2="50" class="zf-thin"/>
+<text x="60" y="55" text-anchor="end" class="zf-s">25</text>
+<text x="45" y="42" text-anchor="middle" class="zf-s">人</text>
+<rect x="81" y="170" width="44" height="80" class="zf-ln zf-thin zf-fill"/>
+<text x="103" y="272" text-anchor="middle" class="zf-s">星期一</text>
+<rect x="147" y="90" width="44" height="160" class="zf-ln zf-thin zf-fill"/>
+<text x="169" y="272" text-anchor="middle" class="zf-s">星期二</text>
+<rect x="213" y="130" width="44" height="120" class="zf-ln zf-thin zf-fill"/>
+<text x="235" y="272" text-anchor="middle" class="zf-s">星期三</text>
+<rect x="279" y="50" width="44" height="200" class="zf-ln zf-thin zf-fill"/>
+<text x="301" y="272" text-anchor="middle" class="zf-s">星期四</text>
+<rect x="345" y="130" width="44" height="120" class="zf-ln zf-thin zf-fill"/>
+<text x="367" y="272" text-anchor="middle" class="zf-s">星期五</text>
+<line x1="70" y1="250" x2="400" y2="250" class="zf-ln"/>
+<line x1="70" y1="50" x2="70" y2="250" class="zf-ln"/>
+</svg>

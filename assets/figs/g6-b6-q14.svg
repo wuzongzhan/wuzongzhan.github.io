@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 240" class="zf" role="img" aria-label="原圖是長9公分、寬6公分的長方形，右邊是把每邊縮為原來三分之一的縮小圖">
+<rect x="30" y="60" width="180" height="120" class="zf-ln zf-fill"/>
+<text x="120" y="45" text-anchor="middle" class="zf-s">原圖</text>
+<text x="120" y="200" text-anchor="middle" class="zf-s">9公分</text>
+<text x="228" y="125" text-anchor="middle" class="zf-s">6公分</text>
+<rect x="320" y="100" width="60" height="40" class="zf-ln zf-fill2"/>
+<text x="350" y="85" text-anchor="middle" class="zf-s">縮小圖</text>
+<text x="350" y="165" text-anchor="middle" class="zf-s">每邊縮為原來的三分之一</text>
+</svg>

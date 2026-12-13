@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" class="zf" role="img" aria-label="平行四邊形底16公分、高9公分，三角形與它同底等高，頂點在上邊上">
+<polygon points="90,60 330,60 370,180 130,180" class="zf-ln"/>
+<polygon points="200,60 130,180 370,180" class="zf-ln zf-acc" fill="none"/>
+<line x1="200" y1="60" x2="200" y2="180" class="zf-ln zf-thin" stroke-dasharray="5 4"/>
+<text x="250" y="212" text-anchor="middle" class="zf-l">底 16公分</text>
+<text x="172" y="125" text-anchor="middle" class="zf-l">高 9公分</text>
+</svg>

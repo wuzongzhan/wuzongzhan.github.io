@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="小正方體堆疊圖：底面6疊，後排高度2、1、3層，前排高度1、2、2層">
+<polygon points="167,172 205,191 205,229 167,210" class="zf-ln zf-thin zf-fill"/>
+<polygon points="205,191 243,172 243,210 205,229" class="zf-ln zf-thin zf-fill2"/>
+<polygon points="205,153 243,172 205,191 167,172" class="zf-ln zf-thin zf-bg"/>
+<polygon points="167,134 205,153 205,191 167,172" class="zf-ln zf-thin zf-fill"/>
+<polygon points="205,153 243,134 243,172 205,191" class="zf-ln zf-thin zf-fill2"/>
+<polygon points="205,115 243,134 205,153 167,134" class="zf-ln zf-thin zf-bg"/>
+<polygon points="205,191 243,210 243,248 205,229" class="zf-ln zf-thin zf-fill"/>
+<polygon points="243,210 281,191 281,229 243,248" class="zf-ln zf-thin zf-fill2"/>
+<polygon points="243,172 281,191 243,210 205,191" class="zf-ln zf-thin zf-bg"/>
+<polygon points="129,191 167,210 167,248 129,229" class="zf-ln zf-thin zf-fill"/>
+<polygon points="167,210 205,191 205,229 167,248" class="zf-ln zf-thin zf-fill2"/>
+<polygon points="167,172 205,191 167,210 129,191" class="zf-ln zf-thin zf-bg"/>
+<polygon points="243,210 281,229 281,267 243,248" class="zf-ln zf-thin zf-fill"/>
+<polygon points="281,229 319,210 319,248 281,267" class="zf-ln zf-thin zf-fill2"/>
+<polygon points="281,191 319,210 281,229 243,210" class="zf-ln zf-thin zf-bg"/>
+<polygon points="243,172 281,191 281,229 243,210" class="zf-ln zf-thin zf-fill"/>
+<polygon points="281,191 319,172 319,210 281,229" class="zf-ln zf-thin zf-fill2"/>
+<polygon points="281,153 319,172 281,191 243,172" class="zf-ln zf-thin zf-bg"/>
+<polygon points="243,134 281,153 281,191 243,172" class="zf-ln zf-thin zf-fill"/>
+<polygon points="281,153 319,134 319,172 281,191" class="zf-ln zf-thin zf-fill2"/>
+<polygon points="281,115 319,134 281,153 243,134" class="zf-ln zf-thin zf-bg"/>
+<polygon points="167,210 205,229 205,267 167,248" class="zf-ln zf-thin zf-fill"/>
+<polygon points="205,229 243,210 243,248 205,267" class="zf-ln zf-thin zf-fill2"/>
+<polygon points="205,191 243,210 205,229 167,210" class="zf-ln zf-thin zf-bg"/>
+<polygon points="167,172 205,191 205,229 167,210" class="zf-ln zf-thin zf-fill"/>
+<polygon points="205,191 243,172 243,210 205,229" class="zf-ln zf-thin zf-fill2"/>
+<polygon points="205,153 243,172 205,191 167,172" class="zf-ln zf-thin zf-bg"/>
+<polygon points="205,229 243,248 243,286 205,267" class="zf-ln zf-thin zf-fill"/>
+<polygon points="243,248 281,229 281,267 243,286" class="zf-ln zf-thin zf-fill2"/>
+<polygon points="243,210 281,229 243,248 205,229" class="zf-ln zf-thin zf-bg"/>
+<polygon points="205,191 243,210 243,248 205,229" class="zf-ln zf-thin zf-fill"/>
+<polygon points="243,210 281,191 281,229 243,248" class="zf-ln zf-thin zf-fill2"/>
+<polygon points="243,172 281,191 243,210 205,191" class="zf-ln zf-thin zf-bg"/>
+</svg>
