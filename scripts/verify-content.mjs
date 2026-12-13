@@ -193,7 +193,9 @@ for (const k of keys) {
         if (!m || typeof m !== 'object') { err(`${k}：past 項目格式不對`); continue; }
         if (!pastExams.includes(m.exam)) err(`${k}：past exam「${m.exam}」不對，只能是 ${pastExams.join('、')}`);
         if (!String(m.no ?? '').trim()) err(`${k}：past no 不能空`);
-        if (m.exam !== '段考' && !/^\d{3,4}$/.test(String(m.year ?? ''))) err(`${k}：past year「${m.year}」要是 3～4 位數字`);
+        if (['會考', '學測', '分科'].includes(m.exam) && !/^\d{3}$/.test(String(m.year ?? ''))) err(`${k}：past ${m.exam} year「${m.year}」要是 3 位數民國年（例如 113）`);
+        if (String(m.exam).startsWith('AMC') && !/^\d{4}$/.test(String(m.year ?? ''))) err(`${k}：past ${m.exam} year「${m.year}」要是 4 位數西元年（例如 2024）`);
+        if (m.exam === '段考' && m.year !== undefined) err(`${k}：past 段考不寫 year`);
         const dupKey = `${m.exam}|${m.year ?? ''}|${m.no ?? ''}`;
         if (seenPast.has(dupKey)) err(`${k}：past 有重複項目 ${dupKey}`);
         seenPast.add(dupKey);
