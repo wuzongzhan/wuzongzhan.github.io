@@ -37,14 +37,13 @@
   function progress(g) {
     var box = el('div', 'zz-ns__card');
     box.appendChild(el('p', 'zz-ns__kicker', esc(D.grades[g].label)));
-    box.appendChild(el('h2', 'zz-ns__h', '現在學到哪裡了？'));
+    box.appendChild(el('h2', 'zz-ns__h', '目前進度到哪一次段考？'));
     box.appendChild(el('p', 'zz-ns__lead', '只出已經教過的範圍，沒學過的不會拿來考。'));
     var row = el('div', 'zz-ns__grades');
-    [['上學期前半', '第一次段考前後，只出前半學期教過的'], ['上學期後半', '第二次段考到學期末'], ['下學期前半', '下學期第一次段考前後'], ['下學期後半／已學完', '整年範圍都可以出']].forEach(function (o, idx) {
-      var b = el('button', 'zz-btn zz-btn--primary zz-ns__g', o[0] + '<small>' + o[1] + '</small>'); b.type = 'button';
+    [['上學期第一次段考', 1, 1], ['上學期第二次段考', 1, 2], ['上學期第三次段考', 1, 3], ['下學期第一次段考', 2, 1], ['下學期第二次段考', 2, 2], ['下學期第三次段考', 2, 3]].forEach(function (o) {
+      var b = el('button', 'zz-btn zz-btn--primary zz-ns__g', o[0] + '<small>只出這個範圍教過的</small>'); b.type = 'button';
       b.addEventListener('click', function () {
-        var sem = idx < 2 ? 1 : 2, half = idx % 2 + 1;
-        var pool = D.grades[g].qs.filter(function (q) { return q.sem < sem || (q.sem === sem && (q.half || 1) <= half); });
+        var pool = D.grades[g].qs.filter(function (q) { return q.sem < o[1] || (q.sem === o[1] && (q.exam || 1) <= o[2]); });
         var picked = [], seen = {};
         pool.forEach(function (q) { if (!seen[q.skill] && picked.length < 6) { picked.push(q); seen[q.skill] = 1; } });
         pool.forEach(function (q) { if (picked.indexOf(q) < 0 && picked.length < 6) picked.push(q); });
