@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="曲線下面切成很多小長條，加起來接近定積分">
+<rect x="80" y="179.1" width="40" height="0.9" class="zf-ln zf-fill"/>
+<rect x="120" y="171.9" width="40" height="8.1" class="zf-ln zf-fill"/>
+<rect x="160" y="157.4" width="40" height="22.6" class="zf-ln zf-fill"/>
+<rect x="200" y="135.8" width="40" height="44.2" class="zf-ln zf-fill"/>
+<rect x="240" y="106.9" width="40" height="73.1" class="zf-ln zf-fill"/>
+<rect x="280" y="70.8" width="40" height="109.2" class="zf-ln zf-fill"/>
+<path d="M80.0,180.0 L86.0,179.9 L92.0,179.7 L98.0,179.3 L104.0,178.7 L110.0,178.0 L116.0,177.1 L122.0,176.0 L128.0,174.8 L134.0,173.4 L140.0,171.9 L146.0,170.2 L152.0,168.3 L158.0,166.3 L164.0,164.1 L170.0,161.7 L176.0,159.2 L182.0,156.5 L188.0,153.7 L194.0,150.7 L200.0,147.5 L206.0,144.2 L212.0,140.7 L218.0,137.0 L224.0,133.2 L230.0,129.2 L236.0,125.1 L242.0,120.8 L248.0,116.3 L254.0,111.7 L260.0,106.9 L266.0,101.9 L272.0,96.8 L278.0,91.5 L284.0,86.1 L290.0,80.5 L296.0,74.7 L302.0,68.8 L308.0,62.7 L314.0,56.4 L320.0,50.0" class="zf-ln zf-acc zf-thick"/>
+<line x1="55" y1="180" x2="385" y2="180" class="zf-ln zf-thick"/>
+<polygon points="385,180 373,175 373,185" class="zf-solid"/>
+<line x1="80" y1="180" x2="80" y2="25" class="zf-ln zf-thick"/>
+<polygon points="80,25 75,37 85,37" class="zf-solid"/>
+<text x="390" y="200" text-anchor="middle" class="zf-i">x</text>
+<text x="65" y="35" text-anchor="middle" class="zf-i">y</text>
+<text x="300" y="45" text-anchor="middle" class="zf-a zf-b">y = f(x)</text>
+<text x="220" y="210" text-anchor="middle" class="zf-b">一小條一小條加起來，就是定積分</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="數線上零到一分成十等分，零點三和零點五的正中間是零點四">
+<line x1="45" y1="110" x2="405" y2="110" class="zf-ln zf-thick"/>
+<polygon points="405,110 393,105 393,115" class="zf-solid"/>
+<line x1="55" y1="98" x2="55" y2="122" class="zf-ln zf-thick"/>
+<text x="55" y="148" text-anchor="middle" class="zf-s">0</text>
+<line x1="88" y1="98" x2="88" y2="122" class="zf-ln zf-thick"/>
+<text x="88" y="148" text-anchor="middle" class="zf-s">0.1</text>
+<line x1="121" y1="98" x2="121" y2="122" class="zf-ln zf-thick"/>
+<text x="121" y="148" text-anchor="middle" class="zf-s">0.2</text>
+<line x1="154" y1="98" x2="154" y2="122" class="zf-ln zf-thick"/>
+<text x="154" y="148" text-anchor="middle" class="zf-s">0.3</text>
+<line x1="187" y1="98" x2="187" y2="122" class="zf-ln zf-thick"/>
+<text x="187" y="148" text-anchor="middle" class="zf-s">0.4</text>
+<line x1="220" y1="98" x2="220" y2="122" class="zf-ln zf-thick"/>
+<text x="220" y="148" text-anchor="middle" class="zf-s">0.5</text>
+<line x1="253" y1="98" x2="253" y2="122" class="zf-ln zf-thick"/>
+<text x="253" y="148" text-anchor="middle" class="zf-s">0.6</text>
+<line x1="286" y1="98" x2="286" y2="122" class="zf-ln zf-thick"/>
+<text x="286" y="148" text-anchor="middle" class="zf-s">0.7</text>
+<line x1="319" y1="98" x2="319" y2="122" class="zf-ln zf-thick"/>
+<text x="319" y="148" text-anchor="middle" class="zf-s">0.8</text>
+<line x1="352" y1="98" x2="352" y2="122" class="zf-ln zf-thick"/>
+<text x="352" y="148" text-anchor="middle" class="zf-s">0.9</text>
+<line x1="385" y1="98" x2="385" y2="122" class="zf-ln zf-thick"/>
+<text x="385" y="148" text-anchor="middle" class="zf-s">1</text>
+<circle cx="154" cy="110" r="6" class="zf-solid zf-acc"/>
+<circle cx="220" cy="110" r="6" class="zf-solid zf-acc"/>
+<circle cx="187" cy="110" r="8" class="zf-ln zf-acc zf-thick zf-fill"/>
+<text x="187" y="72" text-anchor="middle" class="zf-a zf-b">0.4</text>
+<text x="220" y="35" text-anchor="middle" class="zf-b">0.3 和 0.5 的正中間是 0.4</text>
+<text x="220" y="190" text-anchor="middle" class="zf-s">0 到 1 分成 10 等分，每一格是 0.1</text>
+</svg>

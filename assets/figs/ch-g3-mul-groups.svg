@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="六個盒子，每盒八顆巧克力，一共四十八顆">
+<rect x="45" y="35" width="105" height="65" rx="8" class="zf-ln zf-thick"/>
+<circle cx="67" cy="55" r="7" class="zf-ln zf-fill"/>
+<circle cx="88" cy="55" r="7" class="zf-ln zf-fill"/>
+<circle cx="109" cy="55" r="7" class="zf-ln zf-fill"/>
+<circle cx="130" cy="55" r="7" class="zf-ln zf-fill"/>
+<circle cx="67" cy="81" r="7" class="zf-ln zf-fill"/>
+<circle cx="88" cy="81" r="7" class="zf-ln zf-fill"/>
+<circle cx="109" cy="81" r="7" class="zf-ln zf-fill"/>
+<circle cx="130" cy="81" r="7" class="zf-ln zf-fill"/>
+<rect x="175" y="35" width="105" height="65" rx="8" class="zf-ln zf-thick"/>
+<circle cx="197" cy="55" r="7" class="zf-ln zf-fill"/>
+<circle cx="218" cy="55" r="7" class="zf-ln zf-fill"/>
+<circle cx="239" cy="55" r="7" class="zf-ln zf-fill"/>
+<circle cx="260" cy="55" r="7" class="zf-ln zf-fill"/>
+<circle cx="197" cy="81" r="7" class="zf-ln zf-fill"/>
+<circle cx="218" cy="81" r="7" class="zf-ln zf-fill"/>
+<circle cx="239" cy="81" r="7" class="zf-ln zf-fill"/>
+<circle cx="260" cy="81" r="7" class="zf-ln zf-fill"/>
+<rect x="305" y="35" width="105" height="65" rx="8" class="zf-ln zf-thick"/>
+<circle cx="327" cy="55" r="7" class="zf-ln zf-fill"/>
+<circle cx="348" cy="55" r="7" class="zf-ln zf-fill"/>
+<circle cx="369" cy="55" r="7" class="zf-ln zf-fill"/>
+<circle cx="390" cy="55" r="7" class="zf-ln zf-fill"/>
+<circle cx="327" cy="81" r="7" class="zf-ln zf-fill"/>
+<circle cx="348" cy="81" r="7" class="zf-ln zf-fill"/>
+<circle cx="369" cy="81" r="7" class="zf-ln zf-fill"/>
+<circle cx="390" cy="81" r="7" class="zf-ln zf-fill"/>
+<rect x="45" y="120" width="105" height="65" rx="8" class="zf-ln zf-thick"/>
+<circle cx="67" cy="140" r="7" class="zf-ln zf-fill"/>
+<circle cx="88" cy="140" r="7" class="zf-ln zf-fill"/>
+<circle cx="109" cy="140" r="7" class="zf-ln zf-fill"/>
+<circle cx="130" cy="140" r="7" class="zf-ln zf-fill"/>
+<circle cx="67" cy="166" r="7" class="zf-ln zf-fill"/>
+<circle cx="88" cy="166" r="7" class="zf-ln zf-fill"/>
+<circle cx="109" cy="166" r="7" class="zf-ln zf-fill"/>
+<circle cx="130" cy="166" r="7" class="zf-ln zf-fill"/>
+<rect x="175" y="120" width="105" height="65" rx="8" class="zf-ln zf-thick"/>
+<circle cx="197" cy="140" r="7" class="zf-ln zf-fill"/>
+<circle cx="218" cy="140" r="7" class="zf-ln zf-fill"/>
+<circle cx="239" cy="140" r="7" class="zf-ln zf-fill"/>
+<circle cx="260" cy="140" r="7" class="zf-ln zf-fill"/>
+<circle cx="197" cy="166" r="7" class="zf-ln zf-fill"/>
+<circle cx="218" cy="166" r="7" class="zf-ln zf-fill"/>
+<circle cx="239" cy="166" r="7" class="zf-ln zf-fill"/>
+<circle cx="260" cy="166" r="7" class="zf-ln zf-fill"/>
+<rect x="305" y="120" width="105" height="65" rx="8" class="zf-ln zf-thick"/>
+<circle cx="327" cy="140" r="7" class="zf-ln zf-fill"/>
+<circle cx="348" cy="140" r="7" class="zf-ln zf-fill"/>
+<circle cx="369" cy="140" r="7" class="zf-ln zf-fill"/>
+<circle cx="390" cy="140" r="7" class="zf-ln zf-fill"/>
+<circle cx="327" cy="166" r="7" class="zf-ln zf-fill"/>
+<circle cx="348" cy="166" r="7" class="zf-ln zf-fill"/>
+<circle cx="369" cy="166" r="7" class="zf-ln zf-fill"/>
+<circle cx="390" cy="166" r="7" class="zf-ln zf-fill"/>
+<text x="220" y="212" text-anchor="middle" class="zf-b">每盒 8 顆，有 6 盒：8 × 6 = 48</text>
+</svg>

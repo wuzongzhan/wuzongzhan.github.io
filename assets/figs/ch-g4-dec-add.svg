@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="直式加法二點六加一點七，小數點上下對齊，答案四點三">
+<text x="220" y="38" text-anchor="middle" class="zf-b">小數點對齊再加</text>
+<text x="245" y="92" text-anchor="end" class="zf-l">2.6</text>
+<text x="185" y="132" text-anchor="middle" class="zf-l">+</text>
+<text x="245" y="132" text-anchor="end" class="zf-l">1.7</text>
+<line x1="165" y1="148" x2="255" y2="148" class="zf-ln zf-thick"/>
+<text x="245" y="188" text-anchor="end" class="zf-l zf-b">4.3</text>
+<line x1="218" y1="58" x2="218" y2="195" class="zf-ln zf-acc zf-dash"/>
+<text x="300" y="120" text-anchor="start" class="zf-a zf-b">小數點</text>
+<text x="300" y="144" text-anchor="start" class="zf-s">上下對齊</text>
+</svg>

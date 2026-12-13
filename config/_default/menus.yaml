@@ -4,6 +4,9 @@ main:
   - name: 題庫
     url: problems/
     weight: 10
+  - name: 講義
+    url: handouts/
+    weight: 15
   - name: 練功房
     url: courses/elementary/dojo/
     weight: 20
