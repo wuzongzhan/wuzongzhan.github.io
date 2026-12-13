@@ -70,6 +70,15 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
 .panel h2{margin:0 0 6px;font-size:1.15rem;font-family:"Noto Serif TC",serif}
 .panel ol{padding-left:1.2em;margin:6px 0}
 .big{display:block;width:100%;margin-top:10px;padding:10px;border:0;border-radius:12px;background:var(--primary);color:var(--on-primary);font-size:1rem;font-weight:700;cursor:pointer}
+.big.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.big.primary{background:var(--primary);color:var(--on-primary);border:0}
+.replay{margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.replay .rt{font-weight:700;margin-bottom:4px}
+.replay b{background:var(--hl);color:#1e2a4a;padding:0 4px;border-radius:4px}
+.mini4{display:grid;grid-template-columns:repeat(4,30px);gap:3px;margin:4px 0 6px}
+.mini4 i{font-style:normal;height:30px;border-radius:6px;background:var(--cell);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;font-variant-numeric:tabular-nums}
+.mini4 i.on{background:var(--tile);border:1px solid var(--line)}
+.mini4 i.hl{outline:2px solid var(--primary);outline-offset:-1px}
 .legend{display:flex;gap:8px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-top:6px}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;vertical-align:middle}
 .note{font-size:.8rem;color:var(--muted);margin-top:14px;line-height:1.5}
@@ -96,15 +105,10 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
     <div class="overlay" id="start">
       <div class="panel">
         <h2>約分碰碰</h2>
-        <div>手機用手指滑，電腦用方向鍵，整個盤面一起滑。</div>
-        <ol>
-          <li>兩塊撞在一起時，<b>共同的質因數會互相抵消</b>，畫面會顯示 ÷幾。</li>
-          <li>變成 1 的方塊會消失。一樣大的兩塊，一撞就一起消失。</li>
-          <li>沒有共同質因數的兩塊撞不動，會卡在盤面上。每滑一次會進來新方塊，盤面塞滿就結束。</li>
-        </ol>
-        <div>方塊下面的彩色點點就是它的質因數。新方塊從你滑走的那一邊進來，右上角先看得到下一塊。</div>
+        <div>整個盤面一起滑（手機用手指，電腦用方向鍵），讓方塊互相撞。怎麼撞會消掉、怎麼拿高分，玩五個小關卡就知道。</div>
         <div class="legend"><span><i style="background:var(--p2)"></i>2</span><span><i style="background:var(--p3)"></i>3</span><span><i style="background:var(--p5)"></i>5</span><span><i style="background:var(--p7)"></i>7</span><span><i style="background:var(--p11)"></i>11</span><span><i style="background:var(--p13)"></i>13</span></div>
-        <button class="big" id="go" type="button">開始</button>
+        <button class="big primary" id="goTut" type="button">從五個小關卡開始</button>
+        <button class="big alt" id="go" type="button">直接玩</button>
       </div>
     </div>
     <div class="overlay" id="over" hidden>
@@ -120,6 +124,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
   </div>
   <div class="row">
     <label><input type="checkbox" id="dotsChk" checked> 顯示質因數點點</label>
+    <button class="iconbtn" id="tutBtn" type="button">小關卡</button>
     <button class="iconbtn" id="restart" type="button">重來</button>
   </div>
   <p class="note">這是試玩原型，還沒放進網站選單。分數只存在這台裝置的瀏覽器，不會傳到任何地方。<a href="https://wuzongzhan.github.io/">回到數學腦開發中</a></p>
@@ -213,9 +218,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
     spawnCount: spawnCount, levelOf: levelOf, factors: factors, POOLS: POOLS, LEVEL_MOVES: LEVEL_MOVES };
   if (typeof module !== 'undefined') module.exports = api; else root.YF = api;
 })(this);
-
-</script>
-<script>
+</script><script>
 (function () {
   var N = 4, $ = function (id) { return document.getElementById(id); };
   var board = $('board'), cellsEl = $('cells');
@@ -253,7 +256,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
   function say(html) { $('toast').innerHTML = html; }
   function hud() {
     $('score').textContent = S.score; $('best').textContent = Math.max(best, S.score);
-    $('level').textContent = YF.levelOf(S.moves) + 1; $('nextV').textContent = S.next;
+    $('level').textContent = S.tut != null ? '教學' : YF.levelOf(S.moves) + 1; $('nextV').textContent = S.tut != null ? '–' : S.next;
     $('holdV').textContent = S.hold || '＋'; $('holdBtn').classList.toggle('used', S.holdUsed);
   }
   function floatAt(pos, text) {
@@ -263,19 +266,82 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
     board.appendChild(d); setTimeout(function () { d.remove(); }, 820);
   }
   function newGame() {
-    board.querySelectorAll('.tile,.float').forEach(function (e) { e.remove(); });
-    S = { grid: Array(N * N).fill(0), ids: Array(N * N).fill(0), tiles: {}, moves: 0, score: 0, next: 0, hold: 0, holdUsed: false,
+    clearTiles();
+    S = { tut: null, hist: [], grid: Array(N * N).fill(0), ids: Array(N * N).fill(0), tiles: {}, moves: 0, score: 0, next: 0, hold: 0, holdUsed: false,
       over: false, divs: {}, cleared: 0, maxCombo: 0, primesSeen: {} };
     for (var k = 0; k < 4; k++) { var c = YF.spawnCell(S.grid, N, null, rnd); addTile(c, YF.pick(0, rnd)); }
     S.next = YF.pick(0, rnd); $('over').hidden = true; hud();
     say('滑一下試試看。看看哪兩塊撞得動、哪兩塊撞不動。');
   }
   var NEWP = { 1: '5 進場了。5 只跟 5 的倍數撞得動。', 2: '7 進場了，它很難約掉。想好要把它放在哪一邊。', 3: '11 來了。現在每次會進來兩塊。', 4: '13 也來了，盤面會越來越擠。', 5: '這是最後一層，大數字和質數會一直來，撐越久越好。' };
+  var Z = function (a) { while (a.length < N * N) a.push(0); return a; };
+  var TUT = [
+    { g: Z([6, 0, 0, 6]), limit: 1, target: 0, goal: '一步把盤面消光',
+      hint: '哪個方向能讓兩個 6 撞在一起？',
+      learn: '一樣大的兩塊一撞就一起消失。' },
+    { g: Z([2, 0, 0, 0, 6, 0, 0, 0, 3]), limit: 2, target: 0, goal: '兩步把盤面消光',
+      hint: '看方塊下面的彩色點點：6 有一個藍點和一個紅點。',
+      learn: '6 = 2 × 3，所以 6 跟 2 撞會 ÷2，跟 3 撞會 ÷3。一樣顏色的點點，就是兩塊共同的質因數。' },
+    { g: Z([2, 4, 0, 0, 6, 3]), limit: 2, target: 0, goal: '兩步把盤面消光',
+      hint: '3 和 4 沒有一樣顏色的點點（互質），貼在一起就永遠撞不動。換一個方向先滑。',
+      learn: '互質的兩塊別讓它們貼在一起。滑之前先看誰會撞到誰。' },
+    { g: Z([12, 0, 0, 18, 2, 0, 0, 3]), limit: 2, target: 90, goal: '兩步消光，而且拿到 90 分以上',
+      hint: '能不能先讓上下兩塊各自變小、變得一樣大，最後再讓一樣大的撞？',
+      learn: '先約小，讓兩塊變得一樣大再撞。一樣大的一撞就消失，還多加 10 分。' },
+    { g: Z([6, 6, 0, 15, 0, 0, 15]), limit: 2, target: 100, anyLeft: true, goal: '兩步內拿到 100 分以上',
+      hint: '一次滑動撞越多組，分數就乘越多倍。能不能先把兩對排到同一排，再一次滑？',
+      learn: '先排好，再一次滑出好幾組碰撞：同時撞 2 組 ×2、撞 3 組 ×3。這是拿高分最快的方法。' }
+  ];
+  var DN = ['左', '右', '上', '下'];
+  function clearTiles() { board.querySelectorAll('.tile,.float').forEach(function (e) { e.remove(); }); }
+  function tutStart(i) {
+    clearTiles();
+    var T = TUT[i];
+    S = { grid: Array(N * N).fill(0), ids: Array(N * N).fill(0), tiles: {}, moves: 0, score: 0, next: 0, hold: 0, holdUsed: true,
+      over: false, divs: {}, cleared: 0, maxCombo: 0, tut: i, hist: [] };
+    T.g.forEach(function (v, p) { if (v) addTile(p, v); });
+    $('over').hidden = true; hud(); tutSay();
+  }
+  function tutSay(extra) {
+    var T = TUT[S.tut];
+    say('<b>第 ' + (S.tut + 1) + ' 關／' + TUT.length + '</b> ' + T.goal + '（用了 ' + S.moves + '／' + T.limit + ' 步' +
+      (T.target ? '，' + S.score + ' 分' : '') + '）' + (extra ? '<br>' + extra : ''));
+  }
+  function tutCheck() {
+    var T = TUT[S.tut], empty = S.grid.every(function (v) { return !v; });
+    var win = (!T.target || S.score >= T.target) && (T.anyLeft || empty);
+    if (win) {
+      S.over = true;
+      var last = S.tut === TUT.length - 1;
+      if (last) { try { localStorage.setItem('zz-lab-yuefen-tut', '1'); } catch (e) {} seen.hit = seen.same = seen.block = seen.combo = 1; }
+      $('overPanel').innerHTML = '<h2>過關！' + (T.target ? S.score + ' 分' : '') + '</h2><div>你發現了：' + T.learn + '</div>' +
+        (last ? '<div style="margin-top:6px">五個竅門都學會了。正式玩的時候，每滑一次會進來新方塊，盤面塞滿就結束。</div>' : '') +
+        '<button class="big" id="again" type="button">' + (last ? '開始正式玩' : '下一關') + '</button>';
+      $('over').hidden = false;
+      $('again').onclick = function () { if (last) newGame(); else tutStart(S.tut + 1); };
+      $('again').focus();
+      return;
+    }
+    if (S.moves >= T.limit || !YF.canMove(S.grid, N)) {
+      S.over = true;
+      var why = empty ? '消光了，但只有 ' + S.score + ' 分。' : (YF.canMove(S.grid, N) ? '步數用完了。' : '卡住了，撞不動了。');
+      $('overPanel').innerHTML = '<h2>再試一次</h2><div>' + why + '</div><div style="margin-top:6px">提示：' + T.hint + '</div>' +
+        '<button class="big" id="again" type="button">重來這一關</button>' +
+        '<button class="iconbtn" id="skipT" type="button" style="margin-top:8px;width:100%">跳過這一關</button>';
+      $('over').hidden = false;
+      $('again').onclick = function () { tutStart(S.tut); };
+      $('skipT').onclick = function () { if (S.tut === TUT.length - 1) newGame(); else tutStart(S.tut + 1); };
+      $('again').focus();
+      return;
+    }
+    tutSay();
+  }
   function move(dir) {
     if (!S || S.over || busy) return;
     var r = YF.slide(S.grid, N, dir, S.ids);
     if (!r.changed) return;
     busy = true;
+    if (S.tut == null) S.hist.push({ grid: S.grid.slice(), dir: dir, pts: YF.scoreEvents(r.events).points, move: S.moves + 1 });
     var alive = {}; r.ids.forEach(function (id, pos) { if (id) alive[id] = pos; });
     var lastPos = {};
     r.events.forEach(function (e) { if (e.t === 'hit') { lastPos[e.ida] = e.a; lastPos[e.idb] = e.b; } });
@@ -289,13 +355,14 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
       if (e.t !== 'hit') return;
       S.divs[e.d] = (S.divs[e.d] || 0) + 1;
       floatAt(e.b, '÷' + e.d);
+      if (S.tut != null) return;
       if (!seen.hit) { seen.hit = 1; msg = '<b>' + e.vb + '</b> 和 <b>' + e.va + '</b> 共同有 ' + YF.factors(e.d).join('×') + '，所以兩塊都 ÷' + e.d + '，變成 ' + e.nb + ' 和 ' + e.na + (e.na === 1 || e.nb === 1 ? '，變成 1 的就消失。' : '。'); }
       else if (e.va === e.vb && !seen.same) { seen.same = 1; msg = '一樣大的兩塊一撞就一起消失，加分最多。'; }
     });
-    if (!msg) r.events.forEach(function (e) {
+    if (!msg && S.tut == null) r.events.forEach(function (e) {
       if (e.t === 'block' && !seen.block) { seen.block = 1; msg = '<b>' + e.va + '</b> 和 <b>' + e.vb + '</b> 沒有共同的質因數（互質），撞不動。這種組合會慢慢塞住盤面。'; }
     });
-    if (sc.combo >= 2) { S.maxCombo = Math.max(S.maxCombo, sc.combo); if (!seen.combo) { seen.combo = 1; msg = '一次滑出 ' + sc.combo + ' 組碰撞，分數 ×' + sc.combo + '。先排好再一口氣滑，分數最高。'; } }
+    if (sc.combo >= 2) { S.maxCombo = Math.max(S.maxCombo, sc.combo); if (!seen.combo && S.tut == null) { seen.combo = 1; msg = '一次滑出 ' + sc.combo + ' 組碰撞，分數 ×' + sc.combo + '。先排好再一口氣滑，分數最高。'; } }
     S.score += sc.points; S.cleared += sc.cleared;
     var oldL = YF.levelOf(S.moves);
     setTimeout(function () {
@@ -305,6 +372,10 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
         else if (t.v !== r.grid[alive[id]]) { t.v = r.grid[alive[id]]; paint(t); t.el.classList.remove('pop'); void t.el.offsetWidth; t.el.classList.add('pop'); }
       });
       S.grid = r.grid; S.ids = r.ids; S.moves++;
+      if (S.tut != null) {
+        if (sc.combo >= 2) floatAt(r.events.filter(function (e) { return e.t === 'hit'; })[0].b, '連鎖 ×' + sc.combo);
+        hud(); busy = false; tutCheck(); return;
+      }
       var n = YF.spawnCount(S.moves);
       for (var k = 0; k < n; k++) { var c = YF.spawnCell(S.grid, N, dir, rnd); if (c < 0) break; addTile(c, S.next); S.next = YF.pick(S.moves, rnd); }
       S.holdUsed = false;
@@ -327,6 +398,37 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
     }
     return out.filter(function (v, i) { return out.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
   }
+  // 每局結束：找出「你選的方向」和「當下最高分的方向」差最多的那一步
+  function bestMiss() {
+    var pick = null;
+    S.hist.forEach(function (h) {
+      var ids = h.grid.map(function (v, i) { return v ? i + 1 : 0; });
+      for (var d = 0; d < 4; d++) {
+        var r = YF.slide(h.grid, N, d, ids); if (!r.changed) continue;
+        var sc = YF.scoreEvents(r.events), gap = sc.points - h.pts;
+        if (gap > 0 && (!pick || gap > pick.gap || (gap === pick.gap && h.move > pick.h.move))) pick = { h: h, d: d, pts: sc.points, sc: sc, ev: r.events, gap: gap };
+      }
+    });
+    return pick;
+  }
+  function miniBoard(grid, hl) {
+    return '<div class="mini4">' + grid.map(function (v, i) {
+      return '<i class="' + (v ? 'on' : '') + (hl[i] ? ' hl' : '') + '">' + (v || '') + '</i>';
+    }).join('') + '</div>';
+  }
+  function replayHTML() {
+    var m = bestMiss();
+    if (!m) return '<div class="replay">這一局你每一步都拿到了當下能拿的最高分。下一局試試先排好兩對，再一次滑出連鎖。</div>';
+    var hl = {};
+    m.ev.forEach(function (e) { if (e.t === 'hit') { hl[e.ida - 1] = 1; hl[e.idb - 1] = 1; } });
+    var hits = m.ev.filter(function (e) { return e.t === 'hit'; });
+    var pairs = hits.map(function (e) { return e.vb + ' 撞 ' + e.va; }).join('、');
+    var why = m.sc.combo >= 2 ? '同時撞 ' + m.sc.combo + ' 組，分數 ×' + m.sc.combo + '。'
+      : hits.some(function (e) { return e.va === e.vb; }) ? '一樣大的一撞就消失，還多加分。'
+      : '÷' + hits[0].d + ' 比較大，分數比較多。';
+    return '<div class="replay"><div class="rt">最可惜的一步：第 ' + m.h.move + ' 步</div>' + miniBoard(m.h.grid, hl) +
+      '<div>你往' + DN[m.h.dir] + '滑，拿 ' + m.h.pts + ' 分。如果往<b>' + DN[m.d] + '</b>滑，' + pairs + '，可以拿 <b>' + m.pts + '</b> 分。' + why + '</div></div>';
+  }
   function gameOver() {
     S.over = true;
     if (S.score > best) { best = S.score; try { localStorage.setItem('zz-lab-yuefen-best', best); } catch (e) {} }
@@ -339,14 +441,14 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
       : '下一局試試：先看「下一塊」，決定往哪邊滑，讓它進場時剛好貼著能約掉它的方塊。';
     $('overPanel').innerHTML = '<h2>盤面塞滿了</h2>' +
       '<div>分數 <b>' + S.score + '</b>（最佳 ' + best + '），撐了 ' + S.moves + ' 步，到第 ' + (YF.levelOf(S.moves) + 1) + ' 層，消掉 ' + S.cleared + ' 塊。</div>' +
-      '<div>你最常約掉：' + divs + '</div>' +
       (stuck.length ? '<div>最後卡住你的：<span class="stuck">' + stuck.join('、') + '</span>，它們跟旁邊每一塊都互質。</div>' : '') +
+      replayHTML() +
       '<div style="margin-top:6px">' + tip + '</div>' +
       '<button class="big" id="again" type="button">再一局</button>';
     $('over').hidden = false; $('again').onclick = newGame; $('again').focus();
   }
   function hold() {
-    if (!S || S.over || S.holdUsed) return;
+    if (!S || S.over || S.holdUsed || S.tut != null) return;
     if (!S.hold) { S.hold = S.next; S.next = YF.pick(S.moves, rnd); } else { var t = S.hold; S.hold = S.next; S.next = t; }
     S.holdUsed = true; hud();
     if (!seen.hold) { seen.hold = 1; say('收起來了。之後再按一次暫存，就能把它換回來（每走一步能換一次）。'); }
@@ -370,6 +472,9 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
   $('holdBtn').onkeydown = function (e) { if (e.key === 'Enter') hold(); };
   $('restart').onclick = function () { $('start').hidden = true; newGame(); };
   $('go').onclick = function () { $('start').hidden = true; newGame(); };
+  $('goTut').onclick = function () { $('start').hidden = true; tutStart(0); };
+  $('tutBtn').onclick = function () { $('start').hidden = true; tutStart(0); };
+  try { if (localStorage.getItem('zz-lab-yuefen-tut')) { seen.hit = seen.same = seen.block = seen.combo = 1; $('go').classList.replace('alt', 'primary'); $('goTut').classList.replace('primary', 'alt'); } } catch (e) {}
   $('dotsChk').onchange = function () { board.classList.toggle('nodots', !this.checked); };
   $('themeBtn').onclick = function () {
     var d = !document.documentElement.classList.contains('dark');
@@ -379,6 +484,4 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
   window.addEventListener('resize', size);
   S = null; hud = (function (h) { return function () { if (S) h(); }; })(hud);
 })();
-</script>
-</body>
-</html>
+</script></body></html>
