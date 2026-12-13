@@ -227,12 +227,16 @@
     } } catch (e) {}
     plan.appendChild(el('p', 'zz-ns__fine', '建議重測日期：' + retest.getFullYear() + '/' + (retest.getMonth() + 1) + '/' + retest.getDate() + '（四週後）。重測時會自動和這次比對（紀錄只存這台裝置）。'));
     box.appendChild(plan);
-    // 預留：之後用真實段考分析的數字（例如「段考裡有 X% 學生也錯這類題」）。現在不放任何數字。
-    var real = el('aside', 'zz-ns__real');
-    real.setAttribute('data-ns-real', '');
-    real.appendChild(el('h3', null, '和真實段考比一比（整理中）'));
-    real.appendChild(el('p', null, '我正在分析國中段考題，整理好之後，這裡會告訴你：孩子卡住的這類題，在段考裡有多少學生也錯、通常錯在哪一步。'));
-    box.appendChild(real);
+    var stats = G.exam_stats;
+    if (stats) {
+      var real = el('aside', 'zz-ns__real');
+      real.appendChild(el('h3', null, '和真實考試比一比'));
+      var shown = [];
+      weakUnits.forEach(function (u) { if (stats.units[u] && shown.indexOf(u) < 0) { shown.push(u); real.appendChild(el('p', null, esc(stats.units[u]))); } });
+      if (!shown.length) real.appendChild(el('p', null, esc(stats.overall)));
+      real.appendChild(el('p', 'zz-ns__fine', '數字來源：' + esc(stats.source) + '。這是出題頻率，不是答對率；卡住的單元如果常考，先補它最划算。'));
+      box.appendChild(real);
+    }
 
     var act = el('div', 'zz-ns__acts');
     act.appendChild(link('zz-btn zz-btn--primary', bankUrl(st.g, '&l=' + encodeURIComponent(lv.l)), '從「' + lv.name + '」題目開始練'));
