@@ -158,7 +158,20 @@
 
     /* ---------- 起點小測驗：第一段 3 題，對 2 題以上接 3 題難題，不然接 3 題基礎題 ---------- */
     function placement() {
-      var P = D.placement, k = 0, mid = 0, side = 0, sideKind = '', qs = P.mid.slice(), weak = [];
+      view.innerHTML = '<div class="zz-ch__result"><p class="zz-ch__kicker">先問一下</p><p class="zz-ch__tier">這個單元你學到哪了？</p>' +
+        '<div class="zz-ch__tiers">' +
+        '<button type="button" class="zz-ch__tierbtn" data-p="none"><b>還沒學到</b><span>學校還沒教，或剛開始。先看觀念卡，從打底路線慢慢來，不用測驗。</span></button>' +
+        '<button type="button" class="zz-ch__tierbtn" data-p="half"><b>正在學</b><span>學了一半。只測已經教過的基礎，幫你接上進度。</span></button>' +
+        '<button type="button" class="zz-ch__tierbtn" data-p="done"><b>已經學完</b><span>來複習或考前檢查。完整測驗，分出最適合的路線。</span></button></div></div>';
+      top();
+      view.querySelectorAll('[data-p]').forEach(function (b) { b.addEventListener('click', function () {
+        var prog = b.getAttribute('data-p'); S.progress = prog; save();
+        if (prog === 'none') { S.tier = 'base'; S.placed = true; save(); home(); return; }
+        startTest(prog);
+      }); });
+    }
+    function startTest(prog) {
+      var P = D.placement, k = 0, mid = 0, side = 0, sideKind = '', qs = (prog === 'half' ? P.easy : P.mid).slice(), weak = [];
       function render() {
         var q = qs[k];
         view.innerHTML = '<div class="zz-ch__play"><div class="zz-ch__bar"><button type="button" class="zz-btn zz-btn--sm zz-ch__back">‹ 回地圖</button><span>起點小測驗</span><span class="zz-ch__count">第 ' + (k + 1) + '／6 題</span></div>' +
@@ -174,7 +187,7 @@
           if (r.bad) { view.querySelector('.zz-ch__fb').textContent = '請只寫整數，負數前面加負號。'; return; }
           if (r.ok) { if (k < 3) mid++; else side++; } else if (q.card && weak.indexOf(q.card) < 0) weak.push(q.card);
           k++;
-          if (k === 3) { sideKind = mid >= 2 ? 'hard' : 'easy'; qs = qs.concat(P[sideKind]); }
+          if (k === 3) { sideKind = prog === 'half' ? 'mid' : (mid >= 2 ? 'hard' : 'easy'); qs = qs.concat(P[sideKind]); }
           if (k < 6) render(); else result();
         }
         view.querySelectorAll('.zz-ch__choice').forEach(function (b) { b.addEventListener('click', function () { go(b.getAttribute('data-v')); }); });
@@ -182,7 +195,7 @@
         view.querySelector('.zz-ch__skip').addEventListener('click', function () { go(null); });
       }
       function result() {
-        var tier = sideKind === 'hard' && side >= 2 ? 'challenge' : sideKind === 'easy' && side <= 1 ? 'base' : 'main';
+        var tier = prog === 'half' ? (mid + side >= 4 ? 'main' : 'base') : (sideKind === 'hard' && side >= 2 ? 'challenge' : sideKind === 'easy' && side <= 1 ? 'base' : 'main');
         S.tier = tier; S.placed = true; S.pscore = { mid: mid, side: side, kind: sideKind }; save();
         track('chapter_placement_done', { chapter: id, tier: tier });
         view.innerHTML = '<div class="zz-ch__result">' + (kid ? '<div class="zz-ch__pair">' + B.img('tuantuan-cheer', 'zz-ch__big', '') + B.img('diandian-cheer', 'zz-ch__big', '') + '</div>' : '') +
