@@ -23,20 +23,13 @@
     box.appendChild(el('h2', 'zz-ns__h', '現在讀哪個學段？'));
     box.appendChild(el('p', 'zz-ns__lead', '不用計算紙，憑想法選答案。看的是怎麼想，不是算多快。'));
     var row = el('div', 'zz-ns__grades');
-    [['國小', ['g5', 'g6']], ['國中', ['g7', 'g8', 'g9']], ['高中', []]].forEach(function (s) {
+    [['國小', ['g5', 'g6']], ['國中', ['g7', 'g8', 'g9']], ['高中', ['g10', 'g11', 'g12']]].forEach(function (s) {
       var b = el('button', 'zz-btn zz-btn--primary zz-ns__g', s[0]); b.type = 'button';
-      b.addEventListener('click', function () { s[1].length ? pickGrade(s[0], s[1]) : seniorSoon(); });
+      b.addEventListener('click', function () { pickGrade(s[0], s[1]); });
       row.appendChild(b);
     });
     box.appendChild(row);
     box.appendChild(el('p', 'zz-ns__fine', '做完馬上出報告。答案只留在這個畫面，不會存起來或送出去。'));
-    show(box);
-  }
-  function seniorSoon() {
-    var box = el('div', 'zz-ns__card');
-    box.appendChild(el('h2', 'zz-ns__h', '高中檢測準備中'));
-    box.appendChild(el('p', 'zz-ns__lead', '先去題庫挑程度做，錯題會自動收進錯題本。'));
-    box.appendChild(link('zz-btn zz-btn--primary', '/problems/?g=g10', '去高中題庫'));
     show(box);
   }
   function pickGrade(seg, gs) {

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 230" class="zf" role="img" aria-label="兩個相似三角形 ABC 和 DEF，A 對 D、B 對 E、C 對 F，邊長比一樣">
+<polygon points="80,70 50,190 170,190" class="zf-ln zf-thick zf-fill"/>
+<polygon points="290,10 245,190 425,190" class="zf-ln zf-thick zf-fill2"/>
+<line x1="80" y1="70" x2="50" y2="190" class="zf-ln zf-acc zf-thick"/>
+<line x1="290" y1="10" x2="245" y2="190" class="zf-ln zf-acc zf-thick"/>
+<text x="80" y="58" text-anchor="middle" class="zf-b">A</text>
+<text x="42" y="208" text-anchor="middle" class="zf-b">B</text>
+<text x="178" y="208" text-anchor="middle" class="zf-b">C</text>
+<text x="307" y="24" class="zf-b">D</text>
+<text x="238" y="208" text-anchor="middle" class="zf-b">E</text>
+<text x="428" y="208" text-anchor="middle" class="zf-b">F</text>
+<text x="110" y="222" text-anchor="middle" class="zf-a">△ABC</text>
+<text x="335" y="222" text-anchor="middle" class="zf-a">△DEF</text>
+</svg>

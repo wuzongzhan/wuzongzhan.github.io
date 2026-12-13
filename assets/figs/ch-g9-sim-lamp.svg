@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="路燈下的人和影子，影子尖端到燈柱的距離是人到燈柱的距離加影長">
+<line x1="30" y1="185" x2="425" y2="185" class="zf-ln zf-thick"/>
+<line x1="90" y1="185" x2="90" y2="52" class="zf-ln zf-thick"/>
+<circle cx="90" cy="42" r="11" class="zf-ln zf-fill2"/>
+<line x1="90" y1="42" x2="389" y2="185" class="zf-ln zf-dash zf-mut"/>
+<circle cx="230" cy="118" r="9" class="zf-ln zf-fill"/>
+<line x1="230" y1="127" x2="230" y2="185" class="zf-ln zf-thick"/>
+<line x1="230" y1="185" x2="389" y2="185" class="zf-ln zf-acc zf-thick"/>
+<text x="90" y="205" text-anchor="middle" class="zf-b">路燈</text>
+<text x="212" y="160" text-anchor="end" class="zf-b">人</text>
+<text x="310" y="205" text-anchor="middle" class="zf-a">影子</text>
+</svg>

@@ -5,7 +5,7 @@ summary: 國三上圓闖關：6 題起點小測驗分出打底、主線、挑戰
 seo:
   title: 國三圓闖關練習：圓周角、弧長、扇形面積、切線、弦心距＋密碼燈塔｜{brand}
 date: 2026-12-13
-weight: 1
+weight: 2
 type: docs
 tags:
   - 國三

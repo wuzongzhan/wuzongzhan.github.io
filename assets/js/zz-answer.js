@@ -109,7 +109,7 @@
     return d.toISOString().slice(0, 10);
   }
   function solved() { return store('zz-solved') || {}; }
-  function markSolved(key, clean) { var s = solved(); s[key] = today(); store('zz-solved', s); var w = store('zz-wrong') || {}; if (w[key] && clean) { w[key].ok = (w[key].ok || 0) + 1; if (w[key].ok >= 3) delete w[key]; store('zz-wrong', w); } }
+  function markSolved(key, clean) { var s = solved(); s[key] = today(); store('zz-solved', s); var w = store('zz-wrong') || {}; if (w[key] && clean && w[key].lastOk !== today()) { w[key].ok = (w[key].ok || 0) + 1; w[key].lastOk = today(); if (w[key].ok >= 3) delete w[key]; store('zz-wrong', w); } }
   function markWrong(key) { var w = store('zz-wrong') || {}; var e = w[key] || { n: 0 }; e.n++; e.ok = 0; e.date = today(); e.title = document.title.split('｜')[0]; w[key] = e; store('zz-wrong', w); }
   /* 送一筆作答紀錄到 Google Analytics（有裝、訪客沒拒絕才會送）：每日一題是 daily_answer，題庫是 practice_answer */
   function track(box, key, right, tries) {
@@ -174,9 +174,11 @@
     box.dispatchEvent(new CustomEvent('zz:solved', { bubbles: true, detail: key }));
     if (onRight) onRight(key);
   }
-  function miss(box, tries) {
+  function miss(box, tries, sig) {
+    if (sig && box.dataset.lastMiss === sig) { var m0 = box.querySelector('.zz-ans__msg'); m0.className = 'zz-ans__msg is-wrong'; m0.textContent = '這個選項剛剛試過了，換個想法。'; return; }
+    if (sig) box.dataset.lastMiss = sig;
     track(box, box.getAttribute('data-key') || '', false, tries);
-    if (box.getAttribute('data-key')) markWrong(box.getAttribute('data-key'));
+    if (box.getAttribute('data-key') && !box.classList.contains('is-solved')) markWrong(box.getAttribute('data-key'));
     var msg = box.querySelector('.zz-ans__msg');
     msg.className = 'zz-ans__msg is-wrong';
     msg.textContent = WRONG[tries % WRONG.length] + (box.querySelector('input') ? ' 填充題也檢查一下格式：分數寫 3/4、根號 sqrt(2)、不用加單位。' : '');
@@ -225,7 +227,7 @@
           btns.forEach(function (b) { if (b.getAttribute('aria-pressed') === 'true') b.classList.add('is-right'); });
           done(box, key, tries, onRight);
         } else {
-          miss(box, tries); tries++;
+          miss(box, tries, picked); tries++;
           if (tries >= 2) msg.textContent += '（提示：正確的選項共有 ' + spec.choice.length + ' 個）';
         }
       });
@@ -234,13 +236,14 @@
     if (spec.choice) {
       box.querySelectorAll('.zz-choice').forEach(function (b) {
         b.addEventListener('click', function () {
+          if (box.classList.contains('is-solved')) return;
           if (b.getAttribute('data-c') === spec.choice) {
             box.querySelectorAll('.zz-choice').forEach(function (o) { o.classList.remove('is-wrong'); });
             b.classList.add('is-right');
             done(box, key, tries, onRight);
           } else {
             b.classList.add('is-wrong');
-            miss(box, tries); tries++;
+            miss(box, tries, b.getAttribute('data-c')); tries++;
           }
         });
       });
@@ -254,7 +257,7 @@
       var vals = Array.prototype.map.call(inputs, function (el) { return el.value.trim(); });
       if (!vals.some(Boolean)) { msg.textContent = '先寫下你的答案。'; msg.className = 'zz-ans__msg'; return; }
       if (check(spec, vals)) done(box, key, tries, onRight);
-      else { miss(box, tries); tries++; }
+      else { miss(box, tries, vals.join('|')); tries++; }
     });
   }
   /* 題庫：一次一份題組、一題一題翻 */

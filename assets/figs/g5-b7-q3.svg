@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" class="zf" role="img" aria-label="左邊邊長10公分的正方形和右邊邊長6公分的正方形並排，陰影三角形連接左邊正方形左上角、右邊正方形右上角和兩正方形相接處的底端">
+<polygon points="70,20 390,100 270,220" class="zf-ln zf-fill"/>
+<rect x="70" y="20" width="200" height="200" class="zf-ln"/>
+<rect x="270" y="100" width="120" height="120" class="zf-ln"/>
+<text x="170" y="248" text-anchor="middle" class="zf-l">10公分</text>
+<text x="330" y="248" text-anchor="middle" class="zf-l">6公分</text>
+</svg>

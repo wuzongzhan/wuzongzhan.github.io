@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" class="zf" role="img" aria-label="借出書籍種類圓形圖：小說占35%、漫畫占20%、科學書占25%、其他占20%">
+<path d="M150 125 L150.0 35.0 A90 90 0 0 1 222.8 177.9 Z" class="zf-ln zf-fill"/>
+<path d="M150 125 L222.8 177.9 A90 90 0 0 1 122.2 210.6 Z" class="zf-ln zf-fill2"/>
+<path d="M150 125 L122.2 210.6 A90 90 0 0 1 64.4 97.2 Z" class="zf-ln zf-bg"/>
+<path d="M150 125 L64.4 97.2 A90 90 0 0 1 150.0 35.0 Z" class="zf-ln zf-fill"/>
+<rect x="292" y="41" width="14" height="14" class="zf-ln zf-fill"/><text x="314" y="52" text-anchor="start" class="zf-s">小說 35%</text>
+<rect x="292" y="71" width="14" height="14" class="zf-ln zf-fill2"/><text x="314" y="82" text-anchor="start" class="zf-s">漫畫 20%</text>
+<rect x="292" y="101" width="14" height="14" class="zf-ln zf-bg"/><text x="314" y="112" text-anchor="start" class="zf-s">科學書 25%</text>
+<rect x="292" y="131" width="14" height="14" class="zf-ln zf-fill"/><text x="314" y="142" text-anchor="start" class="zf-s">其他 20%</text>
+</svg>

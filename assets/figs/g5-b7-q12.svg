@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 255" class="zf" role="img" aria-label="星期一到星期五中午氣溫折線圖，依序是18度、22度、21度、26度、28度">
+<line x1="70" y1="215" x2="400" y2="215" class="zf-ln zf-thin"/>
+<text x="60" y="219" text-anchor="end" class="zf-s">15</text>
+<line x1="70" y1="204" x2="400" y2="204" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="193" x2="400" y2="193" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="182" x2="400" y2="182" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="171" x2="400" y2="171" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="160" x2="400" y2="160" class="zf-ln zf-thin"/>
+<text x="60" y="164" text-anchor="end" class="zf-s">20</text>
+<line x1="70" y1="149" x2="400" y2="149" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="138" x2="400" y2="138" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="127" x2="400" y2="127" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="116" x2="400" y2="116" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="105" x2="400" y2="105" class="zf-ln zf-thin"/>
+<text x="60" y="109" text-anchor="end" class="zf-s">25</text>
+<line x1="70" y1="94" x2="400" y2="94" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="83" x2="400" y2="83" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="72" x2="400" y2="72" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="61" x2="400" y2="61" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="50" x2="400" y2="50" class="zf-ln zf-thin"/>
+<text x="60" y="54" text-anchor="end" class="zf-s">30</text>
+<line x1="70" y1="215" x2="400" y2="215" class="zf-ln"/>
+<line x1="70" y1="215" x2="70" y2="42" class="zf-ln"/>
+<polyline points="90,182 160,138 230,149 300,94 370,72" class="zf-ln zf-acc" fill="none"/>
+<circle cx="90" cy="182" r="4" class="zf-solid zf-acc"/>
+<circle cx="160" cy="138" r="4" class="zf-solid zf-acc"/>
+<circle cx="230" cy="149" r="4" class="zf-solid zf-acc"/>
+<circle cx="300" cy="94" r="4" class="zf-solid zf-acc"/>
+<circle cx="370" cy="72" r="4" class="zf-solid zf-acc"/>
+<text x="90" y="240" text-anchor="middle" class="zf-l">週一</text>
+<text x="160" y="240" text-anchor="middle" class="zf-l">週二</text>
+<text x="230" y="240" text-anchor="middle" class="zf-l">週三</text>
+<text x="300" y="240" text-anchor="middle" class="zf-l">週四</text>
+<text x="370" y="240" text-anchor="middle" class="zf-l">週五</text>
+<text x="34" y="30" text-anchor="middle" class="zf-s">°C</text>
+</svg>

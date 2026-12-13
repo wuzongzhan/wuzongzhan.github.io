@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" class="zf" role="img" aria-label="鏡子裡看到的時鐘，長針指在5的位置，短針在7和8之間">
+<circle cx="220" cy="125" r="95" class="zf-ln"/>
+<line x1="220.0" y1="43.0" x2="220.0" y2="30.0" class="zf-ln"/>
+<line x1="264.0" y1="48.8" x2="267.5" y2="42.7" class="zf-ln"/>
+<line x1="296.2" y1="81.0" x2="302.3" y2="77.5" class="zf-ln"/>
+<line x1="302.0" y1="125.0" x2="315.0" y2="125.0" class="zf-ln"/>
+<line x1="296.2" y1="169.0" x2="302.3" y2="172.5" class="zf-ln"/>
+<line x1="264.0" y1="201.2" x2="267.5" y2="207.3" class="zf-ln"/>
+<line x1="220.0" y1="207.0" x2="220.0" y2="220.0" class="zf-ln"/>
+<line x1="176.0" y1="201.2" x2="172.5" y2="207.3" class="zf-ln"/>
+<line x1="143.8" y1="169.0" x2="137.7" y2="172.5" class="zf-ln"/>
+<line x1="138.0" y1="125.0" x2="125.0" y2="125.0" class="zf-ln"/>
+<line x1="143.8" y1="81.0" x2="137.7" y2="77.5" class="zf-ln"/>
+<line x1="176.0" y1="48.8" x2="172.5" y2="42.7" class="zf-ln"/>
+<line x1="220" y1="125" x2="259.0" y2="192.5" class="zf-ln zf-acc"/>
+<line x1="220" y1="125" x2="184.9" y2="163.3" class="zf-ln zf-thick"/>
+<circle cx="220" cy="125" r="5" class="zf-solid"/>
+</svg>

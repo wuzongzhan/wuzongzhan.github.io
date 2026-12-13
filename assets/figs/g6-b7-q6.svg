@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 290" class="zf" role="img" aria-label="半徑5公分的圓緊貼長20公分、寬10公分的長方形外側滾一圈，虛線是圓心移動的路線">
+<rect x="90" y="70" width="300" height="200" rx="50" class="zf-ln zf-thin zf-dash"/>
+<rect x="140" y="120" width="200" height="100" class="zf-ln"/>
+<circle cx="240" cy="70" r="50" class="zf-ln zf-fill"/>
+<circle cx="240" cy="70" r="4" class="zf-solid"/>
+<text x="240" y="180" text-anchor="middle" class="zf-l">20公分</text>
+<text x="365" y="175" text-anchor="middle" class="zf-s">10公分</text>
+<text x="240" y="48" text-anchor="middle" class="zf-s">半徑5公分</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" class="zf" role="img" aria-label="正方形桌子排成一排，1張坐4人、2張坐6人、3張坐8人，圓點表示座位">
+<rect x="55" y="95" width="34" height="34" class="zf-ln zf-fill"/>
+<circle cx="72" cy="81" r="5" class="zf-solid zf-acc"/>
+<circle cx="72" cy="143" r="5" class="zf-solid zf-acc"/>
+<circle cx="41" cy="112" r="5" class="zf-solid zf-acc"/>
+<circle cx="103" cy="112" r="5" class="zf-solid zf-acc"/>
+<text x="72" y="185" text-anchor="middle" class="zf-l">1張桌子</text>
+<rect x="175" y="95" width="34" height="34" class="zf-ln zf-fill"/>
+<circle cx="192" cy="81" r="5" class="zf-solid zf-acc"/>
+<circle cx="192" cy="143" r="5" class="zf-solid zf-acc"/>
+<rect x="209" y="95" width="34" height="34" class="zf-ln zf-fill"/>
+<circle cx="226" cy="81" r="5" class="zf-solid zf-acc"/>
+<circle cx="226" cy="143" r="5" class="zf-solid zf-acc"/>
+<circle cx="161" cy="112" r="5" class="zf-solid zf-acc"/>
+<circle cx="257" cy="112" r="5" class="zf-solid zf-acc"/>
+<text x="209" y="185" text-anchor="middle" class="zf-l">2張桌子</text>
+<rect x="300" y="95" width="34" height="34" class="zf-ln zf-fill"/>
+<circle cx="317" cy="81" r="5" class="zf-solid zf-acc"/>
+<circle cx="317" cy="143" r="5" class="zf-solid zf-acc"/>
+<rect x="334" y="95" width="34" height="34" class="zf-ln zf-fill"/>
+<circle cx="351" cy="81" r="5" class="zf-solid zf-acc"/>
+<circle cx="351" cy="143" r="5" class="zf-solid zf-acc"/>
+<rect x="368" y="95" width="34" height="34" class="zf-ln zf-fill"/>
+<circle cx="385" cy="81" r="5" class="zf-solid zf-acc"/>
+<circle cx="385" cy="143" r="5" class="zf-solid zf-acc"/>
+<circle cx="286" cy="112" r="5" class="zf-solid zf-acc"/>
+<circle cx="416" cy="112" r="5" class="zf-solid zf-acc"/>
+<text x="351" y="185" text-anchor="middle" class="zf-l">3張桌子</text>
+</svg>
