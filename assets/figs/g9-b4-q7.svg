@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="zf" role="img" aria-label="圓 O 的切線 l 切於 A，弦 CD 與 l 平行，l 與 AC 的夾角為 34 度">
+<circle cx="200" cy="150" r="95" class="zf-ln"/>
+<line x1="40" y1="55.0" x2="360" y2="55.0" class="zf-ln"/>
+<line x1="288.1" y1="114.4" x2="111.9" y2="114.4" class="zf-ln"/>
+<line x1="200.0" y1="55.0" x2="288.1" y2="114.4" class="zf-ln zf-thin"/>
+<line x1="200" y1="150" x2="200.0" y2="55.0" class="zf-ln zf-dash"/>
+<circle cx="200" cy="150" r="3" class="zf-solid"/>
+<text x="205" y="145" class="zf-i zf-l">O</text>
+<text x="206" y="47" class="zf-i zf-l">A</text>
+<text x="296" y="118" class="zf-i zf-l">C</text>
+<text x="94" y="118" class="zf-i zf-l">D</text>
+<text x="345" y="47" class="zf-i zf-l">l</text>
+<text x="238" y="72" class="zf-s">34°</text>
+</svg>

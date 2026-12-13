@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" class="zf" role="img" aria-label="止滑板鋸齒截面：每個齒是頂角 120 度、全高 H 的等腰三角形，相鄰齒底間距待求">
+<polyline points="30,190 110,70 190,190 270,70 350,190" class="zf-ln"/>
+<line x1="110" y1="70" x2="110" y2="190" class="zf-ln zf-dash"/>
+<line x1="30" y1="210" x2="190" y2="210" class="zf-ln zf-thin"/>
+<text x="118" y="135" class="zf-i zf-l">H</text>
+<text x="88" y="62" class="zf-s">120°</text>
+<text x="82" y="232" class="zf-s">間距</text>
+<text x="300" y="110" class="zf-s">扣上方 H/6、下方 H/12</text>
+</svg>

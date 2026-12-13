@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 220" class="zf" role="img" aria-label="三支斜撐桿：甲與地面夾角 alpha 水平 5 垂直 4，乙與鉛垂牆面夾角 beta 水平 3 垂直 5，丙與地面夾角 gamma 水平 7 垂直 5">
+<polyline points="30,180 130,180 130,100 30,180" class="zf-ln"/>
+<polyline points="190,180 250,180 250,80 190,180" class="zf-ln"/>
+<polyline points="310,180 450,180 450,80 310,180" class="zf-ln"/>
+<text x="55" y="168" class="zf-i zf-l">α</text><text x="70" y="200" class="zf-s">水平 5</text><text x="136" y="145" class="zf-s">垂直 4</text>
+<text x="238" y="105" class="zf-i zf-l">β</text><text x="205" y="200" class="zf-s">水平 3</text><text x="256" y="135" class="zf-s">垂直 5</text>
+<text x="335" y="168" class="zf-i zf-l">γ</text><text x="365" y="200" class="zf-s">水平 7</text><text x="330" y="70" class="zf-s">垂直 5</text>
+<text x="65" y="55" class="zf-l">甲（對地面）</text><text x="195" y="55" class="zf-l">乙（對牆面）</text><text x="355" y="55" class="zf-l">丙（對地面）</text>
+</svg>

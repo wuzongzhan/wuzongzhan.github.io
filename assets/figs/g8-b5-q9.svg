@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" class="zf" role="img" aria-label="等腰梯形 ABCD，上底 AD 長 2，下底 BC 長 8，腰 AB 長 5，將 B 摺到 AD 中點 F，摺線為 PQ">
+<polygon points="110,30 170,30 260,150 20,150" class="zf-ln zf-bg"/>
+<line x1="71" y1="81" x2="140" y2="150" class="zf-ln zf-thin zf-dash zf-acc"/>
+<line x1="71" y1="81" x2="140" y2="30" class="zf-ln zf-thin zf-acc"/>
+<line x1="140" y1="30" x2="140" y2="150" class="zf-ln zf-thin zf-acc"/>
+<text x="102" y="22" class="zf-s">A</text>
+<text x="172" y="22" class="zf-s">D</text>
+<text x="140" y="20" text-anchor="middle" class="zf-s zf-a">F</text>
+<text x="8" y="156" class="zf-s">B</text>
+<text x="264" y="156" class="zf-s">C</text>
+<text x="54" y="80" class="zf-s zf-a">P</text>
+<text x="144" y="166" class="zf-s zf-a">Q</text>
+<text x="152" y="46" text-anchor="middle" class="zf-s">2</text>
+<text x="140" y="184" text-anchor="middle" class="zf-s">8</text>
+<text x="44" y="100" class="zf-s">5</text>
+</svg>

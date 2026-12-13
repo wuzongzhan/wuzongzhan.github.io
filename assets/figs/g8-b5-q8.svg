@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 230" class="zf" role="img" aria-label="三角形 ABC 中 D 在 BC 上，AD 平分角 A，BA 延長到 F，角 1 是角 ADB，角 2 是角 ADC，角 3 是角 BAD，角 4 是角 FAC">
+<line x1="150" y1="80" x2="194" y2="32" class="zf-ln zf-thin"/>
+<polygon points="150,80 40,200 290,200" class="zf-ln zf-bg"/>
+<line x1="150" y1="80" x2="215" y2="200" class="zf-ln zf-thin zf-acc"/>
+<text x="138" y="74" class="zf-s">A</text>
+<text x="26" y="206" class="zf-s">B</text>
+<text x="294" y="206" class="zf-s">C</text>
+<text x="210" y="220" class="zf-s">D</text>
+<text x="198" y="30" class="zf-s">F</text>
+<text x="192" y="192" class="zf-s zf-a">1</text>
+<text x="224" y="192" class="zf-s zf-a">2</text>
+<text x="128" y="112" class="zf-s zf-a">3</text>
+<text x="172" y="62" class="zf-s zf-a">4</text>
+</svg>
