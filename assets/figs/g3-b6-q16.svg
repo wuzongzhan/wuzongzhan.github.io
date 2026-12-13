@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" class="zf" role="img" aria-label="三角形剪掉一角的兩種情形：剪線不經過頂點剩四邊形，經過頂點剩三角形">
+<polygon points="60,220 150,60 240,220 60,220" class="zf-ln"/>
+<line x1="105" y1="140" x2="195" y2="140" class="zf-ln zf-acc"/>
+<text x="150" y="255" text-anchor="middle" class="zf-s">剪線不經過頂點：4 個角</text>
+<polygon points="280,220 350,60 420,220 280,220" class="zf-ln"/>
+<line x1="315" y1="140" x2="420" y2="220" class="zf-ln zf-acc"/>
+<text x="350" y="255" text-anchor="middle" class="zf-s">剪線經過頂點：3 個角</text>
+</svg>

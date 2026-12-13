@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="直線上的三個角，依序是較小角、較大角和60度角">
+<line x1="60" y1="220" x2="380" y2="220" class="zf-ln"/>
+<line x1="220" y1="220" x2="140" y2="90" class="zf-ln"/>
+<line x1="220" y1="220" x2="300" y2="90" class="zf-ln"/>
+<text x="120" y="200" text-anchor="middle" class="zf-s">較小角</text>
+<text x="220" y="180" text-anchor="middle" class="zf-s">較大角</text>
+<text x="335" y="200" text-anchor="middle" class="zf-l">60°</text>
+<text x="220" y="60" text-anchor="middle" class="zf-l">三個角合起來是平角 180°</text>
+</svg>

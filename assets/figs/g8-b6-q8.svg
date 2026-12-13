@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" class="zf" role="img" aria-label="等腰三角形一個角40度的兩種情形：頂角40度或底角40度">
+<polygon points="60,220 140,60 220,220" class="zf-ln zf-fill"/>
+<text x="140" y="95" text-anchor="middle" class="zf-l">40°</text>
+<text x="140" y="255" text-anchor="middle" class="zf-s">頂角 40°</text>
+<polygon points="270,220 350,110 430,220" class="zf-ln zf-fill"/>
+<text x="300" y="205" text-anchor="middle" class="zf-s">40°</text>
+<text x="400" y="205" text-anchor="middle" class="zf-s">40°</text>
+<text x="350" y="255" text-anchor="middle" class="zf-s">底角 40°，頂角 100°</text>
+</svg>

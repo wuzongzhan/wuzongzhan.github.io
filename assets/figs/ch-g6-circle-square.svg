@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="正方形裡面最大的圓，直徑等於正方形邊長，剩下的是正方形減圓">
+<rect x="115" y="25" width="170" height="170" class="zf-ln zf-thick zf-fill2"/>
+<circle cx="200" cy="110" r="85" class="zf-ln zf-thick zf-fill"/>
+<circle cx="200" cy="110" r="4" class="zf-solid zf-acc"/>
+<text x="200" y="205" text-anchor="middle" class="zf-b">圓的直徑 = 正方形邊長</text>
+<text x="330" y="70" text-anchor="start" class="zf-b">剩下</text>
+<text x="330" y="94" text-anchor="start" class="zf-s">= 正方形 − 圓</text>
+</svg>

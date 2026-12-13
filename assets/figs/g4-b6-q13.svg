@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="階梯形圖形總寬10公分、總高6公分，每一階都是直角">
+<polygon points="70,220 70,40 170,40 170,100 270,100 270,160 370,160 370,220" class="zf-ln zf-fill"/>
+<text x="220" y="255" text-anchor="middle" class="zf-l">總寬 10 公分</text>
+<text x="35" y="135" text-anchor="middle" class="zf-s">總高</text>
+<text x="35" y="155" text-anchor="middle" class="zf-s">6 公分</text>
+</svg>

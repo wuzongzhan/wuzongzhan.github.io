@@ -22,6 +22,36 @@
     if (c === 'denied' || typeof window.gtag !== 'function') return;
     try { window.gtag('event', name, params || {}); } catch (e) {}
   }
+  /* 分享按鈕：優先系統分享面板，不支援就複製「文案＋連結」到剪貼簿 */
+  function bindShare(btn, title, text, params) {
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      track('share_click', params || { context: 'chapter' });
+      var url = location.href;
+      function copied(ok) {
+        btn.textContent = ok ? '連結已複製' : '複製失敗，請複製網址列連結';
+        setTimeout(function () { btn.textContent = '分享'; }, 2500);
+      }
+      function copy() {
+        var s = text + ' ' + url;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(s).then(function () { copied(true); }, function () { legacy(); });
+        } else legacy();
+        function legacy() {
+          var ta = document.createElement('textarea');
+          ta.value = s; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta); copied(ok);
+        }
+      }
+      if (navigator.share) {
+        navigator.share({ title: title, text: text, url: url }).catch(function (e) {
+          if (!e || e.name !== 'AbortError') copy(); /* 使用者取消就不打擾 */
+        });
+      } else copy();
+    });
+  }
   function sha256(str) {
     if (!(window.crypto && crypto.subtle && window.TextEncoder)) return Promise.reject(new Error('no crypto'));
     return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function (buf) {
@@ -57,6 +87,17 @@
     function sayRight() { return kid ? B.react('right') : ''; }
     function sayWrong(n) { return kid ? B.react(n > 1 ? 'wrong2' : 'wrong') : ''; }
     function tierName() { return TIERS[S.tier] ? TIERS[S.tier].name : ''; }
+    /* 分享文案：章節名＋密碼口訣（從結尾故事的引言擷取，如「你很有數學腦！」），不含個資 */
+    function shareText() {
+      var memo = '';
+      (D.story.outro || []).forEach(function (l) { var m = /「([^」]+)」/.exec(l.text || ''); if (m) memo = m[1].replace(/！$/, ''); });
+      return '我闖過「' + D.unit + '・' + D.title + '」了！' +
+        (memo ? '密碼口訣是「' + memo + '」。' : (D.boss.type === 'digits' ? '寶箱打開了！' : '石門打開了！')) +
+        '你也來闖關看看！';
+    }
+    function bindChapterShare(scope) {
+      bindShare(scope.querySelector('.zz-ch__share'), D.unit + '・' + D.title, shareText(), { context: 'chapter', chapter: id });
+    }
     function route() { return D.routes[S.tier] || D.routes.main; }
     function stationQs(k) { return route().qs.slice(k * 3, k * 3 + 3); }
     function stationDone(k) { return stationQs(k).every(function (q) { return S.done[S.tier + ':' + q.id] != null; }); }
@@ -118,7 +159,10 @@
         function finish(ok) {
           over = true;
           if (o.mode === 'station') S.done[tier + ':' + q.id] = ok && tries === 1 ? 1 : 0;
-          if (ok) { right++; var g = tries === 1 ? 10 : 5; xp += g; fb.innerHTML += '<span class="zz-ch__xp">' + gain(g) + '</span>'; }
+          if (ok) {
+            right++; var g = tries === 1 ? 10 : 5; xp += g; fb.innerHTML += '<span class="zz-ch__xp">' + gain(g) + '</span>';
+            track('problem_solved', { key: id + ':' + q.id, grade: (id.match(/^g\d+/) || [''])[0], chapter: id, tier: tier, mode: o.mode, attempt: tries });
+          }
           save();
           if (o.mode !== 'fix' || ok) solbox.innerHTML = solHTML(q, tier);
           view.querySelectorAll('.zz-ch__choice, .zz-ch__form button, .zz-ch__form input').forEach(function (x) { x.disabled = true; });
@@ -252,7 +296,7 @@
         h += '<li class="zz-ch__bossnode ' + (b.open ? 'is-done' : bossOn ? 'is-now' : '') + '"><span class="zz-ch__dot">' + (b.open ? '✓' : D.boss.type === 'digits' ? '🎁' : '🚪') + '</span><b>' + (D.boss.type === 'digits' ? '寶箱的數字鎖' : '石門的密碼') + '</b><small>' + (b.open ? '打開了！' : bossOn ? '可以開鎖了' : '走完兩站才能開') + '</small>' +
           (bossOn || b.open ? '<button type="button" class="zz-btn zz-btn--sm' + (b.open ? '' : ' zz-btn--primary') + ' zz-ch__boss">' + (b.open ? '再看一次' : '去開鎖') + '</button>' : '') + '</li>';
         h += '</ol>';
-        if (b.open) h += story(D.story.outro);
+        if (b.open) h += story(D.story.outro) + '<div class="zz-ch__acts"><button type="button" class="zz-btn zz-ch__share">分享</button></div>';
       }
       h += '<p class="zz-ch__note">紀錄只存在這台裝置的瀏覽器，不用登入。' + (kid && window.ZZ_DOJO ? '答對的經驗會加給你在<a href="' + window.ZZ_DOJO + '">練功房</a>的夥伴。' : '') + '</p>';
       view.innerHTML = h;
@@ -260,6 +304,7 @@
       view.querySelectorAll('.zz-ch__pick').forEach(function (x) { x.addEventListener('click', pickTier); });
       view.querySelectorAll('.zz-ch__st').forEach(function (x) { x.addEventListener('click', function () { station(+x.getAttribute('data-k')); }); });
       var bb = view.querySelector('.zz-ch__boss'); if (bb) bb.addEventListener('click', function () { if (S.boss.open) opened(false); else boss(); });
+      bindChapterShare(view);
     }
 
     /* ---------- 解謎密碼關 ---------- */
@@ -378,8 +423,9 @@
       h += story(D.story.outro);
       if (D.story.reward && !kid) h += '<div class="zz-ch__reward zz-ch__reward--teen"><span class="zz-ch__seal" aria-hidden="true">✓</span><p>章節通關！' + (fresh ? '<br><span class="zz-ch__xp">' + gain(50) + '</span>' : '') + '</p></div>';
       else if (D.story.reward) h += '<div class="zz-ch__reward">' + B.img(D.story.reward, 'zz-ch__sticker', '') + '<p>得到章節貼紙！' + (fresh ? '<br><span class="zz-ch__xp">' + gain(50) + '</span>' : '') + '</p></div>';
-      h += '<div class="zz-ch__acts"><button type="button" class="zz-btn zz-btn--primary zz-ch__sol">看每一格的詳解</button><button type="button" class="zz-btn zz-ch__map">回地圖</button></div><div class="zz-ch__solall"></div></div>';
+      h += '<div class="zz-ch__acts"><button type="button" class="zz-btn zz-btn--primary zz-ch__sol">看每一格的詳解</button><button type="button" class="zz-btn zz-ch__share">分享</button><button type="button" class="zz-btn zz-ch__map">回地圖</button></div><div class="zz-ch__solall"></div></div>';
       view.innerHTML = h; top();
+      bindChapterShare(view);
       if (fresh && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) root.classList.add('is-party'), setTimeout(function () { root.classList.remove('is-party'); }, 2400);
       view.querySelector('.zz-ch__map').addEventListener('click', home);
       view.querySelector('.zz-ch__sol').addEventListener('click', function () {

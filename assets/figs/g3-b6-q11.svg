@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="L形圖形總寬10公分總高6公分，右上角缺寬4公分高3公分的長方形">
+<polygon points="80,40 260,40 260,130 380,130 380,220 80,220" class="zf-ln zf-fill"/>
+<rect x="260" y="40" width="120" height="90" class="zf-ln zf-thin zf-dash"/>
+<text x="320" y="90" text-anchor="middle" class="zf-s">缺口 4×3</text>
+<text x="230" y="250" text-anchor="middle" class="zf-l">總寬 10 公分</text>
+<text x="45" y="135" text-anchor="middle" class="zf-l">總高</text>
+<text x="45" y="160" text-anchor="middle" class="zf-l">6 公分</text>
+</svg>

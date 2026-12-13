@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="圓與兩條斜率為1的切線，一條在左上、一條在右下">
+<circle cx="220" cy="150" r="85" class="zf-ln"/>
+<line x1="70" y1="180" x2="290" y2="-40" class="zf-ln zf-acc"/>
+<line x1="150" y1="340" x2="370" y2="120" class="zf-ln zf-acc"/>
+<text x="95" y="120" text-anchor="middle" class="zf-s">y = x + 4</text>
+<text x="345" y="205" text-anchor="middle" class="zf-s">y = x - 4</text>
+<text x="220" y="155" text-anchor="middle" class="zf-s">x² + y² = 8</text>
+</svg>

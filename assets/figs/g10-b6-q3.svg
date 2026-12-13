@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="圓心在(3,-2)半徑5，點(3,4)在圓外上方，最遠點在圓的下方">
+<circle cx="220" cy="165" r="95" class="zf-ln"/>
+<circle cx="220" cy="165" r="4" class="zf-solid zf-acc"/>
+<circle cx="220" cy="55" r="4" class="zf-solid zf-trap"/>
+<circle cx="220" cy="260" r="4" class="zf-solid zf-trap"/>
+<line x1="220" y1="55" x2="220" y2="260" class="zf-ln zf-thin zf-dash"/>
+<text x="255" y="170" text-anchor="start" class="zf-s">圓心 (3,-2)</text>
+<text x="255" y="60" text-anchor="start" class="zf-s">(3, 4)</text>
+<text x="255" y="265" text-anchor="start" class="zf-s">最遠點</text>
+</svg>

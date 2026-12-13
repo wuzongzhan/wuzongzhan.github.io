@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="圓心(1,2)半徑3的圓，圓外一點(5,5)向圓作切線">
+<circle cx="170" cy="180" r="80" class="zf-ln"/>
+<circle cx="170" cy="180" r="4" class="zf-solid zf-acc"/>
+<circle cx="350" cy="60" r="4" class="zf-solid zf-trap"/>
+<line x1="170" y1="180" x2="350" y2="60" class="zf-ln zf-thin zf-dash"/>
+<line x1="350" y1="60" x2="153" y2="102" class="zf-ln zf-acc"/>
+<line x1="170" y1="180" x2="153" y2="102" class="zf-ln zf-thin"/>
+<circle cx="153" cy="102" r="4" class="zf-solid zf-acc"/>
+<text x="140" y="205" text-anchor="middle" class="zf-s">圓心 (1,2)</text>
+<text x="365" y="50" text-anchor="middle" class="zf-s">(5,5)</text>
+<text x="300" y="75" text-anchor="middle" class="zf-s">切線段</text>
+</svg>

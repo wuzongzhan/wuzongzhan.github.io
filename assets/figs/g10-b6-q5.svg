@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="函數圖形在x等於負2處穿過x軸，在x等於1處碰到x軸後折回上方">
+<line x1="40" y1="190" x2="410" y2="190" class="zf-ln zf-thin"/>
+<line x1="110" y1="270" x2="110" y2="30" class="zf-ln zf-thin"/>
+<path d="M60,265 C110,250 140,205 165,190 C200,168 250,150 290,190 C320,150 360,70 395,35" class="zf-ln zf-acc" fill="none"/>
+<circle cx="165" cy="190" r="4" class="zf-solid zf-acc"/>
+<circle cx="290" cy="190" r="4" class="zf-solid zf-acc"/>
+<text x="165" y="215" text-anchor="middle" class="zf-s">-2</text>
+<text x="290" y="215" text-anchor="middle" class="zf-s">1</text>
+<text x="405" y="180" text-anchor="middle" class="zf-s">x</text>
+<text x="95" y="40" text-anchor="middle" class="zf-s">y</text>
+</svg>

@@ -111,13 +111,17 @@
   function solved() { return store('zz-solved') || {}; }
   function markSolved(key, clean) { var s = solved(); s[key] = today(); store('zz-solved', s); var w = store('zz-wrong') || {}; if (w[key] && clean && w[key].lastOk !== today()) { w[key].ok = (w[key].ok || 0) + 1; w[key].lastOk = today(); if (w[key].ok >= 3) delete w[key]; store('zz-wrong', w); } }
   function markWrong(key) { var w = store('zz-wrong') || {}; var e = w[key] || { n: 0 }; e.n++; e.ok = 0; e.date = today(); e.title = document.title.split('｜')[0]; w[key] = e; store('zz-wrong', w); }
-  /* 送一筆作答紀錄到 Google Analytics（有裝、訪客沒拒絕才會送）：每日一題是 daily_answer，題庫是 practice_answer */
+  /* 送一筆作答紀錄到 Google Analytics（有裝、訪客沒拒絕才會送）：每日一題是 daily_answer，題庫是 practice_answer。
+     「題目答對」就是這兩個事件 result=correct 的那筆，不另外重複發 problem_solved。 */
   function track(box, key, right, tries) {
-    if (typeof window.gtag !== 'function') return;
+    var c = null; try { c = localStorage.getItem('zz-consent'); } catch (e) {}
+    if (c === 'denied' || typeof window.gtag !== 'function') return;
     var g = (key.split('-')[0] || '').replace(/^(g\d)[a-z]$/, '$1');
-    window.gtag('event', box.hasAttribute('data-daily') ? 'daily_answer' : 'practice_answer', {
-      grade: g, problem_key: key, result: right ? 'correct' : 'incorrect', attempt: tries + 1
-    });
+    try {
+      window.gtag('event', box.hasAttribute('data-daily') ? 'daily_answer' : 'practice_answer', {
+        grade: g, problem_key: key, result: right ? 'correct' : 'incorrect', attempt: tries + 1
+      });
+    } catch (e) {}
   }
   var WRONG = ['再想想，差一點點。', '還不對，可以先看一種解法再回來。', '別急，先檢查一下計算。'];
 

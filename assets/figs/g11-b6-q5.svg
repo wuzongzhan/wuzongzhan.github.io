@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="對數函數圖形漸近線x等於1，與水平線y等於3交於x等於9">
+<line x1="40" y1="240" x2="420" y2="240" class="zf-ln zf-thin"/>
+<line x1="90" y1="270" x2="90" y2="30" class="zf-ln zf-thin"/>
+<line x1="150" y1="270" x2="150" y2="30" class="zf-ln zf-thin zf-dash"/>
+<line x1="60" y1="90" x2="410" y2="90" class="zf-ln zf-thin zf-dash"/>
+<path d="M155,265 C175,180 210,120 270,95 C320,75 380,60 415,52" class="zf-ln zf-acc" fill="none"/>
+<circle cx="270" cy="90" r="4" class="zf-solid zf-trap"/>
+<text x="150" y="292" text-anchor="middle" class="zf-s">x = 1</text>
+<text x="270" y="120" text-anchor="middle" class="zf-s">x = 9</text>
+<text x="395" y="80" text-anchor="middle" class="zf-s">y = 3</text>
+<text x="415" y="230" text-anchor="middle" class="zf-s">x</text>
+</svg>

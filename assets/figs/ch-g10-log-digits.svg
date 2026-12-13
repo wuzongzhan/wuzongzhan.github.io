@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="常用對數的整數部分加一就是位數，1024 在一千和一萬之間，是四位數">
+<line x1="45" y1="120" x2="405" y2="120" class="zf-ln zf-thick"/>
+<polygon points="408,120 396,115 396,125" class="zf-solid"/>
+<line x1="60" y1="112" x2="60" y2="128" class="zf-ln zf-thick"/>
+<text x="60" y="100" text-anchor="middle" class="zf-b">1</text>
+<text x="60" y="148" text-anchor="middle" class="zf-s">1 位</text>
+<line x1="140" y1="112" x2="140" y2="128" class="zf-ln zf-thick"/>
+<text x="140" y="100" text-anchor="middle" class="zf-b">10</text>
+<text x="140" y="148" text-anchor="middle" class="zf-s">2 位</text>
+<line x1="220" y1="112" x2="220" y2="128" class="zf-ln zf-thick"/>
+<text x="220" y="100" text-anchor="middle" class="zf-b">100</text>
+<text x="220" y="148" text-anchor="middle" class="zf-s">3 位</text>
+<line x1="300" y1="112" x2="300" y2="128" class="zf-ln zf-thick"/>
+<text x="300" y="100" text-anchor="middle" class="zf-b">1000</text>
+<text x="300" y="148" text-anchor="middle" class="zf-s">4 位</text>
+<line x1="380" y1="112" x2="380" y2="128" class="zf-ln zf-thick"/>
+<text x="380" y="100" text-anchor="middle" class="zf-b">10000</text>
+<text x="380" y="148" text-anchor="middle" class="zf-s">5 位</text>
+<circle cx="303" cy="120" r="4" class="zf-solid zf-acc"/>
+<text x="303" y="78" text-anchor="middle" class="zf-a zf-b">2^10 = 1024</text>
+<line x1="303" y1="84" x2="303" y2="114" class="zf-ln zf-acc zf-dash"/>
+<text x="220" y="195" text-anchor="middle" class="zf-b">log N 的整數部分 + 1 = 位數</text>
+</svg>

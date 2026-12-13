@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="直線通過兩點，與x軸交於三分之一處">
+<line x1="60" y1="250" x2="400" y2="250" class="zf-ln zf-thin"/>
+<line x1="140" y1="280" x2="140" y2="30" class="zf-ln zf-thin"/>
+<line x1="90" y1="270" x2="340" y2="45" class="zf-ln zf-acc"/>
+<circle cx="260" cy="110" r="4" class="zf-solid zf-acc"/>
+<circle cx="110" cy="240" r="4" class="zf-solid zf-acc"/>
+<text x="285" y="105" text-anchor="middle" class="zf-s">(2, 5)</text>
+<text x="85" y="225" text-anchor="middle" class="zf-s">(-1, -4)</text>
+<circle cx="167" cy="250" r="4" class="zf-solid zf-trap"/>
+<text x="167" y="275" text-anchor="middle" class="zf-s">交點</text>
+<text x="405" y="245" text-anchor="middle" class="zf-s">x</text>
+<text x="130" y="40" text-anchor="middle" class="zf-s">y</text>
+</svg>

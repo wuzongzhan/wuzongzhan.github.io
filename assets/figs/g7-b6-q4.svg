@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" class="zf" role="img" aria-label="5人平均72分，加入第6人後6人平均75分">
+<rect x="110" y="84" width="80" height="156" class="zf-ln zf-fill"/>
+<rect x="250" y="75" width="80" height="165" class="zf-ln zf-fill2"/>
+<line x1="60" y1="240" x2="390" y2="240" class="zf-ln"/>
+<text x="150" y="60" text-anchor="middle" class="zf-l">平均 72 分</text>
+<text x="290" y="50" text-anchor="middle" class="zf-l">平均 75 分</text>
+<text x="150" y="268" text-anchor="middle" class="zf-s">5 個人</text>
+<text x="290" y="268" text-anchor="middle" class="zf-s">6 個人</text>
+</svg>

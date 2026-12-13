@@ -1,5 +1,6 @@
 /* 3 分鐘數感檢測：選年級 → 6 題 → 馬上出報告。
-   題目在 data/numsense.json。不存、不送任何資料，重新整理就清空。 */
+   題目在 data/numsense.json。答案不存、不送；完成時只送一筆不含個資的統計事件
+   （年級／建議路線／答對數，訪客拒絕統計就不送）。分享由使用者自己按按鈕。 */
 (function () {
   var root = document.getElementById('zz-ns');
   var src = document.getElementById('zz-ns-data');
@@ -15,6 +16,43 @@
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function bankUrl(g, extra) { return '/problems/?g=' + g + extra; }
+  /* 統計事件：沒裝 GA 或訪客拒絕（zz-consent=denied）就安全略過 */
+  function track(name, params) {
+    var c = null; try { c = localStorage.getItem('zz-consent'); } catch (e) {}
+    if (c === 'denied' || typeof window.gtag !== 'function') return;
+    try { window.gtag('event', name, params || {}); } catch (e) {}
+  }
+  /* 分享按鈕：優先系統分享面板，不支援就複製「文案＋連結」到剪貼簿 */
+  function shareBtn(title, text) {
+    var b = el('button', 'zz-btn zz-btn--ghost', '分享'); b.type = 'button';
+    b.addEventListener('click', function () {
+      track('share_click', { context: 'numsense' });
+      var url = location.href;
+      function copied(ok) {
+        b.textContent = ok ? '連結已複製' : '複製失敗，請複製網址列連結';
+        setTimeout(function () { b.textContent = '分享'; }, 2500);
+      }
+      function copy() {
+        var s = text + ' ' + url;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(s).then(function () { copied(true); }, function () { legacy(); });
+        } else legacy();
+        function legacy() {
+          var ta = document.createElement('textarea');
+          ta.value = s; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta); copied(ok);
+        }
+      }
+      if (navigator.share) {
+        navigator.share({ title: title, text: text, url: url }).catch(function (e) {
+          if (!e || e.name !== 'AbortError') copy(); /* 使用者取消就不打擾 */
+        });
+      } else copy();
+    });
+    return b;
+  }
   function show(node) { root.innerHTML = ''; root.appendChild(node); var top = root.getBoundingClientRect().top + window.scrollY - 90; if (window.scrollY > top) window.scrollTo(0, top); }
 
   function start() {
@@ -29,7 +67,7 @@
       row.appendChild(b);
     });
     box.appendChild(row);
-    box.appendChild(el('p', 'zz-ns__fine', '做完馬上出報告。答案只留在這個畫面，不會存起來或送出去。'));
+    box.appendChild(el('p', 'zz-ns__fine', '做完馬上出報告。答案只留在這個畫面，不會存起來；除非你自己按分享，不會送出去。'));
     show(box);
   }
   function pickGrade(seg, gs) {
@@ -114,6 +152,8 @@
       var s = bySkill[q.skill] || (bySkill[q.skill] = { ok: 0, n: 0 }); s.n++; if (ok) s.ok++;
     });
     var ratio = qs.length ? right / qs.length : 0; var lv = LEVEL[ratio <= 0.34 ? 0 : ratio <= 0.67 ? 1 : 2];
+    /* 6 題初步報告與做滿 10 題各送一次，用 total 區分 */
+    track('numsense_complete', { grade: st.g, route: lv.name, right: right, total: qs.length });
     var box = el('div', 'zz-ns__card zz-ns__report');
     box.appendChild(el('p', 'zz-ns__kicker', esc(G.label) + '・數感小報告'));
     box.appendChild(el('h2', 'zz-ns__h', '答對 ' + right + ' / ' + qs.length + ' 題，建議從「' + lv.name + '」開始'));
@@ -196,6 +236,8 @@
 
     var act = el('div', 'zz-ns__acts');
     act.appendChild(link('zz-btn zz-btn--primary', bankUrl(st.g, '&l=' + encodeURIComponent(lv.l)), '從「' + lv.name + '」題目開始練'));
+    act.appendChild(shareBtn('3 分鐘數感檢測',
+      '我做了 3 分鐘數感檢測（' + G.label + '），答對 ' + right + ' / ' + qs.length + ' 題，建議從「' + lv.name + '」路線開始練。你也來測測看！'));
     var again = el('button', 'zz-btn zz-btn--ghost', '換年級再測一次'); again.type = 'button';
     again.addEventListener('click', start); act.appendChild(again);
     box.appendChild(act);

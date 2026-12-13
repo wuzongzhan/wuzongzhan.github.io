@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="對數函數 y 等於 log 以二為底 x 的圖形，通過一零、二一、四二、八三">
+<line x1="90" y1="170" x2="423.6" y2="170" class="zf-ln"/>
+<line x1="90" y1="170" x2="90" y2="19.19999999999999" class="zf-ln"/>
+<polygon points="423.6,170 413.6,166 413.6,174" class="zf-solid"/>
+<polygon points="90,19.19999999999999 86,29.19999999999999 94,29.19999999999999" class="zf-solid"/>
+<text x="425.6" y="186" text-anchor="middle" class="zf-i">x</text>
+<text x="78" y="25.19999999999999" text-anchor="middle" class="zf-i">y</text>
+<line x1="90" y1="205" x2="90" y2="20" class="zf-ln zf-dash"/>
+<path d="M108.7,202.8 L112.1,193.6 L115.5,185.8 L118.9,178.9 L122.3,172.8 L125.7,167.3 L129.1,162.3 L132.5,157.8 L135.9,153.5 L139.3,149.6 L142.7,146.0 L146.1,142.5 L149.5,139.3 L152.9,136.3 L156.3,133.4 L159.7,130.6 L163.1,128.0 L166.5,125.5 L169.9,123.2 L173.3,120.9 L176.7,118.7 L180.1,116.6 L183.5,114.5 L186.9,112.6 L190.3,110.7 L193.7,108.9 L197.1,107.1 L200.5,105.4 L203.9,103.7 L207.3,102.1 L210.7,100.5 L214.1,99.0 L217.5,97.5 L220.9,96.1 L224.3,94.7 L227.7,93.3 L231.1,92.0 L234.5,90.7 L237.9,89.4 L241.3,88.2 L244.7,86.9 L248.1,85.7 L251.5,84.6 L254.9,83.4 L258.3,82.3 L261.7,81.2 L265.1,80.1 L268.5,79.1 L271.9,78.1 L275.3,77.0 L278.7,76.0 L282.1,75.1 L285.5,74.1 L288.9,73.2 L292.3,72.2 L295.7,71.3 L299.1,70.4 L302.5,69.5 L305.9,68.7 L309.3,67.8 L312.7,67.0 L316.1,66.1 L319.5,65.3 L322.9,64.5 L326.3,63.7 L329.7,62.9 L333.1,62.2 L336.5,61.4 L339.9,60.6 L343.3,59.9 L346.7,59.2 L350.1,58.5 L353.5,57.7 L356.9,57.0 L360.3,56.3 L363.7,55.7 L367.1,55.0 L370.5,54.3 L373.9,53.7 L377.3,53.0 L380.7,52.4 L384.1,51.7 L387.5,51.1 L390.9,50.5 L394.3,49.8 L397.7,49.2" class="zf-ln zf-acc zf-thick"/>
+<circle cx="124" cy="170.0" r="4" class="zf-solid zf-acc"/>
+<text x="124" y="188" text-anchor="middle" class="zf-s">1</text>
+<text x="124" y="160.0" text-anchor="middle" class="zf-s">0</text>
+<circle cx="158" cy="132.0" r="4" class="zf-solid zf-acc"/>
+<text x="158" y="188" text-anchor="middle" class="zf-s">2</text>
+<text x="158" y="122.0" text-anchor="middle" class="zf-s">1</text>
+<circle cx="226" cy="94.0" r="4" class="zf-solid zf-acc"/>
+<text x="226" y="188" text-anchor="middle" class="zf-s">4</text>
+<text x="226" y="84.0" text-anchor="middle" class="zf-s">2</text>
+<circle cx="362" cy="56.0" r="4" class="zf-solid zf-acc"/>
+<text x="362" y="188" text-anchor="middle" class="zf-s">8</text>
+<text x="362" y="46.0" text-anchor="middle" class="zf-s">3</text>
+<text x="330" y="55" text-anchor="middle" class="zf-a zf-b">y = log₂x</text>
+<text x="220" y="212" text-anchor="middle" class="zf-b">真數乘以 2，對數加 1</text>
+</svg>
