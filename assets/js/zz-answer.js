@@ -109,7 +109,8 @@
     return d.toISOString().slice(0, 10);
   }
   function solved() { return store('zz-solved') || {}; }
-  function markSolved(key) { var s = solved(); s[key] = today(); store('zz-solved', s); }
+  function markSolved(key) { var s = solved(); s[key] = today(); store('zz-solved', s); var w = store('zz-wrong') || {}; delete w[key]; store('zz-wrong', w); }
+  function markWrong(key) { var w = store('zz-wrong') || {}; var e = w[key] || { n: 0 }; e.n++; e.date = today(); e.title = document.title.split('｜')[0]; w[key] = e; store('zz-wrong', w); }
   /* 送一筆作答紀錄到 Google Analytics（有裝、訪客沒拒絕才會送）：每日一題是 daily_answer，題庫是 practice_answer */
   function track(box, key, right, tries) {
     if (typeof window.gtag !== 'function') return;
@@ -175,6 +176,7 @@
   }
   function miss(box, tries) {
     track(box, box.getAttribute('data-key') || '', false, tries);
+    if (box.getAttribute('data-key')) markWrong(box.getAttribute('data-key'));
     var msg = box.querySelector('.zz-ans__msg');
     msg.className = 'zz-ans__msg is-wrong';
     msg.textContent = WRONG[tries % WRONG.length];
