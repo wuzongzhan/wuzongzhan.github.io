@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 295" class="zf" role="img" aria-label="g9-b4-q21 三角形 ABC 內部一點 D，三角形 DAB、DBC、DCA 面積分別為 6、9、3，G 是重心">
+<polyline points="60,260 400,260 180,50 60,260" class="zf-ln"/>
+<line x1="156.7" y1="190.0" x2="213.3" y2="190" class="zf-ln"/>
+<line x1="60" y1="260" x2="156.7" y2="190.0" class="zf-ln zf-thin"/>
+<line x1="400" y1="260" x2="156.7" y2="190.0" class="zf-ln zf-thin"/>
+<line x1="180" y1="50" x2="156.7" y2="190.0" class="zf-ln zf-thin"/>
+<circle cx="60" cy="260" r="3" class="zf-solid"/>
+<circle cx="400" cy="260" r="3" class="zf-solid"/>
+<circle cx="180" cy="50" r="3" class="zf-solid"/>
+<circle cx="213.3" cy="190" r="3" class="zf-solid"/>
+<circle cx="156.7" cy="190.0" r="3" class="zf-solid"/>
+<text x="42" y="268" class="zf-i zf-l">A</text>
+<text x="408" y="268" class="zf-i zf-l">B</text>
+<text x="174" y="40" class="zf-i zf-l">C</text>
+<text x="222" y="186" class="zf-i zf-l">G</text>
+<text x="132.66666666666669" y="184.0" class="zf-i zf-l">D</text>
+<text x="120" y="240" class="zf-s">6</text>
+<text x="290" y="215" class="zf-s">9</text>
+<text x="140" y="120" class="zf-s">3</text>
+</svg>

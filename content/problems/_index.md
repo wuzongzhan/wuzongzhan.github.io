@@ -9,6 +9,4 @@ math: true
 show_breadcrumb: true
 ---
 
-用上面的篩選找年級、難度和解法，也可以直接搜尋題目裡的字。每一題都有自己的網址，篩選好的結果也能整串傳給學生。
-
 {{< problem-index >}}

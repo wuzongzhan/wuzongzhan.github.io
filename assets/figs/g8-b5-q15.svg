@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" class="zf" role="img" aria-label="g8-b5-q15：三角形 ABC 中 P 為內部一點，連 PB、PC，比較角 BPC 與角 A、角 B 加角 C 的大小">
+<polygon points="180,30 45,205 315,205" class="zf-ln zf-bg"/>
+<line x1="180" y1="30" x2="185" y2="140" class="zf-ln zf-thin zf-dash"/>
+<line x1="185" y1="140" x2="45" y2="205" class="zf-ln zf-thin zf-acc"/>
+<line x1="185" y1="140" x2="315" y2="205" class="zf-ln zf-thin zf-acc"/>
+<text x="180" y="22" text-anchor="middle" class="zf-s">A</text>
+<text x="32" y="212" class="zf-s">B</text>
+<text x="322" y="212" class="zf-s">C</text>
+<text x="192" y="138" class="zf-s">P</text>
+</svg>

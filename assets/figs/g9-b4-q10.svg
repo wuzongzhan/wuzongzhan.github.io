@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 285" class="zf" role="img" aria-label="g9-b4-q10 塔 TH 垂直地面，A、B、H 共線，AB 為 20 公尺，A 點仰角 30 度，B 點仰角 45 度">
+<line x1="40" y1="240" x2="400" y2="240" class="zf-ln"/>
+<line x1="340" y1="240" x2="340" y2="60" class="zf-ln"/>
+<line x1="60" y1="240" x2="340" y2="60" class="zf-ln zf-thin"/>
+<line x1="220" y1="240" x2="340" y2="60" class="zf-ln zf-thin"/>
+<polyline points="322,240 322,222 340,222" class="zf-ln zf-thin"/>
+<circle cx="60" cy="240" r="3" class="zf-solid"/>
+<circle cx="220" cy="240" r="3" class="zf-solid"/>
+<circle cx="340" cy="240" r="3" class="zf-solid"/>
+<circle cx="340" cy="60" r="3" class="zf-solid"/>
+<text x="52" y="262" class="zf-i zf-l">A</text>
+<text x="212" y="262" class="zf-i zf-l">B</text>
+<text x="334" y="262" class="zf-i zf-l">H</text>
+<text x="348" y="58" class="zf-i zf-l">T</text>
+<text x="82" y="228" class="zf-s">30°</text>
+<text x="238" y="228" class="zf-s">45°</text>
+<text x="118" y="262" class="zf-s">20 公尺</text>
+<text x="350" y="155" class="zf-s">塔高</text>
+<line x1="60" y1="252" x2="220" y2="252" class="zf-ln zf-thin"/>
+</svg>

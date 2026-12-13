@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 170" class="zf" role="img" aria-label="數線上由左至右五點 A、B、C、D、E 相鄰距離相等，原點未標示">
+<text x="220" y="28" text-anchor="middle" class="zf-l">五個等距點</text>
+<line x1="30" y1="90" x2="420" y2="90" class="zf-ln"/>
+<polygon points="420,90 406,84 406,96" class="zf-solid"/>
+<line x1="55" y1="80" x2="55" y2="100" class="zf-ln"/>
+<circle cx="55" cy="90" r="4" class="zf-solid"/>
+<text x="55" y="128" text-anchor="middle" class="zf-l">A</text>
+<line x1="137" y1="80" x2="137" y2="100" class="zf-ln"/>
+<circle cx="137" cy="90" r="4" class="zf-solid"/>
+<text x="137" y="128" text-anchor="middle" class="zf-l">B</text>
+<line x1="219" y1="80" x2="219" y2="100" class="zf-ln"/>
+<circle cx="219" cy="90" r="4" class="zf-solid"/>
+<text x="219" y="128" text-anchor="middle" class="zf-l">C</text>
+<line x1="301" y1="80" x2="301" y2="100" class="zf-ln"/>
+<circle cx="301" cy="90" r="4" class="zf-solid"/>
+<text x="301" y="128" text-anchor="middle" class="zf-l">D</text>
+<line x1="383" y1="80" x2="383" y2="100" class="zf-ln"/>
+<circle cx="383" cy="90" r="4" class="zf-solid"/>
+<text x="383" y="128" text-anchor="middle" class="zf-l">E</text>
+<text x="220" y="156" text-anchor="middle" class="zf-i">相鄰兩點距離相等，原點位置未標示</text>
+</svg>

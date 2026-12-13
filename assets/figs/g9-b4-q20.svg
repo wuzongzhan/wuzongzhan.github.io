@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 355" class="zf" role="img" aria-label="g9-b4-q20 三角形 ABC 的重心 G，DG 與 AB 交於 E，DE 比 EG 為 5 比 3，AE 比 EB 為 2 比 5">
+<polyline points="70,240 370,240 250,50 70,240" class="zf-ln"/>
+<line x1="31.9" y1="345.5" x2="230" y2="176.7" class="zf-ln zf-thin"/>
+<line x1="70" y1="240" x2="31.9" y2="345.5" class="zf-ln zf-thin"/>
+<line x1="70" y1="240" x2="230" y2="176.7" class="zf-ln zf-dash"/>
+<line x1="370" y1="240" x2="230" y2="176.7" class="zf-ln zf-dash"/>
+<circle cx="70" cy="240" r="3" class="zf-solid"/>
+<circle cx="370" cy="240" r="3" class="zf-solid"/>
+<circle cx="250" cy="50" r="3" class="zf-solid"/>
+<circle cx="230" cy="176.7" r="3" class="zf-solid"/>
+<circle cx="155.7" cy="240" r="3" class="zf-solid"/>
+<circle cx="31.9" cy="345.5" r="3" class="zf-solid"/>
+<text x="52" y="248" class="zf-i zf-l">A</text>
+<text x="378" y="248" class="zf-i zf-l">B</text>
+<text x="256" y="44" class="zf-i zf-l">C</text>
+<text x="238" y="174" class="zf-i zf-l">G</text>
+<text x="150" y="262" class="zf-i zf-l">E</text>
+<text x="9.866666666666632" y="351.5" class="zf-i zf-l">D</text>
+<text x="100" y="262" class="zf-s">AE:EB＝2:5</text>
+<text x="120" y="330" class="zf-s">DE:EG＝5:3</text>
+</svg>

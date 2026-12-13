@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320" class="zf" role="img" aria-label="長方形花圃長20公分寬12公分示意圖：左側甲、乙為貫穿全寬的直條，甲寬a公分，右側上方為丙、高b公分，下方為丁">
+<rect x="50" y="50" width="360" height="216" class="zf-ln zf-bg"/>
+<line x1="113" y1="50" x2="113" y2="266" class="zf-ln"/>
+<line x1="230" y1="50" x2="230" y2="266" class="zf-ln"/>
+<line x1="230" y1="126" x2="410" y2="126" class="zf-ln"/>
+<text x="81" y="165" text-anchor="middle" class="zf-l">甲</text>
+<text x="171" y="165" text-anchor="middle" class="zf-l">乙</text>
+<text x="320" y="95" text-anchor="middle" class="zf-l">丙</text>
+<text x="320" y="205" text-anchor="middle" class="zf-l">丁</text>
+<text x="230" y="35" text-anchor="middle" class="zf-s">20 公分</text>
+<text x="38" y="165" text-anchor="middle" class="zf-s">12</text>
+<text x="81" y="290" text-anchor="middle" class="zf-s">a 公分</text>
+<text x="428" y="95" text-anchor="middle" class="zf-s">b</text>
+</svg>

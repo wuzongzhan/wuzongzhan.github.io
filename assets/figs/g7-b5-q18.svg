@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" class="zf" role="img" aria-label="長方形由下而上交錯堆疊 A 圖案層與 B 圖案層，最下層與最上層都是 A，僅為示意">
+<text x="220" y="26" text-anchor="middle" class="zf-l">交錯層鋪貼示意圖（層數不代表實際）</text>
+<rect x="90" y="45" width="260" height="32" class="zf-ln zf-thin zf-bg"/>
+<rect x="90" y="77" width="260" height="32" class="zf-ln zf-thin zf-acc"/>
+<rect x="90" y="109" width="260" height="32" class="zf-ln zf-thin zf-bg"/>
+<rect x="90" y="141" width="260" height="32" class="zf-ln zf-thin zf-acc"/>
+<rect x="90" y="173" width="260" height="32" class="zf-ln zf-thin zf-bg"/>
+<text x="220" y="66" text-anchor="middle" class="zf-s">A 層</text>
+<text x="220" y="98" text-anchor="middle" class="zf-s">B 層</text>
+<text x="220" y="130" text-anchor="middle" class="zf-s">A 層</text>
+<text x="220" y="162" text-anchor="middle" class="zf-s">B 層</text>
+<text x="220" y="194" text-anchor="middle" class="zf-s">A 層</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 255" class="zf" role="img" aria-label="g9-b4-q12 積木俯視層數圖：後排由左到右 2、1、3 層，前排由左到右 1、2、1 層，從前方看">
+<rect x="90" y="60" width="70" height="70" class="zf-ln zf-fill"/>
+<text x="125" y="102" text-anchor="middle" class="zf-l">2</text>
+<rect x="160" y="60" width="70" height="70" class="zf-ln zf-fill"/>
+<text x="195" y="102" text-anchor="middle" class="zf-l">1</text>
+<rect x="230" y="60" width="70" height="70" class="zf-ln zf-fill"/>
+<text x="265" y="102" text-anchor="middle" class="zf-l">3</text>
+<rect x="90" y="130" width="70" height="70" class="zf-ln"/>
+<text x="125" y="172" text-anchor="middle" class="zf-l">1</text>
+<rect x="160" y="130" width="70" height="70" class="zf-ln"/>
+<text x="195" y="172" text-anchor="middle" class="zf-l">2</text>
+<rect x="230" y="130" width="70" height="70" class="zf-ln"/>
+<text x="265" y="172" text-anchor="middle" class="zf-l">1</text>
+<text x="78" y="102" text-anchor="end" class="zf-s">後排</text>
+<text x="78" y="172" text-anchor="end" class="zf-s">前排</text>
+<text x="195" y="232" text-anchor="middle" class="zf-s">前方 ↓（從下往上看）</text>
+<text x="195" y="40" text-anchor="middle" class="zf-s">格內數字＝該位置積木層數</text>
+</svg>

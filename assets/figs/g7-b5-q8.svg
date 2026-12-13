@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 180" class="zf" role="img" aria-label="數線上 P 點落在負二分之五與負二分之三之間，M 點在負二分之一，原點在右側">
+<line x1="30" y1="90" x2="420" y2="90" class="zf-ln"/>
+<polygon points="420,90 406,84 406,96" class="zf-solid"/>
+<line x1="140" y1="82" x2="220" y2="82" class="zf-ln zf-acc"/>
+<line x1="140" y1="78" x2="140" y2="102" class="zf-ln"/>
+<line x1="220" y1="78" x2="220" y2="102" class="zf-ln"/>
+<line x1="300" y1="78" x2="300" y2="102" class="zf-ln"/>
+<line x1="340" y1="78" x2="340" y2="102" class="zf-ln"/>
+<circle cx="300" cy="90" r="4" class="zf-solid"/>
+<circle cx="340" cy="90" r="4" class="zf-solid"/>
+<text x="180" y="58" text-anchor="middle" class="zf-s">P 在此範圍</text>
+<text x="140" y="130" text-anchor="middle" class="zf-s">-5/2</text>
+<text x="220" y="130" text-anchor="middle" class="zf-s">-3/2</text>
+<text x="300" y="130" text-anchor="middle" class="zf-l">M(-1/2)</text>
+<text x="340" y="130" text-anchor="middle" class="zf-l">O</text>
+</svg>

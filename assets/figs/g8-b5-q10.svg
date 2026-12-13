@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 140" class="zf" role="img" aria-label="g8-b5-q10：四個四乘四方格圖案，各有五個黑格，判斷哪一個是線對稱圖形">
+<rect x="15" y="18" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="37" y="18" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="59" y="18" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="81" y="18" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="15" y="40" width="22" height="22" class="zf-ln zf-thin zf-solid"/>
+<rect x="37" y="40" width="22" height="22" class="zf-ln zf-thin zf-solid"/>
+<rect x="59" y="40" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="81" y="40" width="22" height="22" class="zf-ln zf-thin zf-solid"/>
+<rect x="15" y="62" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="37" y="62" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="59" y="62" width="22" height="22" class="zf-ln zf-thin zf-solid"/>
+<rect x="81" y="62" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="15" y="84" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="37" y="84" width="22" height="22" class="zf-ln zf-thin zf-solid"/>
+<rect x="59" y="84" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="81" y="84" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<text x="59" y="128" text-anchor="middle" class="zf-l">(A)</text>
+<rect x="123" y="18" width="22" height="22" class="zf-ln zf-thin zf-solid"/>
+<rect x="145" y="18" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="167" y="18" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="189" y="18" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="123" y="40" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="145" y="40" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="167" y="40" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="189" y="40" width="22" height="22" class="zf-ln zf-thin zf-solid"/>
+<rect x="123" y="62" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="145" y="62" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="167" y="62" width="22" height="22" class="zf-ln zf-thin zf-solid"/>
+<rect x="189" y="62" width="22" height="22" class="zf-ln zf-thin zf-solid"/>
+<rect x="123" y="84" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="145" y="84" width="22" height="22" class="zf-ln zf-thin zf-solid"/>
+<rect x="167" y="84" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="189" y="84" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<text x="167" y="128" text-anchor="middle" class="zf-l">(B)</text>
+<rect x="231" y="18" width="22" height="22" class="zf-ln zf-thin zf-solid"/>
+<rect x="253" y="18" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="275" y="18" width="22" height="22" class="zf-ln zf-thin zf-solid"/>
+<rect x="297" y="18" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="231" y="40" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="253" y="40" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="275" y="40" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="297" y="40" width="22" height="22" class="zf-ln zf-thin zf-solid"/>
+<rect x="231" y="62" width="22" height="22" class="zf-ln zf-thin zf-solid"/>
+<rect x="253" y="62" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="275" y="62" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="297" y="62" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="231" y="84" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="253" y="84" width="22" height="22" class="zf-ln zf-thin zf-solid"/>
+<rect x="275" y="84" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="297" y="84" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<text x="275" y="128" text-anchor="middle" class="zf-l">(C)</text>
+<rect x="339" y="18" width="22" height="22" class="zf-ln zf-thin zf-solid"/>
+<rect x="361" y="18" width="22" height="22" class="zf-ln zf-thin zf-solid"/>
+<rect x="383" y="18" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="405" y="18" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="339" y="40" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="361" y="40" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="383" y="40" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="405" y="40" width="22" height="22" class="zf-ln zf-thin zf-solid"/>
+<rect x="339" y="62" width="22" height="22" class="zf-ln zf-thin zf-solid"/>
+<rect x="361" y="62" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="383" y="62" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="405" y="62" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="339" y="84" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="361" y="84" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<rect x="383" y="84" width="22" height="22" class="zf-ln zf-thin zf-solid"/>
+<rect x="405" y="84" width="22" height="22" class="zf-ln zf-thin zf-bg"/>
+<text x="383" y="128" text-anchor="middle" class="zf-l">(D)</text>
+</svg>

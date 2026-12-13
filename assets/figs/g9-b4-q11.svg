@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 290" class="zf" role="img" aria-label="g9-b4-q11 三角形 ABC，D 在 AB 上、E 在 AC 上，DE 平行 BC，AD 為 4、DB 為 6、AE 為 6">
+<polyline points="200,40 60,260 360,260 200,40" class="zf-ln"/>
+<line x1="144" y1="128" x2="264" y2="128" class="zf-ln"/>
+<circle cx="200" cy="40" r="3" class="zf-solid"/>
+<circle cx="60" cy="260" r="3" class="zf-solid"/>
+<circle cx="360" cy="260" r="3" class="zf-solid"/>
+<circle cx="144" cy="128" r="3" class="zf-solid"/>
+<circle cx="264" cy="128" r="3" class="zf-solid"/>
+<text x="194" y="30" class="zf-i zf-l">A</text>
+<text x="42" y="266" class="zf-i zf-l">B</text>
+<text x="366" y="266" class="zf-i zf-l">C</text>
+<text x="120" y="124" class="zf-i zf-l">D</text>
+<text x="270" y="124" class="zf-i zf-l">E</text>
+<text x="140" y="92" class="zf-s">4</text>
+<text x="88" y="205" class="zf-s">6</text>
+<text x="238" y="92" class="zf-s">6</text>
+<text x="196" y="120" class="zf-s">DE ∥ BC</text>
+</svg>

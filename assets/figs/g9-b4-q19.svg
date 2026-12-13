@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" class="zf" role="img" aria-label="g9-b4-q19 方格紙寬 7 格高 4 格，O 距左端 2 格距下端 1 格，A 在 O 右方 3 格上方 2 格">
+<line x1="70" y1="42" x2="70" y2="250" class="zf-ln zf-thin"/>
+<line x1="122" y1="42" x2="122" y2="250" class="zf-ln zf-thin"/>
+<line x1="174" y1="42" x2="174" y2="250" class="zf-ln zf-thin"/>
+<line x1="226" y1="42" x2="226" y2="250" class="zf-ln zf-thin"/>
+<line x1="278" y1="42" x2="278" y2="250" class="zf-ln zf-thin"/>
+<line x1="330" y1="42" x2="330" y2="250" class="zf-ln zf-thin"/>
+<line x1="382" y1="42" x2="382" y2="250" class="zf-ln zf-thin"/>
+<line x1="434" y1="42" x2="434" y2="250" class="zf-ln zf-thin"/>
+<line x1="70" y1="42" x2="434" y2="42" class="zf-ln zf-thin"/>
+<line x1="70" y1="94" x2="434" y2="94" class="zf-ln zf-thin"/>
+<line x1="70" y1="146" x2="434" y2="146" class="zf-ln zf-thin"/>
+<line x1="70" y1="198" x2="434" y2="198" class="zf-ln zf-thin"/>
+<line x1="70" y1="250" x2="434" y2="250" class="zf-ln zf-thin"/>
+<circle cx="174" cy="198" r="3" class="zf-solid"/>
+<circle cx="330" cy="94" r="3" class="zf-solid"/>
+<text x="182" y="218" class="zf-i zf-l">O</text>
+<text x="338" y="86" class="zf-i zf-l">A</text>
+<text x="252" y="282" text-anchor="middle" class="zf-s">每格邊長 1，寬 7 格、高 4 格</text>
+</svg>

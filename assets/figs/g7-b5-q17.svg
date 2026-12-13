@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 230" class="zf" role="img" aria-label="長方形被橫切與縱切成小塊，中間著色的小塊四邊都不接觸外框，僅為示意">
+<text x="220" y="26" text-anchor="middle" class="zf-l">切塊示意圖（不代表實際刀數）</text>
+<rect x="90" y="45" width="65" height="45" class="zf-ln zf-thin zf-bg"/>
+<rect x="155" y="45" width="65" height="45" class="zf-ln zf-thin zf-bg"/>
+<rect x="220" y="45" width="65" height="45" class="zf-ln zf-thin zf-bg"/>
+<rect x="285" y="45" width="65" height="45" class="zf-ln zf-thin zf-bg"/>
+<rect x="90" y="90" width="65" height="45" class="zf-ln zf-thin zf-bg"/>
+<rect x="155" y="90" width="65" height="45" class="zf-ln zf-thin zf-acc"/>
+<rect x="220" y="90" width="65" height="45" class="zf-ln zf-thin zf-acc"/>
+<rect x="285" y="90" width="65" height="45" class="zf-ln zf-thin zf-bg"/>
+<rect x="90" y="135" width="65" height="45" class="zf-ln zf-thin zf-bg"/>
+<rect x="155" y="135" width="65" height="45" class="zf-ln zf-thin zf-bg"/>
+<rect x="220" y="135" width="65" height="45" class="zf-ln zf-thin zf-bg"/>
+<rect x="285" y="135" width="65" height="45" class="zf-ln zf-thin zf-bg"/>
+<text x="220" y="205" text-anchor="middle" class="zf-i">中間著色塊的四邊都不接觸外框</text>
+</svg>

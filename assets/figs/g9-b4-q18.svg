@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" class="zf" role="img" aria-label="g9-b4-q18 三角形 ABC 的重心 G，D 是 BC 中點，以 G 為圓心 GD 為半徑畫圓，AE、AF 為切線段，角 B 為 30 度、角 C 為 70 度，角1 是 BAE、角2 是 CAF">
+<polyline points="200.0,40.0 60.0,260.0 360.0,260.0 200.0,40.0" class="zf-ln"/>
+<line x1="200" y1="40" x2="210" y2="260" class="zf-ln zf-dash"/>
+<circle cx="206.7" cy="186.7" r="73.4" class="zf-ln zf-thin"/>
+<line x1="200" y1="40" x2="268.5" y2="147.1" class="zf-ln zf-thin"/>
+<line x1="200" y1="40" x2="141.5" y2="152.9" class="zf-ln zf-thin"/>
+<circle cx="200" cy="40" r="3" class="zf-solid"/>
+<circle cx="60" cy="260" r="3" class="zf-solid"/>
+<circle cx="360" cy="260" r="3" class="zf-solid"/>
+<circle cx="210" cy="260" r="3" class="zf-solid"/>
+<circle cx="206.7" cy="186.7" r="3" class="zf-solid"/>
+<circle cx="268.5" cy="147.1" r="3" class="zf-solid"/>
+<circle cx="141.5" cy="152.9" r="3" class="zf-solid"/>
+<text x="194" y="30" class="zf-i zf-l">A</text>
+<text x="42" y="266" class="zf-i zf-l">B</text>
+<text x="366" y="266" class="zf-i zf-l">C</text>
+<text x="204" y="282" class="zf-i zf-l">D</text>
+<text x="214.66666666666666" y="180.66666666666666" class="zf-i zf-l">G</text>
+<text x="250.50852961085883" y="151.11324865405186" class="zf-i zf-l">E</text>
+<text x="149.49147038914117" y="156.88675134594808" class="zf-i zf-l">F</text>
+<text x="96" y="238" class="zf-s">30°</text>
+<text x="322" y="238" class="zf-s">70°</text>
+<text x="168" y="108" class="zf-s">∠1</text>
+<text x="224" y="108" class="zf-s">∠2</text>
+</svg>
