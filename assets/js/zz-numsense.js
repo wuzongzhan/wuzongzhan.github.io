@@ -67,11 +67,12 @@
       b.addEventListener('click', function () {
         var pool = D.grades[g].qs.filter(function (q) { return q.sem < sem || (q.sem === sem && (q.exam || 1) <= o[1]); });
         pool = pool.slice();
+        try { var hist = JSON.parse(localStorage.getItem('zz-ns-history') || '[]'); var prevQ = {}; hist.forEach(function (h) { (h.qs || []).forEach(function (x) { prevQ[x] = 1; }); }); var fresh = pool.filter(function (q) { return !prevQ[q.q]; }); if (fresh.length >= 6) pool = fresh; } catch (e) {}
         for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp; }
         var picked = [], seen = {};
         pool.forEach(function (q) { if (!seen[q.skill] && picked.length < 6) { picked.push(q); seen[q.skill] = 1; } });
         pool.forEach(function (q) { if (picked.indexOf(q) < 0 && picked.length < 6) picked.push(q); });
-        st = { g: g, i: 0, picks: [], qs: picked, prog: semLabel + o[0] }; ask();
+        st = { g: g, i: 0, picks: [], qs: picked, pool: pool, prog: semLabel + o[0] }; ask();
       });
       row.appendChild(b);
     });
@@ -144,6 +145,20 @@
       });
     }
 
+    if (qs.length === 6 && st.pool) {
+      var rest = st.pool.filter(function (q) { return qs.indexOf(q) < 0; });
+      if (rest.length >= 4) {
+        var more = el('button', 'zz-btn zz-btn--primary zz-ns__more', '再做 4 題，診斷更準（約 2 分鐘）'); more.type = 'button';
+        more.addEventListener('click', function () {
+          var add = [], seen2 = {};
+          rest.forEach(function (q) { if (!seen2[q.skill] && add.length < 4) { add.push(q); seen2[q.skill] = 1; } });
+          rest.forEach(function (q) { if (add.indexOf(q) < 0 && add.length < 4) add.push(q); });
+          st.qs = qs.concat(add); st.i = 6; ask();
+        });
+        box.appendChild(more);
+        box.appendChild(el('p', 'zz-ns__fine', '6 題是初步判斷；做滿 10 題，每種能力都有 2 題，強項和卡住的地方更可信。'));
+      }
+    }
     var plan = el('section', 'zz-ns__plan');
     plan.appendChild(el('h3', null, '接下來四週這樣練（每週點連結直接做）'));
     var weakUnits = wrong.map(function (i) { return qs[i].unit; }).filter(function (u, i, a) { return a.indexOf(u) === i; });
@@ -163,7 +178,14 @@
       plan.appendChild(ul2);
     }
     var retest = new Date(Date.now() + 28 * 86400000);
-    plan.appendChild(el('p', 'zz-ns__fine', '建議重測日期：' + retest.getFullYear() + '/' + (retest.getMonth() + 1) + '/' + retest.getDate() + '（四週後）。把這頁截圖存起來，重測時對照。'));
+    try { if (qs.length > 6 || !st.pool || st.pool.length - qs.length < 4) {
+      var hist2 = JSON.parse(localStorage.getItem('zz-ns-history') || '[]');
+      var prev = null; for (var hi = hist2.length - 1; hi >= 0; hi--) { if (hist2[hi].g === st.g) { prev = hist2[hi]; break; } }
+      if (prev) plan.appendChild(el('p', 'zz-ns__fine', '和上次（' + prev.date + '，答對 ' + prev.right + '/' + prev.total + '，' + prev.lv + '）比：這次答對 ' + right + '/' + qs.length + '，' + lv.name + '。題目每次隨機抽、盡量不重複，比的是想法有沒有變穩，不是背答案。'));
+      hist2.push({ date: new Date().toISOString().slice(0, 10), g: st.g, prog: st.prog, right: right, total: qs.length, lv: lv.name, stuck: stuck, qs: qs.map(function (q) { return q.q; }) });
+      localStorage.setItem('zz-ns-history', JSON.stringify(hist2.slice(-12)));
+    } } catch (e) {}
+    plan.appendChild(el('p', 'zz-ns__fine', '建議重測日期：' + retest.getFullYear() + '/' + (retest.getMonth() + 1) + '/' + retest.getDate() + '（四週後）。重測時會自動和這次比對（紀錄只存這台裝置）。'));
     box.appendChild(plan);
     // 預留：之後用真實段考分析的數字（例如「段考裡有 X% 學生也錯這類題」）。現在不放任何數字。
     var real = el('aside', 'zz-ns__real');
