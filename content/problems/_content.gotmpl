@@ -16,8 +16,21 @@
       {{ $tagList := slice $g.label $unit "一題多解" }}
       {{ with $level }}{{ $tagList = $tagList | append . }}{{ end }}
       {{ range $methods }}{{ $tagList = $tagList | append . }}{{ end }}
+      {{ $past := slice }}
+      {{ with $t }}{{ range .past }}
+        {{ $label := "" }}{{ $agg := "" }}{{ $hint := "" }}
+        {{ if eq .exam "段考" }}
+          {{ $label = "段考常考題型" }}{{ $agg = "段考常考題型" }}{{ $hint = "解法和段考考過的題目相同，數字不同" }}
+        {{ else if hasPrefix .exam "AMC" }}
+          {{ $label = printf "%v %s 類題" .year .exam }}{{ $agg = "AMC類題" }}{{ $hint = printf "解法和 %v 年 %s 第 %v 題相同，數字不同" .year .exam .no }}
+        {{ else }}
+          {{ $label = printf "%v %s類題" .year .exam }}{{ $agg = printf "%s類題" .exam }}{{ $hint = printf "解法和 %v 年%s第 %v 題相同，數字不同" .year .exam .no }}
+        {{ end }}
+        {{ $past = $past | append (dict "label" $label "tag" $agg "hint" $hint) }}
+        {{ if not (in $tagList $agg) }}{{ $tagList = $tagList | append $agg }}{{ end }}
+      {{ end }}{{ end }}
       {{ $params := dict
-        "short" (partial "zz-cut.html" (dict "s" $q "n" 34)) "key" $key "set" $set.id "no" .no "data" $g.data "grade" $g.id "gradeLabel" $g.label "unit" $unit "methods" $methods "level" $level
+        "short" (partial "zz-cut.html" (dict "s" $q "n" 34)) "key" $key "set" $set.id "no" .no "data" $g.data "grade" $g.id "gradeLabel" $g.label "unit" $unit "methods" $methods "level" $level "past" $past
         "tags" $tagList
         "summary" (printf "%s%s一題多解：%s 共 %d 種解法，附答案、驗算和想一想。" $g.label $unit (partial "zz-cut.html" (dict "s" $q "n" 70)) (len .methods))
         "seo" (dict "title" (printf "%s｜%s%s一題多解｜{brand}" (partial "zz-cut.html" (dict "s" $q "n" 30)) $g.label $unit))

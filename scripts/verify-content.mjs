@@ -184,6 +184,24 @@ for (const k of keys) {
   if (!t.unit) warn(`${k}：problem_tags 沒有 unit`);
   for (const m of t.methods || []) if (!vocab.has(m)) warn(`${k}：解法標籤「${m}」不在 _解法 清單裡`);
   if (t.level !== undefined && !['基礎', '標準', '挑戰'].includes(t.level)) err(`${k}：難度 level 只能是 基礎、標準、挑戰`);
+  if (t.past !== undefined) {
+    const pastExams = ['會考', '學測', '分科', 'AMC 8', 'AMC 10A', 'AMC 10B', 'AMC 12A', 'AMC 12B', '段考'];
+    if (!Array.isArray(t.past) || !t.past.length) err(`${k}：past 要是非空清單`);
+    else {
+      const seenPast = new Set();
+      for (const m of t.past) {
+        if (!m || typeof m !== 'object') { err(`${k}：past 項目格式不對`); continue; }
+        if (!pastExams.includes(m.exam)) err(`${k}：past exam「${m.exam}」不對，只能是 ${pastExams.join('、')}`);
+        if (!String(m.no ?? '').trim()) err(`${k}：past no 不能空`);
+        if (['會考', '學測', '分科'].includes(m.exam) && !/^\d{3}$/.test(String(m.year ?? ''))) err(`${k}：past ${m.exam} year「${m.year}」要是 3 位數民國年（例如 113）`);
+        if (String(m.exam).startsWith('AMC') && !/^\d{4}$/.test(String(m.year ?? ''))) err(`${k}：past ${m.exam} year「${m.year}」要是 4 位數西元年（例如 2024）`);
+        if (m.exam === '段考' && m.year !== undefined) err(`${k}：past 段考不寫 year`);
+        const dupKey = `${m.exam}|${m.year ?? ''}|${m.no ?? ''}`;
+        if (seenPast.has(dupKey)) err(`${k}：past 有重複項目 ${dupKey}`);
+        seenPast.add(dupKey);
+      }
+    }
+  }
 }
 for (const k of Object.keys(ptags)) if (!k.startsWith('_') && !keys.has(k)) warn(`data/problem_tags.json 的 ${k} 沒有對應的題目`);
 

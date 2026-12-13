@@ -14,6 +14,10 @@
     {{ template "_zztag" (dict "t" $g.label "k" "grade") }}
     {{ template "_zztag" (dict "t" $p.Params.unit "k" "unit") }}
     {{ with $p.Params.level }}{{ template "_zztag" (dict "t" . "k" "level") }}{{ end }}
+    {{ $past := slice }}{{ $seenPast := slice }}
+    {{ range $p.Params.past }}{{ if not (in $seenPast .label) }}{{ $seenPast = $seenPast | append .label }}{{ $past = $past | append . }}{{ end }}{{ end }}
+    {{ range first 2 $past }}{{ $label := .label }}{{ $hint := .hint }}{{ with site.GetPage (printf "/tags/%s" .tag) }}<a class="zz-tagchip zz-tagchip--past" href="{{ .RelPermalink }}" title="{{ $hint }}">{{ $label }}</a>{{ else }}<span class="zz-tagchip zz-tagchip--past" title="{{ $hint }}">{{ $label }}</span>{{ end }}{{ end }}
+    {{ if gt (len $past) 2 }}{{ $hiddenPast := slice }}{{ range after 2 $past }}{{ $hiddenPast = $hiddenPast | append .label }}{{ end }}<span class="zz-tagchip zz-tagchip--past zz-tagchip--past-more" title="{{ delimit $hiddenPast "、" }}">+{{ sub (len $past) 2 }}</span>{{ end }}
     {{ range $p.Params.methods }}{{ template "_zztag" (dict "t" . "k" "method") }}{{ end }}
   </p>
   <p class="zz-yiti__hint">先自己算，寫下答案對一對，再點開解法看別的想法。</p>
