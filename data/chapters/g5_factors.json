@@ -67,18 +67,21 @@
   "mid": [
    {
     "id": "pa1",
+    "card": "factor",
     "text": "36 有幾個因數？",
     "ans": 9,
     "calc": "F(36).length"
    },
    {
     "id": "pa2",
+    "card": "common",
     "text": "12 和 20 的最大公因數是多少？",
     "ans": 4,
     "calc": "gcd(12,20)"
    },
    {
     "id": "pa3",
+    "card": "factor",
     "text": "下面哪一個數是 45 的因數？",
     "choices": [
      "6",
@@ -92,18 +95,21 @@
   "hard": [
    {
     "id": "ph1",
+    "card": "common",
     "text": "48 和 72 的最大公因數是多少？",
     "ans": 24,
     "calc": "gcd(48,72)"
    },
    {
     "id": "ph2",
+    "card": "use",
     "text": "長 24 公分、寬 18 公分的長方形紙，剪成大小一樣、邊長最長的正方形，沒有剩下。正方形的邊長是幾公分？",
     "ans": 6,
     "calc": "gcd(24,18)"
    },
    {
     "id": "ph3",
+    "card": "factor",
     "text": "是 6 的因數，或是 8 的因數的數，一共有幾個？",
     "ans": 6,
     "calc": "new Set([...F(6),...F(8)]).size"
@@ -112,6 +118,7 @@
   "easy": [
    {
     "id": "pe1",
+    "card": "factor",
     "text": "12 ÷ 3 = 4，下面哪一句是對的？",
     "choices": [
      "3 是 12 的因數",
@@ -122,12 +129,14 @@
    },
    {
     "id": "pe2",
+    "card": "factor",
     "text": "10 有幾個因數？",
     "ans": 4,
     "calc": "F(10).length"
    },
    {
     "id": "pe3",
+    "card": "common",
     "text": "8 和 12 的公因數中，最大的是多少？",
     "ans": 4,
     "calc": "gcd(8,12)"

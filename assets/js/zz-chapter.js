@@ -158,7 +158,7 @@
 
     /* ---------- 起點小測驗：第一段 3 題，對 2 題以上接 3 題難題，不然接 3 題基礎題 ---------- */
     function placement() {
-      var P = D.placement, k = 0, mid = 0, side = 0, sideKind = '', qs = P.mid.slice();
+      var P = D.placement, k = 0, mid = 0, side = 0, sideKind = '', qs = P.mid.slice(), weak = [];
       function render() {
         var q = qs[k];
         view.innerHTML = '<div class="zz-ch__play"><div class="zz-ch__bar"><button type="button" class="zz-btn zz-btn--sm zz-ch__back">‹ 回地圖</button><span>起點小測驗</span><span class="zz-ch__count">第 ' + (k + 1) + '／6 題</span></div>' +
@@ -172,7 +172,7 @@
         function go(v) {
           var r = v == null ? { ok: false } : check(q, v);
           if (r.bad) { view.querySelector('.zz-ch__fb').textContent = '請只寫整數，負數前面加負號。'; return; }
-          if (r.ok) { if (k < 3) mid++; else side++; }
+          if (r.ok) { if (k < 3) mid++; else side++; } else if (q.card && weak.indexOf(q.card) < 0) weak.push(q.card);
           k++;
           if (k === 3) { sideKind = mid >= 2 ? 'hard' : 'easy'; qs = qs.concat(P[sideKind]); }
           if (k < 6) render(); else result();
@@ -187,6 +187,7 @@
         track('chapter_placement_done', { chapter: id, tier: tier });
         view.innerHTML = '<div class="zz-ch__result">' + (kid ? '<div class="zz-ch__pair">' + B.img('tuantuan-cheer', 'zz-ch__big', '') + B.img('diandian-cheer', 'zz-ch__big', '') + '</div>' : '') +
           '<p class="zz-ch__kicker">你的起點</p><p class="zz-ch__tier">' + TIERS[tier].name + '路線</p><p>' + TIER_INFO[tier] + '</p>' +
+          (weak.length ? '<p class="zz-ch__note">剛才有幾題卡住，先看這幾張觀念卡，出發會順很多：</p>' + weak.map(function (k) { return cardHTML(k); }).join('') : '<p class="zz-ch__note">剛才的題目都順順的，直接出發吧。</p>') +
           '<div class="zz-ch__acts"><button type="button" class="zz-btn zz-btn--primary zz-ch__go0">出發去第 1 站</button><button type="button" class="zz-btn zz-ch__pick">我想走別條路</button></div></div>';
         top();
         view.querySelector('.zz-ch__go0').addEventListener('click', function () { station(0); });
