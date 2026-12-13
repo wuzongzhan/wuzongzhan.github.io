@@ -20,34 +20,63 @@
   function start() {
     var box = el('div', 'zz-ns__card');
     box.appendChild(el('p', 'zz-ns__kicker', '6 題・大約 3 分鐘'));
-    box.appendChild(el('h2', 'zz-ns__h', '孩子現在讀幾年級？'));
+    box.appendChild(el('h2', 'zz-ns__h', '現在讀哪個學段？'));
     box.appendChild(el('p', 'zz-ns__lead', '不用計算紙，憑想法選答案。看的是怎麼想，不是算多快。'));
     var row = el('div', 'zz-ns__grades');
-    D.order.forEach(function (g) {
-      var b = el('button', 'zz-btn zz-btn--primary zz-ns__g', esc(D.grades[g].label));
-      b.type = 'button';
-      b.addEventListener('click', function () { progress(g); });
+    [['國小', ['g5', 'g6']], ['國中', ['g7', 'g8', 'g9']], ['高中', []]].forEach(function (s) {
+      var b = el('button', 'zz-btn zz-btn--primary zz-ns__g', s[0]); b.type = 'button';
+      b.addEventListener('click', function () { s[1].length ? pickGrade(s[0], s[1]) : seniorSoon(); });
       row.appendChild(b);
     });
     box.appendChild(row);
     box.appendChild(el('p', 'zz-ns__fine', '做完馬上出報告。答案只留在這個畫面，不會存起來或送出去。'));
     show(box);
   }
-
-  function progress(g) {
+  function seniorSoon() {
+    var box = el('div', 'zz-ns__card');
+    box.appendChild(el('h2', 'zz-ns__h', '高中檢測準備中'));
+    box.appendChild(el('p', 'zz-ns__lead', '先去題庫挑程度做，錯題會自動收進錯題本。'));
+    box.appendChild(link('zz-btn zz-btn--primary', '/problems/?g=g10', '去高中題庫'));
+    show(box);
+  }
+  function pickGrade(seg, gs) {
+    var box = el('div', 'zz-ns__card');
+    box.appendChild(el('p', 'zz-ns__kicker', esc(seg)));
+    box.appendChild(el('h2', 'zz-ns__h', '幾年級？'));
+    var row = el('div', 'zz-ns__grades');
+    gs.forEach(function (g) {
+      var b = el('button', 'zz-btn zz-btn--primary zz-ns__g', esc(D.grades[g].label)); b.type = 'button';
+      b.addEventListener('click', function () { pickSem(g); });
+      row.appendChild(b);
+    });
+    box.appendChild(row); show(box);
+  }
+  function pickSem(g) {
     var box = el('div', 'zz-ns__card');
     box.appendChild(el('p', 'zz-ns__kicker', esc(D.grades[g].label)));
-    box.appendChild(el('h2', 'zz-ns__h', '目前進度到哪一次段考？'));
+    box.appendChild(el('h2', 'zz-ns__h', '上學期還是下學期？'));
+    var row = el('div', 'zz-ns__grades');
+    [['上學期', 1], ['下學期', 2]].forEach(function (s) {
+      var b = el('button', 'zz-btn zz-btn--primary zz-ns__g', s[0]); b.type = 'button';
+      b.addEventListener('click', function () { pickExam(g, s[1], s[0]); });
+      row.appendChild(b);
+    });
+    box.appendChild(row); show(box);
+  }
+  function pickExam(g, sem, semLabel) {
+    var box = el('div', 'zz-ns__card');
+    box.appendChild(el('p', 'zz-ns__kicker', esc(D.grades[g].label) + '・' + semLabel));
+    box.appendChild(el('h2', 'zz-ns__h', '進度到哪一次段考？'));
     box.appendChild(el('p', 'zz-ns__lead', '只出已經教過的範圍，沒學過的不會拿來考。'));
     var row = el('div', 'zz-ns__grades');
-    [['上學期第一次段考', 1, 1], ['上學期第二次段考', 1, 2], ['上學期第三次段考', 1, 3], ['下學期第一次段考', 2, 1], ['下學期第二次段考', 2, 2], ['下學期第三次段考', 2, 3]].forEach(function (o) {
-      var b = el('button', 'zz-btn zz-btn--primary zz-ns__g', o[0] + '<small>只出這個範圍教過的</small>'); b.type = 'button';
+    [['第一次段考', 1], ['第二次段考', 2], ['第三次段考', 3]].forEach(function (o) {
+      var b = el('button', 'zz-btn zz-btn--primary zz-ns__g', o[0]); b.type = 'button';
       b.addEventListener('click', function () {
-        var pool = D.grades[g].qs.filter(function (q) { return q.sem < o[1] || (q.sem === o[1] && (q.exam || 1) <= o[2]); });
+        var pool = D.grades[g].qs.filter(function (q) { return q.sem < sem || (q.sem === sem && (q.exam || 1) <= o[1]); });
         var picked = [], seen = {};
         pool.forEach(function (q) { if (!seen[q.skill] && picked.length < 6) { picked.push(q); seen[q.skill] = 1; } });
         pool.forEach(function (q) { if (picked.indexOf(q) < 0 && picked.length < 6) picked.push(q); });
-        st = { g: g, i: 0, picks: [], qs: picked, prog: o[0] }; ask();
+        st = { g: g, i: 0, picks: [], qs: picked, prog: semLabel + o[0] }; ask();
       });
       row.appendChild(b);
     });
