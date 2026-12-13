@@ -33,6 +33,7 @@ html:not(.dark) .zz-today__title { background-image: linear-gradient(transparent
 html.dark .zz-today__kicker { color: var(--zz-highlight); }
 .zz-today__lead { margin: 0.75rem 0 0; color: var(--zz-muted); font-size: 1.05rem; }
 
+.zz-gradepick__stage { align-self: center; font-size: 0.8rem; font-weight: 700; color: var(--zz-muted); margin-left: 0.4rem; }
 .zz-gradepick { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
 .zz-gradepick__b {
   flex: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;

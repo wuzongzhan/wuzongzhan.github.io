@@ -1,8 +1,8 @@
 ---
-title: 數學腦開發中｜吳宗展的國中小數學
-summary: 小三到高三數學一題多解：國中段考題與樣卷、國小依康軒南一翰林單元找題目，每天一題附圖解，還有 AMC 8、AMC 10、AMC 12 資優競賽題庫。吳宗展老師整理。
+title: 數學腦開發中｜吳宗展的國小・國中・高中數學
+summary: 國小、國中、高中數學一題多解，全部免費、不用登入：國小依康軒南一翰林單元找題目，國中段考題與樣卷，高中學測分科類題，每天一題附圖解，還有 AMC 8、AMC 10、AMC 12 資優競賽題庫。吳宗展老師整理。
 seo:
-  title: 數學腦開發中｜吳宗展的國中小數學：一題多解・段考題・每日一題
+  title: 數學腦開發中｜吳宗展的國小國中高中數學：一題多解・段考題・每日一題
 type: landing
 math: true
 sections:
@@ -13,7 +13,7 @@ sections:
       h1: true
       kicker: 數學腦開發中・今日一題
       title: 今天想練哪一題？
-      lead: 選你的年級，先自己算，再看兩三種解法。
+      lead: 國小、國中、高中都有。先選學段和年級，自己算，再看兩三種解法。全部免費，不用登入。
       start: '2026-12-12'
     design:
       spacing:
@@ -50,7 +50,7 @@ sections:
         - kind: bank
           icon: 題
           title: 一題多解題庫
-          text: 依年級和單元找題目，每題都有兩三種解法。
+          text: 依學段、年級和單元找題目，不用一次做完，挑你現在的單元就好。每題都有兩三種解法。
           url: problems/
   # 國小專區：小五、小六、依版本找單元、基礎練功房四張卡片
   - block: zz-zones
@@ -115,6 +115,27 @@ sections:
           url: courses/g9-math/#g9a-1-q7
           pic: g9a-1-q7
           pdf: /uploads/quiz-samples/g9/g9a-3.pdf
+  - block: zz-zones
+    id: senior
+    content:
+      title: 高中專區
+      text: 高一到高三也有一題多解，含學測、分科類題。先自己想，再對照兩三種解法。
+      cards:
+        - grade: 高一
+          topic: 多項式・數列・排列組合
+          hook: 先挑你現在的單元做，不用從頭刷完整個題庫。
+          cta: 進高一專區
+          url: courses/senior/g10/
+        - grade: 高二
+          topic: 三角函數・指數對數・向量
+          hook: 條件機率有闖關章節「已知之後」，先測起點再選路線。
+          cta: 進高二專區
+          url: courses/senior/g11/
+        - grade: 高三
+          topic: 極限・微積分・機率分布
+          hook: 學測、分科類題都標好了，搜尋打「學測」或「分科」就找得到。
+          cta: 進高三專區
+          url: courses/senior/g12/
   - block: zz-more
     content:
       items:
@@ -142,7 +163,7 @@ sections:
       cta:
         text: 3 分鐘測孩子的數感
         url: check/
-        note: 小五到國三・6 題・不用登入
+        note: 小五到國三・6 題・免費・不用登入
       compare:
         title: 同一題，兩種想法
         question: 1 + 2 + 3 + … + 100 等於多少？
@@ -174,5 +195,5 @@ sections:
         - text: 國中段考樣卷
           url: courses/exam-notes/
       contact_title: 聯絡我
-      contact_text: 想問上課時間、孩子的程度或教材，LINE 官方帳號和詢問表單正在準備，開放後會放在這裡。
+      contact_text: 想問上課時間、孩子的程度或教材，LINE 官方帳號和詢問表單正在準備，開放後會放在這裡。隱私白話說：這個網站免費、不用登入；做題進度、錯題本和闖關紀錄只存在你這台裝置的瀏覽器裡，不會送到老師這裡，換裝置不會同步，清瀏覽器資料就會消失。網站有 Google Analytics 流量統計，預設不同意就不送資料，第一次進站時可以選「不用了」。
 ---

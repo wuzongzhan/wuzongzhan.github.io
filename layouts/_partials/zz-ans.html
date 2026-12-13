@@ -22,9 +22,10 @@
 <div class="zz-ans" data-key="{{ $.key }}" data-ans="{{ . | jsonify }}"{{ if $.daily }} data-daily{{ end }}>
   <form novalidate>
     <p class="zz-ans__title">寫下你的答案</p>
+    <p class="zz-ans__tip">格式這樣寫：分數寫 3/4，根號寫 sqrt(2) 或 √2，圓周率寫 pi 或 π，小數直接寫 0.5，不用加單位（單位已經標在格子旁邊）。如果算出來是對的卻被判錯，先檢查是不是格式或單位寫法不一樣。</p>
     <div class="zz-ans__row">
       {{ range $k, $p := .parts }}
-      <label class="zz-ans__part">{{ with $p.label }}<span>{{ . }}</span>{{ end }}<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="答案{{ with $p.label }}（{{ . }}）{{ end }}">{{ with $p.unit }}<span>{{ . }}</span>{{ end }}</label>
+      <label class="zz-ans__part">{{ with $p.label }}<span>{{ . }}</span>{{ end }}<input type="text" placeholder="例如 3/4" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="答案{{ with $p.label }}（{{ . }}）{{ end }}">{{ with $p.unit }}<span>{{ . }}</span>{{ end }}</label>
       {{ end }}
       <button type="submit" class="zz-btn zz-btn--sm zz-btn--primary zz-ans__go">對答案</button>
     </div>

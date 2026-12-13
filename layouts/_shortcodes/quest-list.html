@@ -6,9 +6,9 @@
   {{ $g := . }}
   {{ $mine := slice }}
   {{ range $quests }}{{ if and $g.url (eq (strings.TrimPrefix "/" .Parent.RelPermalink) $g.url) }}{{ $mine = $mine | append . }}{{ end }}{{ end }}
-  {{ with $mine }}
   <section class="zz-quests__grade">
-    <h2 class="zz-quests__h">{{ $g.label }}</h2>
+    <h2 class="zz-quests__h">{{ $g.label }}{{ if not $mine }}<small>闖關章節準備中，先去題庫挑這個年級的題目練</small>{{ end }}</h2>
+    {{ with $mine }}
     <div class="zz-quests__grid">
       {{ range sort . "Weight" }}
         {{ $name := index (split .Title "：") 0 }}
@@ -21,7 +21,7 @@
         </a>
       {{ end }}
     </div>
+    {{ end }}
   </section>
-  {{ end }}
 {{ end }}
 </div>

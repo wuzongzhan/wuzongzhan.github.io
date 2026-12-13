@@ -179,7 +179,7 @@
     if (box.getAttribute('data-key')) markWrong(box.getAttribute('data-key'));
     var msg = box.querySelector('.zz-ans__msg');
     msg.className = 'zz-ans__msg is-wrong';
-    msg.textContent = WRONG[tries % WRONG.length];
+    msg.textContent = WRONG[tries % WRONG.length] + (box.querySelector('input') ? ' 填充題也檢查一下格式：分數寫 3/4、根號 sqrt(2)、不用加單位。' : '');
   }
   function wire(box, onRight) {
     if (box.dataset.ready) return;
@@ -189,8 +189,20 @@
     var tries = 0;
     box.querySelectorAll('.zz-choices').forEach(function (wrap) {
       var btns = Array.prototype.slice.call(wrap.querySelectorAll('.zz-choice'));
+      var orig = btns.slice();
       for (var i = btns.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = btns[i]; btns[i] = btns[j]; btns[j] = tmp; }
-      btns.forEach(function (b, i) { var lab = b.querySelector('b'); if (lab) lab.textContent = '(' + 'ABCDE'[i] + ')'; wrap.appendChild(b); });
+      var map = {};
+      btns.forEach(function (b, i) { var lab = b.querySelector('b'); if (lab) lab.textContent = '(' + 'ABCDE'[i] + ')'; wrap.appendChild(b); map['ABCDE'[orig.indexOf(b)]] = 'ABCDE'[i]; });
+      // 詳解字母同步洗牌後的新字母
+      var scope = box.closest('article') || box.parentElement;
+      if (scope) scope.querySelectorAll('.zz-sol__body').forEach(function (sol) {
+        var walker = document.createTreeWalker(sol, NodeFilter.SHOW_TEXT);
+        var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(function (n) {
+          n.nodeValue = n.nodeValue.replace(/\(([A-E])\)/g, function (m, c) { return '(' + (map[c] || c) + ')'; })
+            .replace(/選\s*([A-E])(?![A-Za-z])/g, function (m, c) { return '選 ' + (map[c] || c); });
+        });
+      });
     });
     if (solved()[key]) box.classList.add('is-solved');
     if (spec.multi) {
