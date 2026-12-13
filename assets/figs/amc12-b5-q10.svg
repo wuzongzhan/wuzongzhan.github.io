@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 210" class="zf" role="img" aria-label="函數 f 反覆迭代形成循環的示意圖，由 x 依序送到 f of x、f 二次 of x 等再回到起點">
+<text x="230" y="30" text-anchor="middle" class="zf-l">迭代 $f$</text>
+<circle cx="90" cy="115" r="34" class="zf-box"/><circle cx="200" cy="70" r="34" class="zf-box"/><circle cx="330" cy="70" r="38" class="zf-box"/><circle cx="390" cy="150" r="38" class="zf-box"/>
+<text x="90" y="121" text-anchor="middle" class="zf-l">x</text><text x="200" y="76" text-anchor="middle" class="zf-s">f(x)</text><text x="330" y="76" text-anchor="middle" class="zf-s">f²(x)</text><text x="390" y="156" text-anchor="middle" class="zf-s">f³(x)</text>
+<path d="M118 92 Q150 62 164 62" fill="none" class="zf-ln"/><path d="M236 70 L288 70" class="zf-ln"/><path d="M360 96 Q392 112 392 108" fill="none" class="zf-ln"/><path d="M354 164 Q210 205 122 140" fill="none" class="zf-ln"/>
+<polygon points="164,56 164,70 176,62" class="zf-fill"/><polygon points="288,64 288,76 300,70" class="zf-fill"/><polygon points="386,108 398,108 392,120" class="zf-fill"/><polygon points="122,140 136,142 128,130" class="zf-fill"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 210" class="zf" role="img" aria-label="八乘八排列棋盤示意圖，對角線格子與第一列第二格為禁止位置">
+<rect x="110" y="35" width="240" height="160" class="zf-box"/>
+<line x1="110" y1="35" x2="110" y2="195" class="zf-ln zf-thin"/><line x1="140" y1="35" x2="140" y2="195" class="zf-ln zf-thin"/><line x1="170" y1="35" x2="170" y2="195" class="zf-ln zf-thin"/><line x1="200" y1="35" x2="200" y2="195" class="zf-ln zf-thin"/><line x1="230" y1="35" x2="230" y2="195" class="zf-ln zf-thin"/><line x1="260" y1="35" x2="260" y2="195" class="zf-ln zf-thin"/><line x1="290" y1="35" x2="290" y2="195" class="zf-ln zf-thin"/><line x1="320" y1="35" x2="320" y2="195" class="zf-ln zf-thin"/><line x1="350" y1="35" x2="350" y2="195" class="zf-ln zf-thin"/>
+<line x1="110" y1="35" x2="350" y2="35" class="zf-ln zf-thin"/><line x1="110" y1="55" x2="350" y2="55" class="zf-ln zf-thin"/><line x1="110" y1="75" x2="350" y2="75" class="zf-ln zf-thin"/><line x1="110" y1="95" x2="350" y2="95" class="zf-ln zf-thin"/><line x1="110" y1="115" x2="350" y2="115" class="zf-ln zf-thin"/><line x1="110" y1="135" x2="350" y2="135" class="zf-ln zf-thin"/><line x1="110" y1="155" x2="350" y2="155" class="zf-ln zf-thin"/><line x1="110" y1="175" x2="350" y2="175" class="zf-ln zf-thin"/><line x1="110" y1="195" x2="350" y2="195" class="zf-ln zf-thin"/>
+<line x1="110" y1="35" x2="140" y2="55" class="zf-ln"/><line x1="140" y1="35" x2="110" y2="55" class="zf-ln"/>
+<line x1="140" y1="55" x2="170" y2="75" class="zf-ln"/><line x1="170" y1="55" x2="140" y2="75" class="zf-ln"/>
+<line x1="170" y1="75" x2="200" y2="95" class="zf-ln"/><line x1="200" y1="75" x2="170" y2="95" class="zf-ln"/>
+<line x1="200" y1="95" x2="230" y2="115" class="zf-ln"/><line x1="230" y1="95" x2="200" y2="115" class="zf-ln"/>
+<line x1="230" y1="115" x2="260" y2="135" class="zf-ln"/><line x1="260" y1="115" x2="230" y2="135" class="zf-ln"/>
+<line x1="260" y1="135" x2="290" y2="155" class="zf-ln"/><line x1="290" y1="135" x2="260" y2="155" class="zf-ln"/>
+<line x1="290" y1="155" x2="320" y2="175" class="zf-ln"/><line x1="320" y1="155" x2="290" y2="175" class="zf-ln"/>
+<line x1="320" y1="175" x2="350" y2="195" class="zf-ln"/><line x1="350" y1="175" x2="320" y2="195" class="zf-ln"/>
+<line x1="140" y1="35" x2="170" y2="55" class="zf-ln"/><line x1="170" y1="35" x2="140" y2="55" class="zf-ln"/>
+<text x="230" y="24" text-anchor="middle" class="zf-s">× 為禁止位置</text>
+</svg>

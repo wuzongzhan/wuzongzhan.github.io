@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 260" class="zf" role="img" aria-label="拋物線 y 等於 x 平方加1，點 P(0,-3) 在拋物線下方，過 P 的兩條切線與拋物線圍成區域">
+<line x1="50" y1="215" x2="420" y2="215" class="zf-ln zf-thin"/><line x1="230" y1="245" x2="230" y2="35" class="zf-ln zf-thin"/>
+<text x="425" y="220" class="zf-s">x</text><text x="220" y="30" class="zf-s">y</text>
+<path d="M110,45 Q230,275 350,45" fill="none" class="zf-ln"/>
+<line x1="230" y1="235" x2="130" y2="85" class="zf-ln"/><line x1="230" y1="235" x2="330" y2="85" class="zf-ln"/>
+<circle cx="230" cy="235" r="4" class="zf-ln"/>
+<text x="242" y="240" class="zf-l">P(0,−3)</text><text x="340" y="60" class="zf-i">y=x²+1</text>
+<text x="105" y="120" class="zf-s">切線</text><text x="325" y="120" class="zf-s">切線</text>
+</svg>

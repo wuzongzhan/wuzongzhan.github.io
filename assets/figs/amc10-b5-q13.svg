@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 190" class="zf" role="img" aria-label="邏輯敘述示意圖：甲說乙是說假話的人，乙說丙是說假話的人，丙說甲和乙是同一類人">
+<rect x="25" y="55" width="125" height="80" class="zf-ln"/>
+<text x="87" y="85" text-anchor="middle" class="zf-l">甲</text>
+<text x="87" y="112" text-anchor="middle" class="zf-s">「乙是說假話的人」</text>
+<rect x="167" y="55" width="125" height="80" class="zf-ln"/>
+<text x="229" y="85" text-anchor="middle" class="zf-l">乙</text>
+<text x="229" y="112" text-anchor="middle" class="zf-s">「丙是說假話的人」</text>
+<rect x="310" y="55" width="125" height="80" class="zf-ln"/>
+<text x="372" y="85" text-anchor="middle" class="zf-l">丙</text>
+<text x="372" y="112" text-anchor="middle" class="zf-s">「甲和乙是同一類人」</text>
+<text x="230" y="168" text-anchor="middle" class="zf-s">每人不是永遠說真話，就是永遠說假話</text>
+</svg>

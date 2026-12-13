@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 260" class="zf" role="img" aria-label="複數平面上標出虛根 2+i 及其共軛根 2-i，實係數多項式的虛根成共軛對出現">
+<text x="230" y="24" text-anchor="middle" class="zf-l">實係數多項式：虛根成共軛對</text>
+<line x1="60" y1="130" x2="400" y2="130" class="zf-ln zf-thin"/><line x1="150" y1="235" x2="150" y2="40" class="zf-ln zf-thin"/>
+<text x="405" y="135" class="zf-s">實軸</text><text x="158" y="50" class="zf-s">虛軸</text>
+<line x1="270" y1="70" x2="270" y2="190" class="zf-ln zf-dash"/>
+<circle cx="270" cy="70" r="5" class="zf-ln"/><circle cx="270" cy="190" r="5" class="zf-ln"/>
+<text x="285" y="75" class="zf-l">2+i</text><text x="285" y="195" class="zf-l">2−i</text>
+<text x="270" y="150" text-anchor="middle" class="zf-s">2</text>
+</svg>

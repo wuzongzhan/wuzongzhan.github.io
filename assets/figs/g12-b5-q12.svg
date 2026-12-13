@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 260" class="zf" role="img" aria-label="無窮等比數列首項2公比r，全級數與偶數項級數分組示意，偶數項為第2、4、6項">
+<text x="230" y="28" text-anchor="middle" class="zf-l">首項 2，公比 r（|r| &lt; 1）</text>
+<line x1="50" y1="115" x2="420" y2="115" class="zf-ln zf-thin"/>
+<text x="80" y="105" text-anchor="middle" class="zf-l">2</text><text x="140" y="105" text-anchor="middle" class="zf-l">2r</text><text x="200" y="105" text-anchor="middle" class="zf-l">2r²</text><text x="260" y="105" text-anchor="middle" class="zf-l">2r³</text><text x="320" y="105" text-anchor="middle" class="zf-l">2r⁴</text><text x="380" y="105" text-anchor="middle" class="zf-l">…</text>
+<path d="M55,135 L405,135" class="zf-ln"/><text x="230" y="160" text-anchor="middle" class="zf-s">全級數 S</text>
+<line x1="140" y1="125" x2="140" y2="185" class="zf-ln zf-dash"/><line x1="260" y1="125" x2="260" y2="185" class="zf-ln zf-dash"/>
+<text x="200" y="210" text-anchor="middle" class="zf-i">偶數項級數 E = 2r + 2r³ + 2r⁵ + …</text>
+<text x="230" y="240" text-anchor="middle" class="zf-s">已知 S 與 E 的乘積</text>
+</svg>
