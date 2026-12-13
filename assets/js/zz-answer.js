@@ -109,8 +109,8 @@
     return d.toISOString().slice(0, 10);
   }
   function solved() { return store('zz-solved') || {}; }
-  function markSolved(key) { var s = solved(); s[key] = today(); store('zz-solved', s); var w = store('zz-wrong') || {}; delete w[key]; store('zz-wrong', w); }
-  function markWrong(key) { var w = store('zz-wrong') || {}; var e = w[key] || { n: 0 }; e.n++; e.date = today(); e.title = document.title.split('｜')[0]; w[key] = e; store('zz-wrong', w); }
+  function markSolved(key) { var s = solved(); s[key] = today(); store('zz-solved', s); var w = store('zz-wrong') || {}; if (w[key]) { w[key].ok = (w[key].ok || 0) + 1; if (w[key].ok >= 3) delete w[key]; store('zz-wrong', w); } }
+  function markWrong(key) { var w = store('zz-wrong') || {}; var e = w[key] || { n: 0 }; e.n++; e.ok = 0; e.date = today(); e.title = document.title.split('｜')[0]; w[key] = e; store('zz-wrong', w); }
   /* 送一筆作答紀錄到 Google Analytics（有裝、訪客沒拒絕才會送）：每日一題是 daily_answer，題庫是 practice_answer */
   function track(box, key, right, tries) {
     if (typeof window.gtag !== 'function') return;
@@ -187,6 +187,11 @@
     var spec; try { spec = JSON.parse(box.getAttribute('data-ans')); } catch (e) { return; }
     var key = box.getAttribute('data-key');
     var tries = 0;
+    box.querySelectorAll('.zz-choices').forEach(function (wrap) {
+      var btns = Array.prototype.slice.call(wrap.querySelectorAll('.zz-choice'));
+      for (var i = btns.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = btns[i]; btns[i] = btns[j]; btns[j] = tmp; }
+      btns.forEach(function (b, i) { var lab = b.querySelector('b'); if (lab) lab.textContent = '(' + 'ABCDE'[i] + ')'; wrap.appendChild(b); });
+    });
     if (solved()[key]) box.classList.add('is-solved');
     if (spec.multi) {
       var btns = box.querySelectorAll('.zz-choice');

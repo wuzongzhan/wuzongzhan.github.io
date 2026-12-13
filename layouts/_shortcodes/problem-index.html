@@ -139,7 +139,7 @@
     var html = '<p class="zz-mine__stats">今天完成 <b>' + todayN + '</b> 題・累計完成 <b>' + sk.length + '</b> 題・錯題本 <b>' + wk.length + '</b> 題</p>';
     if (wk.length) {
       html += '<h2 class="zz-mine__h">錯題本，先把這些弄懂</h2><ul class="zz-problist">' + wk.map(function (k) {
-        return '<li><a href="/problems/' + k + '/">' + (wrong[k].title || k) + '</a><small>錯 ' + wrong[k].n + ' 次</small></li>';
+        return '<li><a href="/problems/' + k + '/">' + (wrong[k].title || k) + '</a><small>錯 ' + wrong[k].n + ' 次・已答對 ' + (wrong[k].ok || 0) + '/3</small></li>';
       }).join('') + '</ul>';
     }
     mine.innerHTML = html; mine.hidden = false;
