@@ -32,8 +32,8 @@
     <h2 class="zz-probpage__h">下一題這樣選</h2>
     {{ range $order }}{{ $l := . }}{{ $group := slice }}{{ range $same }}{{ if eq (strings.TrimSuffix "題" (.Params.level | default "")) $l }}{{ $group = $group | append . }}{{ end }}{{ end }}
     {{ with $group }}
-    <h3 class="zz-probpage__route">{{ index $routeName $l }}練習（{{ $l }}）{{ if eq $l $lv }}・和這題同程度{{ end }}</h3>
-    <ul class="zz-problist">{{ range first 3 . }}<li><a href="{{ .RelPermalink }}">{{ .Params.short }}</a></li>{{ end }}</ul>
+    <h3 class="zz-probpage__route" data-route="{{ $l }}"{{ if eq $l $lv }} data-same="1"{{ end }}>{{ index $routeName $l }}練習（{{ $l }}）{{ if eq $l $lv }}・和這題同程度{{ end }}</h3>
+    <ul class="zz-problist" data-route-list="{{ $l }}">{{ range first 3 . }}<li><a href="{{ .RelPermalink }}">{{ .Params.short }}</a></li>{{ end }}</ul>
     {{ end }}{{ end }}
     <p class="zz-probpage__tip">這題答錯，先做低一階的；答對又不吃力，就往高一階走。</p>
   </section>

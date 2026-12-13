@@ -119,6 +119,49 @@
     });
   }
   var WRONG = ['再想想，差一點點。', '還不對，可以先看一種解法再回來。', '別急，先檢查一下計算。'];
+
+  var CHEER = ['很好，這題拿下了。', '漂亮，觀念有通。', '穩穩的，繼續保持。', '這題的陷阱你躲過了。'];
+  function showNext(box, key) {
+    var more = document.querySelector('.zz-probpage__more');
+    if (!more || box.querySelector('.zz-next')) return;
+    var sv = solved();
+    var todayN = Object.keys(sv).filter(function (k) { return sv[k] === today(); }).length;
+    var order = ['基礎', '標準', '挑戰'];
+    var sameH = more.querySelector('[data-same="1"]');
+    var cur = sameH ? order.indexOf(sameH.getAttribute('data-route')) : 1;
+    function firstLink(levelIdx) {
+      if (levelIdx < 0 || levelIdx > 2) return null;
+      var list = more.querySelector('[data-route-list="' + order[levelIdx] + '"]');
+      if (!list) return null;
+      var links = list.querySelectorAll('a');
+      for (var i = 0; i < links.length; i++) {
+        var k = (links[i].getAttribute('href') || '').split('/').filter(Boolean).pop();
+        if (!sv[k]) return links[i];
+      }
+      return links[0] || null;
+    }
+    var next = firstLink(cur), up = firstLink(cur + 1);
+    var div = document.createElement('div');
+    div.className = 'zz-next';
+    var p = document.createElement('p');
+    p.textContent = CHEER[todayN % CHEER.length] + '今天已經完成 ' + todayN + ' 題，要不要再來一題？';
+    div.appendChild(p);
+    var row = document.createElement('div'); row.className = 'zz-next__row';
+    function btn(link, label, primary) {
+      if (!link) return;
+      var a = document.createElement('a');
+      a.href = link.getAttribute('href'); a.textContent = label;
+      a.className = 'zz-btn' + (primary ? ' zz-btn--primary' : '');
+      row.appendChild(a);
+    }
+    btn(next, '下一題，同程度', true);
+    btn(up, '挑戰升一階', false);
+    var back = document.createElement('a');
+    back.href = '/problems/'; back.textContent = '回題庫挑題'; back.className = 'zz-btn';
+    row.appendChild(back);
+    div.appendChild(row);
+    box.querySelector('.zz-ans__msg').after(div);
+  }
   function done(box, key, tries, onRight) {
     track(box, key, true, tries);
     markSolved(key);
@@ -126,6 +169,7 @@
     var msg = box.querySelector('.zz-ans__msg');
     msg.className = 'zz-ans__msg is-right';
     msg.textContent = tries === 0 ? '答對了！一次就中。看看別的解法有沒有更快的？' : '答對了！看看別的解法，下次會更快。';
+    showNext(box, key);
     box.dispatchEvent(new CustomEvent('zz:solved', { bubbles: true, detail: key }));
     if (onRight) onRight(key);
   }

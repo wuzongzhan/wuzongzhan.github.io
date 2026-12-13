@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 245" class="zf" role="img" aria-label="g8-b5-q18：三角形 ABC 中 D 在 AB 上，E、F 在 BC 上，BE 為6、EF 為3、FC 為4，連 DE 與 AF">
+<polygon points="170,35 40,210 340,210" class="zf-ln zf-bg"/>
+<line x1="105" y1="122" x2="178" y2="210" class="zf-ln zf-thin zf-acc"/>
+<line x1="170" y1="35" x2="247" y2="210" class="zf-ln zf-thin zf-acc"/>
+<text x="170" y="27" text-anchor="middle" class="zf-s">A</text>
+<text x="28" y="216" class="zf-s">B</text>
+<text x="346" y="216" class="zf-s">C</text>
+<text x="92" y="120" class="zf-s">D</text>
+<text x="178" y="230" text-anchor="middle" class="zf-s">E</text>
+<text x="247" y="230" text-anchor="middle" class="zf-s">F</text>
+<text x="109" y="230" text-anchor="middle" class="zf-s zf-a">6</text>
+<text x="212" y="230" text-anchor="middle" class="zf-s zf-a">3</text>
+<text x="293" y="230" text-anchor="middle" class="zf-s zf-a">4</text>
+</svg>

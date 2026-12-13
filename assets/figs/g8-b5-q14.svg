@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 138" class="zf" role="img" aria-label="g8-b5-q14：熱水收費表：每6分鐘5元，不足6分鐘以6分鐘計，單次最多40元">
+<text x="220" y="26" text-anchor="middle" class="zf-l">熱水收費</text>
+<rect x="60" y="42" width="320" height="40" class="zf-ln zf-thin"/>
+<line x1="220" y1="42" x2="220" y2="82" class="zf-ln zf-thin"/>
+<text x="140" y="68" text-anchor="middle" class="zf-s">每 6 分鐘</text>
+<text x="300" y="68" text-anchor="middle" class="zf-s">5 元（不足 6 分鐘以 6 分鐘計）</text>
+<rect x="60" y="82" width="320" height="40" class="zf-ln zf-thin"/>
+<line x1="220" y1="82" x2="220" y2="122" class="zf-ln zf-thin"/>
+<text x="140" y="108" text-anchor="middle" class="zf-s">單次上限</text>
+<text x="300" y="108" text-anchor="middle" class="zf-s">最多 40 元</text>
+</svg>

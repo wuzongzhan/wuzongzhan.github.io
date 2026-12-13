@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 375" class="zf" role="img" aria-label="平行四邊形 ABCD 與 EFGH 全等且重疊，E 在 DC 上，F 在 BC 上，C 在 FG 上，AB 長 10，AD 長 6，FC 長 4">
+<polygon points="20,30 220,30 260,143 60,143" class="zf-ln zf-bg"/>
+<polygon points="140,143 233,68 300,256 207,332" class="zf-ln"/>
+<polygon points="140,143 260,143 300,256 207,332" class="zf-ln zf-thin zf-dash zf-acc"/>
+<text x="14" y="24" class="zf-s">A</text><text x="222" y="24" class="zf-s">B</text>
+<text x="264" y="148" class="zf-s">C</text><text x="48" y="148" class="zf-s">D</text>
+<text x="134" y="136" class="zf-s zf-a">E</text><text x="237" y="64" class="zf-s zf-a">F</text>
+<text x="304" y="262" class="zf-s">G</text><text x="200" y="352" class="zf-s">H</text>
+<text x="120" y="22" text-anchor="middle" class="zf-s">10</text>
+<text x="24" y="92" class="zf-s">6</text>
+<text x="252" y="104" class="zf-s zf-a">4</text>
+</svg>

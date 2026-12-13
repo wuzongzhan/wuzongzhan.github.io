@@ -460,3 +460,8 @@ html.dark footer { border-top: 1px solid rgb(255 255 255 / 0.05); }
 .zz-route.is-on span { color: var(--zz-on-primary); opacity: 0.85; }
 .zz-probpage__route { margin: 1rem 0 0.4rem; font-size: 1rem; }
 .zz-probpage__tip { color: var(--zz-muted); font-size: 0.92rem; }
+.zz-next { margin-top: 0.9rem; padding: 1rem; border: 1.5px solid var(--zz-primary); border-radius: var(--zz-r); background: var(--zz-card); }
+.zz-next p { margin: 0 0 0.7rem; font-weight: 700; }
+.zz-next__row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.zz-next__row .zz-btn { display: inline-flex; align-items: center; padding: 0 1rem; border: 1.5px solid var(--zz-line); border-radius: 999px; color: var(--zz-ink); text-decoration: none; font-weight: 700; }
+.zz-next__row .zz-btn--primary { background: var(--zz-primary); border-color: var(--zz-primary); color: var(--zz-on-primary); }

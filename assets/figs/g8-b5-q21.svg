@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" class="zf" role="img" aria-label="邊長 6 公分的正十二邊形環套與半徑 10.5 公分的圓柱，附近似表：斜邊為 1 時 15 度 75 度 90 度三角形兩股約 0.26 與 0.97，30 度 60 度 90 度三角形兩股約 0.50 與 0.87">
+<polygon points="241.8,105.4 217.2,62.8 174.6,38.2 125.4,38.2 82.8,62.8 58.2,105.4 58.2,154.6 82.8,197.2 125.4,221.8 174.6,221.8 217.2,197.2 241.8,154.6" class="zf-ln zf-bg"/>
+<circle cx="150" cy="130" r="82" class="zf-ln zf-thin zf-dash zf-acc"/>
+<circle cx="150" cy="130" r="3" class="zf-solid"/>
+<line x1="150" y1="130" x2="150" y2="38.2" class="zf-ln zf-thin zf-acc"/>
+<line x1="150" y1="130" x2="174.6" y2="38.2" class="zf-ln zf-thin"/>
+<text x="156" y="126" class="zf-s">O</text>
+<text x="150" y="28" text-anchor="middle" class="zf-s">邊長 6</text>
+<text x="118" y="88" class="zf-s zf-a">邊心距</text>
+<text x="150" y="248" text-anchor="middle" class="zf-s">圓柱半徑 10.5</text>
+<rect x="292" y="52" width="152" height="118" class="zf-ln zf-thin"/>
+<text x="368" y="76" text-anchor="middle" class="zf-s">近似表（斜邊為 1）</text>
+<text x="368" y="104" text-anchor="middle" class="zf-s">15°-75°-90°</text>
+<text x="368" y="126" text-anchor="middle" class="zf-s">兩股約 0.26、0.97</text>
+<text x="368" y="150" text-anchor="middle" class="zf-s">30°-60°-90°</text>
+<text x="368" y="170" text-anchor="middle" class="zf-s">兩股約 0.50、0.87</text>
+<text x="368" y="206" text-anchor="middle" class="zf-i">單位：公分</text>
+</svg>
