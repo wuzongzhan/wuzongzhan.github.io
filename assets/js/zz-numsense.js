@@ -26,7 +26,7 @@
     D.order.forEach(function (g) {
       var b = el('button', 'zz-btn zz-btn--primary zz-ns__g', esc(D.grades[g].label));
       b.type = 'button';
-      b.addEventListener('click', function () { st = { g: g, i: 0, picks: [] }; ask(); });
+      b.addEventListener('click', function () { progress(g); });
       row.appendChild(b);
     });
     box.appendChild(row);
@@ -34,8 +34,28 @@
     show(box);
   }
 
+  function progress(g) {
+    var box = el('div', 'zz-ns__card');
+    box.appendChild(el('p', 'zz-ns__kicker', esc(D.grades[g].label)));
+    box.appendChild(el('h2', 'zz-ns__h', '現在學到哪裡了？'));
+    box.appendChild(el('p', 'zz-ns__lead', '只出已經教過的範圍，沒學過的不會拿來考。'));
+    var row = el('div', 'zz-ns__grades');
+    [['上學期進行中', 1], ['上學期學完', 1], ['下學期進行中', 2], ['整年都學完了', 2]].forEach(function (o) {
+      var b = el('button', 'zz-btn zz-btn--primary zz-ns__g', o[0]); b.type = 'button';
+      b.addEventListener('click', function () {
+        var pool = D.grades[g].qs.filter(function (q) { return (q.sem || 1) <= o[1]; });
+        // 依能力各抽一題優先，湊滿6題
+        var picked = [], seen = {};
+        pool.forEach(function (q) { if (!seen[q.skill] && picked.length < 6) { picked.push(q); seen[q.skill] = 1; } });
+        pool.forEach(function (q) { if (picked.indexOf(q) < 0 && picked.length < 6) picked.push(q); });
+        st = { g: g, i: 0, picks: [], qs: picked, prog: o[0] }; ask();
+      });
+      row.appendChild(b);
+    });
+    box.appendChild(row); show(box);
+  }
   function ask() {
-    var G = D.grades[st.g], q = G.qs[st.i], n = G.qs.length;
+    var G = D.grades[st.g], q = st.qs[st.i], n = st.qs.length;
     var box = el('div', 'zz-ns__card');
     var top = el('div', 'zz-ns__top');
     top.appendChild(el('span', 'zz-ns__grade', esc(G.label)));
@@ -64,7 +84,7 @@
   }
 
   function report() {
-    var G = D.grades[st.g], qs = G.qs, right = 0, bySkill = {}, wrong = [];
+    var G = D.grades[st.g], qs = st.qs, right = 0, bySkill = {}, wrong = [];
     qs.forEach(function (q, i) {
       var ok = st.picks[i] === q.ans; if (ok) right++; else wrong.push(i);
       var s = bySkill[q.skill] || (bySkill[q.skill] = { ok: 0, n: 0 }); s.n++; if (ok) s.ok++;
@@ -101,6 +121,20 @@
       });
     }
 
+    var plan = el('section', 'zz-ns__plan');
+    plan.appendChild(el('h3', null, '接下來四週這樣練'));
+    var weakUnits = wrong.map(function (i) { return qs[i].unit; }).filter(function (u, i, a) { return a.indexOf(u) === i; });
+    var steps = [
+      '第 1 週：從「' + lv.name + '」題目開始，每天 3 題，先把' + (weakUnits[0] ? '「' + weakUnits[0] + '」' : '基本觀念') + '補起來。',
+      '第 2 週：' + (weakUnits[1] ? '換「' + weakUnits[1] + '」，' : '同單元換題型，') + '每題先說出想法再算，錯題隔天重做。',
+      '第 3 週：' + (stuck.length ? '專練卡住的「' + stuck.join('、') + '」，' : '往上一個程度挑戰，') + '看一題多解比較哪種快。',
+      '第 4 週：回來重測一次數感檢測，看答對題數和卡住的地方有沒有變少，再決定下一階段路線。'
+    ];
+    var ol = el('ol'); steps.forEach(function (s) { ol.appendChild(el('li', null, esc(s))); });
+    plan.appendChild(ol);
+    var retest = new Date(Date.now() + 28 * 86400000);
+    plan.appendChild(el('p', 'zz-ns__fine', '建議重測日期：' + retest.getFullYear() + '/' + (retest.getMonth() + 1) + '/' + retest.getDate() + '（四週後）。把這頁截圖存起來，重測時對照。'));
+    box.appendChild(plan);
     // 預留：之後用真實段考分析的數字（例如「段考裡有 X% 學生也錯這類題」）。現在不放任何數字。
     var real = el('aside', 'zz-ns__real');
     real.setAttribute('data-ns-real', '');
