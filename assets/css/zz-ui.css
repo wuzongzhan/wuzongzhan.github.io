@@ -448,3 +448,15 @@ html.dark footer { border-top: 1px solid rgb(255 255 255 / 0.05); }
   .zz-page__body, .zz-today__card, .zz-note { overflow-wrap: anywhere; }
   .zz-page__body .katex-display, .zz-today__card .katex-display { overflow-x: auto; overflow-y: hidden; }
 }
+
+/* 依程度推薦：打底／主線／挑戰三路線（題庫頁） */
+.zz-routes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 0 0 1rem; }
+@media (max-width: 640px) { .zz-routes { grid-template-columns: repeat(2, 1fr); } }
+.zz-route { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; min-height: var(--zz-tap); padding: 0.7rem 0.9rem; border: 1.5px solid var(--zz-line); border-radius: var(--zz-r); background: var(--zz-card); color: var(--zz-ink); cursor: pointer; text-align: left; }
+.zz-route b { font-size: 1.05rem; }
+.zz-route span { font-size: 0.82rem; color: var(--zz-muted); }
+.zz-route:hover { border-color: var(--zz-primary); }
+.zz-route.is-on { background: var(--zz-primary); border-color: var(--zz-primary); color: var(--zz-on-primary); }
+.zz-route.is-on span { color: var(--zz-on-primary); opacity: 0.85; }
+.zz-probpage__route { margin: 1rem 0 0.4rem; font-size: 1rem; }
+.zz-probpage__tip { color: var(--zz-muted); font-size: 0.92rem; }
