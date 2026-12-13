@@ -63,18 +63,21 @@
   "mid": [
    {
     "id": "pa1",
+    "card": "arc",
     "text": "半徑 6 的圓，圓心角 60° 所對的弧長是幾 π？",
     "ans": 2,
     "calc": "2*6*60/360"
    },
    {
     "id": "pa2",
+    "card": "sector",
     "text": "半徑 4、圓心角 90° 的扇形，面積是幾 π？",
     "ans": 4,
     "calc": "90/360*4*4"
    },
    {
     "id": "pa3",
+    "card": "chord",
     "text": "半徑 5 的圓中，一條弦長 8。這條弦的弦心距是多少？",
     "ans": 3,
     "calc": "Math.sqrt(5*5-4*4)"
@@ -83,18 +86,21 @@
   "hard": [
    {
     "id": "ph1",
+    "card": "inscribed",
     "text": "O 是圓心，A、B、C 都在圓上，C 在優弧 AB 上。∠AOB = 100°，∠ACB 是幾度？",
     "ans": 50,
     "calc": "100/2"
    },
    {
     "id": "ph2",
+    "card": "tangent",
     "text": "P 在圓外，PA 是切線，A 是切點。半徑 OA = 5，OP = 13，切線段 PA 是多少？",
     "ans": 12,
     "calc": "Math.sqrt(13*13-5*5)"
    },
    {
     "id": "ph3",
+    "card": "arc",
     "text": "半徑 9 的圓中，一段弧長是 6π。這段弧所對的圓心角是幾度？",
     "ans": 120,
     "calc": "6*360/(2*9)"
@@ -103,18 +109,21 @@
   "easy": [
    {
     "id": "pe1",
+    "card": "central",
     "text": "一個圓的半徑是 5，它的直徑是多少？",
     "ans": 10,
     "calc": "5*2"
    },
    {
     "id": "pe2",
+    "card": "inscribed",
     "text": "一個圓周角所對的弧是 80°，這個圓周角是幾度？",
     "ans": 40,
     "calc": "80/2"
    },
    {
     "id": "pe3",
+    "card": "tangent",
     "text": "PA 是圓的切線，A 是切點，O 是圓心。OA 和 PA 的關係是？",
     "choices": [
      "互相垂直",

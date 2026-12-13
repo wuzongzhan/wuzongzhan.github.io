@@ -60,18 +60,21 @@
   "mid": [
    {
     "id": "pa1",
+    "card": "move",
     "text": "解 4x − 3 = 13，x = ？",
     "ans": 4,
     "calc": "(13+3)/4"
    },
    {
     "id": "pa2",
+    "card": "bracket",
     "text": "解 2(x + 3) = 14，x = ？",
     "ans": 4,
     "calc": "14/2-3"
    },
    {
     "id": "pa3",
+    "card": "move",
     "text": "解 6 − 2x = 10，x = ？",
     "ans": -2,
     "calc": "(10-6)/(-2)"
@@ -80,18 +83,21 @@
   "hard": [
    {
     "id": "ph1",
+    "card": "bracket",
     "text": "解 3(2x − 1) = 4x + 7，x = ？",
     "ans": 5,
     "calc": "(7+3)/(6-4)"
    },
    {
     "id": "ph2",
+    "card": "frac",
     "text": "解 (x + 1)/2 = (x − 1)/3，x = ？",
     "ans": -5,
     "calc": "(-2-3)/(3-2)"
    },
    {
     "id": "ph3",
+    "card": "word",
     "text": "爸爸今年 40 歲，兒子 10 歲。幾年後爸爸的年齡是兒子的 2 倍？",
     "ans": 20,
     "calc": "40-2*10"
@@ -100,18 +106,21 @@
   "easy": [
    {
     "id": "pe1",
+    "card": "move",
     "text": "解 x + 5 = 12，x = ？",
     "ans": 7,
     "calc": "12-5"
    },
    {
     "id": "pe2",
+    "card": "mul",
     "text": "解 3x = 21，x = ？",
     "ans": 7,
     "calc": "21/3"
    },
    {
     "id": "pe3",
+    "card": "word",
     "text": "下面哪一個是一元一次方程式？",
     "choices": [
      "2x + 1 = 7",
