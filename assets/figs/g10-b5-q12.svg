@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 190" class="zf" role="img" aria-label="數線上標出負一與二兩點的示意圖">
+<line x1="50" y1="100" x2="410" y2="100" class="zf-ln"/>
+<polygon points="410,100 398,94 398,106" class="zf-ln"/>
+<circle cx="160" cy="100" r="5" class="zf-ln"/><circle cx="320" cy="100" r="5" class="zf-ln"/>
+<text x="152" y="82" class="zf-s">−1</text><text x="316" y="82" class="zf-s">2</text>
+<text x="230" y="34" text-anchor="middle" class="zf-l">數線上的兩個關鍵點</text>
+<text x="230" y="150" text-anchor="middle" class="zf-s">(x − 2)² (x + 1) ≤ 0</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 260" class="zf" role="img" aria-label="三次函數圖形與x軸交於負三、零、四三點且右端往下的示意圖">
+<line x1="40" y1="150" x2="420" y2="150" class="zf-ln zf-thin"/><line x1="230" y1="240" x2="230" y2="30" class="zf-ln zf-thin"/>
+<text x="425" y="155" class="zf-s">x</text><text x="220" y="26" class="zf-s">y</text>
+<path d="M 60 45 C 110 60, 130 150, 140 150 C 170 190, 210 165, 230 150 C 260 135, 300 95, 330 110 C 355 122, 380 190, 400 235" class="zf-ln" fill="none"/>
+<circle cx="140" cy="150" r="3" class="zf-ln"/><circle cx="230" cy="150" r="3" class="zf-ln"/><circle cx="330" cy="150" r="3" class="zf-ln"/>
+<text x="128" y="170" class="zf-s">−3</text><text x="226" y="170" class="zf-s">0</text><text x="326" y="170" class="zf-s">4</text>
+<text x="230" y="24" text-anchor="middle" class="zf-l">y = f(x)，與 x 軸交於 −3、0、4</text>
+</svg>

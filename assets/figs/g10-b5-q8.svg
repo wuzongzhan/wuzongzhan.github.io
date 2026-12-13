@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 260" class="zf" role="img" aria-label="兩條斜直線在坐標平面上交叉、標出邊界直線方程式的示意圖">
+<line x1="40" y1="170" x2="420" y2="170" class="zf-ln zf-thin"/><line x1="230" y1="240" x2="230" y2="30" class="zf-ln zf-thin"/>
+<text x="425" y="175" class="zf-s">x</text><text x="220" y="26" class="zf-s">y</text>
+<line x1="90" y1="240" x2="330" y2="40" class="zf-ln"/>
+<line x1="110" y1="40" x2="370" y2="240" class="zf-ln zf-dash"/>
+<text x="300" y="52" class="zf-s">x − y = −2</text>
+<text x="330" y="232" class="zf-s">x + y = 2</text>
+<text x="230" y="24" text-anchor="middle" class="zf-l">兩條邊界直線</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 210" class="zf" role="img" aria-label="三次多項式三根 a、b、c 分別變換為 a 平方加一、b 平方加一、c 平方加一的示意圖">
+<text x="230" y="28" text-anchor="middle" class="zf-l">根的變換</text>
+<rect x="55" y="55" width="70" height="42" class="zf-box"/><rect x="195" y="55" width="70" height="42" class="zf-box"/><rect x="335" y="55" width="70" height="42" class="zf-box"/>
+<text x="90" y="82" text-anchor="middle" class="zf-l">a</text><text x="230" y="82" text-anchor="middle" class="zf-l">b</text><text x="370" y="82" text-anchor="middle" class="zf-l">c</text>
+<line x1="90" y1="105" x2="90" y2="140" class="zf-ln"/><line x1="230" y1="105" x2="230" y2="140" class="zf-ln"/><line x1="370" y1="105" x2="370" y2="140" class="zf-ln"/>
+<polygon points="84,140 96,140 90,152" class="zf-fill"/><polygon points="224,140 236,140 230,152" class="zf-fill"/><polygon points="364,140 376,140 370,152" class="zf-fill"/>
+<rect x="45" y="160" width="90" height="36" class="zf-box"/><rect x="185" y="160" width="90" height="36" class="zf-box"/><rect x="325" y="160" width="90" height="36" class="zf-box"/>
+<text x="90" y="184" text-anchor="middle" class="zf-s">a² + 1</text><text x="230" y="184" text-anchor="middle" class="zf-s">b² + 1</text><text x="370" y="184" text-anchor="middle" class="zf-s">c² + 1</text>
+</svg>

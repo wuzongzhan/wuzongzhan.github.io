@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 170" class="zf" role="img" aria-label="數列遞推示意圖：a1等於1，每一步加上2除以相鄰兩個奇數的乘積，依序走到a24">
+<text x="230" y="26" text-anchor="middle" class="zf-l">每一步的增量</text>
+<rect x="30" y="70" width="70" height="44" class="zf-ln"/><text x="65" y="97" text-anchor="middle" class="zf-s">a₁ = 1</text>
+<line x1="100" y1="92" x2="150" y2="92" class="zf-ln"/><text x="125" y="60" text-anchor="middle" class="zf-s">+ 2/(3·5)</text>
+<rect x="150" y="70" width="60" height="44" class="zf-ln"/><text x="180" y="97" text-anchor="middle" class="zf-s">a₂</text>
+<line x1="210" y1="92" x2="260" y2="92" class="zf-ln"/><text x="235" y="60" text-anchor="middle" class="zf-s">+ 2/(5·7)</text>
+<rect x="260" y="70" width="60" height="44" class="zf-ln"/><text x="290" y="97" text-anchor="middle" class="zf-s">a₃</text>
+<text x="345" y="97" text-anchor="middle" class="zf-s">……</text>
+<rect x="380" y="70" width="60" height="44" class="zf-ln"/><text x="410" y="97" text-anchor="middle" class="zf-s">a₂₄</text>
+<text x="230" y="148" text-anchor="middle" class="zf-s">增量分母是相差 2 的兩個奇數</text>
+</svg>

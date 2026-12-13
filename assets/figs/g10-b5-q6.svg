@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" class="zf" role="img" aria-label="坐標平面上圓心在二、負一的圓與一條斜直線相交的示意圖">
+<line x1="40" y1="150" x2="420" y2="150" class="zf-ln zf-thin"/><line x1="150" y1="230" x2="150" y2="30" class="zf-ln zf-thin"/>
+<text x="425" y="155" class="zf-s">x</text><text x="140" y="26" class="zf-s">y</text>
+<circle cx="230" cy="180" r="95" class="zf-ln"/>
+<circle cx="230" cy="180" r="3" class="zf-ln"/><text x="238" y="196" class="zf-s">圓心 (2, −1)</text>
+<line x1="120" y1="235" x2="390" y2="35" class="zf-ln"/>
+<text x="330" y="48" class="zf-s">L: 3x + 4y − 22 = 0</text>
+<text x="230" y="24" text-anchor="middle" class="zf-l">圓 C 與直線 L</text>
+</svg>

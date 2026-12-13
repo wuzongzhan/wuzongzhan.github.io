@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 260" class="zf" role="img" aria-label="被積函數 y 等於 (t-1)(t-3) 的拋物線圖，零點在 t 等於1與3，F 為由2積分到x的積分函數，x 在0到5之間">
+<text x="230" y="24" text-anchor="middle" class="zf-l">F(x) = ∫₂ˣ (t−1)(t−3) dt，0 ≤ x ≤ 5</text>
+<line x1="60" y1="180" x2="420" y2="180" class="zf-ln zf-thin"/><line x1="90" y1="215" x2="90" y2="45" class="zf-ln zf-thin"/>
+<polyline points="90,96 105,122 120,145 135,164 150,180 165,192 180,201 195,206 210,208 225,206 240,201 255,192 270,180 285,164 300,145 315,122 330,96 345,66" fill="none" class="zf-ln"/>
+<line x1="150" y1="180" x2="150" y2="195" class="zf-ln zf-thin"/><line x1="210" y1="180" x2="210" y2="195" class="zf-ln zf-thin"/><line x1="270" y1="180" x2="270" y2="195" class="zf-ln zf-thin"/><line x1="390" y1="180" x2="390" y2="195" class="zf-ln zf-thin"/>
+<text x="90" y="210" text-anchor="middle" class="zf-s">0</text><text x="150" y="210" text-anchor="middle" class="zf-s">1</text><text x="210" y="210" text-anchor="middle" class="zf-s">2</text><text x="270" y="210" text-anchor="middle" class="zf-s">3</text><text x="390" y="210" text-anchor="middle" class="zf-s">5</text>
+<line x1="210" y1="180" x2="210" y2="225" class="zf-ln zf-dash"/><text x="330" y="70" class="zf-i">y=(t−1)(t−3)</text>
+</svg>

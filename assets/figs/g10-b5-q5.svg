@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 230" class="zf" role="img" aria-label="四列三行的格點陣列，橫向四個點、縱向三個點的示意圖">
+<text x="230" y="28" text-anchor="middle" class="zf-l">4 列 × 3 行的格點</text>
+<circle cx="110" cy="55" r="5" class="zf-ln"/><circle cx="110" cy="115" r="5" class="zf-ln"/><circle cx="110" cy="175" r="5" class="zf-ln"/><circle cx="190" cy="55" r="5" class="zf-ln"/><circle cx="190" cy="115" r="5" class="zf-ln"/><circle cx="190" cy="175" r="5" class="zf-ln"/><circle cx="270" cy="55" r="5" class="zf-ln"/><circle cx="270" cy="115" r="5" class="zf-ln"/><circle cx="270" cy="175" r="5" class="zf-ln"/><circle cx="350" cy="55" r="5" class="zf-ln"/><circle cx="350" cy="115" r="5" class="zf-ln"/><circle cx="350" cy="175" r="5" class="zf-ln"/>
+<text x="230" y="215" text-anchor="middle" class="zf-s">相鄰格點距離皆為 1，共 12 個點</text>
+</svg>

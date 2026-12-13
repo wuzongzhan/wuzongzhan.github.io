@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 260" class="zf" role="img" aria-label="曲線 y 等於根號 x 與在點 (4,2) 處的切線，切線與 x 軸及直線 x 等於4 圍成三角形">
+<line x1="50" y1="200" x2="420" y2="200" class="zf-ln zf-thin"/><line x1="170" y1="230" x2="170" y2="40" class="zf-ln zf-thin"/>
+<text x="425" y="205" class="zf-s">x</text><text x="160" y="35" class="zf-s">y</text>
+<path d="M170,200 Q240,105 400,72" fill="none" class="zf-ln"/>
+<line x1="50" y1="200" x2="410" y2="118" class="zf-ln"/>
+<line x1="290" y1="200" x2="290" y2="80" class="zf-ln zf-dash"/>
+<circle cx="290" cy="145" r="4" class="zf-ln"/>
+<text x="300" y="140" class="zf-l">(4,2)</text><text x="330" y="90" class="zf-i">y=√x</text>
+<text x="95" y="180" class="zf-s">切線</text><text x="296" y="220" class="zf-s">x=4</text>
+</svg>
