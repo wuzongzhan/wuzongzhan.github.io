@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="長15公尺寬8公尺的長方形，中間有一條寬3公尺的白色直條，其餘部分是灰色">
+<rect x="50" y="40" width="340" height="140" class="zf-ln"/>
+<rect x="50" y="40" width="136" height="140" class="zf-acc zf-bg"/>
+<rect x="254" y="40" width="136" height="140" class="zf-acc zf-bg"/>
+<line x1="186" y1="40" x2="186" y2="180" class="zf-thin"/>
+<line x1="254" y1="40" x2="254" y2="180" class="zf-thin"/>
+<text x="220" y="115" text-anchor="middle" class="zf-s">白條寬 3 公尺</text>
+<text x="220" y="205" text-anchor="middle" class="zf-l">全長 15 公尺</text>
+<text x="22" y="115" text-anchor="middle" class="zf-l">8</text>
+<text x="22" y="135" text-anchor="middle" class="zf-s">公尺</text>
+</svg>

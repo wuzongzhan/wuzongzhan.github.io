@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 356 204" class="zf" role="img" aria-label="六行四列方格，鉛直虛線是對稱軸，軸左邊有五格塗黑，右邊尚未塗">
+<rect x="70" y="30" width="36" height="36" class="zf-ln zf-thin"/>
+<rect x="106" y="30" width="36" height="36" class="zf-ln zf-thin"/>
+<rect x="142" y="30" width="36" height="36" class="zf-ln zf-thin" fill="currentColor" fill-opacity="0.55"/>
+<rect x="178" y="30" width="36" height="36" class="zf-ln zf-thin"/>
+<rect x="214" y="30" width="36" height="36" class="zf-ln zf-thin"/>
+<rect x="250" y="30" width="36" height="36" class="zf-ln zf-thin"/>
+<rect x="70" y="66" width="36" height="36" class="zf-ln zf-thin"/>
+<rect x="106" y="66" width="36" height="36" class="zf-ln zf-thin" fill="currentColor" fill-opacity="0.55"/>
+<rect x="142" y="66" width="36" height="36" class="zf-ln zf-thin" fill="currentColor" fill-opacity="0.55"/>
+<rect x="178" y="66" width="36" height="36" class="zf-ln zf-thin"/>
+<rect x="214" y="66" width="36" height="36" class="zf-ln zf-thin"/>
+<rect x="250" y="66" width="36" height="36" class="zf-ln zf-thin"/>
+<rect x="70" y="102" width="36" height="36" class="zf-ln zf-thin" fill="currentColor" fill-opacity="0.55"/>
+<rect x="106" y="102" width="36" height="36" class="zf-ln zf-thin"/>
+<rect x="142" y="102" width="36" height="36" class="zf-ln zf-thin"/>
+<rect x="178" y="102" width="36" height="36" class="zf-ln zf-thin"/>
+<rect x="214" y="102" width="36" height="36" class="zf-ln zf-thin"/>
+<rect x="250" y="102" width="36" height="36" class="zf-ln zf-thin"/>
+<rect x="70" y="138" width="36" height="36" class="zf-ln zf-thin"/>
+<rect x="106" y="138" width="36" height="36" class="zf-ln zf-thin"/>
+<rect x="142" y="138" width="36" height="36" class="zf-ln zf-thin" fill="currentColor" fill-opacity="0.55"/>
+<rect x="178" y="138" width="36" height="36" class="zf-ln zf-thin"/>
+<rect x="214" y="138" width="36" height="36" class="zf-ln zf-thin"/>
+<rect x="250" y="138" width="36" height="36" class="zf-ln zf-thin"/>
+<line x1="178" y1="18" x2="178" y2="186" class="zf-ln zf-dash"/>
+</svg>

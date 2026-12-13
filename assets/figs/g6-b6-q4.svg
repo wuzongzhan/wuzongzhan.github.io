@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 240" class="zf" role="img" aria-label="全校400人參加社團的圓形百分圖，圓周每10%有一刻度：體育占40%、美術占30%（由40%刻度到70%刻度）、音樂占20%、科學占10%">
+<path d="M140 120 L140.0 32.0 A88 88 0 0 1 191.7 191.2 Z" class="zf-ln zf-fill"/>
+<text x="191.9" y="107.1" text-anchor="middle" class="zf-s">體育</text>
+<path d="M140 120 L191.7 191.2 A88 88 0 0 1 56.3 147.2 Z" class="zf-ln zf-fill2"/>
+<text x="123.1" y="175.9" text-anchor="middle" class="zf-s">美術</text>
+<path d="M140 120 L56.3 147.2 A88 88 0 0 1 88.3 48.8 Z" class="zf-ln zf-bg"/>
+<text x="88.1" y="107.1" text-anchor="middle" class="zf-s">音樂</text>
+<path d="M140 120 L88.3 48.8 A88 88 0 0 1 140.0 32.0 Z" class="zf-ln zf-fill"/>
+<text x="123.1" y="72.1" text-anchor="middle" class="zf-s">科學</text>
+<line x1="140.0" y1="32.0" x2="140.0" y2="24.0" class="zf-ln zf-thin"/>
+<text x="140.0" y="14.0" text-anchor="middle" class="zf-s">0%</text>
+<line x1="191.7" y1="48.8" x2="196.4" y2="42.3" class="zf-ln zf-thin"/>
+<text x="204.7" y="35.0" text-anchor="middle" class="zf-s">10%</text>
+<line x1="223.7" y1="92.8" x2="231.3" y2="90.3" class="zf-ln zf-thin"/>
+<text x="244.6" y="90.0" text-anchor="middle" class="zf-s">20%</text>
+<line x1="223.7" y1="147.2" x2="231.3" y2="149.7" class="zf-ln zf-thin"/>
+<text x="244.6" y="158.0" text-anchor="middle" class="zf-s">30%</text>
+<line x1="191.7" y1="191.2" x2="196.4" y2="197.7" class="zf-ln zf-thin"/>
+<text x="204.7" y="213.0" text-anchor="middle" class="zf-s">40%</text>
+<line x1="140.0" y1="208.0" x2="140.0" y2="216.0" class="zf-ln zf-thin"/>
+<text x="140.0" y="234.0" text-anchor="middle" class="zf-s">50%</text>
+<line x1="88.3" y1="191.2" x2="83.6" y2="197.7" class="zf-ln zf-thin"/>
+<text x="75.3" y="213.0" text-anchor="middle" class="zf-s">60%</text>
+<line x1="56.3" y1="147.2" x2="48.7" y2="149.7" class="zf-ln zf-thin"/>
+<text x="35.4" y="158.0" text-anchor="middle" class="zf-s">70%</text>
+<line x1="56.3" y1="92.8" x2="48.7" y2="90.3" class="zf-ln zf-thin"/>
+<text x="35.4" y="90.0" text-anchor="middle" class="zf-s">80%</text>
+<line x1="88.3" y1="48.8" x2="83.6" y2="42.3" class="zf-ln zf-thin"/>
+<text x="75.3" y="35.0" text-anchor="middle" class="zf-s">90%</text>
+<rect x="292" y="41" width="14" height="14" class="zf-ln zf-fill"/>
+<text x="314" y="52" text-anchor="start" class="zf-s">體育</text>
+<rect x="292" y="71" width="14" height="14" class="zf-ln zf-fill2"/>
+<text x="314" y="82" text-anchor="start" class="zf-s">美術</text>
+<rect x="292" y="101" width="14" height="14" class="zf-ln zf-bg"/>
+<text x="314" y="112" text-anchor="start" class="zf-s">音樂</text>
+<rect x="292" y="131" width="14" height="14" class="zf-ln zf-fill"/>
+<text x="314" y="142" text-anchor="start" class="zf-s">科學</text>
+</svg>

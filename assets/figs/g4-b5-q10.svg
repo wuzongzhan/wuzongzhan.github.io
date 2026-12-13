@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 194" class="zf" role="img" aria-label="公車時刻表：班次依序9時15分、9時55分、10時35分、11時15分出發">
+<text x="220" y="26" text-anchor="middle" class="zf-l">公車出發時刻表</text>
+<rect x="70" y="40" width="300" height="36" class="zf-ln zf-thin"/>
+<line x1="220" y1="40" x2="220" y2="76" class="zf-thin"/>
+<text x="145" y="64" text-anchor="middle" class="zf-l">第1班</text>
+<text x="295" y="64" text-anchor="middle" class="zf-s">9:15</text>
+<rect x="70" y="76" width="300" height="36" class="zf-ln zf-thin"/>
+<line x1="220" y1="76" x2="220" y2="112" class="zf-thin"/>
+<text x="145" y="100" text-anchor="middle" class="zf-l">第2班</text>
+<text x="295" y="100" text-anchor="middle" class="zf-s">9:55</text>
+<rect x="70" y="112" width="300" height="36" class="zf-ln zf-thin"/>
+<line x1="220" y1="112" x2="220" y2="148" class="zf-thin"/>
+<text x="145" y="136" text-anchor="middle" class="zf-l">第3班</text>
+<text x="295" y="136" text-anchor="middle" class="zf-s">10:35</text>
+<rect x="70" y="148" width="300" height="36" class="zf-ln zf-thin"/>
+<line x1="220" y1="148" x2="220" y2="184" class="zf-thin"/>
+<text x="145" y="172" text-anchor="middle" class="zf-l">第4班</text>
+<text x="295" y="172" text-anchor="middle" class="zf-s">11:15</text>
+</svg>

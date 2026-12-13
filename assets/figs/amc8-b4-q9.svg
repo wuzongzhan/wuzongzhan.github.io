@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" class="zf" role="img" aria-label="摺好的四分之一正方形：左邊與下邊是摺線，中央與左邊中點各打一個洞">
+<rect x="90" y="40" width="180" height="180" class="zf-ln"/>
+<line x1="90" y1="40" x2="90" y2="220" class="zf-dash"/><line x1="90" y1="220" x2="270" y2="220" class="zf-dash"/>
+<circle cx="180" cy="130" r="8" class="zf-ln zf-thin"/><circle cx="90" cy="130" r="8" class="zf-ln zf-thin"/>
+<text x="180" y="245" text-anchor="middle" class="zf-s">虛線是摺線</text>
+</svg>

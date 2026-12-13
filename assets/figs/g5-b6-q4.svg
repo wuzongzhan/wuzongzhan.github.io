@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" class="zf" role="img" aria-label="六邊形 ABCDEF，鉛直虛線 AD 是對稱軸">
+<polygon points="220.0,30.0 300.0,102.5 300.0,174.5 220.0,200.0 140.0,174.5 140.0,102.5" class="zf-ln"/>
+<line x1="220" y1="12" x2="220" y2="218" class="zf-ln zf-dash"/>
+<text x="220" y="20" text-anchor="middle" class="zf-l">A</text>
+<text x="314" y="102.5" text-anchor="middle" class="zf-l">B</text>
+<text x="314" y="182.5" text-anchor="middle" class="zf-l">C</text>
+<text x="220" y="222" text-anchor="middle" class="zf-l">D</text>
+<text x="126" y="182.5" text-anchor="middle" class="zf-l">E</text>
+<text x="126" y="102.5" text-anchor="middle" class="zf-l">F</text>
+</svg>
