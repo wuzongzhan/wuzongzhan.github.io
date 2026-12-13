@@ -17,7 +17,7 @@
       {{ with $c.lead }}<p class="zz-today__lead">{{ . }}</p>{{ end }}
     </div>
     <div class="zz-gradepick" role="tablist" aria-label="選年級">
-      {{ range $all }}
+      {{ $stage := "" }}{{ range $all }}{{ if ne .stage $stage }}{{ $stage = .stage }}<span class="zz-gradepick__stage" aria-hidden="true">{{ .stage }}</span>{{ end }}
         {{ if and .data (eq .status "open") }}
           <button type="button" role="tab" class="zz-gradepick__b zz-daily__tab" data-g="{{ .id }}" aria-selected="false">{{ .label }}</button>
         {{ else }}
@@ -101,7 +101,7 @@
   }
   Object.keys(grps).forEach(showItem);
   var saved; try { saved = localStorage.getItem('zz-daily-grade'); } catch (e) {}
-  pick(grps[saved] ? saved : tabs[0].getAttribute('data-g'));
+  pick(grps[saved] ? saved : (grps.g7 ? 'g7' : tabs[0].getAttribute('data-g')));
   tabs.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-g')); }); });
   var st = box.querySelector('.zz-daily__streak');
   function streakText() {

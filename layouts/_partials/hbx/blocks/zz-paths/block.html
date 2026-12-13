@@ -12,7 +12,7 @@
   <div class="zz-paths__grid">
     {{ range $c.items }}
       {{ $stat := "" }}
-      {{ if eq .kind "bank" }}{{ $stat = printf "%d 題" $total }}{{ else if eq .kind "quest" }}{{ $stat = printf "%d 個章節" $nq }}{{ else }}{{ $stat = .stat }}{{ end }}
+      {{ if eq .kind "bank" }}{{ $stat = "國小到高中・挑單元練" }}{{ else if eq .kind "quest" }}{{ $stat = printf "%d 個章節" $nq }}{{ else }}{{ $stat = .stat }}{{ end }}
       <a class="zz-path zz-path--{{ .kind }}" href="{{ .url | relURL }}">
         <span class="zz-path__icon" aria-hidden="true">{{ with .icon }}{{ . }}{{ end }}</span>
         <span class="zz-path__body">

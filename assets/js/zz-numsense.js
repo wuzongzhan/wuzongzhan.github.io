@@ -73,6 +73,8 @@
       var b = el('button', 'zz-btn zz-btn--primary zz-ns__g', o[0]); b.type = 'button';
       b.addEventListener('click', function () {
         var pool = D.grades[g].qs.filter(function (q) { return q.sem < sem || (q.sem === sem && (q.exam || 1) <= o[1]); });
+        pool = pool.slice();
+        for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp; }
         var picked = [], seen = {};
         pool.forEach(function (q) { if (!seen[q.skill] && picked.length < 6) { picked.push(q); seen[q.skill] = 1; } });
         pool.forEach(function (q) { if (picked.indexOf(q) < 0 && picked.length < 6) picked.push(q); });
@@ -117,7 +119,7 @@
       var ok = st.picks[i] === q.ans; if (ok) right++; else wrong.push(i);
       var s = bySkill[q.skill] || (bySkill[q.skill] = { ok: 0, n: 0 }); s.n++; if (ok) s.ok++;
     });
-    var lv = LEVEL[right <= 2 ? 0 : right <= 4 ? 1 : 2];
+    var ratio = qs.length ? right / qs.length : 0; var lv = LEVEL[ratio <= 0.34 ? 0 : ratio <= 0.67 ? 1 : 2];
     var box = el('div', 'zz-ns__card zz-ns__report');
     box.appendChild(el('p', 'zz-ns__kicker', esc(G.label) + '・數感小報告'));
     box.appendChild(el('h2', 'zz-ns__h', '答對 ' + right + ' / ' + qs.length + ' 題，建議從「' + lv.name + '」開始'));
@@ -152,7 +154,7 @@
     var plan = el('section', 'zz-ns__plan');
     plan.appendChild(el('h3', null, '接下來四週這樣練（每週點連結直接做）'));
     var weakUnits = wrong.map(function (i) { return qs[i].unit; }).filter(function (u, i, a) { return a.indexOf(u) === i; });
-    function unitLink(u, label) { return '<a href="' + bankUrl(st.g, '&l=' + encodeURIComponent(lv.l) + '&q=' + encodeURIComponent(u)) + '">' + esc(label) + '</a>'; }
+    function unitLink(u, label) { var bu = u; qs.forEach(function (q) { if (q.unit === u && q.bank_unit) bu = q.bank_unit; }); return '<a href="' + bankUrl(st.g, '&q=' + encodeURIComponent(bu)) + '">' + esc(label) + '</a>'; }
     var steps = [
       '第 1 週：' + (weakUnits[0] ? '補「' + weakUnits[0] + '」，每天 3 題' + lv.name + '題：' + unitLink(weakUnits[0], '開始練 ' + weakUnits[0]) : '每天 3 題' + lv.name + '題保持手感：<a href="' + bankUrl(st.g, '&l=' + encodeURIComponent(lv.l)) + '">開始練</a>') + '。錯題進錯題本，隔天先重做錯題。',
       '第 2 週：' + (weakUnits[1] ? '換「' + weakUnits[1] + '」：' + unitLink(weakUnits[1], '開始練 ' + weakUnits[1]) : '同單元換題型，每題先說想法再算') + '。',
