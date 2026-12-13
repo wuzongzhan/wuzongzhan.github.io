@@ -9,6 +9,7 @@
 {{- $names := slice -}}
 {{- range $k, $c := $d.cards }}{{ with $c.fig }}{{ $names = $names | append . }}{{ end }}{{ end -}}
 {{- range $t, $r := $d.routes }}{{ range $r.qs }}{{ with .fig }}{{ $names = $names | append . }}{{ end }}{{ end }}{{ end -}}
+{{- range $k, $r := $d.placement }}{{ range $r }}{{ with .fig }}{{ $names = $names | append . }}{{ end }}{{ end }}{{ end }}
 {{- range $d.boss.qs }}{{ with .fig }}{{ $names = $names | append . }}{{ end }}{{ end -}}
 {{- $figs := dict -}}
 {{- range uniq $names -}}

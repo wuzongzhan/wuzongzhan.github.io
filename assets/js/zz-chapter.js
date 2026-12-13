@@ -176,7 +176,7 @@
         var q = qs[k];
         view.innerHTML = '<div class="zz-ch__play"><div class="zz-ch__bar"><button type="button" class="zz-btn zz-btn--sm zz-ch__back">‹ 回地圖</button><span>起點小測驗</span><span class="zz-ch__count">第 ' + (k + 1) + '／6 題</span></div>' +
           '<div class="zz-ch__dots">' + [0, 1, 2, 3, 4, 5].map(function (i) { return '<span class="' + (i < k ? 'is-done' : i === k ? 'is-now' : '') + '"></span>'; }).join('') + '</div>' +
-          '<div class="zz-ch__q"><p class="zz-ch__qt">' + esc(q.text) + '</p>' + answerBox(q) + '<div class="zz-ch__fb"></div><p class="zz-ch__skipw"><button type="button" class="zz-ch__skip">這題不會，跳過</button></p></div>' +
+          '<div class="zz-ch__q"><p class="zz-ch__qt">' + esc(q.text) + '</p>' + fig(q.fig) + answerBox(q) + '<div class="zz-ch__fb"></div><p class="zz-ch__skipw"><button type="button" class="zz-ch__skip">這題不會，跳過</button></p></div>' +
           '<p class="zz-ch__note">這不是考試，不會顯示對錯，做完告訴你從哪條路出發最剛好。</p></div>';
         top();
         view.querySelector('.zz-ch__back').addEventListener('click', home);
