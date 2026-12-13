@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 260" class="zf" role="img" aria-label="統計表：蘋果12人、香蕉9人、橘子15人、葡萄8人">
+<text x="265" y="38" text-anchor="middle" class="zf-l">最喜歡的水果人數表</text>
+<rect x="45" y="70" width="110" height="72" class="zf-fill"/>
+<rect x="45" y="70" width="110" height="72" class="zf-ln zf-thin"/>
+<text x="100.0" y="115" text-anchor="middle" class="zf-l">蘋果</text>
+<rect x="45" y="142" width="110" height="72" class="zf-bg"/>
+<rect x="45" y="142" width="110" height="72" class="zf-ln zf-thin"/>
+<text x="100.0" y="187" text-anchor="middle" class="zf-l">12 人</text>
+<rect x="155" y="70" width="110" height="72" class="zf-fill"/>
+<rect x="155" y="70" width="110" height="72" class="zf-ln zf-thin"/>
+<text x="210.0" y="115" text-anchor="middle" class="zf-l">香蕉</text>
+<rect x="155" y="142" width="110" height="72" class="zf-bg"/>
+<rect x="155" y="142" width="110" height="72" class="zf-ln zf-thin"/>
+<text x="210.0" y="187" text-anchor="middle" class="zf-l">9 人</text>
+<rect x="265" y="70" width="110" height="72" class="zf-fill"/>
+<rect x="265" y="70" width="110" height="72" class="zf-ln zf-thin"/>
+<text x="320.0" y="115" text-anchor="middle" class="zf-l">橘子</text>
+<rect x="265" y="142" width="110" height="72" class="zf-bg"/>
+<rect x="265" y="142" width="110" height="72" class="zf-ln zf-thin"/>
+<text x="320.0" y="187" text-anchor="middle" class="zf-l">15 人</text>
+<rect x="375" y="70" width="110" height="72" class="zf-fill"/>
+<rect x="375" y="70" width="110" height="72" class="zf-ln zf-thin"/>
+<text x="430.0" y="115" text-anchor="middle" class="zf-l">葡萄</text>
+<rect x="375" y="142" width="110" height="72" class="zf-bg"/>
+<rect x="375" y="142" width="110" height="72" class="zf-ln zf-thin"/>
+<text x="430.0" y="187" text-anchor="middle" class="zf-l">8 人</text>
+</svg>

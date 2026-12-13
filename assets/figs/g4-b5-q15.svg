@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 295" class="zf" role="img" aria-label="黏土長方體，長8公分、寬5公分、高3公分">
+<polygon points="110,190 300,190 350,140 160,140" class="zf-ln zf-thin zf-bg"/>
+<polygon points="110,190 300,190 300,250 110,250" class="zf-ln zf-thin zf-fill"/>
+<polygon points="300,190 350,140 350,200 300,250" class="zf-ln zf-thin zf-fill2"/>
+<text x="205" y="275" text-anchor="middle" class="zf-l">長 8 公分</text>
+<text x="345" y="228" text-anchor="middle" class="zf-s">寬 5 公分</text>
+<text x="88" y="225" text-anchor="middle" class="zf-s">高 3 公分</text>
+<text x="220" y="110" text-anchor="middle" class="zf-l">黏土長方體</text>
+</svg>

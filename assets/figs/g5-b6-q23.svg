@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" class="zf" role="img" aria-label="甲乙兩班週一到週五借書人數雙折線圖，甲為實線、乙為虛線">
+<line x1="70" y1="210" x2="400" y2="210" class="zf-ln"/>
+<line x1="70" y1="210" x2="70" y2="30" class="zf-ln"/>
+<line x1="70" y1="210" x2="400" y2="210" class="zf-ln zf-thin"/>
+<text x="60" y="214" text-anchor="end" class="zf-s">0</text>
+<line x1="70" y1="175" x2="400" y2="175" class="zf-ln zf-thin"/>
+<text x="60" y="179" text-anchor="end" class="zf-s">5</text>
+<line x1="70" y1="140" x2="400" y2="140" class="zf-ln zf-thin"/>
+<text x="60" y="144" text-anchor="end" class="zf-s">10</text>
+<line x1="70" y1="105" x2="400" y2="105" class="zf-ln zf-thin"/>
+<text x="60" y="109" text-anchor="end" class="zf-s">15</text>
+<line x1="70" y1="70" x2="400" y2="70" class="zf-ln zf-thin"/>
+<text x="60" y="74" text-anchor="end" class="zf-s">20</text>
+<line x1="70" y1="35" x2="400" y2="35" class="zf-ln zf-thin"/>
+<text x="60" y="39" text-anchor="end" class="zf-s">25</text>
+<line x1="70" y1="203" x2="400" y2="203" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="196" x2="400" y2="196" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="189" x2="400" y2="189" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="182" x2="400" y2="182" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="168" x2="400" y2="168" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="161" x2="400" y2="161" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="154" x2="400" y2="154" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="147" x2="400" y2="147" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="133" x2="400" y2="133" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="126" x2="400" y2="126" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="119" x2="400" y2="119" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="112" x2="400" y2="112" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="98" x2="400" y2="98" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="91" x2="400" y2="91" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="84" x2="400" y2="84" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="77" x2="400" y2="77" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="63" x2="400" y2="63" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="56" x2="400" y2="56" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="49" x2="400" y2="49" class="zf-ln zf-thin" opacity="0.35"/>
+<line x1="70" y1="42" x2="400" y2="42" class="zf-ln zf-thin" opacity="0.35"/>
+<polyline points="90,140 160,112 230,119 300,84 370,56" class="zf-ln zf-acc" fill="none"/>
+<polyline points="90,126 160,126 230,98 300,98 370,70" class="zf-ln" fill="none" stroke-dasharray="6 4"/>
+<text x="90" y="235" text-anchor="middle" class="zf-l">週一</text>
+<text x="160" y="235" text-anchor="middle" class="zf-l">週二</text>
+<text x="230" y="235" text-anchor="middle" class="zf-l">週三</text>
+<text x="300" y="235" text-anchor="middle" class="zf-l">週四</text>
+<text x="370" y="235" text-anchor="middle" class="zf-l">週五</text>
+<text x="385" y="45" class="zf-l">甲</text>
+<text x="385" y="80" class="zf-l">乙</text>
+<text x="70" y="20" class="zf-l">借書人數（人）</text>
+</svg>
