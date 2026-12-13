@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 300" class="zf" role="img" aria-label="正三角形 ABC，D 在 AB 上、E 在 BC 上，以 DE 為摺線把 B 摺到 P，DP 交 AC 於 F，EP 交 AC 於 G">
+<line x1="40.0" y1="270.0" x2="310.0" y2="270.0" class="zf-ln"/><line x1="310.0" y1="270.0" x2="175.0" y2="36.2" class="zf-ln"/><line x1="175.0" y1="36.2" x2="40.0" y2="270.0" class="zf-ln"/>
+<line x1="85.0" y1="270.0" x2="235.0" y2="140.1" class="zf-ln zf-dash"/><line x1="85.0" y1="270.0" x2="117.1" y2="47.3" class="zf-ln zf-thin"/><line x1="235.0" y1="140.1" x2="117.1" y2="47.3" class="zf-ln zf-thin"/>
+<text x="24" y="276" class="zf-i zf-l">A</text>
+<text x="318" y="276" class="zf-i zf-l">B</text>
+<text x="181" y="30" class="zf-i zf-l">C</text>
+<text x="81" y="290" class="zf-i zf-l">D</text>
+<text x="245" y="144" class="zf-i zf-l">E</text>
+<text x="82" y="170" class="zf-i zf-l">F</text>
+<text x="132" y="71" class="zf-i zf-l">G</text>
+<text x="125" y="41" class="zf-i zf-l">P</text>
+<text x="52" y="292" class="zf-s">AD=6</text><text x="60" y="150" class="zf-s">AF=16</text>
+<text x="88" y="205" class="zf-s">DF=14</text><text x="112" y="105" class="zf-s">FP=16</text>
+</svg>

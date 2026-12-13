@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 216" class="zf" role="img" aria-label="鈉含量分級表：高鈉為每碗超過 900 毫克，中鈉為超過 600 毫克且不超過 900 毫克，低鈉為不超過 600 毫克；大碗 600 毫升標高鈉，中碗 500 毫升標中鈉">
+<text x="220" y="24" text-anchor="middle" class="zf-l">每碗湯的鈉含量分級</text>
+<rect x="70" y="40" width="300" height="38" class="zf-ln zf-thin"/>
+<text x="145" y="65" text-anchor="middle" class="zf-l">高鈉</text>
+<text x="285" y="65" text-anchor="middle" class="zf-s">超過 900 毫克</text>
+<rect x="70" y="78" width="300" height="38" class="zf-ln zf-thin"/>
+<text x="145" y="103" text-anchor="middle" class="zf-l">中鈉</text>
+<text x="285" y="103" text-anchor="middle" class="zf-s">超過 600 且不超過 900 毫克</text>
+<rect x="70" y="116" width="300" height="38" class="zf-ln zf-thin"/>
+<text x="145" y="141" text-anchor="middle" class="zf-l">低鈉</text>
+<text x="285" y="141" text-anchor="middle" class="zf-s">不超過 600 毫克</text>
+<line x1="220" y1="40" x2="220" y2="154" class="zf-ln zf-thin"/>
+<text x="220" y="182" text-anchor="middle" class="zf-s">大碗 600 毫升：高鈉</text>
+<text x="220" y="204" text-anchor="middle" class="zf-i">中碗 500 毫升：中鈉</text>
+</svg>
