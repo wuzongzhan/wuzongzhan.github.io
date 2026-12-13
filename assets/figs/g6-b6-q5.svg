@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 240" class="zf" role="img" aria-label="借書種類百分率圓形圖：故事書38%、漫畫27%、科學書21%、詩集13%，合計99%，留有1%的空缺">
+<path d="M140 120 L140.0 32.0 A88 88 0 0 1 200.2 184.1 Z" class="zf-ln zf-fill"/>
+<text x="190.7" y="103.9" text-anchor="middle" class="zf-s">38%</text>
+<path d="M140 120 L200.2 184.1 A88 88 0 0 1 68.8 171.7 Z" class="zf-ln zf-fill2"/>
+<text x="134.9" y="178.3" text-anchor="middle" class="zf-s">27%</text>
+<path d="M140 120 L68.8 171.7 A88 88 0 0 1 72.2 63.9 Z" class="zf-ln zf-bg"/>
+<text x="85.5" y="122.3" text-anchor="middle" class="zf-s">21%</text>
+<path d="M140 120 L72.2 63.9 A88 88 0 0 1 134.5 32.2 Z" class="zf-ln zf-fill"/>
+<text x="115.2" y="75.4" text-anchor="middle" class="zf-s">13%</text>
+<path d="M140 120 L134.5 32.2 A88 88 0 0 1 140.0 32.0 Z" class="zf-ln zf-bg"/>
+<text x="137.8" y="53.6" text-anchor="middle" class="zf-s">?</text>
+<rect x="292" y="41" width="14" height="14" class="zf-ln zf-fill"/>
+<text x="314" y="52" text-anchor="start" class="zf-s">故事書 38%</text>
+<rect x="292" y="71" width="14" height="14" class="zf-ln zf-fill2"/>
+<text x="314" y="82" text-anchor="start" class="zf-s">漫畫 27%</text>
+<rect x="292" y="101" width="14" height="14" class="zf-ln zf-bg"/>
+<text x="314" y="112" text-anchor="start" class="zf-s">科學書 21%</text>
+<rect x="292" y="131" width="14" height="14" class="zf-ln zf-fill"/>
+<text x="314" y="142" text-anchor="start" class="zf-s">詩集 13%</text>
+</svg>

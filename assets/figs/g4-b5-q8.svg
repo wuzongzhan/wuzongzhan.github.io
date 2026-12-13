@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 158" class="zf" role="img" aria-label="活動表：故事時間9時10分到9時50分，科學實驗9時50分到10時35分，音樂律動10時35分到11時15分">
+<text x="220" y="26" text-anchor="middle" class="zf-l">圖書館上午活動表</text>
+<rect x="70" y="40" width="300" height="36" class="zf-ln zf-thin"/>
+<line x1="220" y1="40" x2="220" y2="76" class="zf-thin"/>
+<text x="145" y="64" text-anchor="middle" class="zf-l">故事時間</text>
+<text x="295" y="64" text-anchor="middle" class="zf-s">9:10－9:50</text>
+<rect x="70" y="76" width="300" height="36" class="zf-ln zf-thin"/>
+<line x1="220" y1="76" x2="220" y2="112" class="zf-thin"/>
+<text x="145" y="100" text-anchor="middle" class="zf-l">科學實驗</text>
+<text x="295" y="100" text-anchor="middle" class="zf-s">9:50－10:35</text>
+<rect x="70" y="112" width="300" height="36" class="zf-ln zf-thin"/>
+<line x1="220" y1="112" x2="220" y2="148" class="zf-thin"/>
+<text x="145" y="136" text-anchor="middle" class="zf-l">音樂律動</text>
+<text x="295" y="136" text-anchor="middle" class="zf-s">10:35－11:15</text>
+</svg>

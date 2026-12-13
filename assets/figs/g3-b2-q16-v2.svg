@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" class="zf" role="img" aria-label="三個一樣大的蛋糕，小安吃7/8、小平吃5/6、小樂吃9/10，塗色部分是吃掉的">
+<text x="30" y="82" class="zf-l">小安 7/8</text>
+<rect x="150" y="60" width="240" height="34" class="zf-ln zf-thin"/>
+<rect x="150" y="60" width="210" height="34" class="zf-fill"/>
+<text x="30" y="142" class="zf-l">小平 5/6</text>
+<rect x="150" y="120" width="240" height="34" class="zf-ln zf-thin"/>
+<rect x="150" y="120" width="200" height="34" class="zf-fill"/>
+<text x="30" y="202" class="zf-l">小樂 9/10</text>
+<rect x="150" y="180" width="240" height="34" class="zf-ln zf-thin"/>
+<rect x="150" y="180" width="216" height="34" class="zf-fill"/>
+</svg>

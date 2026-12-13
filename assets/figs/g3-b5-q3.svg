@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 360" class="zf" role="img" aria-label="秤面最大3公斤，每一小格100公克，指針指在1公斤和2公斤之間，超過1公斤6小格">
+<circle cx="220" cy="185" r="125" class="zf-ln zf-bg"/>
+<line x1="147.2" y1="257.8" x2="131.6" y2="273.4" class="zf-ln zf-thin"/>
+<line x1="128.6" y1="251.4" x2="118.9" y2="258.5" class="zf-ln zf-thin"/>
+<line x1="119.3" y1="236.3" x2="108.6" y2="241.7" class="zf-ln zf-thin"/>
+<line x1="112.5" y1="219.9" x2="101.1" y2="223.6" class="zf-ln zf-thin"/>
+<line x1="108.4" y1="202.7" x2="96.5" y2="204.6" class="zf-ln zf-thin"/>
+<line x1="117.0" y1="185.0" x2="95.0" y2="185.0" class="zf-ln zf-thin"/>
+<line x1="108.4" y1="167.3" x2="96.5" y2="165.4" class="zf-ln zf-thin"/>
+<line x1="112.5" y1="150.1" x2="101.1" y2="146.4" class="zf-ln zf-thin"/>
+<line x1="119.3" y1="133.7" x2="108.6" y2="128.3" class="zf-ln zf-thin"/>
+<line x1="128.6" y1="118.6" x2="118.9" y2="111.5" class="zf-ln zf-thin"/>
+<line x1="147.2" y1="112.2" x2="131.6" y2="96.6" class="zf-ln zf-thin"/>
+<line x1="153.6" y1="93.6" x2="146.5" y2="83.9" class="zf-ln zf-thin"/>
+<line x1="168.7" y1="84.3" x2="163.3" y2="73.6" class="zf-ln zf-thin"/>
+<line x1="185.1" y1="77.5" x2="181.4" y2="66.1" class="zf-ln zf-thin"/>
+<line x1="202.3" y1="73.4" x2="200.4" y2="61.5" class="zf-ln zf-thin"/>
+<line x1="220.0" y1="82.0" x2="220.0" y2="60.0" class="zf-ln zf-thin"/>
+<line x1="237.7" y1="73.4" x2="239.6" y2="61.5" class="zf-ln zf-thin"/>
+<line x1="254.9" y1="77.5" x2="258.6" y2="66.1" class="zf-ln zf-thin"/>
+<line x1="271.3" y1="84.3" x2="276.7" y2="73.6" class="zf-ln zf-thin"/>
+<line x1="286.4" y1="93.6" x2="293.5" y2="83.9" class="zf-ln zf-thin"/>
+<line x1="292.8" y1="112.2" x2="308.4" y2="96.6" class="zf-ln zf-thin"/>
+<line x1="311.4" y1="118.6" x2="321.1" y2="111.5" class="zf-ln zf-thin"/>
+<line x1="320.7" y1="133.7" x2="331.4" y2="128.3" class="zf-ln zf-thin"/>
+<line x1="327.5" y1="150.1" x2="338.9" y2="146.4" class="zf-ln zf-thin"/>
+<line x1="331.6" y1="167.3" x2="343.5" y2="165.4" class="zf-ln zf-thin"/>
+<line x1="323.0" y1="185.0" x2="345.0" y2="185.0" class="zf-ln zf-thin"/>
+<line x1="331.6" y1="202.7" x2="343.5" y2="204.6" class="zf-ln zf-thin"/>
+<line x1="327.5" y1="219.9" x2="338.9" y2="223.6" class="zf-ln zf-thin"/>
+<line x1="320.7" y1="236.3" x2="331.4" y2="241.7" class="zf-ln zf-thin"/>
+<line x1="311.4" y1="251.4" x2="321.1" y2="258.5" class="zf-ln zf-thin"/>
+<line x1="292.8" y1="257.8" x2="308.4" y2="273.4" class="zf-ln zf-thin"/>
+<text x="161" y="250" text-anchor="middle" class="zf-l">0公斤</text>
+<text x="161" y="132" text-anchor="middle" class="zf-l">1公斤</text>
+<text x="279" y="132" text-anchor="middle" class="zf-l">2公斤</text>
+<text x="279" y="250" text-anchor="middle" class="zf-l">3公斤</text>
+<line x1="220" y1="185" x2="235.2" y2="89.2" class="zf-ln zf-acc"/>
+<circle cx="220" cy="185" r="7" class="zf-solid"/>
+<text x="220" y="345" text-anchor="middle" class="zf-s">每一小格是100公克</text>
+</svg>

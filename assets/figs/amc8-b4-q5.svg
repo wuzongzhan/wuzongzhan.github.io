@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" class="zf" role="img" aria-label="距離時間圖：甲由0時出發，1時到6公里，休息到2時，3時到12公里；乙0.5時出發，2時到12公里">
+<line x1="60" y1="215" x2="410" y2="215" class="zf-ln"/><line x1="60" y1="215" x2="60" y2="30" class="zf-ln"/>
+<polyline points="60,215 170,125 280,125 390,35" fill="none" class="zf-ln"/><polyline points="115,215 280,35" fill="none" class="zf-dash"/>
+<text x="330" y="105" class="zf-l">甲</text><text x="235" y="95" class="zf-l">乙</text>
+<text x="35" y="40" class="zf-s">12 km</text><text x="40" y="130" class="zf-s">6 km</text>
+<text x="60" y="238" text-anchor="middle" class="zf-s">0</text><text x="170" y="238" text-anchor="middle" class="zf-s">1時</text><text x="280" y="238" text-anchor="middle" class="zf-s">2時</text><text x="390" y="238" text-anchor="middle" class="zf-s">3時</text>
+</svg>
