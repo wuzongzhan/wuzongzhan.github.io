@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="三點零八的位值表，個位三、十分位零、百分位八">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="小數位值表，個位、十分位、百分位">
 <rect x="53" y="60" width="84" height="84" rx="8" class="zf-ln zf-thick zf-fillm"/>
-<text x="95" y="115" text-anchor="middle" class="zf-l zf-b">3</text>
+<text x="95" y="115" text-anchor="middle" class="zf-l zf-b">□</text>
 <text x="95" y="172" text-anchor="middle" class="zf-b">個位</text>
 <rect x="163" y="60" width="84" height="84" rx="8" class="zf-ln zf-thick zf-fill"/>
-<text x="205" y="115" text-anchor="middle" class="zf-l zf-b">0</text>
+<text x="205" y="115" text-anchor="middle" class="zf-l zf-b">□</text>
 <text x="205" y="172" text-anchor="middle" class="zf-b">十分位</text>
 <rect x="273" y="60" width="84" height="84" rx="8" class="zf-ln zf-thick zf-fill"/>
-<text x="315" y="115" text-anchor="middle" class="zf-l zf-b">8</text>
+<text x="315" y="115" text-anchor="middle" class="zf-l zf-b">□</text>
 <text x="315" y="172" text-anchor="middle" class="zf-b">百分位</text>
 <circle cx="150" cy="140" r="5" class="zf-solid zf-acc"/>
 <text x="150" y="195" text-anchor="middle" class="zf-a zf-b">小數點</text>
-<text x="220" y="35" text-anchor="middle" class="zf-b">3.08 的位值</text>
+<text x="220" y="35" text-anchor="middle" class="zf-b">小數的位值</text>
 </svg>

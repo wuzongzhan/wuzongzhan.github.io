@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="圓心角九十度的扇形，占整個圓的四分之一">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="扇形占整個圓的比例由圓心角決定">
 <circle cx="185" cy="112" r="82" class="zf-ln zf-thick"/>
 <path d="M185,112 L185,30 A82,82 0 0 1 267,112 Z" class="zf-ln zf-thick zf-fill"/>
 <circle cx="185" cy="112" r="4" class="zf-solid zf-acc"/>
-<text x="212" y="100" text-anchor="middle" class="zf-a zf-b">90°</text>
 <text x="185" y="132" text-anchor="middle" class="zf-s">圓心</text>
 <text x="320" y="80" text-anchor="start" class="zf-b">扇形</text>
 <text x="320" y="104" text-anchor="start" class="zf-s">圓心角 ÷ 360</text>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="x 在零到五之間時，拋物線的最大值出現在離對稱軸較遠的端點">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="x 有範圍時，端點和頂點都要比較">
 <line x1="80" y1="175" x2="406.0" y2="175" class="zf-ln"/>
 <line x1="80" y1="175" x2="80" y2="18" class="zf-ln"/>
 <polygon points="406.0,175 396.0,171 396.0,179" class="zf-solid"/>
@@ -11,8 +11,4 @@
 <circle cx="340" cy="45" r="4" class="zf-solid zf-acc"/>
 <circle cx="184" cy="162" r="4" class="zf-solid zf-acc"/>
 <text x="80" y="195" text-anchor="middle" class="zf-s">0</text>
-<text x="340" y="195" text-anchor="middle" class="zf-s">5</text>
-<text x="184" y="195" text-anchor="middle" class="zf-s">2</text>
-<text x="334" y="33" text-anchor="end" class="zf-a zf-b">最大值在端點</text>
-<text x="220" y="212" text-anchor="middle" class="zf-b">x 有範圍時，端點也要比較</text>
 </svg>

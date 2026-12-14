@@ -4,5 +4,4 @@
 <circle cx="200" cy="110" r="4" class="zf-solid zf-acc"/>
 <text x="200" y="205" text-anchor="middle" class="zf-b">圓的直徑 = 正方形邊長</text>
 <text x="330" y="70" text-anchor="start" class="zf-b">剩下</text>
-<text x="330" y="94" text-anchor="start" class="zf-s">= 正方形 − 圓</text>
 </svg>
