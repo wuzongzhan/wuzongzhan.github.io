@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 150" class="zf" role="img" aria-label="數線圖：負15和7兩點，中點是負4，兩邊距離都是11">
+<line x1="30" y1="90" x2="500" y2="90" class="zf-ln"/>
+<polyline points="488,82 500,90 488,98" class="zf-ln"/>
+<line x1="60" y1="84" x2="60" y2="96" class="zf-ln zf-thin zf-mut"/>
+<line x1="78" y1="84" x2="78" y2="96" class="zf-ln zf-thin zf-mut"/>
+<text x="78" y="118" text-anchor="middle" class="zf-tx">-15</text>
+<line x1="96" y1="84" x2="96" y2="96" class="zf-ln zf-thin zf-mut"/>
+<line x1="114" y1="84" x2="114" y2="96" class="zf-ln zf-thin zf-mut"/>
+<line x1="132" y1="84" x2="132" y2="96" class="zf-ln zf-thin zf-mut"/>
+<line x1="150" y1="84" x2="150" y2="96" class="zf-ln zf-thin zf-mut"/>
+<line x1="168" y1="84" x2="168" y2="96" class="zf-ln zf-thin zf-mut"/>
+<line x1="186" y1="84" x2="186" y2="96" class="zf-ln zf-thin zf-mut"/>
+<line x1="204" y1="84" x2="204" y2="96" class="zf-ln zf-thin zf-mut"/>
+<line x1="222" y1="84" x2="222" y2="96" class="zf-ln zf-thin zf-mut"/>
+<line x1="240" y1="84" x2="240" y2="96" class="zf-ln zf-thin zf-mut"/>
+<line x1="258" y1="84" x2="258" y2="96" class="zf-ln zf-thin zf-mut"/>
+<line x1="276" y1="84" x2="276" y2="96" class="zf-ln zf-thin zf-mut"/>
+<text x="276" y="118" text-anchor="middle" class="zf-tx">-4</text>
+<line x1="294" y1="84" x2="294" y2="96" class="zf-ln zf-thin zf-mut"/>
+<line x1="312" y1="84" x2="312" y2="96" class="zf-ln zf-thin zf-mut"/>
+<line x1="330" y1="84" x2="330" y2="96" class="zf-ln zf-thin zf-mut"/>
+<line x1="348" y1="84" x2="348" y2="96" class="zf-ln zf-thin zf-mut"/>
+<text x="348" y="118" text-anchor="middle" class="zf-tx">0</text>
+<line x1="366" y1="84" x2="366" y2="96" class="zf-ln zf-thin zf-mut"/>
+<line x1="384" y1="84" x2="384" y2="96" class="zf-ln zf-thin zf-mut"/>
+<line x1="402" y1="84" x2="402" y2="96" class="zf-ln zf-thin zf-mut"/>
+<line x1="420" y1="84" x2="420" y2="96" class="zf-ln zf-thin zf-mut"/>
+<line x1="438" y1="84" x2="438" y2="96" class="zf-ln zf-thin zf-mut"/>
+<line x1="456" y1="84" x2="456" y2="96" class="zf-ln zf-thin zf-mut"/>
+<line x1="474" y1="84" x2="474" y2="96" class="zf-ln zf-thin zf-mut"/>
+<text x="474" y="118" text-anchor="middle" class="zf-tx">7</text>
+<line x1="492" y1="84" x2="492" y2="96" class="zf-ln zf-thin zf-mut"/>
+<circle cx="78" cy="90" r="5" class="zf-pt"/>
+<text x="78" y="72" text-anchor="middle" class="zf-tx">A</text>
+<circle cx="474" cy="90" r="5" class="zf-pt"/>
+<text x="474" y="72" text-anchor="middle" class="zf-tx">B</text>
+<circle cx="276" cy="90" r="5" class="zf-pt"/>
+<text x="276" y="72" text-anchor="middle" class="zf-tx">中點</text>
+<line x1="78" y1="45" x2="276" y2="45" class="zf-ln zf-acc"/>
+<line x1="276" y1="45" x2="474" y2="45" class="zf-ln zf-acc"/>
+<text x="177" y="36" text-anchor="middle" class="zf-tx">11</text>
+<text x="375" y="36" text-anchor="middle" class="zf-tx">11</text>
+</svg>
