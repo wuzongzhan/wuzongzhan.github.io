@@ -16,42 +16,41 @@ tags:
 
 國一到國三，每學期三次段考，一共 18 份段考精選考卷。國三下沒有第三次段考，那一份用跨六冊的會考模擬卷代替。
 
-每一份精選考卷第 1 頁是整份題目，第 2 頁挑 2～3 題示範「一題多解」。重點整理卡在各年級專區，點連結直接跳到那一次段考的重點整理與完整解法。完整重點整理講義是付費教材，不直接附上。
+每一份精選考卷第 1 頁是整份題目，第 2 頁挑 2～3 題示範「一題多解」。單元重點在前面，先看觀念再寫精選考卷。完整重點整理講義是付費教材，不直接附上。
 
 ## 國一
 
-| 講義 | 免費精選考卷 | 線上看解法 |
+| 段考 | 單元重點 | 精選考卷 |
 | --- | --- | --- |
-| 國一上第一次段考 | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7a-1.pdf) | [重點整理卡](/courses/g7-math/#g7a-1) |
-| 國一上第二次段考 | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7a-2.pdf) | [重點整理卡](/courses/g7-math/#g7a-2) |
-| 國一上第三次段考 | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7a-3.pdf) | [重點整理卡](/courses/g7-math/#g7a-3) |
-| 國一下第一次段考 | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7b-1.pdf) | [重點整理卡](/courses/g7-math/#g7b-1) |
-| 國一下第二次段考 | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7b-2.pdf) | [重點整理卡](/courses/g7-math/#g7b-2) |
-| 國一下第三次段考 | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7b-3.pdf) | [重點整理卡](/courses/g7-math/#g7b-3) |
+| 國一上第一次段考 | [單元重點](/courses/g7-math/#g7a-1) | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7a-1.pdf) |
+| 國一上第二次段考 | [單元重點](/courses/g7-math/#g7a-2) | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7a-2.pdf) |
+| 國一上第三次段考 | [單元重點](/courses/g7-math/#g7a-3) | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7a-3.pdf) |
+| 國一下第一次段考 | [單元重點](/courses/g7-math/#g7b-1) | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7b-1.pdf) |
+| 國一下第二次段考 | [單元重點](/courses/g7-math/#g7b-2) | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7b-2.pdf) |
+| 國一下第三次段考 | [單元重點](/courses/g7-math/#g7b-3) | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7b-3.pdf) |
 
-國一上第三次段考另外有一頁單元重點整理：[3-1～3-3 一元一次方程式](/courses/g7-math/g7-final-3/)，三個版本通用。
 
 ## 國二
 
-| 講義 | 免費精選考卷 | 線上看解法 |
+| 段考 | 單元重點 | 精選考卷 |
 | --- | --- | --- |
-| 國二上第一次段考 | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8a-1.pdf) | [重點整理卡](/courses/g8-math/#g8a-1) |
-| 國二上第二次段考 | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8a-2.pdf) | [重點整理卡](/courses/g8-math/#g8a-2) |
-| 國二上第三次段考 | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8a-3.pdf) | [重點整理卡](/courses/g8-math/#g8a-3) |
-| 國二下第一次段考 | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8b-1.pdf) | [重點整理卡](/courses/g8-math/#g8b-1) |
-| 國二下第二次段考 | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8b-2.pdf) | [重點整理卡](/courses/g8-math/#g8b-2) |
-| 國二下第三次段考 | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8b-3.pdf) | [重點整理卡](/courses/g8-math/#g8b-3) |
+| 國二上第一次段考 | [單元重點](/courses/g8-math/#g8a-1) | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8a-1.pdf) |
+| 國二上第二次段考 | [單元重點](/courses/g8-math/#g8a-2) | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8a-2.pdf) |
+| 國二上第三次段考 | [單元重點](/courses/g8-math/#g8a-3) | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8a-3.pdf) |
+| 國二下第一次段考 | [單元重點](/courses/g8-math/#g8b-1) | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8b-1.pdf) |
+| 國二下第二次段考 | [單元重點](/courses/g8-math/#g8b-2) | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8b-2.pdf) |
+| 國二下第三次段考 | [單元重點](/courses/g8-math/#g8b-3) | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8b-3.pdf) |
 
 ## 國三
 
-| 講義 | 免費精選考卷 | 線上看解法 |
+| 段考 | 單元重點 | 精選考卷 |
 | --- | --- | --- |
-| 國三上第一次段考 | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9a-1.pdf) | [重點整理卡](/courses/g9-math/#g9a-1) |
-| 國三上第二次段考 | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9a-2.pdf) | [重點整理卡](/courses/g9-math/#g9a-2) |
-| 國三上第三次段考 | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9a-3.pdf) | [重點整理卡](/courses/g9-math/#g9a-3) |
-| 國三下第一次段考 | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9b-1.pdf) | [重點整理卡](/courses/g9-math/#g9b-1) |
-| 國三下第二次段考 | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9b-2.pdf) | [重點整理卡](/courses/g9-math/#g9b-2) |
-| 國三下會考模擬（第三次段考代用） | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9b-3.pdf) | [重點整理卡](/courses/g9-math/#g9b-3) |
+| 國三上第一次段考 | [單元重點](/courses/g9-math/#g9a-1) | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9a-1.pdf) |
+| 國三上第二次段考 | [單元重點](/courses/g9-math/#g9a-2) | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9a-2.pdf) |
+| 國三上第三次段考 | [單元重點](/courses/g9-math/#g9a-3) | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9a-3.pdf) |
+| 國三下第一次段考 | [單元重點](/courses/g9-math/#g9b-1) | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9b-1.pdf) |
+| 國三下第二次段考 | [單元重點](/courses/g9-math/#g9b-2) | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9b-2.pdf) |
+| 國三下會考模擬（第三次段考代用） | [單元重點](/courses/g9-math/#g9b-3) | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9b-3.pdf) |
 
 18 份精選考卷也可以在[國中段考重點整理卡與精選考卷](/courses/exam-notes/)一頁全部看完，上面還有每日重點整理和常見陷阱。
 
