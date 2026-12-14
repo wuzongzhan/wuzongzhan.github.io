@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190" class="zf" role="img" aria-label="邊長兩倍面積四倍">
+<rect x="60" y="70" width="55" height="55" class="zf-ln zf-fill"/><rect x="165" y="15" width="110" height="110" class="zf-ln zf-fill2"/><line x1="220" y1="15" x2="220" y2="125" class="zf-acc zf-dash"/><line x1="165" y1="70" x2="275" y2="70" class="zf-acc zf-dash"/><text x="87" y="145" text-anchor="middle" class="zf-s">邊長 10</text><text x="220" y="145" text-anchor="middle" class="zf-s">邊長 20</text><text x="160" y="172" text-anchor="middle" class="zf-s">大正方形可切成四個小正方形</text>
+</svg>

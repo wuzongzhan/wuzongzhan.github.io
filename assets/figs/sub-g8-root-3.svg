@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="直角三角形兩股 a、b，斜邊 c，直角在左下角">
+
+<polygon points="150,215 150,55 410,215" class="zf-ln zf-fill"/>
+<polyline points="150,190 175,190 175,215" class="zf-ln zf-thin"/>
+<text x="150" y="42" text-anchor="middle" class="">A</text><text x="128" y="222" text-anchor="middle" class="">C</text><text x="428" y="222" text-anchor="middle" class="">B</text>
+<text x="128" y="140" text-anchor="middle" class="zf-l zf-b">b</text><text x="280" y="240" text-anchor="middle" class="zf-l zf-b">a</text><text x="295" y="118" text-anchor="middle" class="zf-b zf-a">c（斜邊）</text>
+<text x="280" y="262" text-anchor="middle" class="zf-b zf-a">a² + b² = c²</text>
+</svg>

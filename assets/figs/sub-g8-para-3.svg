@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="長方形、菱形、正方形與它們的對角線">
+
+<rect x="55" y="75" width="120" height="85" class="zf-ln zf-fill"/>
+<line x1="55" y1="75" x2="175" y2="160" class="zf-ln zf-thin zf-acc"/><line x1="175" y1="75" x2="55" y2="160" class="zf-ln zf-thin zf-acc"/>
+<text x="115" y="190" text-anchor="middle" class="zf-b">長方形</text><text x="115" y="215" text-anchor="middle" class="zf-s">對角線等長</text>
+<polygon points="260,55 330,120 260,185 190,120" class="zf-ln zf-fill"/>
+<line x1="260" y1="55" x2="260" y2="185" class="zf-ln zf-thin zf-acc"/><line x1="190" y1="120" x2="330" y2="120" class="zf-ln zf-thin zf-acc"/>
+<polyline points="260,108 272,108 272,120" class="zf-ln zf-thin"/>
+<text x="260" y="215" text-anchor="middle" class="zf-b">菱形</text><text x="260" y="240" text-anchor="middle" class="zf-s">對角線互相垂直</text>
+<rect x="385" y="65" width="95" height="95" class="zf-ln zf-fill"/>
+<line x1="385" y1="65" x2="480" y2="160" class="zf-ln zf-thin zf-acc"/><line x1="480" y1="65" x2="385" y2="160" class="zf-ln zf-thin zf-acc"/>
+<text x="432" y="190" text-anchor="middle" class="zf-b">正方形</text><text x="432" y="215" text-anchor="middle" class="zf-s">兩者都有</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="長方形原圖與二分之一縮小圖，角度不變邊長減半">
+<rect x="60" y="90" width="180" height="120" class="zf-ln zf-fill"/>
+<text x="150" y="75" text-anchor="middle" class="zf-s zf-b">原圖 長 6、寬 4</text>
+<text x="270" y="155" text-anchor="middle" class="zf-l">→</text>
+<rect x="330" y="120" width="90" height="60" class="zf-ln zf-fill2"/>
+<text x="375" y="105" text-anchor="middle" class="zf-s zf-b">1 : 2 縮小圖</text>
+<text x="260" y="245" text-anchor="middle" class="zf-s">角度不變，每邊變成一半</text>
+</svg>

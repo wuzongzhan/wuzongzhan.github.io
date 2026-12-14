@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144" class="zf" role="img" aria-label="12 格排成 1 乘 12、2 乘 6、3 乘 4 三種長方形">
+<rect x="30" y="12" width="156" height="13" class="zf-ln zf-fill"/><text x="198" y="23" text-anchor="start" class="zf-s">1×12</text><rect x="30" y="38" width="78" height="26" class="zf-ln zf-fill"/><text x="120" y="55" text-anchor="start" class="zf-s">2×6</text><rect x="30" y="78" width="52" height="39" class="zf-ln zf-fill"/><text x="94" y="101" text-anchor="start" class="zf-s">3×4</text><text x="120" y="138" text-anchor="middle" class="zf-s">面積都是 12 格，周長不一樣</text>
+</svg>

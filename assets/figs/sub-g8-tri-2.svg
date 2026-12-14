@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="三角形大角對大邊，角 A 對邊 BC 用相同顏色標示">
+
+<polygon points="140,200 230,60 420,200" class="zf-ln zf-fill"/>
+<text x="230" y="47" text-anchor="middle" class="zf-b zf-a">A</text><text x="122" y="218" text-anchor="middle" class="">B</text><text x="438" y="218" text-anchor="middle" class="">C</text>
+<line x1="140" y1="200" x2="420" y2="200" class="zf-thick zf-acc"/>
+<text x="280" y="228" text-anchor="middle" class="zf-b zf-a">BC（∠A 的對邊）</text>
+<text x="260" y="258" text-anchor="middle" class="zf-b">兩短邊和 &gt; 最長邊才能組成三角形</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="和差問題線段圖，大數小數與差的關係">
+<line x1="70" y1="90" x2="450" y2="90" class="zf-ln zf-acc"/>
+<line x1="70" y1="90" x2="70" y2="110" class="zf-ln"/>
+<line x1="450" y1="90" x2="450" y2="110" class="zf-ln"/>
+<text x="260" y="70" text-anchor="middle" class="zf-s zf-b">和 = 50</text>
+<line x1="70" y1="150" x2="330" y2="150" class="zf-ln"/>
+<text x="200" y="135" text-anchor="middle" class="zf-s">大數</text>
+<line x1="70" y1="200" x2="220" y2="200" class="zf-ln zf-trap"/>
+<text x="145" y="185" text-anchor="middle" class="zf-s">小數</text>
+<line x1="220" y1="200" x2="330" y2="200" class="zf-ln zf-dash"/>
+<text x="275" y="185" text-anchor="middle" class="zf-s">差 = 12</text>
+<text x="260" y="245" text-anchor="middle" class="zf-s">大數 = (和 + 差) ÷ 2</text>
+</svg>

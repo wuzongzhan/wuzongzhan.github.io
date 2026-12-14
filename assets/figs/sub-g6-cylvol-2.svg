@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="圓柱半徑三高十，體積是底面圓面積乘高">
+<ellipse cx="200" cy="70" rx="90" ry="28" class="zf-ln zf-fill"/>
+<line x1="110" y1="70" x2="110" y2="200" class="zf-ln"/>
+<line x1="290" y1="70" x2="290" y2="200" class="zf-ln"/>
+<path d="M 110 200 A 90 28 0 0 0 290 200" class="zf-ln"/>
+<line x1="200" y1="70" x2="290" y2="70" class="zf-ln zf-acc"/>
+<text x="245" y="58" text-anchor="middle" class="zf-s zf-a">r = 3</text>
+<text x="325" y="140" text-anchor="middle" class="zf-s">高 10</text>
+<text x="430" y="120" text-anchor="middle" class="zf-s">體積 = 底面積</text>
+<text x="430" y="150" text-anchor="middle" class="zf-s">× 高</text>
+</svg>

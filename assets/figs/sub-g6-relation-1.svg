@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="等差規律的點排成直線">
+<line x1="80" y1="220" x2="460" y2="220" class="zf-ln"/>
+<line x1="80" y1="220" x2="80" y2="40" class="zf-ln"/>
+<text x="455" y="245" text-anchor="middle" class="zf-s">第幾個</text>
+<text x="55" y="50" text-anchor="middle" class="zf-s">量</text>
+<circle cx="140" cy="180" r="4" class="zf-solid"/>
+<circle cx="220" cy="145" r="4" class="zf-solid"/>
+<circle cx="300" cy="110" r="4" class="zf-solid"/>
+<circle cx="380" cy="75" r="4" class="zf-solid"/>
+<polyline points="140,180 220,145 300,110 380,75" class="zf-ln zf-dash"/>
+<text x="260" y="260" text-anchor="middle" class="zf-s">每次增加一樣多，點排成直線</text>
+</svg>

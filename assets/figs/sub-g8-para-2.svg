@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="四邊形一組對邊平行且相等，判定為平行四邊形">
+
+<polygon points="170,60 400,60 340,205 110,205" class="zf-ln zf-fill"/>
+<text x="162" y="48" text-anchor="middle" class="">A</text><text x="408" y="48" text-anchor="middle" class="">B</text><text x="348" y="228" text-anchor="middle" class="">C</text><text x="98" y="228" text-anchor="middle" class="">D</text>
+<line x1="285.0" y1="54.0" x2="285.0" y2="66.0" class="zf-thick zf-acc"/><line x1="225.0" y1="199.0" x2="225.0" y2="211.0" class="zf-thick zf-acc"/>
+<polygon points="278,52 292,60 278,68" class="zf-solid zf-acc zf-nostroke"/>
+<polygon points="218,197 232,205 218,213" class="zf-solid zf-acc zf-nostroke"/>
+<text x="285" y="38" text-anchor="middle" class="zf-s">AB</text><text x="225" y="232" text-anchor="middle" class="zf-s">CD</text>
+<text x="260" y="258" text-anchor="middle" class="zf-b zf-a">一組對邊平行且相等 ⇒ 平行四邊形</text>
+</svg>

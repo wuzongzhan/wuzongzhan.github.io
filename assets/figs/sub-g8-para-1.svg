@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="平行四邊形 ABCD，對角線交於 O 且互相平分">
+
+<polygon points="170,60 400,60 340,205 110,205" class="zf-ln zf-fill"/>
+<line x1="170" y1="60" x2="340" y2="205" class="zf-ln zf-thin zf-acc"/><line x1="400" y1="60" x2="110" y2="205" class="zf-ln zf-thin zf-trap"/>
+<text x="162" y="48" text-anchor="middle" class="">A</text><text x="408" y="48" text-anchor="middle" class="">B</text><text x="348" y="228" text-anchor="middle" class="">C</text><text x="98" y="228" text-anchor="middle" class="">D</text><text x="268" y="125" text-anchor="middle" class="zf-b">O</text>
+<line x1="285.0" y1="54.0" x2="285.0" y2="66.0" class="zf-thick zf-acc"/><line x1="225.0" y1="199.0" x2="225.0" y2="211.0" class="zf-thick zf-acc"/>
+<line x1="135.05" y1="126.9" x2="147.05" y2="132.9" class="zf-thick zf-acc"/><line x1="132.95" y1="131.1" x2="144.95" y2="137.1" class="zf-thick zf-acc"/><line x1="365.05" y1="126.9" x2="377.05" y2="132.9" class="zf-thick zf-acc"/><line x1="362.95" y1="131.1" x2="374.95" y2="137.1" class="zf-thick zf-acc"/>
+<line x1="217.0" y1="91.0" x2="207.0" y2="101.0" class="zf-thick"/><line x1="302.0" y1="164.0" x2="292.0" y2="174.0" class="zf-thick"/>
+<line x1="293.75" y1="89.25" x2="303.75" y2="99.25" class="zf-thick"/><line x1="290.25" y1="92.75" x2="300.25" y2="102.75" class="zf-thick"/><line x1="208.75" y1="162.25" x2="218.75" y2="172.25" class="zf-thick"/><line x1="205.25" y1="165.75" x2="215.25" y2="175.75" class="zf-thick"/>
+<text x="260" y="255" text-anchor="middle" class="zf-b zf-a">對邊相等、對角線互相平分（AO = OC，BO = OD）</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="水槽放入物體水位上升，上升體積等於物體體積">
+<rect x="110" y="60" width="260" height="160" class="zf-ln"/>
+<rect x="110" y="130" width="260" height="90" class="zf-fill zf-nostroke"/>
+<line x1="110" y1="130" x2="370" y2="130" class="zf-ln zf-acc"/>
+<rect x="215" y="95" width="50" height="70" class="zf-ln zf-fill2"/>
+<text x="240" y="80" text-anchor="middle" class="zf-s">物體</text>
+<text x="415" y="135" text-anchor="middle" class="zf-s">水位上升</text>
+<text x="240" y="250" text-anchor="middle" class="zf-s">上升的體積 = 底面積 × 上升高度 = 物體體積</text>
+</svg>
