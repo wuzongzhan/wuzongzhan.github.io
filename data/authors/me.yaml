@@ -11,27 +11,31 @@ name:
 postnominals: []
 status:
   icon: "⚗️"
-role: 成大半導體博士生 × 小五到國三數學老師
+role: 成大半導體博士生 × 國中・國小數學老師
 bio: |
-  成大半導體工程博士生，研究半導體元件與製程。
-  在台積電和 Camtek 累積五年以上業界經驗，把半導體研究和第一線工程實務結合在一起。
-  同時教數學，主要帶小五到國三，把理工的嚴謹帶進教學。
+  成大半導體工程博士生，畢業於交大應用數學系、成大醫工所。
+  曾於台積電及外商半導體設備商 Camtek 累積半導體產業實務經驗；
+  從碩士班期間一對一家教到現在於補習班正式帶班教學，擅長以「一題多解」幫學生釐清盲點、建立解題直覺。
 
 affiliations:
   - name: 國立成功大學（成大）
     url: https://www.ncku.edu.tw/
 
 links:
-  - icon: brands/github
-    url: https://github.com/wuzongzhan
   - icon: brands/youtube
     url: https://www.youtube.com/@ZONG-JHANWu
     label: YouTube 數學腦開發中
+  - icon: chat-bubble-left-right
+    url: https://lin.ee/W6qez21
+    label: LINE 官方帳號（@922lwoae）
+  - icon: brands/github
+    url: https://github.com/wuzongzhan
+    label: GitHub
 
 interests:
-  - 半導體元件與製程
+  - 數學教育與一題多解
   - 應用數學
-  - 數學教育
+  - 半導體工程
 
 education:
   - degree: 半導體工程 博士
@@ -39,7 +43,7 @@ education:
     start: 2025-09-01
     end: ""
     summary: |
-      研究半導體元件與製程。
+      攻讀半導體工程博士，持續深耕工程分析與數理研究。
   - degree: 生物醫學工程 碩士
     institution: 國立成功大學
     start: 2016-09-01
@@ -51,84 +55,54 @@ education:
 
 experience:
   - role: 博士生
-    org: 國立成功大學
+    org: 國立成功大學 半導體工程
     start: 2025-09-01
     summary: |
-      在成大做半導體元件與製程的博士研究。
-  - role: 數學老師
-    org: 國小、國中、高中
-    start: 2022-10-01
+      於成大攻讀半導體工程博士，將嚴謹的理工思維與數據分析習慣帶入日常教學。
+  - role: 數學老師（補習班帶班）
+    org: 國小・國中數學教學
+    start: 2025-12-01
     summary: |
-      教國小到高中數學，設計好懂的教材，培養學生的解題能力。
-  - role: 客服工程師
-    org: Camtek（AOI 光學檢測設備）
+      正式補習班帶班教學一年（主要帶小五到國三），專注於段考觀念拆解、重點整理講義編寫與一題多解訓練。
+  - role: 工程師
+    org: 外商半導體設備商 Camtek
     start: 2025-03-01
     end: 2025-09-01
     summary: |
-      擔任 AP8 裝機進度負責人，6 個月內協調 15 台 AOI 機台的配管配線與進機，完成 3 次驗收。
-      熟悉 2D/3D 量測校正，排除機械手臂控制器的連線問題，確保產線量測準確。
+      負責半導體光學檢測設備的裝機進度協調、系統量測校正與客戶端技術問題排除。
   - role: 製程整合工程師
     org: 國立成功大學 核心設施中心
     start: 2024-01-01
     end: 2025-03-01
     summary: |
-      專長表面改質、選擇性濕蝕刻、ALD 原子層沉積和 AFM 表面粗糙度分析。
-      研究矽蝕刻抑制劑和失效模式分析。
-  - role: 離子佈植設備工程師
-    org: 台積電 Fab 12B
+      負責半導體實驗製程整合、量測分析與異常原因排查。
+  - role: 設備工程師
+    org: 台積電（TSMC）
     start: 2019-09-01
     end: 2022-09-01
     summary: |
-      負責離子佈植機台 3 年。把鍺佈植製程的微粒數從 20 顆降到 5 顆，機台可用率從 80% 提升到 85%。
-      在 PH₃ 氣體洩漏事件中主導安全應變。
+      於台積電任職三年，負責系統穩定度優化與數據異常分析——這套「把複雜問題拆解、找出關鍵盲點」的邏輯，也是現在帶學生解數學的核心方法。
+  - role: 數學家教
+    org: 一對一數學指導
+    start: 2016-09-01
+    end: 2019-03-31
+    summary: |
+      碩士班期間一對一指導 2–3 位學生，針對個人弱點打底並培養獨立思考習慣。
 
 skills:
-  - name: 半導體與設備
+  - name: 數學教學專長
     items:
-      - label: 離子佈植
+      - label: 國小・國中段考重點拆解
         level: 5
-      - label: ALD 原子層沉積
-        level: 4
-      - label: 真空系統
+      - label: 一題多解與數感培養
         level: 5
-      - label: 電漿與射頻除錯
-        level: 4
-      - label: AFM 分析
-        level: 4
-      - label: 2D/3D AOI 校正
-        level: 4
-  - name: 教學與軟體
+      - label: 跨單元壓軸題破題
+        level: 5
+  - name: 數理與工程背景
     items:
-      - label: 數學教學
+      - label: 應用數學邏輯分析
         level: 5
-      - label: Python 資料分析
-        level: 3
-      - label: 機台裝機與驗收
-        level: 5
-      - label: 客戶協調
+      - label: Python 資料與題庫分析
         level: 4
-
-languages:
-  - name: 中文
-    level: 5
-    label: 母語
-  - name: 英文
-    level: 3
-    label: TOEIC 740
-
-awards:
-  - title: TOEIC 740
-    awarder: ETS
-    date: "2023-06-01"
-    summary: 英語能力證明。
-    icon: hero/academic-cap
-  - title: 丙級工業配線技術士
-    awarder: 勞動部
-    date: "2024-09-01"
-    summary: 工業配線技術士證照。
-    icon: hero/bolt
-  - title: 丙級自來水配管技術士
-    awarder: 勞動部
-    date: "2024-11-01"
-    summary: 自來水配管技術士證照。
-    icon: hero/wrench-screwdriver
+      - label: 系統化除錯與盲點排查
+        level: 4

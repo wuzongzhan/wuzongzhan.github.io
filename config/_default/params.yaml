@@ -108,7 +108,7 @@ hugoblox:
     style: minimal                      # minimal | columns | centered
     language_switcher: false
     # Custom footer text (HTML supported)
-    text: '<a href="/experience/">吳宗展的經歷</a>・教學影片在 YouTube 頻道 <a href="https://www.youtube.com/@ZONG-JHANWu" target="_blank" rel="noopener">數學腦開發中</a>' 
+    text: '<a href="/experience/">吳宗展的經歷</a>・<a href="https://lin.ee/W6qez21" target="_blank" rel="noopener">LINE 官方帳號</a>・教學影片在 YouTube 頻道 <a href="https://www.youtube.com/@ZONG-JHANWu" target="_blank" rel="noopener">數學腦開發中</a>'
 
   # ────────────────────────────────────────────────────────────────────────────
   # COPYRIGHT
@@ -301,8 +301,8 @@ zz:
   teacher: "吳宗展老師"               # 首頁頭像、分享圖的說明文字
   # 首頁「給家長」的聯絡方式：有填的才顯示。不要填私人手機或私人 email（會被程式抓去發廣告），用 LINE 官方帳號連結或表單。line_url（LINE 官方帳號加好友連結）、form_url（詢問表單）填了會變成按鈕。
   contact:
-    line: ""
-    line_url: ""
+    line: "@922lwoae"
+    line_url: "https://lin.ee/W6qez21"
     form_url: ""
     email: ""
   # 改這個字，所有訪客會再被重設回預設外觀（筆記本）一次
