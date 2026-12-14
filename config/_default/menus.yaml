@@ -1,13 +1,16 @@
 # 導覽列：最前面的「選年級」是自動產生的（年級清單在 data/grades.yaml），這裡放其他連結。
-# 經歷和教學影片放在「給家長」區和頁尾。
+# 順序依使用者常用程度：題庫、單元重點、精選考卷、國小練功房、闖關、檢測、家長。LINE 只放頁尾和家長區。
 main:
   - name: 題庫
     url: problems/
     weight: 10
-  - name: 講義
+  - name: 單元重點
+    url: notes/
+    weight: 12
+  - name: 精選考卷
     url: handouts/
     weight: 15
-  - name: 練功房
+  - name: 國小練功房
     url: courses/elementary/dojo/
     weight: 20
   - name: 闖關冒險

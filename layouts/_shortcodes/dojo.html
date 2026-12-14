@@ -3,3 +3,10 @@
 {{ partial "zz-buddy.html" . }}
 <div id="zz-dojo" class="zz-dojo"><noscript><p>練功房要開啟瀏覽器的 JavaScript 才能玩。</p></noscript></div>
 {{ with resources.Get "js/zz-dojo.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+
+<div class="zz-mine not-prose" data-zz-dojo-wrong hidden></div>
+<script>
+(function(){var wrong={};try{wrong=JSON.parse(localStorage.getItem('zz-wrong')||'{}');}catch(e){}
+var wk=Object.keys(wrong);if(!wk.length)return;var el=document.querySelector('[data-zz-dojo-wrong]');
+el.innerHTML='<h2 class="zz-mine__h">錯題本，先把這些弄懂</h2><p class="zz-mine__rule">題庫和練功房答錯的題目都收在這裡；之後在不同天、第一次就答對，累計 3 次才會移出。</p><ul class="zz-problist">'+wk.map(function(k){return '<li><a href="/problems/'+k+'/">'+(wrong[k].title||k)+'</a><small>錯 '+wrong[k].n+' 次・已答對 '+(wrong[k].ok||0)+'/3</small></li>';}).join('')+'</ul>';el.hidden=false;})();
+</script>
