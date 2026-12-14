@@ -12,22 +12,26 @@ math: true
 <div class="zz-pfilter not-prose" data-notes-filter>
 <label class="zz-pfilter__search"><span class="sr-only">搜尋單元重點</span><input type="search" name="nq" placeholder="搜尋單元、年級或段考，例如：國三上第二次、圓、比例式" autocomplete="off"></label>
 <div class="zz-pfilter__row">
-<label class="zz-pfilter__sel"><span>年級</span><select name="grade"><option value="">全部年級</option><option value="g3">小三</option><option value="g4">小四</option><option value="g5">小五</option><option value="g6">小六</option><option value="g7">國一</option><option value="g8">國二</option><option value="g9">國三</option><option value="g10">高一</option><option value="g11">高二</option><option value="g12">高三</option></select></label>
 <label class="zz-pfilter__sel"><span>階段</span><select name="stage"><option value="">全部</option><option value="elem">國小</option><option value="junior">國中</option><option value="senior">高中</option></select></label>
-<label class="zz-pfilter__sel"><span>段考範圍</span><select name="nscope"><option value="">全部範圍</option><option value="11">上學期第一次段考／期中考</option><option value="12">上學期第二次段考</option><option value="13">上學期第三次段考／期末考</option><option value="21">下學期第一次段考／期中考</option><option value="22">下學期第二次段考</option><option value="23">下學期第三次段考／期末考</option></select></label>
+<label class="zz-pfilter__sel"><span>年級</span><select name="grade"><option value="">全部年級</option><option value="g3" data-stage="elem">小三</option><option value="g4" data-stage="elem">小四</option><option value="g5" data-stage="elem">小五</option><option value="g6" data-stage="elem">小六</option><option value="g7" data-stage="junior">國一</option><option value="g8" data-stage="junior">國二</option><option value="g9" data-stage="junior">國三</option><option value="g10" data-stage="senior">高一</option><option value="g11" data-stage="senior">高二</option><option value="g12" data-stage="senior">高三</option></select></label>
+<label class="zz-pfilter__sel"><span>學期</span><select name="sem"><option value="">上下學期</option><option value="1">上學期</option><option value="2">下學期</option></select></label>
+<label class="zz-pfilter__sel"><span>段考</span><select name="exam"><option value="">全部段考</option><option value="1">第一次段考／期中考</option><option value="2">第二次段考</option><option value="3">第三次段考／期末考</option></select></label>
 <p class="zz-pfilter__count">共 <strong data-notes-count></strong> 張</p>
 </div>
 </div>
 <script>
 (function(){var f=document.querySelector('[data-notes-filter]');if(!f)return;
-var q=f.querySelector('[name=nq]'),grade=f.querySelector('[name=grade]'),stage=f.querySelector('[name=stage]'),scope=f.querySelector('[name=nscope]'),count=f.querySelector('[data-notes-count]');
-function apply(){var w=q.value.trim().toLowerCase(),n=0;
+var q=f.querySelector('[name=nq]'),grade=f.querySelector('[name=grade]'),stage=f.querySelector('[name=stage]'),sem=f.querySelector('[name=sem]'),exam=f.querySelector('[name=exam]'),count=f.querySelector('[data-notes-count]');
+function cascade(){[].forEach.call(grade.options,function(o){o.hidden=!!(stage.value&&o.dataset.stage&&o.dataset.stage!==stage.value);});
+if(grade.value&&stage.value&&grade.selectedOptions[0].dataset.stage!==stage.value)grade.value='';}
+function apply(){cascade();var w=q.value.trim().toLowerCase(),n=0,sc=(sem.value&&exam.value)?+(sem.value+exam.value):0;
 document.querySelectorAll('.zz-note[data-stage]').forEach(function(c){
-var ok=(!grade.value||c.dataset.grade===grade.value)&&(!stage.value||c.dataset.stage===stage.value)&&(!scope.value||+c.dataset.scope<=+scope.value)&&(!w||c.dataset.t.indexOf(w)>-1);
+var ok=(!grade.value||c.dataset.grade===grade.value)&&(!stage.value||c.dataset.stage===stage.value)&&(!sc||+c.dataset.scope===sc)&&(!sem.value||Math.floor(+c.dataset.scope/10)===+sem.value)&&(!exam.value||+c.dataset.scope%10===+exam.value)&&(!w||c.dataset.t.indexOf(w)>-1);
 c.hidden=!ok;if(ok)n++;});
-document.querySelectorAll('[data-notes-section]').forEach(function(s){s.hidden=![].some.call(s.querySelectorAll('.zz-note'),function(c){return !c.hidden;});});
+document.querySelectorAll('[data-notes-section]').forEach(function(s){var any=[].some.call(s.querySelectorAll('.zz-note'),function(c){return !c.hidden;});s.hidden=!any;
+var h=s.previousElementSibling;while(h&&h.tagName!=='H2')h=h.previousElementSibling;if(h)h.hidden=!any;});
 count.textContent=n;}
-[q,grade,stage,scope].forEach(function(el){el.addEventListener('input',apply);el.addEventListener('change',apply);});apply();})();
+[q,grade,stage,sem,exam].forEach(function(el){el.addEventListener('input',apply);el.addEventListener('change',apply);});apply();})();
 </script>
 
 ## 國小
