@@ -1,13 +1,13 @@
-/* 闖關章節：起點小測驗 → 打底／主線／挑戰三條路線（每條兩站，每站 3 題）→ 章末解謎密碼關。
+/* 闖關章節：起點小測驗 → 基礎穩固／段考程度／難題挑戰三條路線（每條兩站，每站 3 題）→ 章末解謎密碼關。
    資料由 layouts/_shortcodes/chapter.html 從 data/chapters/*.json 轉成 JSON 放在頁面上。
    紀錄只存在這台裝置的瀏覽器（localStorage 'zz-ch-<章節>'），不用登入。答對得到的經驗加給練功房的夥伴（zz-buddy.js）。 */
 (function () {
   var B = window.ZZBuddy;
-  var TIERS = { base: { name: '打底', sols: 1 }, main: { name: '主線', sols: 2 }, challenge: { name: '挑戰', sols: 99 } };
+  var TIERS = { base: { name: '基礎穩固', sols: 1 }, main: { name: '段考程度', sols: 2 }, challenge: { name: '難題挑戰', sols: 99 } };
   var TIER_INFO = {
-    base: '先把觀念補穩。每題都能先看觀念卡，答錯可以再試一次。',
+    base: '觀念還不熟，先補穩。每題都能先看觀念卡，答錯可以再試一次。',
     main: '跟學校段考一樣的程度。答錯一次會給提示，可以再試。',
-    challenge: '段考難題加資優題。沒有提示，詳解給你所有解法。'
+    challenge: '想拚高分：段考難題加資優題。沒有提示，詳解給你所有解法。'
   };
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -204,7 +204,7 @@
     function placement() {
       view.innerHTML = '<div class="zz-ch__result"><p class="zz-ch__kicker">先問一下</p><p class="zz-ch__tier">這個單元你學到哪了？</p>' +
         '<div class="zz-ch__tiers">' +
-        '<button type="button" class="zz-ch__tierbtn" data-p="none"><b>還沒學到</b><span>學校還沒教，或剛開始。先看觀念卡，從打底路線慢慢來，不用測驗。</span></button>' +
+        '<button type="button" class="zz-ch__tierbtn" data-p="none"><b>還沒學到</b><span>學校還沒教，或剛開始。先看觀念卡，從基礎穩固路線慢慢來，不用測驗。</span></button>' +
         '<button type="button" class="zz-ch__tierbtn" data-p="half"><b>正在學</b><span>學了一半。只測已經教過的基礎，幫你接上進度。</span></button>' +
         '<button type="button" class="zz-ch__tierbtn" data-p="done"><b>已經學完</b><span>來複習或考前檢查。完整測驗，分出最適合的路線。</span></button></div></div>';
       top();

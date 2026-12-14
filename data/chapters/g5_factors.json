@@ -1,5 +1,5 @@
 {
- "_說明": "小五上「因數與公因數」闖關章節（試做）。頁面：content/courses/elementary/g5/factors.md 題目欄位：id、text（題目）、ans（答案，數字或選項文字）、choices（選擇題才有）、calc（檢查用的算式，scripts/verify-content.mjs 會算一次）、 fig（assets/figs 的附圖）、card（觀念卡）、hint（主線答錯後的提示）、sol（解法，打底看第一種、主線看兩種、挑戰全部）",
+ "_說明": "小五上「因數與公因數」闖關章節（試做）。頁面：content/courses/elementary/g5/factors.md 題目欄位：id、text（題目）、ans（答案，數字或選項文字）、choices（選擇題才有）、calc（檢查用的算式，scripts/verify-content.mjs 會算一次）、 fig（assets/figs 的附圖）、card（觀念卡）、hint（段考程度答錯後的提示）、sol（解法，基礎穩固看第一種、段考程度看兩種、挑戰全部）",
  "id": "g5-factors",
  "unit": "小五上・因數與公因數",
  "title": "因數森林的寶箱",
@@ -145,7 +145,7 @@
  },
  "routes": {
   "base": {
-   "intro": "打底路線：每題都可以先看觀念卡，答錯了再試一次。",
+   "intro": "基礎穩固路線：每題都可以先看觀念卡，答錯了再試一次。",
    "qs": [
     {
      "id": "b1",
@@ -266,7 +266,7 @@
    ]
   },
   "main": {
-   "intro": "主線路線：跟學校段考一樣的程度。答錯一次可以看提示再試。",
+   "intro": "段考程度路線：跟學校段考一樣的程度。答錯一次可以看提示再試。",
    "qs": [
     {
      "id": "m1",
