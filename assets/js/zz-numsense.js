@@ -110,7 +110,7 @@
         var picked = [], seen = {};
         pool.forEach(function (q) { if (!seen[q.skill] && picked.length < 6) { picked.push(q); seen[q.skill] = 1; } });
         pool.forEach(function (q) { if (picked.indexOf(q) < 0 && picked.length < 6) picked.push(q); });
-        st = { g: g, i: 0, picks: [], qs: picked, pool: pool, prog: semLabel + o[0] }; ask();
+        st = { g: g, i: 0, picks: [], qs: picked, pool: pool, prog: semLabel + o[0] }; track('numsense_start', { grade: g, prog: st.prog }); ask();
       });
       row.appendChild(b);
     });
