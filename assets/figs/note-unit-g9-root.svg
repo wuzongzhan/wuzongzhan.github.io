@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 255" class="zf" role="img" aria-label="特殊直角三角形，三十度六十度九十度邊比一比根號三比二，四十五度邊比一比一比根號二">
+<polygon points="60,205 320,205 60,55" class="zf-ln zf-fill"/>
+<polyline points="74,205 74,191 60,191" class="zf-ln zf-thin"/>
+<text x="85" y="195" text-anchor="middle" class="zf-s">30°</text>
+<text x="190" y="230" text-anchor="middle" class="">√3</text>
+<text x="38" y="135" text-anchor="middle" class="">1</text>
+<text x="205" y="115" text-anchor="middle" class="zf-b">2</text>
+<polygon points="370,205 490,205 370,85" class="zf-ln zf-fill"/>
+<polyline points="384,205 384,191 370,191" class="zf-ln zf-thin"/>
+<text x="395" y="195" text-anchor="middle" class="zf-s">45°</text>
+<text x="430" y="230" text-anchor="middle" class="">1</text>
+<text x="350" y="150" text-anchor="middle" class="">1</text>
+<text x="445" y="135" text-anchor="middle" class="zf-b">√2</text>
+</svg>

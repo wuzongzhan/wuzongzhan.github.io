@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 250" class="zf" role="img" aria-label="三十六等於二平方乘三平方，四十八等於二四次方乘三，公因數取較小次方，公倍數取較大次方">
+<text x="260" y="35" text-anchor="middle" class="zf-b">標準分解式：同底數比次方</text>
+<rect x="50" y="60" width="170" height="90" rx="10" class="zf-ln zf-fill"/>
+<text x="135" y="95" text-anchor="middle" class="">36 = 2² × 3²</text>
+<text x="135" y="130" text-anchor="middle" class=""></text>
+<rect x="300" y="60" width="170" height="90" rx="10" class="zf-ln zf-fill"/>
+<text x="385" y="95" text-anchor="middle" class="">48 = 2⁴ × 3</text>
+<line x1="150" y1="155" x2="220" y2="195" class="zf-ln zf-acc"/><polyline points="210.0,194.3 220,195 214.3,186.8" class="zf-ln zf-acc"/>
+<line x1="370" y1="155" x2="300" y2="195" class="zf-ln zf-acc"/><polyline points="305.7,186.8 300,195 310.0,194.3" class="zf-ln zf-acc"/>
+<text x="260" y="225" text-anchor="middle" class="zf-a zf-b">公因數取小次方　公倍數取大次方</text>
+</svg>

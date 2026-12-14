@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 230" class="zf" role="img" aria-label="天平左右平衡，左邊是未知數加三，右邊是七，表示兩邊相等">
+<line x1="260" y1="55" x2="260" y2="185" class="zf-ln"/>
+<polygon points="215,205 305,205 275,185 245,185" class="zf-ln zf-fill"/>
+<line x1="90" y1="80" x2="430" y2="80" class="zf-ln"/>
+<line x1="90" y1="80" x2="55" y2="135" class="zf-ln"/>
+<line x1="90" y1="80" x2="125" y2="135" class="zf-ln"/>
+<path d="M45 135 Q90 165 135 135" class="zf-ln zf-fill"/>
+<line x1="430" y1="80" x2="395" y2="135" class="zf-ln"/>
+<line x1="430" y1="80" x2="465" y2="135" class="zf-ln"/>
+<path d="M385 135 Q430 165 475 135" class="zf-ln zf-fill"/>
+<text x="90" y="125" text-anchor="middle" class="zf-b">x + 3</text>
+<text x="430" y="125" text-anchor="middle" class="zf-b">7</text>
+<circle cx="260" cy="80" r="5" class="zf-solid zf-acc zf-nostroke"/>
+<text x="260" y="40" text-anchor="middle" class="zf-b zf-a">左右相等</text>
+</svg>

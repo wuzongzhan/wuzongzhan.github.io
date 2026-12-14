@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="兩條直線交於 P 點，與 x 軸交於 A B 兩點，三角形 PAB 塗色">
+<line x1="35.0" y1="140" x2="465.0" y2="140" class="zf-ln"/>
+<line x1="451.0" y1="140" x2="465.0" y2="140" class="zf-ln"/><polyline points="456.0,144.3 465.0,140 456.0,135.7" class="zf-ln"/>
+<line x1="250" y1="250.0" x2="250" y2="30.0" class="zf-ln"/>
+<line x1="250" y1="44.0" x2="250" y2="30.0" class="zf-ln"/><polyline points="254.3,39.0 250,30.0 245.7,39.0" class="zf-ln"/>
+<text x="457.0" y="162" text-anchor="middle" class="zf-i">x</text>
+<text x="266" y="44.0" text-anchor="middle" class="zf-i">y</text>
+<polygon points="150,140 390,140 300,65" class="zf-ln zf-fill"/>
+<line x1="90" y1="170" x2="420" y2="5" class="zf-ln zf-acc"/>
+<line x1="240" y1="15" x2="450" y2="190" class="zf-ln zf-trap"/>
+<circle cx="300" cy="65" r="5" class="zf-solid zf-acc zf-nostroke"/>
+<circle cx="150" cy="140" r="5" class="zf-solid zf-acc zf-nostroke"/>
+<circle cx="390" cy="140" r="5" class="zf-solid zf-acc zf-nostroke"/>
+<text x="300" y="48" text-anchor="middle" class="zf-b">P</text>
+<text x="150" y="165" text-anchor="middle" class="">A</text>
+<text x="390" y="165" text-anchor="middle" class="">B</text>
+<text x="270" y="125" text-anchor="middle" class="zf-s">面積</text>
+</svg>

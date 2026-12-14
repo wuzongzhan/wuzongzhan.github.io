@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 245" class="zf" role="img" aria-label="判別式大於零拋物線交 x 軸兩點，等於零相切一點，小於零不相交">
+<line x1="30" y1="175" x2="160" y2="175" class="zf-ln zf-thin"/>
+<path d="M 40 70 Q 95 230 150 70" class="zf-ln zf-acc"/>
+<circle cx="57" cy="175" r="4" class="zf-solid zf-acc zf-nostroke"/>
+<circle cx="133" cy="175" r="4" class="zf-solid zf-acc zf-nostroke"/>
+<text x="95" y="215" text-anchor="middle" class="zf-s zf-b">D &gt; 0：兩解</text>
+<line x1="195" y1="175" x2="325" y2="175" class="zf-ln zf-thin"/>
+<path d="M 205 70 Q 260 280 315 70" class="zf-ln zf-acc"/>
+<circle cx="260" cy="175" r="4" class="zf-solid zf-acc zf-nostroke"/>
+<text x="260" y="215" text-anchor="middle" class="zf-s zf-b">D = 0：一解</text>
+<line x1="360" y1="175" x2="490" y2="175" class="zf-ln zf-thin"/>
+<path d="M 370 70 Q 425 210 480 70" class="zf-ln zf-acc"/>
+<text x="425" y="215" text-anchor="middle" class="zf-s zf-b">D &lt; 0：無實解</text>
+</svg>

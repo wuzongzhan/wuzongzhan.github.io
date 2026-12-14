@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="圓心 O，弦 AB，圓周上 C 點，同弧所對圓周角是圓心角的一半">
+<circle cx="210" cy="135" r="95" class="zf-ln"/>
+<circle cx="210" cy="135" r="5" class="zf-solid zf-acc zf-nostroke"/>
+<text x="224" y="140" text-anchor="middle" class="">O</text>
+<line x1="210" y1="135" x2="132.18055579254576" y2="189.4897614533494" class="zf-ln zf-thin"/>
+<line x1="210" y1="135" x2="287.81944420745424" y2="189.4897614533494" class="zf-ln zf-thin"/>
+<line x1="210" y1="40" x2="132.18055579254576" y2="189.4897614533494" class="zf-ln zf-acc"/>
+<line x1="210" y1="40" x2="287.81944420745424" y2="189.4897614533494" class="zf-ln zf-acc"/>
+<text x="118.18055579254576" y="197.4897614533494" text-anchor="middle" class="">A</text>
+<text x="301.81944420745424" y="197.4897614533494" text-anchor="middle" class="">B</text>
+<text x="210" y="28" text-anchor="middle" class="">C</text>
+<text x="410" y="95" text-anchor="middle" class="zf-b">圓周角</text>
+<text x="410" y="125" text-anchor="middle" class="zf-s">= 圓心角的一半</text>
+<text x="410" y="175" text-anchor="middle" class="zf-s zf-m">同弧所對</text>
+</svg>

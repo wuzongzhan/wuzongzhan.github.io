@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="兩個全等三角形，對應邊用相同記號標示">
+<polygon points="135,55 60,195 215,195" class="zf-ln zf-fill"/>
+<text x="135" y="43" text-anchor="middle" class="">A</text>
+<text x="46" y="200" text-anchor="middle" class="">B</text>
+<text x="229" y="200" text-anchor="middle" class="">C</text>
+<line x1="90.5" y1="130.0" x2="104.5" y2="120.0" class="zf-thick zf-acc"/>
+<line x1="168.0" y1="120.0" x2="182.0" y2="130.0" class="zf-thick zf-trap"/>
+<line x1="127" y1="195" x2="143" y2="195" class="zf-thick"/>
+<polygon points="385,55 310,195 465,195" class="zf-ln zf-fill"/>
+<text x="385" y="43" text-anchor="middle" class="">D</text>
+<text x="296" y="200" text-anchor="middle" class="">E</text>
+<text x="479" y="200" text-anchor="middle" class="">F</text>
+<line x1="340.5" y1="130.0" x2="354.5" y2="120.0" class="zf-thick zf-acc"/>
+<line x1="418.0" y1="120.0" x2="432.0" y2="130.0" class="zf-thick zf-trap"/>
+<line x1="377" y1="195" x2="393" y2="195" class="zf-thick"/>
+<text x="260" y="245" text-anchor="middle" class="zf-b">對應邊、對應角都要對好</text>
+</svg>
