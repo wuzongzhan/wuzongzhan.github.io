@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 290" class="zf" role="img" aria-label="關係圖，a 加 b、a 減 b、ab 與 a 平方加 b 平方四個量互相連接">
+<rect x="185" y="25" width="150" height="55" rx="10" class="zf-ln zf-fill"/>
+<text x="260" y="60" text-anchor="middle" class="zf-b">a + b</text>
+<rect x="35" y="125" width="140" height="55" rx="10" class="zf-ln zf-fill"/>
+<text x="105" y="160" text-anchor="middle" class="zf-b">a − b</text>
+<rect x="345" y="125" width="140" height="55" rx="10" class="zf-ln zf-fill"/>
+<text x="415" y="160" text-anchor="middle" class="zf-b">ab</text>
+<rect x="185" y="215" width="150" height="55" rx="10" class="zf-ln zf-fill"/>
+<text x="260" y="250" text-anchor="middle" class="zf-b">a² + b²</text>
+<line x1="220" y1="82" x2="140" y2="120" class="zf-ln zf-acc"/><polyline points="146.3,112.2 140,120 150.0,120.1" class="zf-ln zf-acc"/>
+<line x1="300" y1="82" x2="380" y2="120" class="zf-ln zf-acc"/><polyline points="370.0,120.1 380,120 373.7,112.2" class="zf-ln zf-acc"/>
+<line x1="150" y1="182" x2="215" y2="212" class="zf-ln zf-acc"/><polyline points="205.0,212.2 215,212 208.6,204.3" class="zf-ln zf-acc"/>
+<line x1="370" y1="182" x2="305" y2="212" class="zf-ln zf-acc"/><polyline points="311.4,204.3 305,212 315.0,212.2" class="zf-ln zf-acc"/>
+</svg>

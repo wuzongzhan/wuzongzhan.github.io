@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" class="zf" role="img" aria-label="數線圖：小於二用空心點往左，大於等於負一用實心點往右">
+<line x1="60" y1="80" x2="470" y2="80" class="zf-ln"/>
+<line x1="450" y1="80" x2="470" y2="80" class="zf-ln"/><polyline points="461.0,84.3 470,80 461.0,75.7" class="zf-ln"/>
+<text x="70" y="52" text-anchor="start" class="zf-b">x &lt; 2</text>
+<line x1="330" y1="80" x2="100" y2="80" class="zf-thick zf-acc"/>
+<circle cx="330" cy="80" r="8" class="zf-ln zf-bg"/>
+<text x="330" y="112" text-anchor="middle" class="">2</text>
+<line x1="90" y1="74" x2="90" y2="86" class="zf-ln zf-thin zf-mut"/>
+<line x1="135" y1="74" x2="135" y2="86" class="zf-ln zf-thin zf-mut"/>
+<line x1="180" y1="74" x2="180" y2="86" class="zf-ln zf-thin zf-mut"/>
+<line x1="225" y1="74" x2="225" y2="86" class="zf-ln zf-thin zf-mut"/>
+<line x1="270" y1="74" x2="270" y2="86" class="zf-ln zf-thin zf-mut"/>
+<line x1="315" y1="74" x2="315" y2="86" class="zf-ln zf-thin zf-mut"/>
+<line x1="360" y1="74" x2="360" y2="86" class="zf-ln zf-thin zf-mut"/>
+<line x1="405" y1="74" x2="405" y2="86" class="zf-ln zf-thin zf-mut"/>
+<line x1="450" y1="74" x2="450" y2="86" class="zf-ln zf-thin zf-mut"/>
+<line x1="60" y1="175" x2="470" y2="175" class="zf-ln"/>
+<line x1="450" y1="175" x2="470" y2="175" class="zf-ln"/><polyline points="461.0,179.3 470,175 461.0,170.7" class="zf-ln"/>
+<text x="70" y="147" text-anchor="start" class="zf-b">x ≥ −1</text>
+<line x1="190" y1="175" x2="420" y2="175" class="zf-thick zf-acc"/>
+<circle cx="190" cy="175" r="8" class="zf-solid zf-acc zf-nostroke"/>
+<text x="190" y="207" text-anchor="middle" class="">−1</text>
+<line x1="90" y1="169" x2="90" y2="181" class="zf-ln zf-thin zf-mut"/>
+<line x1="135" y1="169" x2="135" y2="181" class="zf-ln zf-thin zf-mut"/>
+<line x1="180" y1="169" x2="180" y2="181" class="zf-ln zf-thin zf-mut"/>
+<line x1="225" y1="169" x2="225" y2="181" class="zf-ln zf-thin zf-mut"/>
+<line x1="270" y1="169" x2="270" y2="181" class="zf-ln zf-thin zf-mut"/>
+<line x1="315" y1="169" x2="315" y2="181" class="zf-ln zf-thin zf-mut"/>
+<line x1="360" y1="169" x2="360" y2="181" class="zf-ln zf-thin zf-mut"/>
+<line x1="405" y1="169" x2="405" y2="181" class="zf-ln zf-thin zf-mut"/>
+<line x1="450" y1="169" x2="450" y2="181" class="zf-ln zf-thin zf-mut"/>
+<text x="260" y="235" text-anchor="middle" class="zf-s zf-m">空心不含端點　實心含端點</text>
+</svg>

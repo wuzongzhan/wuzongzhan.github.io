@@ -7,7 +7,7 @@ main:
   - name: 單元重點
     url: notes/
     weight: 12
-  - name: 精選考卷
+  - name: 國中精選考卷
     url: handouts/
     weight: 15
   - name: 國小練功房

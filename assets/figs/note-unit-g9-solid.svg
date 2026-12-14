@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 265" class="zf" role="img" aria-label="左邊柱體、右邊圓錐標示母線和高，圓錐側面展開是扇形">
+<ellipse cx="120" cy="70" rx="65" ry="20" class="zf-ln zf-fill"/>
+<line x1="55" y1="70" x2="55" y2="200" class="zf-ln"/>
+<line x1="185" y1="70" x2="185" y2="200" class="zf-ln"/>
+<path d="M55 200 Q120 225 185 200" class="zf-ln"/>
+<text x="120" y="245" text-anchor="middle" class="zf-b">柱體</text>
+<polygon points="300,45 225,200 375,200" class="zf-ln zf-fill"/>
+<path d="M225 200 Q300 225 375 200" class="zf-ln"/>
+<line x1="300" y1="45" x2="300" y2="200" class="zf-ln zf-dash zf-acc"/>
+<text x="315" y="130" text-anchor="middle" class="zf-s">高</text>
+<text x="255" y="115" text-anchor="middle" class="zf-s">母線</text>
+<text x="300" y="245" text-anchor="middle" class="zf-b">錐體</text>
+<text x="455" y="70" text-anchor="middle" class="zf-s">展開</text>
+<path d="M455 195 L412 105 A95 95 0 0 1 498 105 Z" class="zf-ln zf-fill"/>
+</svg>

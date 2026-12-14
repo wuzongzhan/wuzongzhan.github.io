@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" class="zf" role="img" aria-label="兩條直線相交於一點，交點坐標同時滿足兩個方程式">
+<line x1="60.0" y1="125" x2="460.0" y2="125" class="zf-ln"/>
+<line x1="446.0" y1="125" x2="460.0" y2="125" class="zf-ln"/><polyline points="451.0,129.3 460.0,125 451.0,120.7" class="zf-ln"/>
+<line x1="260" y1="230.0" x2="260" y2="20.0" class="zf-ln"/>
+<line x1="260" y1="34.0" x2="260" y2="20.0" class="zf-ln"/><polyline points="264.3,29.0 260,20.0 255.7,29.0" class="zf-ln"/>
+<text x="452.0" y="147" text-anchor="middle" class="zf-i">x</text>
+<text x="276" y="34.0" text-anchor="middle" class="zf-i">y</text>
+<line x1="90" y1="205" x2="420" y2="55" class="zf-ln zf-acc"/>
+<line x1="95" y1="60" x2="415" y2="205" class="zf-ln zf-trap"/>
+<circle cx="255" cy="130" r="5" class="zf-solid zf-acc zf-nostroke"/>
+<text x="315" y="115" text-anchor="middle" class="zf-b">交點 (x, y)</text>
+<text x="120" y="45" text-anchor="middle" class="zf-a">式子一</text>
+<text x="400" y="225" text-anchor="middle" class="zf-tr">式子二</text>
+</svg>

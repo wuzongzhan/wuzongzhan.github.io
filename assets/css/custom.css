@@ -710,3 +710,18 @@ html.dark .zz-tag--bank { color: var(--zz-on-primary) !important; }
 .zz-countdown { max-width: 22rem; }
 .zz-xc-wrap { margin: 1rem 0 1.5rem; }
 .zz-xc-wrap .zz-countdown__label, .zz-xc-wrap p { margin: 0; }
+
+/* 斷句：短語不拆行，年級依學段分行，手機不壅擠 */
+.zz-nb { white-space: nowrap; }
+.zz-today__lead { text-wrap: pretty; word-break: keep-all; overflow-wrap: break-word; }
+.zz-gradepick { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+.zz-gradepick__stage { flex-basis: 100%; margin-top: 0.35rem; }
+.zz-gradepick__stage:first-child { margin-top: 0; }
+@media (min-width: 900px) {
+  .zz-gradepick__stage { flex-basis: auto; margin-top: 0; }
+  .zz-gradepick__stage:not(:first-child) { margin-left: 0.8rem; }
+}
+@media (max-width: 640px) {
+  .zz-gradepick__b { padding: 0.45rem 0.8rem; }
+  p, li { overflow-wrap: break-word; }
+}

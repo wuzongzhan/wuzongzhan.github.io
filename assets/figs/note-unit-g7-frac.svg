@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" class="zf" role="img" aria-label="流程圖：帶符號分數先定正負號，再算絕對值大小">
+<rect x="40" y="70" width="150" height="80" rx="10" class="zf-ln zf-fill"/>
+<text x="115" y="105" text-anchor="middle" class="zf-b zf-a">符號</text>
+<text x="115" y="135" text-anchor="middle" class="zf-s">先定正負</text>
+<line x1="200" y1="110" x2="250" y2="110" class="zf-ln zf-acc"/><polyline points="241.0,114.3 250,110 241.0,105.7" class="zf-ln zf-acc"/>
+<rect x="260" y="70" width="150" height="80" rx="10" class="zf-ln zf-fill"/>
+<text x="335" y="105" text-anchor="middle" class="zf-b zf-a">大小</text>
+<text x="335" y="135" text-anchor="middle" class="zf-s">再算絕對值</text>
+<text x="260" y="45" text-anchor="middle" class="zf-b">帶符號分數：分開處理</text>
+</svg>
