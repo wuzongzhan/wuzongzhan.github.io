@@ -4,5 +4,4 @@
 <text x="220" y="28" text-anchor="middle" class="zf-b">長 40</text>
 <text x="392" y="115" text-anchor="start" class="zf-b">寬 20</text>
 <text x="220" y="100" text-anchor="middle" class="zf-a zf-b">半圓 r = 20</text>
-<text x="220" y="208" text-anchor="middle" class="zf-b">剩下 = 長方形 − 半圓</text>
 </svg>

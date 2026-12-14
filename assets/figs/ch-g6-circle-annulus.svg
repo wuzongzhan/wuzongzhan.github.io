@@ -4,5 +4,4 @@
 <line x1="190" y1="110" x2="235" y2="110" class="zf-ln zf-thick"/>
 <text x="205" y="60" text-anchor="start" class="zf-a zf-b">外圓半徑</text>
 <text x="240" y="132" text-anchor="start" class="zf-b">內圓半徑</text>
-<text x="190" y="212" text-anchor="middle" class="zf-b">圓環 = 大圓 − 小圓</text>
 </svg>
