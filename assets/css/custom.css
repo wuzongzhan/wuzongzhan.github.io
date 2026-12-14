@@ -717,7 +717,6 @@ html.dark .zz-tag--bank { color: var(--zz-on-primary) !important; }
 .zz-gradepick { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
 .zz-gradepick__stage { flex-basis: 100%; margin-top: 0.35rem; }
 .zz-gradepick__stage:first-child { margin-top: 0; }
-
 @media (max-width: 640px) {
   .zz-gradepick__b { padding: 0.45rem 0.8rem; }
   p, li { overflow-wrap: break-word; }
