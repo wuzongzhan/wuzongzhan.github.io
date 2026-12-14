@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="三角柱展開圖，兩個三角形底面加三個側面長方形">
+<rect x="104" y="80" width="66" height="110" class="zf-ln"/>
+<rect x="170" y="80" width="110" height="110" class="zf-ln zf-fill2"/>
+<rect x="280" y="80" width="88" height="110" class="zf-ln"/>
+<polygon points="170,80 280,80 210,27" class="zf-ln zf-fill"/>
+<polygon points="170,190 280,190 210,243" class="zf-ln zf-fill"/>
+<text x="225" y="140" text-anchor="middle" class="zf-s">側面</text>
+<text x="218" y="68" text-anchor="middle" class="zf-s">底面</text>
+<text x="445" y="140" text-anchor="middle" class="zf-s">表面積 = 2×底面積</text>
+<text x="445" y="168" text-anchor="middle" class="zf-s">+ 底面周長×柱高</text>
+</svg>

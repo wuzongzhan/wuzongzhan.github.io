@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 285" class="zf" role="img" aria-label="直線經過一、二、四象限，斜率負、截距正">
+
+<line x1="50" y1="150" x2="470" y2="150" class="zf-ln"/><line x1="260" y1="255" x2="260" y2="25" class="zf-ln"/>
+<text x="380" y="70" text-anchor="middle" class="zf-l zf-mut">一</text><text x="140" y="70" text-anchor="middle" class="zf-l zf-mut">二</text><text x="140" y="215" text-anchor="middle" class="zf-l zf-mut">三</text><text x="380" y="215" text-anchor="middle" class="zf-l zf-mut">四</text>
+<line x1="90" y1="55" x2="430" y2="245" class="zf-ln zf-acc"/>
+<circle cx="260" cy="150" r="4" class="zf-solid zf-nostroke"/>
+<text x="260" y="268" text-anchor="middle" class="zf-b zf-a">a &lt; 0、b &gt; 0：經過一、二、四象限</text>
+</svg>

@@ -721,3 +721,6 @@ html.dark .zz-tag--bank { color: var(--zz-on-primary) !important; }
   .zz-gradepick__b { padding: 0.45rem 0.8rem; }
   p, li { overflow-wrap: break-word; }
 }
+
+.zz-note--sub { margin-left: 1rem; border-left: 4px solid var(--zz-accent, #2563eb); }
+@media (max-width:640px){ .zz-note--sub{ margin-left:0.35rem; } }

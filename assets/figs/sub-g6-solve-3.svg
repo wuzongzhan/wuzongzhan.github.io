@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="直線植樹兩端都種，六個等距間隔七棵樹">
+<line x1="60" y1="150" x2="460" y2="150" class="zf-ln"/>
+<line x1="60.0" y1="150" x2="60.0" y2="95" class="zf-ln zf-acc"/>
+<circle cx="60.0" cy="80" r="20" class="zf-ln zf-fill"/>
+<line x1="126.6" y1="150" x2="126.6" y2="95" class="zf-ln zf-acc"/>
+<circle cx="126.6" cy="80" r="20" class="zf-ln zf-fill"/>
+<line x1="193.2" y1="150" x2="193.2" y2="95" class="zf-ln zf-acc"/>
+<circle cx="193.2" cy="80" r="20" class="zf-ln zf-fill"/>
+<line x1="259.79999999999995" y1="150" x2="259.79999999999995" y2="95" class="zf-ln zf-acc"/>
+<circle cx="259.79999999999995" cy="80" r="20" class="zf-ln zf-fill"/>
+<line x1="326.4" y1="150" x2="326.4" y2="95" class="zf-ln zf-acc"/>
+<circle cx="326.4" cy="80" r="20" class="zf-ln zf-fill"/>
+<line x1="393.0" y1="150" x2="393.0" y2="95" class="zf-ln zf-acc"/>
+<circle cx="393.0" cy="80" r="20" class="zf-ln zf-fill"/>
+<line x1="459.59999999999997" y1="150" x2="459.59999999999997" y2="95" class="zf-ln zf-acc"/>
+<circle cx="459.59999999999997" cy="80" r="20" class="zf-ln zf-fill"/>
+<line x1="89.3" y1="155" x2="97.3" y2="145" class="zf-ln zf-acc"/>
+<line x1="155.89999999999998" y1="155" x2="163.89999999999998" y2="145" class="zf-ln zf-acc"/>
+<line x1="222.5" y1="155" x2="230.5" y2="145" class="zf-ln zf-acc"/>
+<line x1="289.09999999999997" y1="155" x2="297.09999999999997" y2="145" class="zf-ln zf-acc"/>
+<line x1="355.7" y1="155" x2="363.7" y2="145" class="zf-ln zf-acc"/>
+<line x1="422.3" y1="155" x2="430.3" y2="145" class="zf-ln zf-acc"/>
+<text x="260" y="195" text-anchor="middle" class="zf-s">30 公尺，每隔 5 公尺種一棵，兩端都種</text>
+<text x="260" y="230" text-anchor="middle" class="zf-s zf-a">間隔 6 個，棵數比間隔多 1</text>
+</svg>

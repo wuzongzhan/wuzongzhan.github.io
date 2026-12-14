@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="正五邊形與全部對角線">
+
+<polygon points="260,25 360,98 322,215 198,215 160,98" class="zf-ln zf-fill"/><line x1="260" y1="25" x2="322" y2="215" class="zf-ln zf-thin zf-acc"/><line x1="260" y1="25" x2="198" y2="215" class="zf-ln zf-thin zf-acc"/><line x1="360" y1="98" x2="198" y2="215" class="zf-ln zf-thin zf-acc"/><line x1="360" y1="98" x2="160" y2="98" class="zf-ln zf-thin zf-acc"/><line x1="322" y1="215" x2="160" y2="98" class="zf-ln zf-thin zf-acc"/>
+<text x="260" y="258" text-anchor="middle" class="zf-b zf-a">對角線共 n(n − 3) / 2 條；每外角 360° / n</text>
+</svg>

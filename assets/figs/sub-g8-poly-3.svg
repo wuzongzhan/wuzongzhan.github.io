@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="大正方形 a 平方挖去小正方形 b 平方，剩下 L 形">
+
+<polygon points="160,30 380,30 380,160 300,160 300,240 160,240" class="zf-ln zf-fill"/>
+<rect x="300" y="160" width="80" height="80" class="zf-ln zf-dash zf-mut"/>
+<text x="270" y="120" text-anchor="middle" class="zf-l zf-b">a² − b²</text><text x="340" y="205" text-anchor="middle" class="zf-l zf-mut">b²</text>
+<text x="270" y="18" text-anchor="middle" class="">a</text><text x="145" y="140" text-anchor="middle" class="">a</text><text x="340" y="152" text-anchor="middle" class="zf-s">b</text><text x="395" y="205" text-anchor="middle" class="zf-s">b</text>
+<text x="270" y="262" text-anchor="middle" class="zf-b zf-a">(a + b)(a − b) = a² − b²</text>
+</svg>

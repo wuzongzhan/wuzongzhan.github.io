@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="直角三角形三邊上的正方形面積關係是兩股平方和等於斜邊平方">
+<polygon points="240.0,170.0 240.0,104.0 174.0,104.0 174.0,170.0" class="zf-ln zf-fill"/><polygon points="328.0,170.0 240.0,170.0 240.0,258.0 328.0,258.0" class="zf-ln zf-fill2"/><polygon points="240.0,104.0 328.0,170.0 394.0,82.0 306.0,16.0" class="zf-ln zf-fillm"/><polygon points="240.0,104.0 328.0,170.0 240.0,170.0" class="zf-ln"/><polyline points="240.0,156.0 254.0,156.0 254.0,170.0" class="zf-ln zf-thin"/><text x="207.0" y="143.0" text-anchor="middle" class="zf-b">b²</text><text x="284.0" y="220.0" text-anchor="middle" class="zf-b">a²</text><text x="317.0" y="99.0" text-anchor="middle" class="zf-b">c²</text>
+</svg>

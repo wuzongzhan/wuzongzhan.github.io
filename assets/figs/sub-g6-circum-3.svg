@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="半圓與四分之一扇形，周長都要加上直的邊">
+<path d="M 60 180 A 80 80 0 0 1 220 180 Z" class="zf-ln zf-fill"/>
+<text x="140" y="205" text-anchor="middle" class="zf-s">半圓：弧長 + 直徑</text>
+<path d="M 360 180 L 360 80 A 100 100 0 0 1 460 180 Z" class="zf-ln zf-fill2"/>
+<text x="410" y="215" text-anchor="middle" class="zf-s">扇形：弧長 + 兩條半徑</text>
+<text x="140" y="60" text-anchor="middle" class="zf-s">直徑 10</text>
+<text x="385" y="140" text-anchor="middle" class="zf-s">半徑</text>
+</svg>

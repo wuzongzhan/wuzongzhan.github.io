@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="兩個正方體疊放，接觸面消失">
+<rect x="150" y="140" width="90" height="90" class="zf-ln zf-fill"/>
+<rect x="240" y="140" width="90" height="90" class="zf-ln zf-fill2"/>
+<line x1="240" y1="140" x2="240" y2="230" class="zf-ln zf-trap"/>
+<text x="195" y="190" text-anchor="middle" class="zf-s">邊長 2</text>
+<text x="285" y="190" text-anchor="middle" class="zf-s">邊長 2</text>
+<text x="240" y="115" text-anchor="middle" class="zf-s zf-tr">接觸面</text>
+<text x="260" y="260" text-anchor="middle" class="zf-s">疊在一起，接觸的兩個面不見了</text>
+</svg>

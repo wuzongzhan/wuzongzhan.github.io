@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="三角柱，底面是三角形，體積是底面積乘柱高">
+<polygon points="100,200 240,200 170,95" class="zf-ln zf-fill"/>
+<line x1="240" y1="200" x2="370" y2="160" class="zf-ln"/>
+<line x1="170" y1="95" x2="300" y2="55" class="zf-ln"/>
+<line x1="300" y1="55" x2="370" y2="160" class="zf-ln"/>
+<line x1="170" y1="95" x2="170" y2="200" class="zf-ln zf-dash"/>
+<text x="170" y="228" text-anchor="middle" class="zf-s zf-a">底面（三角形）底 6、高 4</text>
+<text x="345" y="200" text-anchor="middle" class="zf-s">柱高 10</text>
+</svg>
