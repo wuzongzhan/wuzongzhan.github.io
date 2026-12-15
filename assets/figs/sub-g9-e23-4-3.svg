@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="機率總整理">
+<circle cx="55" cy="135" r="4.5" class="zf-solid zf-acc zf-nostroke"/>
+<line x1="55" y1="135" x2="150" y2="70" class="zf-ln"/>
+<line x1="55" y1="135" x2="150" y2="200" class="zf-ln"/>
+<line x1="150" y1="70" x2="250" y2="35" class="zf-ln"/>
+<line x1="150" y1="70" x2="250" y2="105" class="zf-ln"/>
+<line x1="150" y1="200" x2="250" y2="165" class="zf-ln"/>
+<line x1="150" y1="200" x2="250" y2="235" class="zf-ln"/>
+<text x="100" y="88" text-anchor="middle" class="zf-s">紅</text>
+<text x="100" y="188" text-anchor="middle" class="zf-s">白</text>
+<text x="200" y="42" text-anchor="middle" class="zf-s">紅</text>
+<text x="200" y="100" text-anchor="middle" class="zf-s">白</text>
+<text x="200" y="172" text-anchor="middle" class="zf-s">紅</text>
+<text x="200" y="228" text-anchor="middle" class="zf-s">白</text>
+<text x="150" y="30" text-anchor="middle" class="zf-s">第一次</text>
+<text x="255" y="25" text-anchor="middle" class="zf-s">第二次</text>
+<text x="400" y="95" text-anchor="middle" class="zf-b zf-a zf-l">機率總整理</text><text x="400" y="140" text-anchor="middle" class="zf-s zf-m">看圖記關係</text>
+</svg>

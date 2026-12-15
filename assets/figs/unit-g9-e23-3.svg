@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 275" class="zf" role="img" aria-label="開口向上的拋物線，頂點是 h k，對稱軸是 x 等於 h">
+<line x1="50.0" y1="145" x2="470.0" y2="145" class="zf-ln"/>
+<line x1="456.0" y1="145" x2="470.0" y2="145" class="zf-ln"/><polyline points="461.0,149.3 470.0,145 461.0,140.7" class="zf-ln"/>
+<line x1="260" y1="260.0" x2="260" y2="30.0" class="zf-ln"/>
+<line x1="260" y1="44.0" x2="260" y2="30.0" class="zf-ln"/><polyline points="264.3,39.0 260,30.0 255.7,39.0" class="zf-ln"/>
+<text x="462.0" y="167" text-anchor="middle" class="zf-i">x</text>
+<text x="276" y="44.0" text-anchor="middle" class="zf-i">y</text>
+<path d="M 110 45 Q 260 335 410 45" class="zf-ln zf-acc"/>
+<line x1="260" y1="35" x2="260" y2="245" class="zf-ln zf-dash zf-mut"/>
+<circle cx="260" cy="190" r="5" class="zf-solid zf-acc zf-nostroke"/>
+<text x="330" y="190" text-anchor="middle" class="zf-b">頂點 (h, k)</text>
+<text x="195" y="28" text-anchor="middle" class="zf-s">對稱軸 x = h</text>
+</svg>

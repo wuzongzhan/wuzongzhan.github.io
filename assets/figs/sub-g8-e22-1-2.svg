@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="正八邊形每外角 45 度、每內角 135 度">
+<polygon points="200,35 320,35 405,95 405,175 320,215 200,215 115,175 115,95" class="zf-ln zf-fill"/>
+
+<text x="260" y="130" text-anchor="middle" class="zf-l zf-b">正八邊形</text>
+<text x="260" y="248" text-anchor="middle" class="zf-b zf-a">每外角＝360°÷n，內外互補</text>
+</svg>

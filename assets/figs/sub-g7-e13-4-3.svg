@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="幾何周長與邊長增減：先解原邊長：原長寬:9×6、面積:54、新長寬:11×5、新面積:55">
+<rect x="90" y="32" width="340" height="38" rx="8" class="zf-fill"/>
+<rect x="90" y="32" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="59" text-anchor="middle" class="zf-s zf-b">原長寬:9×6</text>
+<rect x="90" y="76" width="340" height="38" rx="8" class="zf-fillm"/>
+<rect x="90" y="76" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="103" text-anchor="middle" class="zf-s zf-b">面積:54</text>
+<rect x="90" y="120" width="340" height="38" rx="8" class="zf-fill"/>
+<rect x="90" y="120" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="147" text-anchor="middle" class="zf-s zf-b">新長寬:11×5</text>
+<rect x="90" y="164" width="340" height="38" rx="8" class="zf-fillm"/>
+<rect x="90" y="164" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="191" text-anchor="middle" class="zf-s zf-b">新面積:55</text>
+</svg>

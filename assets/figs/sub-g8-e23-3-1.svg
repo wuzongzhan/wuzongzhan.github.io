@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="等腰梯形作高切出兩側線段，虛線是中線">
+
+<polygon points="185,70 335,70 410,205 110,205" class="zf-ln zf-fill"/>
+<line x1="185" y1="70" x2="185" y2="205" class="zf-ln zf-dash zf-mut"/><line x1="335" y1="70" x2="335" y2="205" class="zf-ln zf-dash zf-mut"/>
+<line x1="147" y1="137" x2="372" y2="137" class="zf-ln zf-acc"/>
+<circle cx="147" cy="137" r="4" class="zf-solid zf-acc zf-nostroke"/><circle cx="372" cy="137" r="4" class="zf-solid zf-acc zf-nostroke"/>
+<text x="260" y="55" text-anchor="middle" class="zf-b">上底</text><text x="260" y="232" text-anchor="middle" class="zf-b">下底</text>
+<text x="147" y="228" text-anchor="middle" class="zf-s">(下−上)/2</text><text x="372" y="228" text-anchor="middle" class="zf-s">(下−上)/2</text>
+<text x="260" y="128" text-anchor="middle" class="zf-b zf-a">中線</text>
+<text x="260" y="260" text-anchor="middle" class="zf-b zf-a">中線 = (上底 + 下底) / 2</text>
+</svg>

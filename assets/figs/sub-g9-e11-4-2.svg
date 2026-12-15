@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="實測應用：影子、鏡子、比例尺">
+<line x1="40" y1="220" x2="300" y2="220" class="zf-ln"/>
+<line x1="80" y1="220" x2="80" y2="70" class="zf-ln zf-acc"/>
+<line x1="200" y1="220" x2="200" y2="150" class="zf-ln zf-acc"/>
+<line x1="80" y1="70" x2="260" y2="220" class="zf-ln zf-dash zf-mut"/>
+<text x="80" y="55" text-anchor="middle" class="zf-s">樹</text>
+<text x="200" y="138" text-anchor="middle" class="zf-s">人</text>
+<text x="170" y="245" text-anchor="middle" class="zf-s">影長</text>
+<text x="400" y="95" text-anchor="middle" class="zf-b zf-a zf-l">實測應用</text><text x="400" y="140" text-anchor="middle" class="zf-s zf-m">看圖記關係</text>
+</svg>

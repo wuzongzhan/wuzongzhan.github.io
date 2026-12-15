@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="兩直線交點與平行線斜率相同">
+<line x1="70" y1="215" x2="470" y2="215" class="zf-ln"/><line x1="150" y1="230" x2="150" y2="30" class="zf-ln"/>
+<text x="462" y="205" text-anchor="middle" class="zf-l">x</text>
+<text x="166" y="44" text-anchor="middle" class="zf-l">y</text>
+<text x="136" y="234" text-anchor="middle" class="zf-s">O</text>
+<line x1="110" y1="175" x2="390" y2="55" class="zf-ln zf-acc"/>
+<text x="425" y="82" text-anchor="middle" class="zf-l zf-b">y=2x+1</text>
+<line x1="110" y1="75" x2="390" y2="195" class="zf-ln zf-acc"/>
+<text x="425" y="182" text-anchor="middle" class="zf-l zf-b">y=−x+4</text>
+<line x1="110" y1="135" x2="390" y2="15" class="zf-ln zf-acc"/>
+<text x="345" y="28" text-anchor="middle" class="zf-l zf-b">平行線</text>
+<circle cx="250" cy="115" r="5" class="zf-solid zf-trap"/>
+<text x="258" y="105" text-anchor="start" class="zf-s zf-b">交點</text>
+<text x="260" y="258" text-anchor="middle" class="zf-b zf-a">交點同時滿足兩方程式</text>
+</svg>

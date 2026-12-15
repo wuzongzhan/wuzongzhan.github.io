@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="長方形面積分解出長與寬兩邊">
+<polygon points="110,60 410,60 410,190 110,190" class="zf-ln zf-fill"/>
+
+<text x="260" y="52" text-anchor="middle" class="zf-l zf-b">x+4</text>
+<text x="78" y="130" text-anchor="middle" class="zf-l zf-b">x+3</text>
+<text x="260" y="132" text-anchor="middle" class="zf-l zf-b">面積 x²+7x+12</text>
+<text x="260" y="248" text-anchor="middle" class="zf-b zf-a">分解面積式讀邊長</text>
+</svg>

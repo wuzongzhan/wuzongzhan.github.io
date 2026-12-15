@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="圓形圖百分率人數圓心角換算：甲25%、乙35%、丙40%">
+<path d="M 200 120 L 200 32 A 88 88 0 0 1 288 120 Z" class="zf-fill"/>
+<path d="M 200 120 L 200 32 A 88 88 0 0 1 288 120 Z" class="zf-ln zf-thin"/>
+<text x="241" y="84" text-anchor="middle" class="zf-s zf-b">甲25%</text>
+<path d="M 200 120 L 288 120 A 88 88 0 0 1 148 191 Z" class="zf-fill2"/>
+<path d="M 200 120 L 288 120 A 88 88 0 0 1 148 191 Z" class="zf-ln zf-thin"/>
+<text x="226" y="177" text-anchor="middle" class="zf-s zf-b">乙35%</text>
+<path d="M 200 120 L 148 191 A 88 88 0 0 1 200 32 Z" class="zf-fillm"/>
+<path d="M 200 120 L 148 191 A 88 88 0 0 1 200 32 Z" class="zf-ln zf-thin"/>
+<text x="145" y="107" text-anchor="middle" class="zf-s zf-b">丙40%</text>
+<text x="395" y="112" text-anchor="middle" class="zf-s zf-b">百分率×360°</text>
+<text x="395" y="138" text-anchor="middle" class="zf-s zf-b">= 圓心角</text>
+</svg>

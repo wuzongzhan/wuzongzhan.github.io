@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="科學記號轉換：小數點搬家：小數點搬到1至10之間、數搬了幾格、左移正次方右移負次方">
+<rect x="20" y="80" width="137" height="80" rx="8" class="zf-fill"/>
+<rect x="20" y="80" width="137" height="80" rx="8" class="zf-ln"/>
+<text x="89" y="102" text-anchor="middle" class="zf-s zf-b">小數點搬到1至10</text>
+<text x="89" y="122" text-anchor="middle" class="zf-s zf-b">之間</text>
+<line x1="161" y1="120" x2="187" y2="120" class="zf-ln zf-acc"/><polyline points="178,115 187,120 178,125" class="zf-ln zf-acc"/>
+<rect x="191" y="80" width="137" height="80" rx="8" class="zf-fill"/>
+<rect x="191" y="80" width="137" height="80" rx="8" class="zf-ln"/>
+<text x="260" y="112" text-anchor="middle" class="zf-s zf-b">數搬了幾格</text>
+<line x1="333" y1="120" x2="359" y2="120" class="zf-ln zf-acc"/><polyline points="350,115 359,120 350,125" class="zf-ln zf-acc"/>
+<rect x="363" y="80" width="137" height="80" rx="8" class="zf-fill"/>
+<rect x="363" y="80" width="137" height="80" rx="8" class="zf-ln"/>
+<text x="431" y="102" text-anchor="middle" class="zf-s zf-b">左移正次方右移負次</text>
+<text x="431" y="122" text-anchor="middle" class="zf-s zf-b">方</text>
+</svg>

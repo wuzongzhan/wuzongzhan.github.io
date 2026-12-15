@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="雙三角形以公共邊串聯比較長短">
+<polygon points="260,45 110,205 410,205" class="zf-ln zf-fill"/>
+<line x1="260" y1="45" x2="260" y2="205" class="zf-ln zf-acc"/>
+<text x="260" y="34" text-anchor="middle" class="zf-l zf-b">A</text>
+<text x="95" y="222" text-anchor="middle" class="zf-l zf-b">B</text>
+<text x="425" y="222" text-anchor="middle" class="zf-l zf-b">C</text>
+<text x="278" y="140" text-anchor="middle" class="zf-l zf-b">公共邊</text>
+<text x="260" y="248" text-anchor="middle" class="zf-b zf-a">公共邊是串聯的橋</text>
+</svg>

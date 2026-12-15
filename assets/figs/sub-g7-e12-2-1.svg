@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="標準分解式求 GCD、LCM：三數也一樣：GCD:共同取小次方、LCM:全部取大次方">
+<rect x="90" y="76" width="340" height="38" rx="8" class="zf-fill"/>
+<rect x="90" y="76" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="103" text-anchor="middle" class="zf-s zf-b">GCD:共同取小次方</text>
+<rect x="90" y="120" width="340" height="38" rx="8" class="zf-fillm"/>
+<rect x="90" y="120" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="147" text-anchor="middle" class="zf-s zf-b">LCM:全部取大次方</text>
+</svg>

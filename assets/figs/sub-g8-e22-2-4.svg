@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="組合特殊角與連續平分份數對照">
+<rect x="40" y="36" width="160" height="42" class="zf-ln zf-fill"/>
+<text x="120.0" y="63" text-anchor="middle" class="zf-l zf-b">目標</text>
+<rect x="200" y="36" width="280" height="42" class="zf-ln zf-fill"/>
+<text x="340.0" y="63" text-anchor="middle" class="zf-l zf-b">作法</text>
+<rect x="40" y="78" width="160" height="42" class="zf-ln zf-bg"/>
+<text x="120.0" y="105" text-anchor="middle" class="zf-l">75°</text>
+<rect x="200" y="78" width="280" height="42" class="zf-ln zf-bg"/>
+<text x="340.0" y="105" text-anchor="middle" class="zf-l">45°+30°</text>
+<rect x="40" y="120" width="160" height="42" class="zf-ln zf-bg"/>
+<text x="120.0" y="147" text-anchor="middle" class="zf-l">16 等分</text>
+<rect x="200" y="120" width="280" height="42" class="zf-ln zf-bg"/>
+<text x="340.0" y="147" text-anchor="middle" class="zf-l">平分 4 次</text>
+<rect x="40" y="162" width="160" height="42" class="zf-ln zf-bg"/>
+<text x="120.0" y="189" text-anchor="middle" class="zf-l">每份</text>
+<rect x="200" y="162" width="280" height="42" class="zf-ln zf-bg"/>
+<text x="340.0" y="189" text-anchor="middle" class="zf-l">22.5°</text>
+<text x="260" y="238" text-anchor="middle" class="zf-b zf-a">平分一次，份數加倍</text>
+</svg>

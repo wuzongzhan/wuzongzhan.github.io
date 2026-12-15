@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="相對次數長條圖：各組比例相加為一">
+<line x1="70" y1="205" x2="470" y2="205" class="zf-ln"/><line x1="70" y1="205" x2="70" y2="35" class="zf-ln"/>
+<rect x="105" y="112" width="100" height="93" class="zf-ln zf-fill"/>
+<text x="155.0" y="102" text-anchor="middle" class="zf-s zf-b">30%</text>
+<text x="155.0" y="228" text-anchor="middle" class="zf-s">甲組</text>
+<rect x="223" y="65" width="100" height="140" class="zf-ln zf-fill"/>
+<text x="273.0" y="55" text-anchor="middle" class="zf-s zf-b">45%</text>
+<text x="273.0" y="228" text-anchor="middle" class="zf-s">乙組</text>
+<rect x="341" y="128" width="100" height="77" class="zf-ln zf-fill"/>
+<text x="391.0" y="118" text-anchor="middle" class="zf-s zf-b">25%</text>
+<text x="391.0" y="228" text-anchor="middle" class="zf-s">丙組</text>
+<text x="260" y="258" text-anchor="middle" class="zf-b zf-a">相對次數＝該組次數÷總次數</text>
+</svg>

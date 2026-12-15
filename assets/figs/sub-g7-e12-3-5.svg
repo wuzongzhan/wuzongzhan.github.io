@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="「剩下的」幾分之幾：基準一直在換：原來:12、第一次後剩:8、第二次後剩:6">
+<line x1="50" y1="195" x2="470" y2="195" class="zf-ln"/>
+<rect x="113" y="65" width="86" height="130" rx="8" class="zf-fill"/>
+<rect x="113" y="65" width="86" height="130" rx="8" class="zf-ln zf-acc"/>
+<text x="156" y="55" text-anchor="middle" class="zf-s zf-b">12</text>
+<text x="156" y="218" text-anchor="middle" class="zf-s">原來</text>
+<rect x="217" y="108" width="86" height="87" rx="8" class="zf-fill"/>
+<rect x="217" y="108" width="86" height="87" rx="8" class="zf-ln zf-acc"/>
+<text x="260" y="98" text-anchor="middle" class="zf-s zf-b">8</text>
+<text x="260" y="218" text-anchor="middle" class="zf-s">第一次後剩</text>
+<rect x="321" y="130" width="86" height="65" rx="8" class="zf-fill"/>
+<rect x="321" y="130" width="86" height="65" rx="8" class="zf-ln zf-acc"/>
+<text x="364" y="120" text-anchor="middle" class="zf-s zf-b">6</text>
+<text x="364" y="218" text-anchor="middle" class="zf-s">第二次後剩</text>
+</svg>

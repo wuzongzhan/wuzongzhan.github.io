@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="解一元一次方程式：等量公理與移項：等量公理與移項、分數係數方程式、小數係數與相反數條件、共同解求參數">
+<rect x="90" y="32" width="340" height="38" rx="8" class="zf-fill"/>
+<rect x="90" y="32" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="59" text-anchor="middle" class="zf-s zf-b">等量公理與移項</text>
+<rect x="90" y="76" width="340" height="38" rx="8" class="zf-fillm"/>
+<rect x="90" y="76" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="103" text-anchor="middle" class="zf-s zf-b">分數係數方程式</text>
+<rect x="90" y="120" width="340" height="38" rx="8" class="zf-fill"/>
+<rect x="90" y="120" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="147" text-anchor="middle" class="zf-s zf-b">小數係數與相反數條件</text>
+<rect x="90" y="164" width="340" height="38" rx="8" class="zf-fillm"/>
+<rect x="90" y="164" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="191" text-anchor="middle" class="zf-s zf-b">共同解求參數</text>
+</svg>

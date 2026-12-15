@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 280" class="zf" role="img" aria-label="五邊形從一個頂點連對角線切成三角形，並標示一個外角">
+<polygon points="260,35 420,130 360,225 160,225 100,130" class="zf-ln zf-fill"/>
+<line x1="260" y1="35" x2="360" y2="225" class="zf-ln zf-thin zf-acc"/>
+<line x1="260" y1="35" x2="160" y2="225" class="zf-ln zf-thin zf-acc"/>
+<line x1="260" y1="35" x2="100" y2="130" class="zf-ln zf-thin zf-acc"/>
+<text x="260" y="255" text-anchor="middle" class="zf-b">從一個頂點切成三角形</text>
+<line x1="420" y1="130" x2="478" y2="164" class="zf-ln zf-dash zf-trap"/>
+<text x="462" y="120" text-anchor="middle" class="zf-s zf-tr">外角</text>
+</svg>

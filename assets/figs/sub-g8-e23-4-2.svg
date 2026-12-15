@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="直線與兩軸圍成三角形，兩截距作股">
+<line x1="70" y1="215" x2="470" y2="215" class="zf-ln"/><line x1="150" y1="230" x2="150" y2="30" class="zf-ln"/>
+<text x="462" y="205" text-anchor="middle" class="zf-l">x</text>
+<text x="166" y="44" text-anchor="middle" class="zf-l">y</text>
+<text x="136" y="234" text-anchor="middle" class="zf-s">O</text>
+<line x1="130" y1="75" x2="290" y2="235" class="zf-ln zf-acc"/>
+<text x="320" y="110" text-anchor="middle" class="zf-l zf-b">y=−x+3</text>
+<circle cx="270" cy="215" r="5" class="zf-solid zf-trap"/>
+<text x="278" y="205" text-anchor="start" class="zf-s zf-b">(3,0)</text>
+<circle cx="150" cy="95" r="5" class="zf-solid zf-trap"/>
+<text x="158" y="85" text-anchor="start" class="zf-s zf-b">(0,3)</text>
+<text x="260" y="258" text-anchor="middle" class="zf-b zf-a">兩截距絕對值作股算面積</text>
+</svg>

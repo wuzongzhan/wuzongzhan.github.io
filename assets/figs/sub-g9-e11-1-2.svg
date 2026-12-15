@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="比例分配：總量除以總份數">
+<rect x="60" y="60" width="60" height="34" class="zf-ln zf-fill"/>
+<text x="90.0" y="82" text-anchor="middle" class="zf-s">2 份</text>
+<rect x="60" y="120" width="90" height="34" class="zf-ln zf-fill"/>
+<text x="105.0" y="142" text-anchor="middle" class="zf-s">3 份</text>
+<rect x="60" y="180" width="150" height="34" class="zf-ln zf-fill"/>
+<text x="135.0" y="202" text-anchor="middle" class="zf-s">5 份</text>
+<text x="135" y="245" text-anchor="middle" class="zf-s">每份 = k</text>
+<text x="400" y="95" text-anchor="middle" class="zf-b zf-a zf-l">比例分配</text><text x="400" y="140" text-anchor="middle" class="zf-s zf-m">看圖記關係</text>
+</svg>

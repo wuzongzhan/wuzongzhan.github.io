@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="展開圖對面與最短路徑">
+<polygon points="80,110 220,110 220,220 80,220" class="zf-ln zf-fill"/>
+<polygon points="130,60 270,60 270,170 220,220 220,110 130,110" class="zf-ln"/>
+<line x1="80" y1="110" x2="130" y2="60" class="zf-ln"/>
+<line x1="80" y1="220" x2="130" y2="170" class="zf-ln zf-dash zf-mut"/>
+<line x1="130" y1="170" x2="270" y2="170" class="zf-ln zf-dash zf-mut"/>
+<text x="175" y="248" text-anchor="middle" class="zf-s">長方體</text>
+<text x="400" y="95" text-anchor="middle" class="zf-b zf-a zf-l">展開圖對面與最短路徑</text><text x="400" y="140" text-anchor="middle" class="zf-s zf-m">看圖記關係</text>
+</svg>

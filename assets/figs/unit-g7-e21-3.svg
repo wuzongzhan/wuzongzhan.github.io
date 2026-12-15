@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="聯立應用：兩個未知數、兩個等量：買賣數量與對調金額差、十位個位數字對調、父子年齡聯立、分組住宿盈虧、順流逆流">
+<rect x="90" y="30" width="340" height="30" rx="8" class="zf-fill"/>
+<rect x="90" y="30" width="340" height="30" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="53" text-anchor="middle" class="zf-s zf-b">買賣數量與對調金額差</text>
+<rect x="90" y="66" width="340" height="30" rx="8" class="zf-fillm"/>
+<rect x="90" y="66" width="340" height="30" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="89" text-anchor="middle" class="zf-s zf-b">十位個位數字對調</text>
+<rect x="90" y="102" width="340" height="30" rx="8" class="zf-fill"/>
+<rect x="90" y="102" width="340" height="30" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="125" text-anchor="middle" class="zf-s zf-b">父子年齡聯立</text>
+<rect x="90" y="138" width="340" height="30" rx="8" class="zf-fillm"/>
+<rect x="90" y="138" width="340" height="30" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="161" text-anchor="middle" class="zf-s zf-b">分組住宿盈虧</text>
+<rect x="90" y="174" width="340" height="30" rx="8" class="zf-fill"/>
+<rect x="90" y="174" width="340" height="30" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="197" text-anchor="middle" class="zf-s zf-b">順流逆流</text>
+</svg>

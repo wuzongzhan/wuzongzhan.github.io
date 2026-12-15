@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="平均中位眾數：代表值各看一面：目標平均反推與兩班合併總平均、排序求中位眾數與極端值效應、次數分配表求三代表值">
+<rect x="90" y="54" width="340" height="38" rx="8" class="zf-fill"/>
+<rect x="90" y="54" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="81" text-anchor="middle" class="zf-s zf-b">目標平均反推與兩班合併總平均</text>
+<rect x="90" y="98" width="340" height="38" rx="8" class="zf-fillm"/>
+<rect x="90" y="98" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="125" text-anchor="middle" class="zf-s zf-b">排序求中位眾數與極端值效應</text>
+<rect x="90" y="142" width="340" height="38" rx="8" class="zf-fill"/>
+<rect x="90" y="142" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="169" text-anchor="middle" class="zf-s zf-b">次數分配表求三代表值</text>
+</svg>

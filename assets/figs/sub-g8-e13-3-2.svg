@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="十字步道平移到邊上，種植區變成長方形">
+<polygon points="90,45 430,45 430,195 90,195" class="zf-ln zf-fill"/>
+<rect x="90" y="45" width="42" height="150" class="zf-ln zf-fill2"/><rect x="90" y="153" width="340" height="42" class="zf-ln zf-fill2"/>
+<text x="260" y="38" text-anchor="middle" class="zf-l zf-b">長−步道寬</text>
+<text x="260" y="128" text-anchor="middle" class="zf-l zf-b">種植區</text>
+<text x="260" y="222" text-anchor="middle" class="zf-l zf-b">寬−步道寬</text>
+<text x="260" y="248" text-anchor="middle" class="zf-b zf-a">平移不改變面積</text>
+</svg>

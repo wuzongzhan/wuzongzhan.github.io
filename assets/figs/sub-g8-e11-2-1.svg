@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="多項式判定對照：可以與不可以的項">
+<rect x="40" y="36" width="220" height="42" class="zf-ln zf-fill"/>
+<text x="150.0" y="63" text-anchor="middle" class="zf-l zf-b">是多項式</text>
+<rect x="260" y="36" width="220" height="42" class="zf-ln zf-fill"/>
+<text x="370.0" y="63" text-anchor="middle" class="zf-l zf-b">不是多項式</text>
+<rect x="40" y="78" width="220" height="42" class="zf-ln zf-bg"/>
+<text x="150.0" y="105" text-anchor="middle" class="zf-l">3x²−5x+2</text>
+<rect x="260" y="78" width="220" height="42" class="zf-ln zf-bg"/>
+<text x="370.0" y="105" text-anchor="middle" class="zf-l">1/x</text>
+<rect x="40" y="120" width="220" height="42" class="zf-ln zf-bg"/>
+<text x="150.0" y="147" text-anchor="middle" class="zf-l">√2 x</text>
+<rect x="260" y="120" width="220" height="42" class="zf-ln zf-bg"/>
+<text x="370.0" y="147" text-anchor="middle" class="zf-l">√x</text>
+<rect x="40" y="162" width="220" height="42" class="zf-ln zf-bg"/>
+<text x="150.0" y="189" text-anchor="middle" class="zf-l">常數 5</text>
+<rect x="260" y="162" width="220" height="42" class="zf-ln zf-bg"/>
+<text x="370.0" y="189" text-anchor="middle" class="zf-l">x 的負次方</text>
+<text x="260" y="238" text-anchor="middle" class="zf-b zf-a">未知數次方須是非負整數</text>
+</svg>

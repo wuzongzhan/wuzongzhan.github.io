@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="坐標平面兩點 P、Q，水平差與鉛直差構成直角三角形，連線是距離">
+
+<line x1="70" y1="230" x2="470" y2="230" class="zf-ln"/><line x1="110" y1="250" x2="110" y2="30" class="zf-ln"/>
+<text x="462" y="252" text-anchor="middle" class="zf-i">x</text><text x="128" y="42" text-anchor="middle" class="zf-i">y</text>
+<line x1="170" y1="190" x2="170" y2="80" class="zf-ln zf-dash zf-mut"/><line x1="170" y1="80" x2="370" y2="80" class="zf-ln zf-dash zf-mut"/>
+<line x1="170" y1="190" x2="370" y2="80" class="zf-ln zf-acc"/>
+<circle cx="170" cy="190" r="5" class="zf-solid zf-acc zf-nostroke"/><circle cx="370" cy="80" r="5" class="zf-solid zf-acc zf-nostroke"/>
+<text x="150" y="210" text-anchor="middle" class="zf-b">P</text><text x="390" y="72" text-anchor="middle" class="zf-b">Q</text>
+<text x="150" y="140" text-anchor="middle" class="zf-s">Δy</text><text x="270" y="66" text-anchor="middle" class="zf-s">Δx</text><text x="285" y="150" text-anchor="middle" class="zf-b zf-a">距離</text>
+<text x="270" y="262" text-anchor="middle" class="zf-b zf-a">距離 = √(Δx² + Δy²)</text>
+</svg>
