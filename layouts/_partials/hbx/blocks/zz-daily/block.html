@@ -10,7 +10,8 @@
 {{ $tag := cond ($c.h1 | default false) "h1" "h2" }}
 <section class="zz-today">
 <div class="zz-wrap">
-  <div class="zz-daily" data-start="{{ $c.start | default "2026-12-12" }}">
+  <div class="zz-daily zz-today__grid" data-start="{{ $c.start | default "2026-12-12" }}">
+   <div class="zz-today__left">
     <div class="zz-today__head">
       <p class="zz-today__kicker">{{ $c.kicker | default "今日一題多解" }}<span class="zz-daily__date"></span></p>
       {{ printf "<%s class=\"zz-today__title\">%s</%s>" $tag ($c.title | default "今天想練哪一題？") $tag | safeHTML }}
@@ -25,6 +26,8 @@
         {{ end }}
       {{ end }}
     </div>
+   </div>
+   <div class="zz-today__right">
     <div class="zz-today__card">
       <div class="zz-today__bar">
         <p class="zz-daily__streak" aria-live="polite"></p>
@@ -61,6 +64,7 @@
         </p>
       {{ end }}
     </div>
+   </div>
   </div>
 </div>
 </section>
