@@ -1353,6 +1353,27 @@
     "trap": "1. 最後一人分到 $3$ 顆，是**少 $4$ 顆**，不是少 $3$ 顆。寫成 $5x+12=7x-3$ 會解出 $x=7.5$，人數不是整數就知道列錯了。\n2. 第二種分法是 $7(x-1)+3$，不是 $7x+3$：最後一人只拿 $3$ 顆，不能再算他 $7$ 顆。",
     "think": "盈虧問題：人數 $=\\dfrac{\\text{多的}+\\text{少的}}{\\text{每人差幾個}}$。解法三其實就是把解法一的 $5x+12=7x-4$ 移項後的意思說出來。",
     "pic": "g7-2026-12-q2"
+   },
+   {
+    "no": "3",
+    "date": "12/16",
+    "q": "數線上 $A$、$B$ 兩點的坐標分別是 $-7$ 和 $5$。點 $P$ 也在數線上，而且 $P$ 到 $A$ 的距離是 $P$ 到 $B$ 距離的 $2$ 倍。$P$ 的坐標可能是多少？寫出所有可能（小的在前）。",
+    "methods": [
+     {
+      "title": "解法一：看數線，用線段份數",
+      "body": "$\\overline{AB}=5-(-7)=12$。$P$ 離 $A$ 比離 $B$ 遠，所以 $P$ 比較靠近 $B$，有兩種位置：\n\n- **$P$ 在 $A$、$B$ 中間**：$\\overline{PA}:\\overline{PB}=2:1$，把 $12$ 分成 $3$ 份，每份 $4$。$\\overline{PB}=4$，$P=5-4=1$。\n- **$P$ 在 $B$ 的右邊**：$\\overline{PA}=\\overline{AB}+\\overline{PB}$，又 $\\overline{PA}=2\\times\\overline{PB}$，所以 $\\overline{PB}=\\overline{AB}=12$，$P=5+12=17$。\n\n$P$ 在 $A$ 的左邊時，$P$ 離 $A$ 比離 $B$ 近，不可能是 $2$ 倍。",
+      "pic": "g7-2026-12-q3-m1"
+     },
+     {
+      "title": "解法二：設坐標，分三段列方程式",
+      "body": "設 $P$ 的坐標是 $x$。兩點距離 $=$ 大的坐標 $-$ 小的坐標，所以要看 $P$ 在哪一段：\n\n- $-7\\le x\\le5$：$\\overline{PA}=x+7$，$\\overline{PB}=5-x$。$x+7=2(5-x)$，$3x=3$，$x=1$，在範圍內。\n- $x>5$：$\\overline{PA}=x+7$，$\\overline{PB}=x-5$。$x+7=2(x-5)$，$x=17$，在範圍內。\n- $x<-7$：$\\overline{PA}=-7-x$，$\\overline{PB}=5-x$。$-7-x=2(5-x)$，$x=17$，**不在** $x<-7$ 的範圍，不合。\n\n所以 $x=1$ 或 $17$。"
+     }
+    ],
+    "answer": "$P$ 的坐標是 $1$ 或 $17$",
+    "check": "$P=1$：$\\overline{PA}=8$、$\\overline{PB}=4$；$P=17$：$\\overline{PA}=24$、$\\overline{PB}=12$，都剛好是 $2$ 倍 $\\checkmark$。",
+    "trap": "1. 只想到 $P$ 在 $A$、$B$ 中間，漏掉 $B$ 右邊的 $17$。\n2. 解法二在 $x<-7$ 那段也解出 $x=17$，但它不在那段的範圍裡，要刪掉。分段解出來的答案，一定要**回頭檢查範圍**。",
+    "think": "如果改成「$P$ 到 $A$ 的距離**等於** $P$ 到 $B$ 的距離」，為什麼只剩一個答案？",
+    "pic": "g7-2026-12-q3"
    }
   ]
  },
@@ -1410,6 +1431,31 @@
     "trap": "1. 連續**偶數**差 $2$，要設 $x$ 和 $x+2$，不是 $x+1$。\n2. $x=-14$ 也滿足方程式，但邊長不能是負的，要寫「不合」再刪掉。\n3. $(x+2)^2=x^2+4x+4$，不是 $x^2+4$。",
     "think": "解法二「設中間的數」讓式子左右對稱，一次項自動消失。遇到連續數的題目，常常可以用這招。",
     "pic": "g8-2026-12-q2"
+   },
+   {
+    "no": "3",
+    "date": "12/16",
+    "q": "長方形紙片 $ABCD$ 中，$\\overline{AB}=6$、$\\overline{BC}=10$。在 $\\overline{CD}$ 上取一點 $E$，沿 $\\overline{AE}$ 摺疊，使 $D$ 點恰好落在 $\\overline{BC}$ 上的 $F$ 點。求 $\\overline{DE}$ 的長，以及 $\\triangle EFC$ 的周長。",
+    "methods": [
+     {
+      "title": "解法一：畢氏定理列方程式",
+      "body": "摺疊前後對應的邊一樣長：$\\overline{AF}=\\overline{AD}=10$，$\\overline{EF}=\\overline{ED}$。\n\n直角 $\\triangle ABF$：$\\overline{BF}=\\sqrt{10^2-6^2}=8$，所以 $\\overline{FC}=10-8=2$。\n\n設 $\\overline{DE}=\\overline{EF}=x$，則 $\\overline{EC}=6-x$。直角 $\\triangle EFC$ 的斜邊是 $\\overline{EF}$：\n\n$(6-x)^2+2^2=x^2$\n\n$36-12x+x^2+4=x^2$，$12x=40$，$x=\\dfrac{10}3$。\n\n周長 $=\\overline{EC}+\\overline{CF}+\\overline{EF}=\\dfrac83+2+\\dfrac{10}3=8$。",
+      "pic": "g8-2026-12-q3-m1"
+     },
+     {
+      "title": "解法二：面積法，周長不用解 $x$",
+      "body": "長方形被切成四塊：$\\triangle ABF$、$\\triangle FCE$、$\\triangle AFE$、$\\triangle ADE$。後兩塊摺疊後完全重合，面積相等。\n\n設 $\\overline{DE}=x$：$\\triangle ADE=\\dfrac12\\times10\\times x=5x$，$\\triangle AFE$ 也是 $5x$；$\\triangle ABF=\\dfrac12\\times6\\times8=24$；$\\triangle FCE=\\dfrac12\\times2\\times(6-x)=6-x$。\n\n四塊加起來是長方形面積：$24+(6-x)+5x+5x=60$，$9x=30$，$x=\\dfrac{10}3$。\n\n周長其實可以直接看出來：$\\overline{EF}=\\overline{ED}$，所以周長 $=\\overline{EC}+\\overline{ED}+\\overline{CF}=\\overline{CD}+\\overline{CF}=6+2=8$。"
+     },
+     {
+      "title": "解法三：一線三直角找相似（國三預告）",
+      "body": "$\\angle B=\\angle C=90^\\circ$，摺過去 $\\angle AFE=\\angle D=90^\\circ$。$\\angle AFB+\\angle EFC=90^\\circ$，$\\angle FEC+\\angle EFC=90^\\circ$，所以 $\\angle AFB=\\angle FEC$，$\\triangle ABF\\sim\\triangle FCE$（AA 相似）。\n\n對應邊成比例：$\\dfrac{\\overline{AB}}{\\overline{FC}}=\\dfrac{\\overline{BF}}{\\overline{CE}}$，$\\dfrac62=\\dfrac8{\\overline{CE}}$，$\\overline{CE}=\\dfrac83$。\n\n$\\overline{DE}=6-\\dfrac83=\\dfrac{10}3$。"
+     }
+    ],
+    "answer": "$\\overline{DE}=\\dfrac{10}3$，$\\triangle EFC$ 周長 $=8$",
+    "check": "$\\overline{EF}=\\dfrac{10}3$、$\\overline{EC}=\\dfrac83$、$\\overline{FC}=2$：$\\left(\\dfrac83\\right)^2+2^2=\\dfrac{64}9+\\dfrac{36}9=\\dfrac{100}9=\\left(\\dfrac{10}3\\right)^2$ $\\checkmark$。",
+    "trap": "1. 摺疊後 $\\overline{AF}=\\overline{AD}=10$（長邊），不是 $6$。先找出「摺過去後誰等於誰」。\n2. 直角 $\\triangle EFC$ 的斜邊是 $\\overline{EF}$（$=x$），不是 $\\overline{EC}$，畢氏定理要寫成 $(6-x)^2+2^2=x^2$。",
+    "think": "$\\triangle EFC$ 的周長剛好等於 $\\overline{CD}+\\overline{CF}$。如果 $\\overline{BC}$ 比 $\\overline{AB}$ 還短，$D$ 還能摺到 $\\overline{BC}$ 上嗎？為什麼？",
+    "pic": "g8-2026-12-q3"
    }
   ]
  },
@@ -1468,6 +1514,31 @@
     "trap": "1. 面積 $=\\dfrac12\\times r\\times\\text{周長}$，**不要忘了 $\\dfrac12$**，算成 $2\\times30=60$ 是錯的。\n2. $r=\\dfrac{a+b-c}2$ 的 $c$ 是**斜邊**，而且只能用在直角三角形。\n3. 切線長相等是指**從同一個頂點出發的兩段**相等，不是三邊上的切線段都一樣長。",
     "think": "這題周長和面積剛好都是 $30$。因為面積 $=\\dfrac12\\times r\\times$周長，只要 $r=2$，任何三角形的面積和周長數值都相等。",
     "pic": "g9-2026-12-q2"
+   },
+   {
+    "no": "3",
+    "date": "12/16",
+    "q": "$\\triangle ABC$ 內接於圓 $O$，$\\angle BAC=35^\\circ$、$\\angle ABC=75^\\circ$。過 $C$ 點作圓 $O$ 的切線，和 $\\overline{AB}$ 的延長線交於 $P$ 點（$P$ 在 $B$ 的外側）。求 $\\angle APC$ 的度數。",
+    "methods": [
+     {
+      "title": "解法一：連 $\\overline{OB}$、$\\overline{OC}$，用外角",
+      "body": "$\\angle BOC$ 和 $\\angle BAC$ 對同一段弧 $\\widehat{BC}$，圓心角是圓周角的 $2$ 倍：$\\angle BOC=70^\\circ$。\n\n$\\overline{OB}=\\overline{OC}$，$\\angle OCB=(180^\\circ-70^\\circ)\\div2=55^\\circ$。\n\n切線垂直於過切點的半徑：$\\angle OCP=90^\\circ$，所以 $\\angle BCP=90^\\circ-55^\\circ=35^\\circ$。\n\n$\\angle ABC$ 是 $\\triangle PBC$ 的外角：$\\angle ABC=\\angle BCP+\\angle P$，$75^\\circ=35^\\circ+\\angle P$，$\\angle APC=40^\\circ$。",
+      "pic": "g9-2026-12-q3-m1"
+     },
+     {
+      "title": "解法二：連 $\\overline{OA}$、$\\overline{OC}$，在 $\\triangle APC$ 裡算",
+      "body": "$\\angle AOC$ 對弧 $\\widehat{AC}$，$\\angle AOC=2\\angle ABC=150^\\circ$。$\\overline{OA}=\\overline{OC}$，$\\angle OCA=(180^\\circ-150^\\circ)\\div2=15^\\circ$。\n\n$\\angle ACP=\\angle ACO+\\angle OCP=15^\\circ+90^\\circ=105^\\circ$。\n\n$\\triangle APC$ 內角和：$\\angle APC=180^\\circ-35^\\circ-105^\\circ=40^\\circ$。"
+     },
+     {
+      "title": "解法三：切線和弦的夾角",
+      "body": "切線 $\\overleftrightarrow{CP}$ 和弦 $\\overline{CB}$ 的夾角，等於這個夾角裡的弧 $\\widehat{BC}$ 所對的圓周角 $\\angle BAC$，所以 $\\angle BCP=35^\\circ$（解法一就是在說明這件事）。\n\n$\\angle ACB=180^\\circ-35^\\circ-75^\\circ=70^\\circ$，$\\angle ACP=70^\\circ+35^\\circ=105^\\circ$。\n\n$\\triangle APC$ 中，$\\angle APC=180^\\circ-35^\\circ-105^\\circ=40^\\circ$。"
+     }
+    ],
+    "answer": "$\\angle APC=40^\\circ$",
+    "check": "解法一算出 $\\angle BCP=35^\\circ$，解法二算出 $\\angle ACP=105^\\circ$，兩者相差 $\\angle ACB=70^\\circ$，對得起來 $\\checkmark$。",
+    "trap": "1. 圓心角 $=2\\times$圓周角，兩個角要**對同一段弧**：$\\angle BOC$ 配 $\\angle BAC$，$\\angle AOC$ 配 $\\angle ABC$，不要配錯。\n2. 切線和弦 $\\overline{CB}$ 的夾角，等於**對面**的 $\\angle BAC=35^\\circ$，不是 $\\angle ABC$。",
+    "think": "觀察：$\\angle APC=\\angle ABC-\\angle BAC$。換成別的度數（$\\triangle ABC$ 仍是銳角三角形，而且 $\\angle ABC>\\angle BAC$），這個關係還成立嗎？",
+    "pic": "g9-2026-12-q3"
    }
   ]
  },

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 210" class="zf" role="img" aria-label="蹺蹺板：72 分是支點，及格的人每人多 8 分，不及格的人每人少 16 分；多的和少的要抵消，所以及格人數是不及格的 2 倍">
+<line x1="64" y1="110" x2="448" y2="110" class="zf-ln zf-thick"/>
+<polygon points="304,112 290,142 318,142" class="zf-ln zf-fill"/>
+<text x="304" y="162" text-anchor="middle" class="zf-b">全班 72</text>
+<rect x="70" y="72" width="84" height="34" rx="6" class="zf-ln zf-fillm"/>
+<text x="112" y="95" text-anchor="middle" class="zf-s zf-b">不及格 56</text>
+<rect x="366" y="72" width="68" height="34" rx="6" class="zf-ln zf-fill2"/>
+<text x="400" y="95" text-anchor="middle" class="zf-s zf-b">及格 80</text>
+<polyline points="112,50 112,42 304,42 304,50" class="zf-ln zf-thin"/>
+<line x1="208" y1="42" x2="208" y2="37.2" class="zf-ln zf-thin"/>
+<text x="208" y="31.2" text-anchor="middle" class="zf-s zf-b zf-tr">少 16</text>
+<polyline points="304,50 304,42 400,42 400,50" class="zf-ln zf-thin"/>
+<line x1="352" y1="42" x2="352" y2="37.2" class="zf-ln zf-thin"/>
+<text x="352" y="31.2" text-anchor="middle" class="zf-s zf-b zf-a">多 8</text>
+<text x="230" y="196" text-anchor="middle" class="zf-b">8 × 及格人數 = 16 × 不及格人數</text>
+</svg>

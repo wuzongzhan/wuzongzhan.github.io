@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" class="zf" role="img" aria-label="圓形花圃外面鋪一圈等寬步道。外圈周長比內圈多 6.28 公尺，步道面積 34.54 平方公尺，步道寬和花圃半徑都是問號">
+<circle cx="140" cy="125" r="104" class="zf-ln zf-fillm"/>
+<circle cx="140" cy="125" r="80" class="zf-ln zf-fill2"/>
+<text x="140" y="103" text-anchor="middle" class="zf-b">花圃</text>
+<circle cx="140" cy="125" r="3" class="zf-solid zf-ink"/>
+<line x1="140" y1="125" x2="220" y2="125" class="zf-ln zf-thin zf-acc"/>
+<text x="180" y="145" text-anchor="middle" class="zf-s zf-a">半徑 ？</text>
+<line x1="220" y1="95" x2="244" y2="95" class="zf-ln zf-thin zf-trap"/>
+<polygon points="244,95 238.6,97.6 238.6,92.4" class="zf-solid zf-trap"/>
+<polygon points="220,95 225.4,92.4 225.4,97.6" class="zf-solid zf-trap"/>
+<text x="252" y="99" text-anchor="start" class="zf-s zf-tr">寬 ？</text>
+<text x="134" y="221" text-anchor="middle" class="zf-s zf-m">步道</text>
+<text x="255" y="60" text-anchor="start" class="zf-s">外圈周長比內圈</text>
+<text x="255" y="84" text-anchor="start" class="zf-b zf-a">多 6.28 公尺</text>
+<text x="255" y="130" text-anchor="start" class="zf-s">步道面積</text>
+<text x="255" y="154" text-anchor="start" class="zf-b zf-a">34.54 平方公尺</text>
+<text x="255" y="200" text-anchor="start" class="zf-s zf-m">圓周率用 3.14</text>
+</svg>
