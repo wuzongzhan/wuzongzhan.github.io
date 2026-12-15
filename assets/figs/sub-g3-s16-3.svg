@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 102" class="zf" role="img" aria-label="時間線：開始時刻加上經過時間等於結束時刻">
+<line x1="30" y1="55" x2="210" y2="55" class="zf-ln"/>
+<circle cx="30" cy="55" r="5" class="zf-solid zf-acc"/>
+<circle cx="210" cy="55" r="5" class="zf-solid zf-acc"/>
+<polyline points="30,42 30,32 210,32 210,42" class="zf-ln zf-dash" fill="none"/>
+<text x="120" y="22" text-anchor="middle" class="zf-s">經過時間</text>
+<text x="30" y="78" text-anchor="middle" class="zf-s">開始時刻</text>
+<text x="210" y="78" text-anchor="middle" class="zf-s">結束時刻</text>
+<text x="120" y="96" text-anchor="middle" class="zf-s">往後加、往前減</text>
+</svg>

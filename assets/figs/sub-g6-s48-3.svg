@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="正比圖形經過原點，有起始量的關係不經過原點">
+<line x1="70" y1="220" x2="250" y2="220" class="zf-ln"/>
+<line x1="70" y1="220" x2="70" y2="40" class="zf-ln"/>
+<line x1="70" y1="220" x2="220" y2="60" class="zf-ln zf-acc"/>
+<text x="160" y="35" text-anchor="middle" class="zf-s zf-a">正比 y = kx</text>
+<circle cx="70" cy="220" r="4" class="zf-solid"/>
+<line x1="300" y1="220" x2="480" y2="220" class="zf-ln"/>
+<line x1="300" y1="220" x2="300" y2="40" class="zf-ln"/>
+<line x1="300" y1="180" x2="450" y2="60" class="zf-ln zf-trap"/>
+<text x="390" y="35" text-anchor="middle" class="zf-s zf-tr">y = 3x + 1 不是正比</text>
+<circle cx="300" cy="180" r="4" class="zf-solid"/>
+</svg>

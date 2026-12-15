@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="圓與半徑、直徑示意，圓周長等於直徑乘三點一四">
+<circle cx="260" cy="135" r="95" class="zf-ln"/>
+<circle cx="260" cy="135" r="4" class="zf-solid"/>
+<line x1="260" y1="135" x2="355" y2="135" class="zf-ln zf-acc"/>
+<line x1="165" y1="135" x2="260" y2="135" class="zf-ln zf-dash"/>
+<text x="308" y="122" text-anchor="middle" class="zf-s zf-a">半徑 r</text>
+<text x="260" y="255" text-anchor="middle" class="zf-s">直徑 = 半徑 × 2，圓周長 = 直徑 × 3.14</text>
+</svg>

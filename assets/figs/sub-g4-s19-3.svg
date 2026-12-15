@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="10乘8長方形切掉4乘3一角的L形，虛線是推邊">
+<text x="220" y="30" text-anchor="middle" class="zf-b">L 形：面積割補，周長推邊</text><polygon points="100,50 238,50 238,104 280,104 280,194 100,194" class="zf-ln zf-fill"/><line x1="238" y1="50" x2="280" y2="50" class="zf-ln zf-acc zf-dash"/><line x1="280" y1="50" x2="280" y2="104" class="zf-ln zf-acc zf-dash"/><text x="170" y="72" text-anchor="middle" class="zf-b">10</text><text x="82" y="128" text-anchor="middle" class="zf-b">8</text><text x="259" y="82" text-anchor="middle" class="zf-a zf-b">4×3</text><text x="220" y="214" text-anchor="middle" class="zf-s">切掉一角面積變小，凹邊推出去周長不變</text>
+</svg>

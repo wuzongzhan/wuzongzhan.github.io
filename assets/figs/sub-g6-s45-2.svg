@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 285" class="zf" role="img" aria-label="180 的質因數分解樹狀圖，逐層拆出質因數 2、2、3、3、5">
+<text x="260" y="35" text-anchor="middle" class="zf-l zf-b">180</text>
+<line x1="260" y1="45" x2="170" y2="85" class="zf-ln"/>
+<line x1="260" y1="45" x2="350" y2="85" class="zf-ln"/>
+<text x="170" y="105" text-anchor="middle" class="zf-l zf-a">2</text>
+<text x="350" y="105" text-anchor="middle" class="zf-l">90</text>
+<line x1="350" y1="115" x2="290" y2="150" class="zf-ln"/>
+<line x1="350" y1="115" x2="410" y2="150" class="zf-ln"/>
+<text x="290" y="170" text-anchor="middle" class="zf-l zf-a">2</text>
+<text x="410" y="170" text-anchor="middle" class="zf-l">45</text>
+<line x1="410" y1="180" x2="365" y2="210" class="zf-ln"/>
+<line x1="410" y1="180" x2="455" y2="210" class="zf-ln"/>
+<text x="365" y="232" text-anchor="middle" class="zf-l zf-a">3</text>
+<text x="455" y="232" text-anchor="middle" class="zf-l">15</text>
+<line x1="455" y1="240" x2="430" y2="258" class="zf-ln"/>
+<line x1="455" y1="240" x2="482" y2="258" class="zf-ln"/>
+<text x="425" y="272" text-anchor="middle" class="zf-l zf-a">3</text>
+<text x="488" y="272" text-anchor="middle" class="zf-l zf-a">5</text>
+</svg>

@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136" class="zf" role="img" aria-label="圓的半徑和直徑，直徑是半徑的 2 倍">
+<circle cx="95" cy="62" r="50" class="zf-ln zf-bg"/><line x1="45" y1="62" x2="145" y2="62" class="zf-ln zf-acc"/><line x1="95" y1="62" x2="130" y2="27" class="zf-ln zf-dash"/><circle cx="95" cy="62" r="3" class="zf-solid"/><text x="95" y="82" text-anchor="middle" class="zf-s zf-a">直徑</text><text x="132" y="48" text-anchor="start" class="zf-s">半徑</text><text x="95" y="130" text-anchor="middle" class="zf-s">直徑 = 半徑 × 2</text>
+</svg>

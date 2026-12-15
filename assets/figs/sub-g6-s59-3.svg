@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="圓與扇形對照，周長用直徑面積用半徑平方，扇形乘角度比例">
+<circle cx="150" cy="125" r="80" class="zf-ln"/>
+<line x1="70" y1="125" x2="230" y2="125" class="zf-ln zf-dash"/>
+<line x1="150" y1="125" x2="150" y2="45" class="zf-ln zf-acc"/>
+<text x="162" y="90" class="zf-s zf-a">半徑</text>
+<text x="150" y="232" text-anchor="middle" class="zf-s">周長用直徑、面積用半徑平方</text>
+<path d="M 380 205 L 380 85 A 120 120 0 0 1 500 205 Z" class="zf-ln zf-fill"/>
+<text x="408" y="178" text-anchor="middle" class="zf-s zf-b">90°</text>
+<text x="440" y="232" text-anchor="middle" class="zf-s">扇形乘 90/360，周長加兩半徑</text>
+</svg>

@@ -22,7 +22,7 @@ math: true
 <script>
 (function(){var f=document.querySelector('[data-notes-filter]');if(!f)return;
 var q=f.querySelector('[name=nq]'),grade=f.querySelector('[name=grade]'),stage=f.querySelector('[name=stage]'),sem=f.querySelector('[name=sem]'),exam=f.querySelector('[name=exam]'),count=f.querySelector('[data-notes-count]');
-function cascade(){[].forEach.call(grade.options,function(o){o.hidden=!!(stage.value&&o.dataset.stage&&o.dataset.stage!==stage.value);});
+function cascade(){var elem=stage.value==='elem';[].forEach.call(exam.options,function(o){o.hidden=elem&&o.value==='2';o.textContent=o.value==='1'?(elem?'期中考':'第一次段考'):o.value==='3'?(elem?'期末考':'第三次段考'):o.textContent;});if(elem&&exam.value==='2')exam.value='';[].forEach.call(grade.options,function(o){o.hidden=!!(stage.value&&o.dataset.stage&&o.dataset.stage!==stage.value);});
 if(grade.value&&stage.value&&grade.selectedOptions[0].dataset.stage!==stage.value)grade.value='';}
 function apply(){cascade();var w=q.value.trim().toLowerCase(),n=0,sc=(sem.value&&exam.value)?+(sem.value+exam.value):0;
 document.querySelectorAll('.zz-note[data-stage]').forEach(function(c){

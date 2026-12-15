@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="堆疊積木示意，三柱高度分別3層2層1層，看不見的也要數">
+<text x="220" y="32" text-anchor="middle" class="zf-b">堆疊積木：看不見的也要數</text><rect x="140" y="120" width="52" height="38" class="zf-ln zf-fill"/><rect x="140" y="80" width="52" height="38" class="zf-ln zf-fill"/><rect x="140" y="40" width="52" height="38" class="zf-ln zf-fill zf-acc"/><rect x="196" y="120" width="52" height="38" class="zf-ln zf-fill"/><rect x="196" y="80" width="52" height="38" class="zf-ln zf-fill"/><rect x="252" y="120" width="52" height="38" class="zf-ln zf-fill"/><text x="220" y="190" text-anchor="middle" class="zf-s">逐柱數高度再相加，被擋住的積木也要算</text>
+</svg>

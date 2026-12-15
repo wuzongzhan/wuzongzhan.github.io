@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="240除以32試商，32看成30試商8，32乘8等於256太大，改商7">
+<text x="220" y="34" text-anchor="middle" class="zf-b">240÷32：先估商，再調整</text><text x="220" y="80" text-anchor="middle" class="zf-b">32 看成 30，先試商 8</text><text x="220" y="118" text-anchor="middle" class="zf-tr zf-b">32×8＝256，比 240 大</text><text x="220" y="152" text-anchor="middle" class="zf-a zf-b">商太大，改商 7</text><text x="220" y="192" text-anchor="middle" class="zf-s">試商乘回去檢查，太大減 1、太小加 1</text>
+</svg>

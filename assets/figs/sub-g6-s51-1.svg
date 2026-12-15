@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="半徑十公分圓心角七十二度的扇形，弧長是圓周長的五分之一">
+<path d="M 200 205 L 200 85 A 120 120 0 0 1 314.1 167.9 Z" class="zf-ln zf-fill"/>
+<path d="M 200 85 A 120 120 0 0 1 314.1 167.9" class="zf-ln zf-acc"/>
+<text x="228" y="172" text-anchor="middle" class="zf-s zf-b">72°</text>
+<text x="168" y="150" text-anchor="middle" class="zf-s">半徑 10</text>
+<text x="330" y="120" text-anchor="middle" class="zf-s zf-a">弧長</text>
+<text x="260" y="248" text-anchor="middle" class="zf-s">弧長 = 圓周長 × 72/360</text>
+</svg>
