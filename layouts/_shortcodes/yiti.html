@@ -21,7 +21,7 @@
 {{ $sid := .id }}{{ $set := . }}
 <section class="zz-set" id="{{ $sid }}">
   <h3 class="zz-set__title">{{ .title }}</h3>
-  <p class="zz-set__meta">{{ with .range }}<span>{{ $p.RenderString . }}</span>{{ end }}{{ with .pdf }}<a class="zz-set__pdf" href="{{ . | relURL }}" download>下載這份樣卷</a>{{ end }}</p>
+  <p class="zz-set__meta">{{ with .range }}<span>{{ $p.RenderString . }}</span>{{ end }}{{ with .pdf }}<a class="zz-set__pdf" href="{{ . | relURL }}" download>下載這份精選考卷</a>{{ end }}</p>
   {{ range .problems }}{{ partial "zz-prob.html" (dict "set" $set "p" . "page" $p "data" $data) }}{{ end }}
 </section>
 {{ end }}

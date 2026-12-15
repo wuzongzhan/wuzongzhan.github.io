@@ -1,4 +1,4 @@
-{{/* 首頁年級專區卡片（國小、國中各一組），每張卡片先放一題多解鉤子，並能直接下載期末考樣卷 */}}
+{{/* 首頁年級專區卡片（國小、國中各一組），每張卡片先放一題多解鉤子，並能直接下載期末考精選考卷 */}}
 {{ $page := .wcPage }}
 {{ $c := .wcBlock.content }}
 <div class="zz-wrap">
@@ -20,7 +20,7 @@
         <p class="zz-card__hook">{{ .hook }}</p>
         {{ with .pic }}{{ partial "zz-pic.html" . }}{{ end }}
         <div class="zz-card__foot">
-          {{ with .pdf }}<a class="zz-btn zz-btn--sm zz-btn--primary" href="{{ . | relURL }}" download>下載期末考樣卷</a>{{ end }}
+          {{ with .pdf }}<a class="zz-btn zz-btn--sm zz-btn--primary" href="{{ . | relURL }}" download>下載期末考精選考卷</a>{{ end }}
           <a class="zz-card__go" href="{{ .url | relURL }}">{{ .cta }}</a>
         </div>
       </article>
