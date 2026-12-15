@@ -21,7 +21,7 @@ hugoblox:
     # Short tagline displayed on your site
     tagline: "一題多解，練出數學腦。"
     # Site meta description for search engines and social sharing
-    description: "吳宗展的國小、國中、高中數學教學網站：免費不用登入，一題多解、國中段考樣卷、高中學測分科類題、每日一題附圖解，以及 AMC 8、AMC 10、AMC 12 資優競賽題庫。"
+    description: "吳宗展的國小、國中、高中數學教學網站：免費不用登入，一題多解、國中精選考卷、高中學測分科類題、每日一題附圖解，以及 AMC 8、AMC 10、AMC 12 資優競賽題庫。"
     # Social accounts (used for meta tags like Twitter Cards)
     social:
       twitter: ""              # Twitter/X handle for Twitter Cards (without @)
