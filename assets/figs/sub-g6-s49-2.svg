@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="兩條長條分別表示六與九，各分成三等份，化成二比三">
+<text x="50" y="82" text-anchor="middle" class="zf-l zf-b">6</text>
+<rect x="80" y="55" width="240" height="42" class="zf-ln zf-fill"/>
+<text x="50" y="162" text-anchor="middle" class="zf-l zf-b">9</text>
+<rect x="80" y="135" width="360" height="42" class="zf-ln zf-fill2"/>
+<line x1="160" y1="55" x2="160" y2="97" class="zf-ln zf-dash"/>
+<line x1="240" y1="55" x2="240" y2="97" class="zf-ln zf-dash"/>
+<line x1="200" y1="135" x2="200" y2="177" class="zf-ln zf-dash"/>
+<line x1="320" y1="135" x2="320" y2="177" class="zf-ln zf-dash"/>
+<text x="260" y="225" text-anchor="middle" class="zf-s">同除以 3，化成最簡整數比 2 : 3</text>
+</svg>

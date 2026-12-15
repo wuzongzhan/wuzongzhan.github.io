@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 70" class="zf" role="img" aria-label="一條線段平分成 8 份，前 3 份是 120 頁">
+<rect x="20" y="22" width="99" height="26" class="zf-ln zf-fill"/>
+<rect x="119" y="22" width="165" height="26" class="zf-ln zf-bg"/>
+<line x1="53" y1="22" x2="53" y2="48" class="zf-ln"/>
+<line x1="86" y1="22" x2="86" y2="48" class="zf-ln"/>
+<line x1="152" y1="22" x2="152" y2="48" class="zf-ln"/>
+<line x1="185" y1="22" x2="185" y2="48" class="zf-ln"/>
+<line x1="218" y1="22" x2="218" y2="48" class="zf-ln"/>
+<line x1="251" y1="22" x2="251" y2="48" class="zf-ln"/>
+<text x="70" y="16" text-anchor="middle" class="zf-s">3 份是 120 頁</text>
+<text x="152" y="64" text-anchor="middle" class="zf-s">一份 40 頁，全部 320 頁</text>
+</svg>

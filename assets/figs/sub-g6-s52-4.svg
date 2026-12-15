@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="甲乙相向而行，每分鐘接近速率和">
+<line x1="60" y1="140" x2="460" y2="140" class="zf-ln"/>
+<circle cx="60" cy="140" r="4" class="zf-solid"/>
+<circle cx="460" cy="140" r="4" class="zf-solid"/>
+<text x="60" y="115" text-anchor="middle" class="zf-l zf-b">甲</text>
+<text x="460" y="115" text-anchor="middle" class="zf-l zf-b">乙</text>
+<line x1="60" y1="140" x2="130" y2="140" class="zf-ln zf-acc"/>
+<polygon points="130,132 150,140 130,148" class="zf-solid zf-acc"/>
+<line x1="460" y1="140" x2="390" y2="140" class="zf-ln zf-trap"/>
+<polygon points="390,132 370,140 390,148" class="zf-solid zf-trap"/>
+<text x="105" y="175" text-anchor="middle" class="zf-s">分速 80</text>
+<text x="415" y="175" text-anchor="middle" class="zf-s">分速 70</text>
+<text x="260" y="105" text-anchor="middle" class="zf-s">相距 1500 公尺，相向而行</text>
+<text x="260" y="225" text-anchor="middle" class="zf-s zf-a">每分鐘接近 80 + 70 公尺</text>
+</svg>

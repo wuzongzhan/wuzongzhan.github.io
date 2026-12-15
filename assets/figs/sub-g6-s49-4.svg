@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="長條分成八等份，前三份與後五份按三比五分配一百二十顆糖">
+<rect x="60" y="90" width="150" height="60" class="zf-ln zf-fill"/>
+<rect x="210" y="90" width="250" height="60" class="zf-ln zf-fill2"/>
+<line x1="110" y1="90" x2="110" y2="150" class="zf-ln zf-dash"/>
+<line x1="160" y1="90" x2="160" y2="150" class="zf-ln zf-dash"/>
+<line x1="260" y1="90" x2="260" y2="150" class="zf-ln zf-dash"/>
+<line x1="310" y1="90" x2="310" y2="150" class="zf-ln zf-dash"/>
+<line x1="360" y1="90" x2="360" y2="150" class="zf-ln zf-dash"/>
+<line x1="410" y1="90" x2="410" y2="150" class="zf-ln zf-dash"/>
+<text x="135" y="75" text-anchor="middle" class="zf-l zf-b">3 份</text>
+<text x="335" y="75" text-anchor="middle" class="zf-l zf-b">5 份</text>
+<text x="260" y="195" text-anchor="middle" class="zf-s">共 120 顆，先求一份是多少</text>
+<text x="260" y="225" text-anchor="middle" class="zf-s zf-a">一份 = 120 ÷ 8</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="甲同向追趕乙，每分鐘接近速率差">
+<line x1="60" y1="140" x2="470" y2="140" class="zf-ln"/>
+<circle cx="90" cy="140" r="4" class="zf-solid"/>
+<circle cx="300" cy="140" r="4" class="zf-solid"/>
+<text x="90" y="115" text-anchor="middle" class="zf-s zf-b">甲（追）</text>
+<text x="300" y="115" text-anchor="middle" class="zf-s zf-b">乙（前）</text>
+<line x1="90" y1="140" x2="180" y2="140" class="zf-ln zf-acc"/>
+<polygon points="180,132 200,140 180,148" class="zf-solid zf-acc"/>
+<line x1="300" y1="140" x2="370" y2="140" class="zf-ln zf-trap"/>
+<polygon points="370,132 390,140 370,148" class="zf-solid zf-trap"/>
+<text x="135" y="175" text-anchor="middle" class="zf-s">分速 100</text>
+<text x="335" y="175" text-anchor="middle" class="zf-s">分速 80</text>
+<line x1="90" y1="205" x2="300" y2="205" class="zf-ln zf-dash"/>
+<text x="195" y="230" text-anchor="middle" class="zf-s">先差 400 公尺</text>
+<text x="400" y="230" text-anchor="middle" class="zf-s zf-a">每分鐘接近 20 公尺</text>
+</svg>

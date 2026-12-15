@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="三角形兩邊3和4，第三邊大於1小於7">
+<text x="220" y="34" text-anchor="middle" class="zf-b">兩邊 3 和 4，第三邊在 1 和 7 之間</text><polygon points="110,165 330,165 200,70" class="zf-ln zf-fill"/><text x="145" y="112" text-anchor="middle" class="zf-b">3</text><text x="278" y="112" text-anchor="middle" class="zf-b">4</text><text x="220" y="190" text-anchor="middle" class="zf-a zf-b">第三邊 ?（不含 1 和 7）</text><text x="220" y="212" text-anchor="middle" class="zf-s">兩邊和要大於第三邊，等於時圍不成</text>
+</svg>

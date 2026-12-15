@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="正方形一角為圓心的四分之一圓，半徑等於正方形邊長">
+<rect x="160" y="45" width="200" height="200" class="zf-ln"/>
+<path d="M 160 245 L 360 245 A 200 200 0 0 0 160 45 Z" class="zf-ln zf-fill"/>
+<line x1="160" y1="245" x2="360" y2="245" class="zf-ln zf-acc"/>
+<text x="260" y="232" text-anchor="middle" class="zf-s zf-a">半徑 = 邊長</text>
+<text x="260" y="30" text-anchor="middle" class="zf-s">扇形藏在正方形角落，先認半徑</text>
+</svg>

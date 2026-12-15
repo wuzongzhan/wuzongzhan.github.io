@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="圓面積公式，半徑乘半徑乘三點一四">
+<circle cx="200" cy="135" r="95" class="zf-ln zf-fill"/>
+<circle cx="200" cy="135" r="4" class="zf-solid"/>
+<line x1="200" y1="135" x2="295" y2="135" class="zf-ln zf-acc"/>
+<text x="248" y="122" text-anchor="middle" class="zf-l zf-a">r</text>
+<text x="400" y="110" text-anchor="middle" class="zf-l zf-b">圓面積</text>
+<text x="400" y="145" text-anchor="middle" class="zf-l">= r × r × 3.14</text>
+<text x="400" y="185" text-anchor="middle" class="zf-s zf-tr">用半徑，不是直徑</text>
+</svg>

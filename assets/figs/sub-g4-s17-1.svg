@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="1.2乘5先算12乘5等於60，一位小數積點一位得6.0">
+<text x="220" y="34" text-anchor="middle" class="zf-b">1.2×5：先當整數乘，再點回小數點</text><text x="220" y="86" text-anchor="middle" class="zf-b zf-l">12×5＝60</text><text x="220" y="126" text-anchor="middle" class="zf-a zf-b zf-l">一位小數，積點一位：6.0</text><text x="220" y="168" text-anchor="middle" class="zf-b">1.2 是 12 個 0.1，乘 5 是 60 個 0.1</text><text x="220" y="196" text-anchor="middle" class="zf-s">算前先估：1.2 約 1，乘 5 約 5 到 6</text>
+</svg>
