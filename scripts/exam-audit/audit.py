@@ -308,7 +308,7 @@ def cmd_report(a):
 
     unsure = [it for it in items if it.get('unsure')]
     if unsure:
-        print(f'## 請老師先判斷（{len(unsure)} 題）')
+        print(f'## 待定：請老師判斷（{len(unsure)} 題）')
         print()
         print('這幾題我拿不準，判定檔裡先照下面的暫定判定寫，請老師決定。')
         print()
