@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="圖形判讀總整理">
+<line x1="40" y1="220" x2="320" y2="220" class="zf-ln"/>
+<line x1="180" y1="250" x2="180" y2="30" class="zf-ln"/>
+<text x="315" y="242" text-anchor="middle" class="zf-s">x</text>
+<text x="195" y="42" text-anchor="middle" class="zf-s">y</text>
+<polyline points="71,-80 76,-59 82,-39 87,-20 93,-2 98,16 104,32 109,48 114,63 120,78 125,91 131,104 136,116 142,128 147,138 153,148 158,157 164,165 169,172 175,179 180,184 185,190 191,194 196,197 202,200 207,202 213,203 218,203 224,203 229,202 235,200 240,197 246,193 251,189 256,184 262,178 267,171 273,164 278,155 284,146 289,136" class="zf-ln zf-acc"/>
+<circle cx="217.8" cy="203.2" r="4.5" class="zf-solid zf-acc zf-nostroke"/>
+<text x="217.8" y="227.2" text-anchor="middle" class="zf-s">頂點 (h,k)</text>
+<line x1="217.8" y1="35" x2="217.8" y2="245" class="zf-ln zf-dash zf-mut"/>
+<text x="400" y="95" text-anchor="middle" class="zf-b zf-a zf-l">圖形判讀總整理</text><text x="400" y="140" text-anchor="middle" class="zf-s zf-m">看圖記關係</text>
+</svg>

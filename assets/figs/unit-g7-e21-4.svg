@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="方程式圖形：解就是直線上的點：已知兩點求直線與點在直線上、兩直線交點與水平鉛垂線、直線與兩軸圍成三角形面積">
+<rect x="90" y="54" width="340" height="38" rx="8" class="zf-fill"/>
+<rect x="90" y="54" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="81" text-anchor="middle" class="zf-s zf-b">已知兩點求直線與點在直線上</text>
+<rect x="90" y="98" width="340" height="38" rx="8" class="zf-fillm"/>
+<rect x="90" y="98" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="125" text-anchor="middle" class="zf-s zf-b">兩直線交點與水平鉛垂線</text>
+<rect x="90" y="142" width="340" height="38" rx="8" class="zf-fill"/>
+<rect x="90" y="142" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="169" text-anchor="middle" class="zf-s zf-b">直線與兩軸圍成三角形面積</text>
+</svg>

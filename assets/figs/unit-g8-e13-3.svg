@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="應用題四步驟：設未知、列式、求解、檢驗">
+<rect x="20" y="80" width="104" height="76" rx="10" class="zf-ln zf-bg"/>
+<text x="72.0" y="100" text-anchor="middle" class="zf-l zf-b">設未知</text>
+<text x="72.0" y="124" text-anchor="middle" class="zf-s">寫單位</text>
+<line x1="127" y1="118" x2="142" y2="118" class="zf-ln zf-acc"/><path d="M142 118 l-9 -5 v10 z" class="zf-solid zf-acc"/>
+<rect x="145" y="80" width="104" height="76" rx="10" class="zf-ln zf-bg"/>
+<text x="197.33333333333331" y="100" text-anchor="middle" class="zf-l zf-b">列</text>
+<text x="197.33333333333331" y="124" text-anchor="middle" class="zf-s">方程式</text>
+<line x1="252" y1="118" x2="268" y2="118" class="zf-ln zf-acc"/><path d="M268 118 l-9 -5 v10 z" class="zf-solid zf-acc"/>
+<rect x="271" y="80" width="104" height="76" rx="10" class="zf-ln zf-bg"/>
+<text x="322.66666666666663" y="112" text-anchor="middle" class="zf-l zf-b">求解</text>
+<line x1="378" y1="118" x2="393" y2="118" class="zf-ln zf-acc"/><path d="M393 118 l-9 -5 v10 z" class="zf-solid zf-acc"/>
+<rect x="396" y="80" width="104" height="76" rx="10" class="zf-ln zf-bg"/>
+<text x="447.99999999999994" y="100" text-anchor="middle" class="zf-l zf-b">檢驗</text>
+<text x="447.99999999999994" y="124" text-anchor="middle" class="zf-s">合理性</text>
+<text x="260" y="248" text-anchor="middle" class="zf-b zf-a">不合情境的解要捨去</text>
+</svg>

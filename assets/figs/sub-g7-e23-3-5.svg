@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="圓形圖混合反推總數：甲30%、乙45%、丙25%">
+<path d="M 200 120 L 200 32 A 88 88 0 0 1 284 147 Z" class="zf-fill"/>
+<path d="M 200 120 L 200 32 A 88 88 0 0 1 284 147 Z" class="zf-ln zf-thin"/>
+<text x="247" y="91" text-anchor="middle" class="zf-s zf-b">甲30%</text>
+<path d="M 200 120 L 284 147 A 88 88 0 0 1 112 120 Z" class="zf-fill2"/>
+<path d="M 200 120 L 284 147 A 88 88 0 0 1 112 120 Z" class="zf-ln zf-thin"/>
+<text x="191" y="182" text-anchor="middle" class="zf-s zf-b">乙45%</text>
+<path d="M 200 120 L 112 120 A 88 88 0 0 1 200 32 Z" class="zf-fillm"/>
+<path d="M 200 120 L 112 120 A 88 88 0 0 1 200 32 Z" class="zf-ln zf-thin"/>
+<text x="159" y="84" text-anchor="middle" class="zf-s zf-b">丙25%</text>
+<text x="395" y="112" text-anchor="middle" class="zf-s zf-b">百分率×360°</text>
+<text x="395" y="138" text-anchor="middle" class="zf-s zf-b">= 圓心角</text>
+</svg>

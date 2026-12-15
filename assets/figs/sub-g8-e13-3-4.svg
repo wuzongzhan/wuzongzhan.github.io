@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="無蓋紙盒：四角剪去正方形，底面長寬各減兩倍剪角">
+<polygon points="90,45 430,45 430,200 90,200" class="zf-ln zf-fill"/>
+<rect x="90" y="45" width="45" height="45" class="zf-ln zf-fill2"/><rect x="385" y="45" width="45" height="45" class="zf-ln zf-fill2"/><rect x="90" y="155" width="45" height="45" class="zf-ln zf-fill2"/><rect x="385" y="155" width="45" height="45" class="zf-ln zf-fill2"/>
+<text x="260" y="38" text-anchor="middle" class="zf-l zf-b">長−2x</text>
+<text x="260" y="130" text-anchor="middle" class="zf-l zf-b">盒底</text>
+<text x="260" y="226" text-anchor="middle" class="zf-l zf-b">寬−2x</text>
+<text x="260" y="248" text-anchor="middle" class="zf-b zf-a">剪角邊長就是盒高</text>
+</svg>

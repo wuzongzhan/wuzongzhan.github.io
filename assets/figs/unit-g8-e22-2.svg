@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="尺規作圖基本作圖：中垂線、角平分線、複製角、垂線">
+<rect x="20" y="80" width="104" height="76" rx="10" class="zf-ln zf-bg"/>
+<text x="72.0" y="112" text-anchor="middle" class="zf-l zf-b">中垂線</text>
+<line x1="127" y1="118" x2="142" y2="118" class="zf-ln zf-acc"/><path d="M142 118 l-9 -5 v10 z" class="zf-solid zf-acc"/>
+<rect x="145" y="80" width="104" height="76" rx="10" class="zf-ln zf-bg"/>
+<text x="197.33333333333331" y="112" text-anchor="middle" class="zf-l zf-b">角平分線</text>
+<line x1="252" y1="118" x2="268" y2="118" class="zf-ln zf-acc"/><path d="M268 118 l-9 -5 v10 z" class="zf-solid zf-acc"/>
+<rect x="271" y="80" width="104" height="76" rx="10" class="zf-ln zf-bg"/>
+<text x="322.66666666666663" y="112" text-anchor="middle" class="zf-l zf-b">複製角</text>
+<line x1="378" y1="118" x2="393" y2="118" class="zf-ln zf-acc"/><path d="M393 118 l-9 -5 v10 z" class="zf-solid zf-acc"/>
+<rect x="396" y="80" width="104" height="76" rx="10" class="zf-ln zf-bg"/>
+<text x="447.99999999999994" y="112" text-anchor="middle" class="zf-l zf-b">作垂線</text>
+<text x="260" y="248" text-anchor="middle" class="zf-b zf-a">只用無刻度直尺與圓規</text>
+</svg>

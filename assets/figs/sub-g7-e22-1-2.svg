@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="互餘互補與角平分線：35°、55°、90°">
+<line x1="140" y1="185" x2="420" y2="185" class="zf-ln"/>
+<line x1="140" y1="185" x2="140" y2="45" class="zf-ln"/>
+<line x1="140" y1="185" x2="330" y2="70" class="zf-ln zf-acc"/>
+<path d="M 200 185 A 60 60 0 0 0 183 143" class="zf-ln zf-acc"/>
+<text x="300" y="215" text-anchor="middle" class="zf-s zf-b">35°</text>
+<text x="370" y="215" text-anchor="middle" class="zf-s zf-b">55°</text>
+<text x="440" y="215" text-anchor="middle" class="zf-s zf-b">90°</text>
+<text x="330" y="60" text-anchor="middle" class="zf-s zf-b">互餘和 90°</text>
+</svg>

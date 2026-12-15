@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="平行截比例：對應段比對應段">
+<polygon points="150,40 60,220 260,220" class="zf-ln zf-fill"/>
+<line x1="105" y1="130" x2="205" y2="130" class="zf-ln zf-acc"/>
+<text x="150" y="30" text-anchor="middle" class="zf-s">A</text>
+<text x="50" y="235" text-anchor="middle" class="zf-s">B</text>
+<text x="270" y="235" text-anchor="middle" class="zf-s">C</text>
+<text x="92" y="125" text-anchor="middle" class="zf-s">D</text>
+<text x="218" y="125" text-anchor="middle" class="zf-s">E</text>
+<text x="155" y="118" text-anchor="middle" class="zf-s zf-b">DE ∥ BC</text>
+<text x="400" y="95" text-anchor="middle" class="zf-b zf-a zf-l">平行截比例</text><text x="400" y="140" text-anchor="middle" class="zf-s zf-m">看圖記關係</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="買賣數量與對調金額差：3筆2橡皮:95元、2筆3橡皮:85元、筆:23元、橡皮:13元">
+<rect x="90" y="32" width="340" height="38" rx="8" class="zf-fill"/>
+<rect x="90" y="32" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="59" text-anchor="middle" class="zf-s zf-b">3筆2橡皮:95元</text>
+<rect x="90" y="76" width="340" height="38" rx="8" class="zf-fillm"/>
+<rect x="90" y="76" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="103" text-anchor="middle" class="zf-s zf-b">2筆3橡皮:85元</text>
+<rect x="90" y="120" width="340" height="38" rx="8" class="zf-fill"/>
+<rect x="90" y="120" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="147" text-anchor="middle" class="zf-s zf-b">筆:23元</text>
+<rect x="90" y="164" width="340" height="38" rx="8" class="zf-fillm"/>
+<rect x="90" y="164" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="191" text-anchor="middle" class="zf-s zf-b">橡皮:13元</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="不等式應用：至少最多先翻譯：購物預算與投票過半門檻、倒扣計分達標、團體票比價、折扣利潤下限與面積上限">
+<rect x="90" y="32" width="340" height="38" rx="8" class="zf-fill"/>
+<rect x="90" y="32" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="59" text-anchor="middle" class="zf-s zf-b">購物預算與投票過半門檻</text>
+<rect x="90" y="76" width="340" height="38" rx="8" class="zf-fillm"/>
+<rect x="90" y="76" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="103" text-anchor="middle" class="zf-s zf-b">倒扣計分達標</text>
+<rect x="90" y="120" width="340" height="38" rx="8" class="zf-fill"/>
+<rect x="90" y="120" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="147" text-anchor="middle" class="zf-s zf-b">團體票比價</text>
+<rect x="90" y="164" width="340" height="38" rx="8" class="zf-fillm"/>
+<rect x="90" y="164" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="191" text-anchor="middle" class="zf-s zf-b">折扣利潤下限與面積上限</text>
+</svg>

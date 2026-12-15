@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="對稱軸數量與對角線判別：正方形4條、長方形2條、平行四邊形0條">
+<line x1="260" y1="30" x2="260" y2="210" class="zf-ln zf-dash zf-acc"/>
+<polygon points="260,45 150,180 370,180" class="zf-fill"/><polygon points="260,45 150,180 370,180" class="zf-ln"/>
+<text x="260" y="225" text-anchor="middle" class="zf-s zf-b">對稱軸</text>
+<text x="130" y="105" text-anchor="middle" class="zf-s zf-b">正方形4條</text>
+<text x="390" y="105" text-anchor="middle" class="zf-s zf-b">長方形2條</text>
+</svg>

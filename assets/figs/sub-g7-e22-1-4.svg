@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="三視圖唯一解與右視圖鏡像：左視圖、右視圖鏡像">
+<rect x="150" y="144" width="54" height="26" rx="8" class="zf-fill"/>
+<rect x="150" y="144" width="54" height="26" rx="8" class="zf-ln zf-thin"/>
+<rect x="212" y="136" width="54" height="34" rx="8" class="zf-fill"/>
+<rect x="212" y="136" width="54" height="34" rx="8" class="zf-ln zf-thin"/>
+<rect x="274" y="144" width="54" height="26" rx="8" class="zf-fill"/>
+<rect x="274" y="144" width="54" height="26" rx="8" class="zf-ln zf-thin"/>
+<rect x="150" y="102" width="54" height="34" rx="8" class="zf-fill"/>
+<rect x="150" y="102" width="54" height="34" rx="8" class="zf-ln zf-thin"/>
+<rect x="212" y="94" width="54" height="42" rx="8" class="zf-fill"/>
+<rect x="212" y="94" width="54" height="42" rx="8" class="zf-ln zf-thin"/>
+<rect x="274" y="102" width="54" height="34" rx="8" class="zf-fill"/>
+<rect x="274" y="102" width="54" height="34" rx="8" class="zf-ln zf-thin"/>
+<rect x="150" y="76" width="54" height="26" rx="8" class="zf-fill"/>
+<rect x="150" y="76" width="54" height="26" rx="8" class="zf-ln zf-thin"/>
+<rect x="212" y="68" width="54" height="34" rx="8" class="zf-fill"/>
+<rect x="212" y="68" width="54" height="34" rx="8" class="zf-ln zf-thin"/>
+<rect x="274" y="76" width="54" height="26" rx="8" class="zf-fill"/>
+<rect x="274" y="76" width="54" height="26" rx="8" class="zf-ln zf-thin"/>
+<text x="150" y="225" text-anchor="middle" class="zf-s zf-b">左視圖</text>
+<text x="260" y="225" text-anchor="middle" class="zf-s zf-b">右視圖鏡像</text>
+</svg>

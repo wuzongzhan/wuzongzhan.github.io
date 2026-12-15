@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="含絕對值的加減：先分正負再拆：x≥2:、x-2、=x-2、x&lt;2:、x-2、=2-x">
+<rect x="90" y="30" width="340" height="24" rx="8" class="zf-fill"/>
+<rect x="90" y="30" width="340" height="24" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="50" text-anchor="middle" class="zf-s zf-b">x≥2:</text>
+<rect x="90" y="60" width="340" height="24" rx="8" class="zf-fillm"/>
+<rect x="90" y="60" width="340" height="24" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="80" text-anchor="middle" class="zf-s zf-b">x-2</text>
+<rect x="90" y="90" width="340" height="24" rx="8" class="zf-fill"/>
+<rect x="90" y="90" width="340" height="24" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="110" text-anchor="middle" class="zf-s zf-b">=x-2</text>
+<rect x="90" y="120" width="340" height="24" rx="8" class="zf-fillm"/>
+<rect x="90" y="120" width="340" height="24" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="140" text-anchor="middle" class="zf-s zf-b">x&lt;2:</text>
+<rect x="90" y="150" width="340" height="24" rx="8" class="zf-fill"/>
+<rect x="90" y="150" width="340" height="24" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="170" text-anchor="middle" class="zf-s zf-b">x-2</text>
+<rect x="90" y="180" width="340" height="24" rx="8" class="zf-fillm"/>
+<rect x="90" y="180" width="340" height="24" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="200" text-anchor="middle" class="zf-s zf-b">=2-x</text>
+</svg>

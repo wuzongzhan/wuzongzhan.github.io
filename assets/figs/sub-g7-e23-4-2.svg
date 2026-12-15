@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="排序求中位眾數與極端值效應：1:2、3:1、4:1、5:1">
+<line x1="50" y1="195" x2="470" y2="195" class="zf-ln"/>
+<rect x="61" y="65" width="86" height="130" rx="8" class="zf-fill"/>
+<rect x="61" y="65" width="86" height="130" rx="8" class="zf-ln zf-acc"/>
+<text x="104" y="55" text-anchor="middle" class="zf-s zf-b">2</text>
+<text x="104" y="218" text-anchor="middle" class="zf-s">1</text>
+<rect x="165" y="130" width="86" height="65" rx="8" class="zf-fill"/>
+<rect x="165" y="130" width="86" height="65" rx="8" class="zf-ln zf-acc"/>
+<text x="208" y="120" text-anchor="middle" class="zf-s zf-b">1</text>
+<text x="208" y="218" text-anchor="middle" class="zf-s">3</text>
+<rect x="269" y="130" width="86" height="65" rx="8" class="zf-fill"/>
+<rect x="269" y="130" width="86" height="65" rx="8" class="zf-ln zf-acc"/>
+<text x="312" y="120" text-anchor="middle" class="zf-s zf-b">1</text>
+<text x="312" y="218" text-anchor="middle" class="zf-s">4</text>
+<rect x="373" y="130" width="86" height="65" rx="8" class="zf-fill"/>
+<rect x="373" y="130" width="86" height="65" rx="8" class="zf-ln zf-acc"/>
+<text x="416" y="120" text-anchor="middle" class="zf-s zf-b">1</text>
+<text x="416" y="218" text-anchor="middle" class="zf-s">5</text>
+</svg>

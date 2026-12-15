@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="比值與分數比化簡：同乘分母 LCM：2/3:4/5、同乘15、10:12=5:6">
+<rect x="90" y="54" width="340" height="38" rx="8" class="zf-fill"/>
+<rect x="90" y="54" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="81" text-anchor="middle" class="zf-s zf-b">2/3:4/5</text>
+<rect x="90" y="98" width="340" height="38" rx="8" class="zf-fillm"/>
+<rect x="90" y="98" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="125" text-anchor="middle" class="zf-s zf-b">同乘15</text>
+<rect x="90" y="142" width="340" height="38" rx="8" class="zf-fill"/>
+<rect x="90" y="142" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="169" text-anchor="middle" class="zf-s zf-b">10:12=5:6</text>
+</svg>

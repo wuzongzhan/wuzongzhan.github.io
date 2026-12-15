@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="負數與數線：先定基準，再看方向：相對量、數線等分點與比大小、相反數與絕對值、換原點、換單位長">
+<rect x="90" y="32" width="340" height="38" rx="8" class="zf-fill"/>
+<rect x="90" y="32" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="59" text-anchor="middle" class="zf-s zf-b">相對量</text>
+<rect x="90" y="76" width="340" height="38" rx="8" class="zf-fillm"/>
+<rect x="90" y="76" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="103" text-anchor="middle" class="zf-s zf-b">數線等分點與比大小</text>
+<rect x="90" y="120" width="340" height="38" rx="8" class="zf-fill"/>
+<rect x="90" y="120" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="147" text-anchor="middle" class="zf-s zf-b">相反數與絕對值</text>
+<rect x="90" y="164" width="340" height="38" rx="8" class="zf-fillm"/>
+<rect x="90" y="164" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="191" text-anchor="middle" class="zf-s zf-b">換原點、換單位長</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="正因數成對出現：配對找齊不漏：1×36、2×18、3×12、4×9、6×6">
+<rect x="90" y="30" width="340" height="30" rx="8" class="zf-fill"/>
+<rect x="90" y="30" width="340" height="30" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="53" text-anchor="middle" class="zf-s zf-b">1×36</text>
+<rect x="90" y="66" width="340" height="30" rx="8" class="zf-fillm"/>
+<rect x="90" y="66" width="340" height="30" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="89" text-anchor="middle" class="zf-s zf-b">2×18</text>
+<rect x="90" y="102" width="340" height="30" rx="8" class="zf-fill"/>
+<rect x="90" y="102" width="340" height="30" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="125" text-anchor="middle" class="zf-s zf-b">3×12</text>
+<rect x="90" y="138" width="340" height="30" rx="8" class="zf-fillm"/>
+<rect x="90" y="138" width="340" height="30" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="161" text-anchor="middle" class="zf-s zf-b">4×9</text>
+<rect x="90" y="174" width="340" height="30" rx="8" class="zf-fill"/>
+<rect x="90" y="174" width="340" height="30" rx="8" class="zf-ln zf-thin"/>
+<text x="260" y="197" text-anchor="middle" class="zf-s zf-b">6×6</text>
+</svg>

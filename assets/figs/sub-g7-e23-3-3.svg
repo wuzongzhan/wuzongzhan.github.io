@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="折線圖趨勢與成長率：100、110、121">
+<line x1="70" y1="195" x2="460" y2="195" class="zf-ln"/>
+<line x1="70" y1="195" x2="70" y2="35" class="zf-ln"/>
+<circle cx="110" cy="175" r="6" class="zf-solid zf-acc"/>
+<text x="110" y="159" text-anchor="middle" class="zf-s zf-b">100</text>
+<circle cx="260" cy="123" r="6" class="zf-solid zf-acc"/>
+<text x="260" y="107" text-anchor="middle" class="zf-s zf-b">110</text>
+<circle cx="410" cy="65" r="6" class="zf-solid zf-acc"/>
+<text x="410" y="49" text-anchor="middle" class="zf-s zf-b">121</text>
+<line x1="110" y1="175" x2="260" y2="123" class="zf-ln zf-acc"/>
+<line x1="260" y1="123" x2="410" y2="65" class="zf-ln zf-acc"/>
+<text x="260" y="225" text-anchor="middle" class="zf-s zf-m">成長率＝增量÷原量</text>
+</svg>

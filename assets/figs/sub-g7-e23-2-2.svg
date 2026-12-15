@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="倒扣計分達標：答對題數下限：對19題:76、倒扣:6、總分:70">
+<line x1="50" y1="195" x2="470" y2="195" class="zf-ln"/>
+<rect x="113" y="65" width="86" height="130" rx="8" class="zf-fill"/>
+<rect x="113" y="65" width="86" height="130" rx="8" class="zf-ln zf-acc"/>
+<text x="156" y="55" text-anchor="middle" class="zf-s zf-b">76</text>
+<text x="156" y="218" text-anchor="middle" class="zf-s">對19題</text>
+<rect x="217" y="185" width="86" height="10" rx="8" class="zf-fill"/>
+<rect x="217" y="185" width="86" height="10" rx="8" class="zf-ln zf-acc"/>
+<text x="260" y="175" text-anchor="middle" class="zf-s zf-b">6</text>
+<text x="260" y="218" text-anchor="middle" class="zf-s">倒扣</text>
+<rect x="321" y="75" width="86" height="120" rx="8" class="zf-fill"/>
+<rect x="321" y="75" width="86" height="120" rx="8" class="zf-ln zf-acc"/>
+<text x="364" y="65" text-anchor="middle" class="zf-s zf-b">70</text>
+<text x="364" y="218" text-anchor="middle" class="zf-s">總分</text>
+</svg>

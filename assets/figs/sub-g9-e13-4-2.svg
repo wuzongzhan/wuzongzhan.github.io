@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="重心面積：六等分與三等分">
+<polygon points="160,40 60,220 260,220" class="zf-ln zf-fill"/>
+<line x1="160" y1="40" x2="160" y2="220" class="zf-ln zf-thin"/>
+<line x1="60" y1="220" x2="210" y2="130" class="zf-ln zf-thin"/>
+<line x1="260" y1="220" x2="110" y2="130" class="zf-ln zf-thin"/>
+<circle cx="160" cy="160" r="4.5" class="zf-solid zf-acc zf-nostroke"/>
+<text x="185" y="165" text-anchor="middle" class="zf-s">G</text>
+<text x="140" y="105" text-anchor="middle" class="zf-s">2</text>
+<text x="140" y="198" text-anchor="middle" class="zf-s">1</text>
+<text x="400" y="95" text-anchor="middle" class="zf-b zf-a zf-l">重心面積</text><text x="400" y="140" text-anchor="middle" class="zf-s zf-m">看圖記關係</text>
+</svg>

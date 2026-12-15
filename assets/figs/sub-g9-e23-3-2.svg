@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="配方法與極值總整理">
+<line x1="40" y1="220" x2="320" y2="220" class="zf-ln"/>
+<line x1="180" y1="250" x2="180" y2="30" class="zf-ln"/>
+<text x="315" y="242" text-anchor="middle" class="zf-s">x</text>
+<text x="195" y="42" text-anchor="middle" class="zf-s">y</text>
+<polyline points="71,64 76,79 82,94 87,107 93,120 98,132 104,143 109,154 114,164 120,173 125,181 131,188 136,195 142,201 147,206 153,210 158,214 164,216 169,218 175,220 180,220 185,220 191,218 196,216 202,214 207,210 213,206 218,201 224,195 229,188 235,181 240,173 246,164 251,154 256,143 262,132 267,120 273,107 278,94 284,79 289,64" class="zf-ln zf-acc"/>
+<circle cx="180" cy="220" r="4.5" class="zf-solid zf-acc zf-nostroke"/>
+<text x="180" y="244" text-anchor="middle" class="zf-s">頂點 (h,k)</text>
+<line x1="180" y1="35" x2="180" y2="245" class="zf-ln zf-dash zf-mut"/>
+<text x="400" y="95" text-anchor="middle" class="zf-b zf-a zf-l">配方法與極值總整理</text><text x="400" y="140" text-anchor="middle" class="zf-s zf-m">看圖記關係</text>
+</svg>

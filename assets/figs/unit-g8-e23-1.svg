@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="平行四邊形對邊平行相等、對角相等">
+<polygon points="170,55 400,55 350,200 120,200" class="zf-ln zf-fill"/>
+<line x1="170" y1="55" x2="350" y2="200" class="zf-ln zf-dash"/><line x1="400" y1="55" x2="120" y2="200" class="zf-ln zf-dash"/>
+<text x="155" y="48" text-anchor="middle" class="zf-l zf-b">A</text>
+<text x="415" y="48" text-anchor="middle" class="zf-l zf-b">B</text>
+<text x="365" y="222" text-anchor="middle" class="zf-l zf-b">C</text>
+<text x="105" y="222" text-anchor="middle" class="zf-l zf-b">D</text>
+<text x="260" y="248" text-anchor="middle" class="zf-b zf-a">對角線互相平分</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="作中垂線：兩端同半徑畫弧，交點連線">
+<polygon points="130,140 390,140" class="zf-ln zf-fill"/>
+<line x1="130" y1="140" x2="390" y2="140" class="zf-ln"/><line x1="260" y1="65" x2="260" y2="215" class="zf-ln zf-acc"/><path d="M260 65 A150 150 0 0 1 260 215" fill="none" class="zf-ln zf-dash"/><path d="M260 65 A150 150 0 0 0 260 215" fill="none" class="zf-ln zf-dash"/>
+<text x="130" y="168" text-anchor="middle" class="zf-l zf-b">A</text>
+<text x="390" y="168" text-anchor="middle" class="zf-l zf-b">B</text>
+<text x="260" y="48" text-anchor="middle" class="zf-l zf-b">交點</text>
+<text x="260" y="248" text-anchor="middle" class="zf-b zf-a">半徑須大於線段一半</text>
+</svg>

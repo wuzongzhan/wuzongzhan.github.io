@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="兩切線等長：外點到兩切點距離相等">
+<circle cx="130" cy="135" r="75" class="zf-ln zf-fill"/>
+<line x1="290" y1="135" x2="165" y2="70" class="zf-ln zf-acc"/>
+<line x1="290" y1="135" x2="165" y2="200" class="zf-ln zf-acc"/>
+<line x1="130" y1="135" x2="290" y2="135" class="zf-ln zf-dash zf-mut"/>
+<circle cx="290" cy="135" r="4.5" class="zf-solid zf-acc zf-nostroke"/>
+<text x="300" y="125" text-anchor="middle" class="zf-s">P</text>
+<text x="225" y="80" text-anchor="middle" class="zf-s">PA</text>
+<text x="225" y="205" text-anchor="middle" class="zf-s">PB</text>
+<text x="210" y="125" text-anchor="middle" class="zf-s zf-b">PA = PB</text>
+<text x="400" y="95" text-anchor="middle" class="zf-b zf-a zf-l">兩切線等長</text><text x="400" y="140" text-anchor="middle" class="zf-s zf-m">看圖記關係</text>
+</svg>

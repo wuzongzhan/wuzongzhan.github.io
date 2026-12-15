@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="多項式乘法指定項：挑次方相加剛好的配對">
+<rect x="70" y="52" width="380" height="70" rx="12" class="zf-ln zf-fill"/>
+<text x="260" y="97" text-anchor="middle" class="zf-l zf-b">(2x−1)(x²+3x−5)</text>
+<rect x="76" y="146" width="114" height="46" rx="8" class="zf-ln zf-bg"/>
+<text x="133.0" y="175" text-anchor="middle" class="zf-s zf-b">2x·3x</text>
+<rect x="202" y="146" width="114" height="46" rx="8" class="zf-ln zf-bg"/>
+<text x="259.0" y="175" text-anchor="middle" class="zf-s zf-b">(−1)·x²</text>
+<rect x="328" y="146" width="114" height="46" rx="8" class="zf-ln zf-bg"/>
+<text x="385.0" y="175" text-anchor="middle" class="zf-s zf-b">湊 x² 項</text>
+<text x="260" y="248" text-anchor="middle" class="zf-b zf-a">指定項只挑湊得出的組合</text>
+</svg>
