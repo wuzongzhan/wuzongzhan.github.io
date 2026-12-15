@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200" class="zf" role="img" aria-label="及格的人平均 80 分，不及格的人平均 56 分，全班平均 72 分，及格比不及格多 12 人，全班幾人是問號">
+<rect x="20" y="30" width="180" height="90" rx="12" class="zf-ln zf-fill2"/>
+<text x="110" y="62" text-anchor="middle" class="zf-b">及格</text>
+<text x="110" y="88" text-anchor="middle" class="zf-a">平均 80 分</text>
+<text x="110" y="110" text-anchor="middle" class="zf-s zf-m">？人</text>
+<rect x="240" y="30" width="180" height="90" rx="12" class="zf-ln zf-fillm"/>
+<text x="330" y="62" text-anchor="middle" class="zf-b">不及格</text>
+<text x="330" y="88" text-anchor="middle" class="zf-a">平均 56 分</text>
+<text x="330" y="110" text-anchor="middle" class="zf-s zf-m">？人</text>
+<text x="220" y="152" text-anchor="middle" class="zf-b">全班平均 72 分</text>
+<text x="220" y="180" text-anchor="middle" class="zf-s zf-tr">及格比不及格多 12 人</text>
+</svg>

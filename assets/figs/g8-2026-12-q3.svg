@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 244" class="zf" role="img" aria-label="長方形紙片 ABCD，AB 長 6，BC 長 10。沿 AE 摺疊，D 落在 BC 上的 F 點，DE 的長和三角形 EFC 的周長是問號">
+<polygon points="40,30 300,30 300,116.7" class="zf-ln zf-thin zf-mut zf-dash"/>
+<polygon points="40,30 40,186 300,186 300,116.7" class="zf-ln"/>
+<polygon points="40,30 248,186 300,116.7" class="zf-ln zf-fill2"/>
+<line x1="40" y1="30" x2="300" y2="116.7" class="zf-ln zf-acc"/>
+<text x="27.3" y="30.1" text-anchor="middle" class="zf-i zf-l zf-b">A</text>
+<text x="28" y="199.2" text-anchor="middle" class="zf-i zf-l zf-b">B</text>
+<text x="312" y="199.2" text-anchor="middle" class="zf-i zf-l zf-b">C</text>
+<text x="312" y="28.8" text-anchor="middle" class="zf-i zf-l zf-b zf-m">D</text>
+<text x="319.3" y="127.1" text-anchor="middle" class="zf-i zf-l zf-b">E</text>
+<text x="257.6" y="199.2" text-anchor="middle" class="zf-i zf-l zf-b">F</text>
+<polyline points="40,176 50,176 50,186" class="zf-ln zf-thin"/>
+<polyline points="290,186 290,176 300,176" class="zf-ln zf-thin"/>
+<text x="26" y="113" text-anchor="middle" class="zf-b">6</text>
+<text x="170" y="209" text-anchor="middle" class="zf-b">10</text>
+<text x="312" y="79.3" text-anchor="start" class="zf-s zf-tr">DE = ？</text>
+<text x="274" y="226" text-anchor="middle" class="zf-s zf-tr">△EFC 周長 = ？</text>
+</svg>

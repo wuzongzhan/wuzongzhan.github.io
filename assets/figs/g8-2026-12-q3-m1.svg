@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 230" class="zf" role="img" aria-label="摺疊後 AF 等於 AD 等於 10，直角三角形 ABF 三邊 6、8、10，所以 FC 等於 2；設 DE 等於 EF 等於 x，EC 等於 6 減 x">
+<polygon points="40,30 300,30 300,116.7" class="zf-ln zf-thin zf-mut zf-dash"/>
+<polygon points="40,30 40,186 300,186 300,116.7" class="zf-ln"/>
+<polygon points="40,30 248,186 300,116.7" class="zf-ln zf-fill2"/>
+<line x1="40" y1="30" x2="300" y2="116.7" class="zf-ln zf-acc"/>
+<text x="27.3" y="30.1" text-anchor="middle" class="zf-i zf-l zf-b">A</text>
+<text x="28" y="199.2" text-anchor="middle" class="zf-i zf-l zf-b">B</text>
+<text x="312" y="199.2" text-anchor="middle" class="zf-i zf-l zf-b">C</text>
+<text x="312" y="28.8" text-anchor="middle" class="zf-i zf-l zf-b zf-m">D</text>
+<text x="319.3" y="127.1" text-anchor="middle" class="zf-i zf-l zf-b">E</text>
+<text x="257.6" y="199.2" text-anchor="middle" class="zf-i zf-l zf-b">F</text>
+<polyline points="40,176 50,176 50,186" class="zf-ln zf-thin"/>
+<polyline points="290,186 290,176 300,176" class="zf-ln zf-thin"/>
+<text x="26" y="113" text-anchor="middle" class="zf-b">6</text>
+<text x="144" y="207" text-anchor="middle" class="zf-b zf-a">8</text>
+<text x="274" y="207" text-anchor="middle" class="zf-b zf-a">2</text>
+<text x="152.4" y="101.8" text-anchor="middle" class="zf-b zf-a">10</text>
+<text x="285.2" y="164.7" text-anchor="middle" class="zf-i zf-b zf-tr">x</text>
+<text x="310" y="157.3" text-anchor="start" class="zf-s zf-b zf-tr">6 − x</text>
+<text x="310" y="79.3" text-anchor="start" class="zf-i zf-s zf-tr">x</text>
+<polyline points="240.8,180.6 246.2,173.4 253.4,178.8" class="zf-ln zf-thin zf-acc"/>
+</svg>

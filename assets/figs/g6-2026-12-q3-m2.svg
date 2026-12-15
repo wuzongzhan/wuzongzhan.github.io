@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 230" class="zf" role="img" aria-label="把步道沿半徑剪開拉直，變成梯形：上底是內圈周長，下底是外圈周長，高是步道寬 1 公尺">
+<circle cx="90" cy="110" r="70" class="zf-ln zf-fillm"/>
+<circle cx="90" cy="110" r="52" class="zf-ln zf-bg"/>
+<line x1="90" y1="58" x2="90" y2="40" class="zf-ln zf-trap zf-thick"/>
+<text x="90" y="116" text-anchor="middle" class="zf-s zf-tr">剪一刀</text>
+<line x1="172" y1="110" x2="212" y2="110" class="zf-ln zf-acc"/>
+<polygon points="212,110 204.8,113.5 204.8,106.5" class="zf-solid zf-acc"/>
+<text x="192" y="96" text-anchor="middle" class="zf-s zf-a">拉直</text>
+<polygon points="252,80 428,80 450,130 230,130" class="zf-ln zf-fillm"/>
+<text x="340" y="70" text-anchor="middle" class="zf-s">上底 = 內圈周長</text>
+<text x="340" y="152" text-anchor="middle" class="zf-s">下底 = 外圈周長（多 6.28）</text>
+<line x1="240" y1="82" x2="240" y2="128" class="zf-ln zf-thin zf-trap"/>
+<polygon points="240,128 237.8,123.5 242.2,123.5" class="zf-solid zf-trap"/>
+<polygon points="240,82 242.2,86.5 237.8,86.5" class="zf-solid zf-trap"/>
+<text x="248" y="111" text-anchor="start" class="zf-s zf-tr">高 = 寬 1</text>
+<text x="370" y="111" text-anchor="middle" class="zf-s zf-b zf-a">面積 34.54</text>
+<text x="230" y="205" text-anchor="middle" class="zf-b">（上底 + 下底）× 1 ÷ 2 = 34.54</text>
+</svg>
