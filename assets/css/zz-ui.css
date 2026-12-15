@@ -471,3 +471,46 @@ html.dark footer { border-top: 1px solid rgb(255 255 255 / 0.05); }
 .zz-mine__h { margin: 0.8rem 0 0.4rem; font-size: 1.05rem; }
 .zz-problist li.is-solved a::after { content: " ✓"; color: var(--zz-primary); font-weight: 800; }
 .zz-problist li.is-wrong a::after { content: " ●"; color: #c0392b; font-size: 0.7em; }
+
+/* ===== 首頁第一屏兩欄：左選年級、右今日一題；手機上下疊 ===== */
+.zz-today .zz-wrap, .blox-zz-paths .zz-wrap { max-width: 80rem; }
+.zz-today__grid { display: grid; gap: 1.25rem; align-items: start; }
+.zz-today__left, .zz-today__right { min-width: 0; }
+.zz-today__left .zz-gradepick { margin-bottom: 0; }
+.zz-today__right .zz-today__next { margin-top: 0.25rem; }
+@media (min-width: 900px) {
+  .zz-today__grid { grid-template-columns: 5fr 7fr; gap: 2.5rem; }
+  .zz-today__left { padding-top: 0.75rem; }
+  .zz-today__title { font-size: clamp(2.6rem, 4.2vw, 3.6rem); }
+  .zz-today__lead { max-width: 26rem; line-height: 1.75; }
+  .zz-gradepick { gap: 0.55rem; }
+  .zz-gradepick__b { min-width: 4.6rem; padding: 0.35rem 1.1rem; }
+}
+@media (max-width: 899px) {
+  .zz-today__grid { grid-template-columns: 1fr; }
+}
+.zz-path--notes .zz-path__icon { background: var(--zz-primary-soft); color: var(--zz-primary); }
+.zz-path--check .zz-path__icon { background: color-mix(in srgb, var(--zz-highlight) 45%, transparent); color: var(--zz-ink); }
+.zz-path--handouts .zz-path__icon { background: var(--zz-ink); color: var(--zz-card); }
+
+/* ===== 全站版面：桌機填滿寬度、手機單欄（2026-12-15 逐頁） ===== */
+:root { --zz-page: 64rem; --zz-page-wide: 80rem; }
+.zz-wrap { max-width: 80rem; }
+@media (min-width: 1100px) {
+  .zz-notes { grid-template-columns: 1fr 1fr; align-items: start; }
+  .zz-note--sub { margin-left: 0; }
+  .zz-pindex__units { grid-template-columns: repeat(3, 1fr); }
+  .zz-quests__grid { grid-template-columns: repeat(3, 1fr); }
+  .zz-kids__list { grid-template-columns: repeat(3, 1fr); }
+}
+.zz-page__body table { width: 100%; }
+.zz-ns { max-width: 56rem; margin-inline: auto; }
+.zz-pfilter__row { flex-wrap: wrap; }
+.zz-pfilter__sel select { min-height: var(--zz-tap); }
+@media (max-width: 640px) {
+  .zz-page { padding-inline: 1rem; }
+  .zz-routes { grid-template-columns: 1fr 1fr; }
+  .zz-pfilter__sel { flex: 1 1 42%; }
+  .zz-pfilter__sel select { width: 100%; }
+  .zz-page__body table { display: block; overflow-x: auto; }
+}

@@ -18,6 +18,30 @@ sections:
     design:
       spacing:
         padding: ['0', '0', '0', '0']
+  - block: zz-paths
+    id: entry
+    content:
+      title: 先從這裡開始
+      text: 看重點、測數感、領考卷，三條路都免費。
+      items:
+        - kind: notes
+          icon: 重
+          title: 單元重點
+          stat: 國小到高中
+          text: 每個單元一張總卡加小節卡，觀念、陷阱、延伸一次看懂。
+          url: notes/
+        - kind: check
+          icon: 測
+          title: 數感檢測
+          stat: 6 題・3 分鐘
+          text: 先測目前程度，拿到診斷報告和下一步練習路線。
+          url: check/
+        - kind: handouts
+          icon: 卷
+          title: 國中精選考卷
+          stat: 免費領取
+          text: 國中段考精選考卷，照段考範圍練，寫完對照解法。
+          url: handouts/
   # 三種練法：練功房、闖關冒險、題庫（題數、章節數自動算）
   - block: zz-teacher
     id: teacher
