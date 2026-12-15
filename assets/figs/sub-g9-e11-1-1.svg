@@ -1,10 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="連比化簡：先除公因數，再對齊中間量">
-<rect x="60" y="60" width="60" height="34" class="zf-ln zf-fill"/>
-<text x="90.0" y="82" text-anchor="middle" class="zf-s">2 份</text>
-<rect x="60" y="120" width="90" height="34" class="zf-ln zf-fill"/>
-<text x="105.0" y="142" text-anchor="middle" class="zf-s">3 份</text>
-<rect x="60" y="180" width="150" height="34" class="zf-ln zf-fill"/>
-<text x="135.0" y="202" text-anchor="middle" class="zf-s">5 份</text>
-<text x="135" y="245" text-anchor="middle" class="zf-s">每份 = k</text>
-<text x="400" y="95" text-anchor="middle" class="zf-b zf-a zf-l">連比化簡</text><text x="400" y="140" text-anchor="middle" class="zf-s zf-m">看圖記關係</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="連比長條，b 由四份與六份對齊成十二份">
+<text x="138" y="89" text-anchor="end" class="zf-b" style="font-size:23px">a : b = 3 : 4</text>
+<rect x="155" y="55" width="108" height="50" class="zf-ln zf-fill"/>
+<line x1="191" y1="55" x2="191" y2="105" class="zf-thin"/>
+<line x1="227" y1="55" x2="227" y2="105" class="zf-thin"/>
+<text x="209" y="89" text-anchor="middle" class="zf-b" style="font-size:23px">a 3份</text>
+<rect x="273" y="55" width="144" height="50" class="zf-ln zf-fill2"/>
+<line x1="309" y1="55" x2="309" y2="105" class="zf-thin"/>
+<line x1="345" y1="55" x2="345" y2="105" class="zf-thin"/>
+<line x1="381" y1="55" x2="381" y2="105" class="zf-thin"/>
+<text x="345" y="89" text-anchor="middle" class="zf-b" style="font-size:23px">b 4份</text>
+<text x="138" y="174" text-anchor="end" class="zf-b" style="font-size:23px">b : c = 6 : 5</text>
+<rect x="155" y="140" width="144" height="50" class="zf-ln zf-fill2"/>
+<line x1="179" y1="140" x2="179" y2="190" class="zf-thin"/>
+<line x1="203" y1="140" x2="203" y2="190" class="zf-thin"/>
+<line x1="227" y1="140" x2="227" y2="190" class="zf-thin"/>
+<line x1="251" y1="140" x2="251" y2="190" class="zf-thin"/>
+<line x1="275" y1="140" x2="275" y2="190" class="zf-thin"/>
+<text x="227" y="174" text-anchor="middle" class="zf-b" style="font-size:23px">b 6份</text>
+<rect x="309" y="140" width="120" height="50" class="zf-ln zf-fill"/>
+<line x1="333" y1="140" x2="333" y2="190" class="zf-thin"/>
+<line x1="357" y1="140" x2="357" y2="190" class="zf-thin"/>
+<line x1="381" y1="140" x2="381" y2="190" class="zf-thin"/>
+<line x1="405" y1="140" x2="405" y2="190" class="zf-thin"/>
+<text x="369" y="174" text-anchor="middle" class="zf-b" style="font-size:23px">c 5份</text>
+<text x="138" y="259" text-anchor="end" class="zf-b" style="font-size:23px">a : b : c</text>
+<rect x="155" y="225" width="108" height="50" class="zf-ln zf-fill"/>
+<line x1="167" y1="225" x2="167" y2="275" class="zf-thin"/>
+<line x1="179" y1="225" x2="179" y2="275" class="zf-thin"/>
+<line x1="191" y1="225" x2="191" y2="275" class="zf-thin"/>
+<line x1="203" y1="225" x2="203" y2="275" class="zf-thin"/>
+<line x1="215" y1="225" x2="215" y2="275" class="zf-thin"/>
+<line x1="227" y1="225" x2="227" y2="275" class="zf-thin"/>
+<line x1="239" y1="225" x2="239" y2="275" class="zf-thin"/>
+<line x1="251" y1="225" x2="251" y2="275" class="zf-thin"/>
+<text x="209" y="259" text-anchor="middle" class="zf-b" style="font-size:23px">a 9份</text>
+<rect x="273" y="225" width="144" height="50" class="zf-ln zf-fill2"/>
+<line x1="285" y1="225" x2="285" y2="275" class="zf-thin"/>
+<line x1="297" y1="225" x2="297" y2="275" class="zf-thin"/>
+<line x1="309" y1="225" x2="309" y2="275" class="zf-thin"/>
+<line x1="321" y1="225" x2="321" y2="275" class="zf-thin"/>
+<line x1="333" y1="225" x2="333" y2="275" class="zf-thin"/>
+<line x1="345" y1="225" x2="345" y2="275" class="zf-thin"/>
+<line x1="357" y1="225" x2="357" y2="275" class="zf-thin"/>
+<line x1="369" y1="225" x2="369" y2="275" class="zf-thin"/>
+<line x1="381" y1="225" x2="381" y2="275" class="zf-thin"/>
+<line x1="393" y1="225" x2="393" y2="275" class="zf-thin"/>
+<line x1="405" y1="225" x2="405" y2="275" class="zf-thin"/>
+<text x="345" y="259" text-anchor="middle" class="zf-b" style="font-size:23px">b 12份</text>
+<rect x="427" y="225" width="120" height="50" class="zf-ln zf-fill"/>
+<line x1="439" y1="225" x2="439" y2="275" class="zf-thin"/>
+<line x1="451" y1="225" x2="451" y2="275" class="zf-thin"/>
+<line x1="463" y1="225" x2="463" y2="275" class="zf-thin"/>
+<line x1="475" y1="225" x2="475" y2="275" class="zf-thin"/>
+<line x1="487" y1="225" x2="487" y2="275" class="zf-thin"/>
+<line x1="499" y1="225" x2="499" y2="275" class="zf-thin"/>
+<line x1="511" y1="225" x2="511" y2="275" class="zf-thin"/>
+<line x1="523" y1="225" x2="523" y2="275" class="zf-thin"/>
+<line x1="535" y1="225" x2="535" y2="275" class="zf-thin"/>
+<text x="487" y="259" text-anchor="middle" class="zf-b" style="font-size:23px">c 10份</text>
+<text x="320" y="342" text-anchor="middle" class="zf-b zf-a" style="font-size:27px">b 對齊成 12 份：長度不變，份數重標</text>
 </svg>

@@ -1,14 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="順流逆流：船速加減水速：順流:x+y=18、逆流:x-y=12、船速:15、水速:3">
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="59" text-anchor="middle" class="zf-s zf-b">順流:x+y=18</text>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="103" text-anchor="middle" class="zf-s zf-b">逆流:x-y=12</text>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="147" text-anchor="middle" class="zf-s zf-b">船速:15</text>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="191" text-anchor="middle" class="zf-s zf-b">水速:3</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="順流船速箭頭加水速箭頭同向,逆流水速箭頭反向相減">
+<text x="320" y="56" text-anchor="middle" style="font-size:28px" class="zf-a zf-b">順流：船速 + 水速</text><line x1="90" y1="110" x2="420" y2="110" class="zf-ln zf-acc" stroke-width="6"/><polygon points="420,110 408.5,116.1 408.5,103.9" class="zf-solid zf-acc"/><text x="255" y="92" text-anchor="middle" style="font-size:24px" class="zf-a">船速</text><line x1="420" y1="110" x2="550" y2="110" class="zf-ln zf-trap" stroke-width="6"/><polygon points="550,110 538.5,116.1 538.5,103.9" class="zf-solid zf-trap"/><text x="485" y="92" text-anchor="middle" style="font-size:24px" class="zf-tr">水速</text><polyline points="90,143 110,153 130,143 150,153 170,143 190,153 210,143 230,153 250,143 270,153 290,143 310,153 330,143 350,153 370,143 390,153 410,143 430,153 450,143 470,153 490,143 510,153 530,143 550,153" class="zf-ln zf-mut"/><text x="320" y="216" text-anchor="middle" style="font-size:28px" class="zf-tr zf-b">逆流：船速 − 水速</text><line x1="90" y1="270" x2="420" y2="270" class="zf-ln zf-acc" stroke-width="6"/><polygon points="420,270 408.5,276.1 408.5,263.9" class="zf-solid zf-acc"/><text x="255" y="252" text-anchor="middle" style="font-size:24px" class="zf-a">船速</text><line x1="550" y1="270" x2="420" y2="270" class="zf-ln zf-trap" stroke-width="6"/><polygon points="420,270 431.5,263.9 431.5,276.1" class="zf-solid zf-trap"/><text x="485" y="252" text-anchor="middle" style="font-size:24px" class="zf-tr">水速</text><polyline points="90,303 110,313 130,303 150,313 170,303 190,313 210,303 230,313 250,303 270,313 290,303 310,313 330,303 350,313 370,303 390,313 410,303 430,313 450,303 470,313 490,303 510,313 530,303 550,313" class="zf-ln zf-mut"/><text x="320" y="350" text-anchor="middle" style="font-size:23px" class="zf-m">水流幫忙就加、阻擋就減</text>
 </svg>

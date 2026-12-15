@@ -1,14 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="聯立方程式：消去一個未知數：二元一次式與正整數解計數、代入與加減消去、分數小數係數與連等式聯立、看錯係數求常數">
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="59" text-anchor="middle" class="zf-s zf-b">二元一次式與正整數解計數</text>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="103" text-anchor="middle" class="zf-s zf-b">代入與加減消去</text>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="147" text-anchor="middle" class="zf-s zf-b">分數小數係數與連等式聯立</text>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="191" text-anchor="middle" class="zf-s zf-b">看錯係數求常數</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="兩條長條相加,正y與負y抵消,只剩下兩個x">
+<text x="70" y="84" text-anchor="start" style="font-size:26px" class="zf-b">①</text><rect x="120" y="52" width="260.4" height="54" class="zf-ln zf-fill"/><text x="250.2" y="88.0" text-anchor="middle" style="font-size:25px" class="zf-a zf-b">x</text><rect x="380.4" y="52" width="159.6" height="54" class="zf-ln zf-fill2"/><text x="460.2" y="88.0" text-anchor="middle" style="font-size:25px" class="zf-tr zf-b">+y</text><text x="70" y="168" text-anchor="start" style="font-size:26px" class="zf-b">②</text><rect x="120" y="136" width="260.4" height="54" class="zf-ln zf-fill"/><text x="250.2" y="172.0" text-anchor="middle" style="font-size:25px" class="zf-a zf-b">x</text><rect x="380.4" y="136" width="159.6" height="54" class="zf-ln zf-fillm"/><text x="460.2" y="172.0" text-anchor="middle" style="font-size:25px" class="zf-m zf-b">−y</text><text x="320" y="232" text-anchor="middle" style="font-size:27px" class="zf-b">①＋②：+y 與 −y 抵消</text><rect x="120" y="254" width="260.0" height="54" class="zf-ln zf-fill"/><text x="250.0" y="290.0" text-anchor="middle" style="font-size:25px" class="zf-a zf-b">x</text><rect x="380.0" y="254" width="260.0" height="54" class="zf-ln zf-fill"/><text x="510.0" y="290.0" text-anchor="middle" style="font-size:25px" class="zf-a zf-b">x</text><text x="620" y="290" text-anchor="middle" style="font-size:20px"></text><text x="380" y="342" text-anchor="middle" style="font-size:25px" class="zf-m">只剩 2x，一個未知數</text>
 </svg>

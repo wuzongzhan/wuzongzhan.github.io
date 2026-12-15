@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="非等差辨識：平方數與階差數列對照">
-<rect x="40" y="36" width="220" height="42" class="zf-ln zf-fill"/>
-<text x="150.0" y="63" text-anchor="middle" class="zf-l zf-b">數列</text>
-<rect x="260" y="36" width="220" height="42" class="zf-ln zf-fill"/>
-<text x="370.0" y="63" text-anchor="middle" class="zf-l zf-b">相鄰差</text>
-<rect x="40" y="78" width="220" height="42" class="zf-ln zf-bg"/>
-<text x="150.0" y="105" text-anchor="middle" class="zf-l">1,4,9,16</text>
-<rect x="260" y="78" width="220" height="42" class="zf-ln zf-bg"/>
-<text x="370.0" y="105" text-anchor="middle" class="zf-l">3,5,7</text>
-<rect x="40" y="120" width="220" height="42" class="zf-ln zf-bg"/>
-<text x="150.0" y="147" text-anchor="middle" class="zf-l">2,5,9,14</text>
-<rect x="260" y="120" width="220" height="42" class="zf-ln zf-bg"/>
-<text x="370.0" y="147" text-anchor="middle" class="zf-l">3,4,5</text>
-<text x="260" y="196" text-anchor="middle" class="zf-b zf-a">差不固定就不是等差</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="邊長一二三四的正方形面積一四九十六，差逐次變大">
+<rect x="65" y="240" width="38" height="38" class="zf-ln zf-fill"/>
+<text x="84" y="312" text-anchor="middle" class="zf-b" style="font-size:29px">1</text>
+<rect x="150" y="202" width="76" height="76" class="zf-ln zf-fill"/>
+<text x="188" y="312" text-anchor="middle" class="zf-b" style="font-size:29px">4</text>
+<rect x="275" y="164" width="114" height="114" class="zf-ln zf-fill"/>
+<text x="332" y="312" text-anchor="middle" class="zf-b" style="font-size:29px">9</text>
+<rect x="445" y="126" width="152" height="152" class="zf-ln zf-fill"/>
+<text x="521" y="312" text-anchor="middle" class="zf-b" style="font-size:29px">16</text>
+<text x="126" y="200" text-anchor="middle" class="zf-b zf-tr" style="font-size:28px">+3</text>
+<text x="250" y="200" text-anchor="middle" class="zf-b zf-tr" style="font-size:28px">+5</text>
+<text x="417" y="200" text-anchor="middle" class="zf-b zf-tr" style="font-size:28px">+7</text>
+<text x="320" y="70" text-anchor="middle" class="zf-b" style="font-size:29px">1、4、9、16 是平方數</text>
+<text x="320" y="342" text-anchor="middle" class="zf-b zf-a" style="font-size:27px">相鄰差 3、5、7 不固定 → 不是等差</text>
 </svg>

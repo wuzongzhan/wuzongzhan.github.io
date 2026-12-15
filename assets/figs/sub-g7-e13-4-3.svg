@@ -1,14 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="幾何周長與邊長增減：先解原邊長：原長寬:9×6、面積:54、新長寬:11×5、新面積:55">
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="59" text-anchor="middle" class="zf-s zf-b">原長寬:9×6</text>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="103" text-anchor="middle" class="zf-s zf-b">面積:54</text>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="147" text-anchor="middle" class="zf-s zf-b">新長寬:11×5</text>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="191" text-anchor="middle" class="zf-s zf-b">新面積:55</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="原長方形8乘5與長增2寬減1的新長方形疊在一起比較">
+<rect x="130" y="80" width="272" height="170" class="zf-ln zf-fill"/><rect x="130" y="114" width="340" height="136" class="zf-ln zf-trap zf-dash"/><text x="266" y="158" text-anchor="middle" style="font-size:27px" class="zf-a zf-b">原來 8×5</text><text x="400" y="282" text-anchor="middle" style="font-size:27px" class="zf-tr zf-b">新 10×4</text><line x1="130" y1="66" x2="402" y2="66" class="zf-ln zf-acc" stroke-width="3"/><line x1="130" y1="58" x2="130" y2="74" class="zf-ln zf-acc" stroke-width="3"/><line x1="402" y1="58" x2="402" y2="74" class="zf-ln zf-acc" stroke-width="3"/><text x="266.0" y="50" text-anchor="middle" style="font-size:25px" class="zf-a zf-b">8</text><line x1="130" y1="288" x2="470" y2="288" class="zf-ln zf-trap" stroke-width="3"/><line x1="130" y1="280" x2="130" y2="296" class="zf-ln zf-trap" stroke-width="3"/><line x1="470" y1="280" x2="470" y2="296" class="zf-ln zf-trap" stroke-width="3"/><text x="300.0" y="324" text-anchor="middle" style="font-size:24px" class="zf-tr zf-b">長 +2</text><text x="96" y="170" text-anchor="middle" style="font-size:25px" class="zf-a zf-b">5</text><text x="505" y="190" text-anchor="middle" style="font-size:24px" class="zf-tr zf-b">寬 −1</text><text x="320" y="352" text-anchor="middle" style="font-size:23px" class="zf-m">先解原邊長，再算新面積</text>
 </svg>

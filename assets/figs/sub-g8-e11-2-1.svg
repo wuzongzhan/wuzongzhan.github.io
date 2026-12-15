@@ -1,19 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="多項式判定對照：可以與不可以的項">
-<rect x="40" y="36" width="220" height="42" class="zf-ln zf-fill"/>
-<text x="150.0" y="63" text-anchor="middle" class="zf-l zf-b">是多項式</text>
-<rect x="260" y="36" width="220" height="42" class="zf-ln zf-fill"/>
-<text x="370.0" y="63" text-anchor="middle" class="zf-l zf-b">不是多項式</text>
-<rect x="40" y="78" width="220" height="42" class="zf-ln zf-bg"/>
-<text x="150.0" y="105" text-anchor="middle" class="zf-l">3x²−5x+2</text>
-<rect x="260" y="78" width="220" height="42" class="zf-ln zf-bg"/>
-<text x="370.0" y="105" text-anchor="middle" class="zf-l">1/x</text>
-<rect x="40" y="120" width="220" height="42" class="zf-ln zf-bg"/>
-<text x="150.0" y="147" text-anchor="middle" class="zf-l">√2 x</text>
-<rect x="260" y="120" width="220" height="42" class="zf-ln zf-bg"/>
-<text x="370.0" y="147" text-anchor="middle" class="zf-l">√x</text>
-<rect x="40" y="162" width="220" height="42" class="zf-ln zf-bg"/>
-<text x="150.0" y="189" text-anchor="middle" class="zf-l">常數 5</text>
-<rect x="260" y="162" width="220" height="42" class="zf-ln zf-bg"/>
-<text x="370.0" y="189" text-anchor="middle" class="zf-l">x 的負次方</text>
-<text x="260" y="238" text-anchor="middle" class="zf-b zf-a">未知數次方須是非負整數</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="數線上標出次方負一、零、二分之一、一、二，勾選非負整數次方">
+<line x1="60" y1="185" x2="575" y2="185" class="zf-ln zf-thick"/>
+<polygon points="582,185 570,190 570,180" class="zf-solid"/>
+<line x1="100" y1="172" x2="100" y2="198" class="zf-ln zf-thick"/>
+<text x="100" y="140" text-anchor="middle" class="zf-b" style="font-size:29px">1/x</text>
+<text x="100" y="232" text-anchor="middle" class="" style="font-size:26px">−1</text>
+<text x="100" y="282" text-anchor="middle" class="zf-b zf-tr" style="font-size:34px">✗</text>
+<line x1="220" y1="172" x2="220" y2="198" class="zf-ln zf-thick"/>
+<text x="220" y="140" text-anchor="middle" class="zf-b" style="font-size:29px">常數</text>
+<text x="220" y="232" text-anchor="middle" class="" style="font-size:26px">0</text>
+<text x="220" y="282" text-anchor="middle" class="zf-b zf-a" style="font-size:34px">✓</text>
+<line x1="280" y1="172" x2="280" y2="198" class="zf-ln zf-thick"/>
+<text x="280" y="140" text-anchor="middle" class="zf-b" style="font-size:29px">√x</text>
+<text x="280" y="232" text-anchor="middle" class="" style="font-size:26px">1/2</text>
+<text x="280" y="282" text-anchor="middle" class="zf-b zf-tr" style="font-size:34px">✗</text>
+<line x1="340" y1="172" x2="340" y2="198" class="zf-ln zf-thick"/>
+<text x="340" y="140" text-anchor="middle" class="zf-b" style="font-size:29px">x</text>
+<text x="340" y="232" text-anchor="middle" class="" style="font-size:26px">1</text>
+<text x="340" y="282" text-anchor="middle" class="zf-b zf-a" style="font-size:34px">✓</text>
+<line x1="460" y1="172" x2="460" y2="198" class="zf-ln zf-thick"/>
+<text x="460" y="140" text-anchor="middle" class="zf-b" style="font-size:29px">x²</text>
+<text x="460" y="232" text-anchor="middle" class="" style="font-size:26px">2</text>
+<text x="460" y="282" text-anchor="middle" class="zf-b zf-a" style="font-size:34px">✓</text>
+<text x="100" y="105" text-anchor="middle" class="zf-m" style="font-size:22px">負次方</text>
+<text x="280" y="105" text-anchor="middle" class="zf-m" style="font-size:22px">分數次方</text>
+<text x="445" y="105" text-anchor="middle" class="zf-b zf-a" style="font-size:24px">非負整數次方</text>
+<text x="320" y="342" text-anchor="middle" class="zf-b zf-a" style="font-size:27px">未知數的次方要是 0、1、2、…</text>
 </svg>

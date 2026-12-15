@@ -1,11 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="指數與科學記號：把大數小數寫短：負底數括號陷阱、科學記號轉換、科學記號比大小與位數">
-<rect x="90" y="54" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="54" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="81" text-anchor="middle" class="zf-s zf-b">負底數括號陷阱</text>
-<rect x="90" y="98" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="98" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="125" text-anchor="middle" class="zf-s zf-b">科學記號轉換</text>
-<rect x="90" y="142" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="142" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="169" text-anchor="middle" class="zf-s zf-b">科學記號比大小與位數</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="63000小數點往左跳4格,寫成6.3乘10的4次方">
+<text x="320" y="70" text-anchor="middle" style="font-size:54px" class="zf-b">63,000</text><path d="M452,104 Q426.0,60 400,104" class="zf-ln zf-trap" stroke-width="3"/><path d="M400,104 Q374.0,60 348,104" class="zf-ln zf-trap" stroke-width="3"/><path d="M348,104 Q322.0,60 296,104" class="zf-ln zf-trap" stroke-width="3"/><path d="M296,104 Q270.0,60 244,104" class="zf-ln zf-trap" stroke-width="3"/><text x="320" y="158" text-anchor="middle" style="font-size:26px" class="zf-tr zf-b">小數點往左跳 4 格</text><line x1="320" y1="172" x2="320" y2="222" class="zf-ln" stroke-width="3"/><polygon points="320,222 313.9,210.5 326.1,210.5" class="zf-solid"/><text x="320" y="282" text-anchor="middle" style="font-size:52px" class="zf-a zf-b">6.3 × 10⁴</text><text x="320" y="336" text-anchor="middle" style="font-size:24px" class="zf-m">跳幾格，次方就是幾</text>
 </svg>

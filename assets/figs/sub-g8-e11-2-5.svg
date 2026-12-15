@@ -1,11 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="代入秒殺：係數和代 x 等於 1、常數項代 x 等於 0">
-<rect x="70" y="52" width="380" height="70" rx="12" class="zf-ln zf-fill"/>
-<text x="260" y="97" text-anchor="middle" class="zf-l zf-b">2x²−3x+5</text>
-<rect x="76" y="146" width="178" height="46" rx="8" class="zf-ln zf-bg"/>
-<text x="165.0" y="166" text-anchor="middle" class="zf-s zf-b">代 x=1</text>
-<text x="165.0" y="184" text-anchor="middle" class="zf-s zf-b">係數和</text>
-<rect x="266" y="146" width="178" height="46" rx="8" class="zf-ln zf-bg"/>
-<text x="355.0" y="166" text-anchor="middle" class="zf-s zf-b">代 x=0</text>
-<text x="355.0" y="184" text-anchor="middle" class="zf-s zf-b">常數項</text>
-<text x="260" y="248" text-anchor="middle" class="zf-b zf-a">零多項式：每項係數為 0</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="拋物線圖，x 等於 0 讀常數項，x 等於 1 讀係數和">
+<line x1="120" y1="290" x2="575" y2="290" class="zf-ln zf-thick"/>
+<polygon points="582,290 570,295 570,285" class="zf-solid"/>
+<line x1="180" y1="305" x2="180" y2="40" class="zf-ln zf-thick"/>
+<polygon points="180,34 185,46 175,46" class="zf-solid"/>
+<text x="590" y="298" text-anchor="middle" class="zf-b" style="font-size:26px">x</text>
+<text x="158" y="48" text-anchor="middle" class="zf-b" style="font-size:26px">y</text>
+<polyline points="180,81 190,94 199,107 208,120 218,131 228,143 237,153 246,163 256,172 266,181 275,189 284,196 294,203 304,209 313,214 322,219 332,223 342,227 351,230 360,232 370,234 380,235 389,235 398,235 408,234 418,232 427,230 436,227 446,224 456,220 465,215 474,210 484,204 494,198 503,190 512,182 522,174 532,165 541,155 550,145 560,134" class="zf-ln zf-acc zf-thick"/>
+<line x1="300" y1="290" x2="300" y2="207" class="zf-thin zf-dash"/>
+<circle cx="180" cy="81" r="8" class="zf-solid zf-acc"/>
+<circle cx="300" cy="207" r="8" class="zf-solid zf-acc"/>
+<text x="180" y="322" text-anchor="middle" class="zf-b" style="font-size:25px">x=0</text>
+<text x="300" y="322" text-anchor="middle" class="zf-b" style="font-size:25px">x=1</text>
+<text x="105" y="89" text-anchor="middle" class="zf-b zf-a" style="font-size:25px">常數項</text>
+<text x="392" y="215" text-anchor="middle" class="zf-b zf-a" style="font-size:25px">係數和</text>
+<text x="455" y="80" text-anchor="middle" class="" style="font-size:27px">y = ax²+bx+c</text>
 </svg>

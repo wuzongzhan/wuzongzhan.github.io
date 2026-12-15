@@ -1,14 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="買賣數量與對調金額差：3筆2橡皮:95元、2筆3橡皮:85元、筆:23元、橡皮:13元">
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="59" text-anchor="middle" class="zf-s zf-b">3筆2橡皮:95元</text>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="103" text-anchor="middle" class="zf-s zf-b">2筆3橡皮:85元</text>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="147" text-anchor="middle" class="zf-s zf-b">筆:23元</text>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="191" text-anchor="middle" class="zf-s zf-b">橡皮:13元</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="兩排物品:上排3支筆2塊橡皮,下排2支筆3塊橡皮,只差一支筆換一塊橡皮">
+<text x="320" y="54" text-anchor="middle" style="font-size:26px" class="zf-b">兩次買的東西，只差一支筆換一塊橡皮</text><rect x="110" y="92" width="84" height="62" class="zf-ln zf-fill"/><text x="152" y="133" text-anchor="middle" style="font-size:27px" class="zf-a zf-b">筆</text><rect x="200" y="92" width="84" height="62" class="zf-ln zf-fill"/><text x="242" y="133" text-anchor="middle" style="font-size:27px" class="zf-a zf-b">筆</text><rect x="290" y="92" width="84" height="62" class="zf-ln zf-fill"/><text x="332" y="133" text-anchor="middle" style="font-size:27px" class="zf-a zf-b">筆</text><rect x="380" y="92" width="84" height="62" class="zf-ln zf-fill2"/><text x="422" y="133" text-anchor="middle" style="font-size:24px" class="zf-tr zf-b">橡皮</text><rect x="470" y="92" width="84" height="62" class="zf-ln zf-fill2"/><text x="512" y="133" text-anchor="middle" style="font-size:24px" class="zf-tr zf-b">橡皮</text><rect x="110" y="196" width="84" height="62" class="zf-ln zf-fill"/><text x="152" y="237" text-anchor="middle" style="font-size:27px" class="zf-a zf-b">筆</text><rect x="200" y="196" width="84" height="62" class="zf-ln zf-fill"/><text x="242" y="237" text-anchor="middle" style="font-size:27px" class="zf-a zf-b">筆</text><rect x="290" y="196" width="84" height="62" class="zf-ln zf-fill2"/><text x="332" y="237" text-anchor="middle" style="font-size:24px" class="zf-tr zf-b">橡皮</text><rect x="380" y="196" width="84" height="62" class="zf-ln zf-fill2"/><text x="422" y="237" text-anchor="middle" style="font-size:24px" class="zf-tr zf-b">橡皮</text><rect x="470" y="196" width="84" height="62" class="zf-ln zf-fill2"/><text x="512" y="237" text-anchor="middle" style="font-size:24px" class="zf-tr zf-b">橡皮</text><text x="320" y="308" text-anchor="middle" style="font-size:28px" class="zf-b">金額差 = 筆價 − 橡皮價</text><text x="320" y="348" text-anchor="middle" style="font-size:23px" class="zf-m">對調型：先相加、再相減</text>
 </svg>

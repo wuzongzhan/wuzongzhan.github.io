@@ -1,11 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="三一分組：三項成完全平方再套平方差">
-<rect x="70" y="52" width="380" height="70" rx="12" class="zf-ln zf-fill"/>
-<text x="260" y="97" text-anchor="middle" class="zf-l zf-b">x²+6x+9−y²</text>
-<rect x="76" y="146" width="114" height="46" rx="8" class="zf-ln zf-bg"/>
-<text x="133.0" y="175" text-anchor="middle" class="zf-s zf-b">(x+3)²</text>
-<rect x="202" y="146" width="114" height="46" rx="8" class="zf-ln zf-bg"/>
-<text x="259.0" y="175" text-anchor="middle" class="zf-s zf-b">−y²</text>
-<rect x="328" y="146" width="114" height="46" rx="8" class="zf-ln zf-bg"/>
-<text x="385.0" y="175" text-anchor="middle" class="zf-s zf-b">平方差</text>
-<text x="260" y="248" text-anchor="middle" class="zf-b zf-a">先圈完全平方三項</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="x 加二的正方形分割圖，減去 y 平方小正方形">
+<rect x="85" y="45" width="160" height="160" class="zf-ln zf-fill"/>
+<rect x="245" y="45" width="80" height="160" class="zf-ln zf-fillm"/>
+<rect x="85" y="205" width="160" height="80" class="zf-ln zf-fillm"/>
+<rect x="245" y="205" width="80" height="80" class="zf-ln zf-fill"/>
+<text x="165" y="32" text-anchor="middle" class="zf-b" style="font-size:28px">x</text>
+<text x="285" y="32" text-anchor="middle" class="zf-b" style="font-size:28px">2</text>
+<text x="55" y="135" text-anchor="middle" class="zf-b" style="font-size:28px">x</text>
+<text x="55" y="252" text-anchor="middle" class="zf-b" style="font-size:28px">2</text>
+<text x="165" y="135" text-anchor="middle" class="zf-b" style="font-size:32px">x²</text>
+<text x="285" y="135" text-anchor="middle" class="" style="font-size:26px">2x</text>
+<text x="165" y="252" text-anchor="middle" class="" style="font-size:26px">2x</text>
+<text x="285" y="252" text-anchor="middle" class="zf-b" style="font-size:28px">4</text>
+<text x="372" y="180" text-anchor="middle" class="zf-b" style="font-size:40px">−</text>
+<rect x="410" y="105" width="125" height="125" class="zf-ln zf-fill2"/>
+<text x="472" y="180" text-anchor="middle" class="zf-b zf-tr" style="font-size:32px">y²</text>
+<text x="472" y="92" text-anchor="middle" class="zf-b" style="font-size:26px">y</text>
+<text x="320" y="342" text-anchor="middle" class="zf-b zf-a" style="font-size:27px">x²+4x+4−y² = (x+2)²−y²，再套平方差</text>
 </svg>

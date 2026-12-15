@@ -1,19 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="五大全等判定與不能判定的 SSA、AAA 對照">
-<rect x="40" y="36" width="220" height="42" class="zf-ln zf-fill"/>
-<text x="150.0" y="63" text-anchor="middle" class="zf-l zf-b">可以判定</text>
-<rect x="260" y="36" width="220" height="42" class="zf-ln zf-fill"/>
-<text x="370.0" y="63" text-anchor="middle" class="zf-l zf-b">不能判定</text>
-<rect x="40" y="78" width="220" height="42" class="zf-ln zf-bg"/>
-<text x="150.0" y="105" text-anchor="middle" class="zf-l">SSS、SAS</text>
-<rect x="260" y="78" width="220" height="42" class="zf-ln zf-bg"/>
-<text x="370.0" y="105" text-anchor="middle" class="zf-l">SSA</text>
-<rect x="40" y="120" width="220" height="42" class="zf-ln zf-bg"/>
-<text x="150.0" y="147" text-anchor="middle" class="zf-l">ASA、AAS</text>
-<rect x="260" y="120" width="220" height="42" class="zf-ln zf-bg"/>
-<text x="370.0" y="147" text-anchor="middle" class="zf-l">AAA</text>
-<rect x="40" y="162" width="220" height="42" class="zf-ln zf-bg"/>
-<text x="150.0" y="189" text-anchor="middle" class="zf-l">RHS（直角）</text>
-<rect x="260" y="162" width="220" height="42" class="zf-ln zf-bg"/>
-<text x="370.0" y="189" text-anchor="middle" class="zf-l">—</text>
-<text x="260" y="238" text-anchor="middle" class="zf-b zf-a">SAS 的角須是夾角</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="SSA 反例：同一組條件畫出兩個不同三角形">
+<line x1="60" y1="290" x2="590" y2="290" class="zf-ln zf-thick"/>
+<polygon points="90,290 300,90 177,290" class="zf-ln zf-fill"/>
+<line x1="300" y1="90" x2="423" y2="290" class="zf-ln zf-dash"/>
+<path d="M165,283 A235,235 0 0 0 435,283" class="zf-ln zf-thin zf-dash"/>
+<path d="M145,290 A55,55 0 0 0 130,252" class="zf-ln zf-acc"/>
+<line x1="246" y1="195" x2="231" y2="185" class="zf-ln zf-trap"/>
+<line x1="369" y1="185" x2="354" y2="195" class="zf-ln zf-trap"/>
+<text x="72" y="320" text-anchor="middle" class="zf-b" style="font-size:28px">A</text>
+<text x="300" y="68" text-anchor="middle" class="zf-b" style="font-size:28px">C</text>
+<text x="177" y="320" text-anchor="middle" class="zf-b" style="font-size:26px">B₁</text>
+<text x="423" y="320" text-anchor="middle" class="zf-b" style="font-size:26px">B₂</text>
+<text x="168" y="175" text-anchor="middle" class="zf-b" style="font-size:28px">b</text>
+<text x="215" y="215" text-anchor="middle" class="zf-b zf-tr" style="font-size:28px">a</text>
+<text x="385" y="215" text-anchor="middle" class="zf-b zf-tr" style="font-size:28px">a</text>
+<text x="320" y="342" text-anchor="middle" class="zf-b zf-a" style="font-size:27px">SSA 同條件兩種三角形，不能判定全等</text>
 </svg>

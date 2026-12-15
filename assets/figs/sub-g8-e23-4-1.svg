@@ -1,19 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="函數判別對照：一個 x 對一個 y">
-<rect x="40" y="36" width="240" height="42" class="zf-ln zf-fill"/>
-<text x="160.0" y="63" text-anchor="middle" class="zf-l zf-b">對應</text>
-<rect x="280" y="36" width="200" height="42" class="zf-ln zf-fill"/>
-<text x="380.0" y="63" text-anchor="middle" class="zf-l zf-b">是否函數</text>
-<rect x="40" y="78" width="240" height="42" class="zf-ln zf-bg"/>
-<text x="160.0" y="105" text-anchor="middle" class="zf-l">里程→車資</text>
-<rect x="280" y="78" width="200" height="42" class="zf-ln zf-bg"/>
-<text x="380.0" y="105" text-anchor="middle" class="zf-l">是</text>
-<rect x="40" y="120" width="240" height="42" class="zf-ln zf-bg"/>
-<text x="160.0" y="147" text-anchor="middle" class="zf-l">身高→年齡</text>
-<rect x="280" y="120" width="200" height="42" class="zf-ln zf-bg"/>
-<text x="380.0" y="147" text-anchor="middle" class="zf-l">不一定</text>
-<rect x="40" y="162" width="240" height="42" class="zf-ln zf-bg"/>
-<text x="160.0" y="189" text-anchor="middle" class="zf-l">同一 x 兩 y</text>
-<rect x="280" y="162" width="200" height="42" class="zf-ln zf-bg"/>
-<text x="380.0" y="189" text-anchor="middle" class="zf-l">不是</text>
-<text x="260" y="238" text-anchor="middle" class="zf-b zf-a">多個 x 對同一 y 可以</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="鉛直線檢驗：拋物線交一點是函數，圓交兩點不是函數">
+<line x1="55" y1="295" x2="300" y2="295" class="zf-ln"/>
+<line x1="340" y1="295" x2="600" y2="295" class="zf-ln"/>
+<polyline points="85,110 90,126 94,141 98,155 103,168 108,181 112,193 116,204 121,214 126,223 130,232 134,239 139,246 144,252 148,257 152,262 157,266 162,268 166,270 170,272 175,272 180,272 184,270 188,268 193,266 198,262 202,257 206,252 211,246 216,239 220,232 224,223 229,214 234,204 238,193 242,181 247,168 252,155 256,141 260,126 265,110" class="zf-ln zf-acc zf-thick"/>
+<line x1="218" y1="60" x2="218" y2="295" class="zf-thin zf-dash"/>
+<circle cx="218" cy="235" r="8" class="zf-solid zf-acc"/>
+<text x="218" y="42" text-anchor="middle" class="zf-b zf-a" style="font-size:24px">1 個交點</text>
+<circle cx="475" cy="180" r="95" class="zf-ln zf-trap"/>
+<line x1="520" y1="60" x2="520" y2="295" class="zf-thin zf-dash"/>
+<circle cx="520" cy="96" r="8" class="zf-solid zf-trap"/>
+<circle cx="520" cy="264" r="8" class="zf-solid zf-trap"/>
+<text x="520" y="42" text-anchor="middle" class="zf-b zf-tr" style="font-size:24px">2 個交點</text>
+<text x="175" y="335" text-anchor="middle" class="zf-b zf-a" style="font-size:28px">✓ 是函數</text>
+<text x="475" y="335" text-anchor="middle" class="zf-b zf-tr" style="font-size:28px">✗ 不是函數</text>
 </svg>

@@ -1,11 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="性質與逆敘述：真假要分清">
-<rect x="40" y="105" width="90" height="55" rx="8" class="zf-ln zf-fill"/>
-<text x="85" y="138" text-anchor="middle" class="zf-s">已知</text>
-<text x="137" y="138" text-anchor="middle" class="zf-b">→</text>
-<rect x="145" y="105" width="90" height="55" rx="8" class="zf-ln zf-fill"/>
-<text x="190" y="138" text-anchor="middle" class="zf-s">推導＋理由</text>
-<text x="242" y="138" text-anchor="middle" class="zf-b">→</text>
-<rect x="250" y="105" width="90" height="55" rx="8" class="zf-ln zf-fill"/>
-<text x="295" y="138" text-anchor="middle" class="zf-s">結論</text>
-<text x="400" y="95" text-anchor="middle" class="zf-b zf-a zf-l">性質與逆敘述</text><text x="400" y="140" text-anchor="middle" class="zf-s zf-m">看圖記關係</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="菱形四邊等長但一角六十度，不是正方形">
+<polygon points="110,290 320,290 425,108 215,108" class="zf-ln zf-fill"/>
+<line x1="215" y1="281" x2="215" y2="299" class="zf-ln zf-trap"/>
+<line x1="365" y1="195" x2="380" y2="203" class="zf-ln zf-trap"/>
+<line x1="320" y1="117" x2="320" y2="99" class="zf-ln zf-trap"/>
+<line x1="170" y1="203" x2="155" y2="195" class="zf-ln zf-trap"/>
+<path d="M170,290 A60,60 0 0 0 140,238" class="zf-ln zf-acc"/>
+<text x="185" y="268" text-anchor="middle" class="zf-b zf-tr" style="font-size:26px">60°</text>
+<text x="470" y="200" text-anchor="middle" class="zf-b" style="font-size:28px">四邊相等</text>
+<text x="470" y="248" text-anchor="middle" class="zf-b zf-tr" style="font-size:30px">≠ 正方形</text>
+<text x="320" y="342" text-anchor="middle" class="zf-b zf-a" style="font-size:27px">逆敘述不一定真：找一個反例就推翻</text>
 </svg>

@@ -1,8 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="列聯表缺項還原與條件比例：男生喜歡:12/20、全體喜歡:20/50">
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="103" text-anchor="middle" class="zf-s zf-b">男生喜歡:12/20</text>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="147" text-anchor="middle" class="zf-s zf-b">全體喜歡:20/50</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="兩條比例長條:男生中喜歡佔60%,全體中喜歡佔50%,分母不同比例不同">
+<text x="70" y="84" text-anchor="start" style="font-size:26px" class="zf-b">男生中</text><rect x="200" y="52" width="216.0" height="56" class="zf-ln zf-fill"/><text x="308.0" y="89.0" text-anchor="middle" style="font-size:25px" class="zf-a zf-b">喜歡 15</text><rect x="416.0" y="52" width="144.0" height="56" class="zf-ln zf-fillm"/><text x="488.0" y="89.0" text-anchor="middle" style="font-size:25px" class="zf-m zf-b">不喜歡</text><text x="380" y="146" text-anchor="middle" style="font-size:25px" class="zf-a zf-b">分母 = 男生 25 人 → 15/25 = 60%</text><text x="70" y="222" text-anchor="start" style="font-size:26px" class="zf-b">全體中</text><rect x="200" y="190" width="180.0" height="56" class="zf-ln zf-fill2"/><text x="290.0" y="227.0" text-anchor="middle" style="font-size:25px" class="zf-tr zf-b">喜歡 30</text><rect x="380.0" y="190" width="180.0" height="56" class="zf-ln zf-fillm"/><text x="470.0" y="227.0" text-anchor="middle" style="font-size:25px" class="zf-m zf-b">不喜歡</text><text x="380" y="284" text-anchor="middle" style="font-size:25px" class="zf-tr zf-b">分母 = 全體 60 人 → 30/60 = 50%</text><text x="320" y="340" text-anchor="middle" style="font-size:24px" class="zf-m">先圈分母：比例的分母是條件範圍</text>
 </svg>

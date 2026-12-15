@@ -1,16 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="古典機率：列表數清">
-<rect x="45" y="105" width="40" height="40" rx="6" class="zf-ln zf-fill"/>
-<text x="65" y="132" text-anchor="middle" class="zf-b">1</text>
-<rect x="93" y="105" width="40" height="40" rx="6" class="zf-ln zf-fill"/>
-<text x="113" y="132" text-anchor="middle" class="zf-b">2</text>
-<rect x="141" y="105" width="40" height="40" rx="6" class="zf-ln zf-fill"/>
-<text x="161" y="132" text-anchor="middle" class="zf-b">3</text>
-<rect x="189" y="105" width="40" height="40" rx="6" class="zf-ln zf-fill"/>
-<text x="209" y="132" text-anchor="middle" class="zf-b">4</text>
-<rect x="237" y="105" width="40" height="40" rx="6" class="zf-ln zf-fill"/>
-<text x="257" y="132" text-anchor="middle" class="zf-b">5</text>
-<rect x="285" y="105" width="40" height="40" rx="6" class="zf-ln zf-fill"/>
-<text x="305" y="132" text-anchor="middle" class="zf-b">6</text>
-<text x="165" y="190" text-anchor="middle" class="zf-s zf-b">全部 6 種等機會</text>
-<text x="400" y="95" text-anchor="middle" class="zf-b zf-a zf-l">古典機率</text><text x="400" y="140" text-anchor="middle" class="zf-s zf-m">看圖記關係</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="兩骰子六乘六表格，亮起和為八的五格">
+<text x="212" y="32" text-anchor="middle" class="zf-b" style="font-size:23px">1</text>
+<text x="172" y="72" text-anchor="middle" class="zf-b" style="font-size:23px">1</text>
+<rect x="190" y="44" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="234" y="44" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="278" y="44" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="322" y="44" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="366" y="44" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="410" y="44" width="44" height="44" class="zf-ln zf-fillm"/>
+<text x="256" y="32" text-anchor="middle" class="zf-b" style="font-size:23px">2</text>
+<text x="172" y="116" text-anchor="middle" class="zf-b" style="font-size:23px">2</text>
+<rect x="190" y="88" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="234" y="88" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="278" y="88" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="322" y="88" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="366" y="88" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="410" y="88" width="44" height="44" class="zf-ln zf-fill"/>
+<text x="432" y="118" text-anchor="middle" class="zf-b zf-a" style="font-size:23px">8</text>
+<text x="300" y="32" text-anchor="middle" class="zf-b" style="font-size:23px">3</text>
+<text x="172" y="160" text-anchor="middle" class="zf-b" style="font-size:23px">3</text>
+<rect x="190" y="132" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="234" y="132" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="278" y="132" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="322" y="132" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="366" y="132" width="44" height="44" class="zf-ln zf-fill"/>
+<text x="388" y="162" text-anchor="middle" class="zf-b zf-a" style="font-size:23px">8</text>
+<rect x="410" y="132" width="44" height="44" class="zf-ln zf-fillm"/>
+<text x="344" y="32" text-anchor="middle" class="zf-b" style="font-size:23px">4</text>
+<text x="172" y="204" text-anchor="middle" class="zf-b" style="font-size:23px">4</text>
+<rect x="190" y="176" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="234" y="176" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="278" y="176" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="322" y="176" width="44" height="44" class="zf-ln zf-fill"/>
+<text x="344" y="206" text-anchor="middle" class="zf-b zf-a" style="font-size:23px">8</text>
+<rect x="366" y="176" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="410" y="176" width="44" height="44" class="zf-ln zf-fillm"/>
+<text x="388" y="32" text-anchor="middle" class="zf-b" style="font-size:23px">5</text>
+<text x="172" y="248" text-anchor="middle" class="zf-b" style="font-size:23px">5</text>
+<rect x="190" y="220" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="234" y="220" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="278" y="220" width="44" height="44" class="zf-ln zf-fill"/>
+<text x="300" y="250" text-anchor="middle" class="zf-b zf-a" style="font-size:23px">8</text>
+<rect x="322" y="220" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="366" y="220" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="410" y="220" width="44" height="44" class="zf-ln zf-fillm"/>
+<text x="432" y="32" text-anchor="middle" class="zf-b" style="font-size:23px">6</text>
+<text x="172" y="292" text-anchor="middle" class="zf-b" style="font-size:23px">6</text>
+<rect x="190" y="264" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="234" y="264" width="44" height="44" class="zf-ln zf-fill"/>
+<text x="256" y="294" text-anchor="middle" class="zf-b zf-a" style="font-size:23px">8</text>
+<rect x="278" y="264" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="322" y="264" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="366" y="264" width="44" height="44" class="zf-ln zf-fillm"/>
+<rect x="410" y="264" width="44" height="44" class="zf-ln zf-fillm"/>
+<text x="320" y="338" text-anchor="middle" class="zf-b zf-a" style="font-size:26px">兩骰子和 = 8：亮起 5 種，全部 36 種</text>
 </svg>
