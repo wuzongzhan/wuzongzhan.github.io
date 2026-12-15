@@ -1,11 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="多項式乘法指定項：挑次方相加剛好的配對">
-<rect x="70" y="52" width="380" height="70" rx="12" class="zf-ln zf-fill"/>
-<text x="260" y="97" text-anchor="middle" class="zf-l zf-b">(2x−1)(x²+3x−5)</text>
-<rect x="76" y="146" width="114" height="46" rx="8" class="zf-ln zf-bg"/>
-<text x="133.0" y="175" text-anchor="middle" class="zf-s zf-b">2x·3x</text>
-<rect x="202" y="146" width="114" height="46" rx="8" class="zf-ln zf-bg"/>
-<text x="259.0" y="175" text-anchor="middle" class="zf-s zf-b">(−1)·x²</text>
-<rect x="328" y="146" width="114" height="46" rx="8" class="zf-ln zf-bg"/>
-<text x="385.0" y="175" text-anchor="middle" class="zf-s zf-b">湊 x² 項</text>
-<text x="260" y="248" text-anchor="middle" class="zf-b zf-a">指定項只挑湊得出的組合</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="乘法格子圖，亮起湊成 x 平方項的兩格">
+<text x="245" y="58" text-anchor="middle" class="zf-b" style="font-size:29px">x²</text>
+<text x="415" y="58" text-anchor="middle" class="zf-b" style="font-size:29px">−4x</text>
+<text x="550" y="58" text-anchor="middle" class="zf-b" style="font-size:29px">5</text>
+<text x="112" y="142" text-anchor="middle" class="zf-b" style="font-size:29px">3x</text>
+<rect x="150" y="75" width="190" height="115" class="zf-ln zf-fillm"/>
+<text x="245" y="142" text-anchor="middle" class="zf-m" style="font-size:29px">3x³</text>
+<rect x="340" y="75" width="150" height="115" class="zf-ln zf-fill"/>
+<text x="415" y="142" text-anchor="middle" class="zf-b zf-a" style="font-size:29px">−12x²</text>
+<rect x="490" y="75" width="120" height="115" class="zf-ln zf-fillm"/>
+<text x="550" y="142" text-anchor="middle" class="zf-m" style="font-size:29px">15x</text>
+<text x="112" y="252" text-anchor="middle" class="zf-b" style="font-size:29px">2</text>
+<rect x="150" y="190" width="190" height="105" class="zf-ln zf-fill"/>
+<text x="245" y="252" text-anchor="middle" class="zf-b zf-a" style="font-size:29px">2x²</text>
+<rect x="340" y="190" width="150" height="105" class="zf-ln zf-fillm"/>
+<text x="415" y="252" text-anchor="middle" class="zf-m" style="font-size:29px">−8x</text>
+<rect x="490" y="190" width="120" height="105" class="zf-ln zf-fillm"/>
+<text x="550" y="252" text-anchor="middle" class="zf-m" style="font-size:29px">10</text>
+<text x="320" y="342" text-anchor="middle" class="zf-b zf-a" style="font-size:27px">湊 x² 項：只挑亮起的兩格</text>
 </svg>

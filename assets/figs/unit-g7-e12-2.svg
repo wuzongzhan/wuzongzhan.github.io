@@ -1,14 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="GCD 與 LCM：共同取小、全部取大：標準分解式求 GCD、LCM、剪正方形與拼正方形、有餘數、不足的應用、改距不需移動">
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="59" text-anchor="middle" class="zf-s zf-b">標準分解式求 GCD、LCM</text>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="103" text-anchor="middle" class="zf-s zf-b">剪正方形與拼正方形</text>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="147" text-anchor="middle" class="zf-s zf-b">有餘數、不足的應用</text>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="191" text-anchor="middle" class="zf-s zf-b">改距不需移動</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="文氏圖:24與36的質因數,共同部分是2、2、3,乘起來是最大公因數,全部乘是最小公倍數">
+<circle cx="255" cy="165" r="118" class="zf-ln zf-fill" stroke-width="3"/><circle cx="385" cy="165" r="118" class="zf-ln zf-fill2" stroke-width="3"/><text x="175" y="52" text-anchor="middle" style="font-size:27px" class="zf-a zf-b">24 = 2³×3</text><text x="465" y="52" text-anchor="middle" style="font-size:27px" class="zf-tr zf-b">36 = 2²×3²</text><text x="185" y="176" text-anchor="middle" style="font-size:36px" class="zf-a zf-b">2</text><text x="320" y="140" text-anchor="middle" style="font-size:32px" class="zf-b">2 · 2 · 3</text><text x="320" y="196" text-anchor="middle" style="font-size:22px" class="zf-m">共同</text><text x="455" y="176" text-anchor="middle" style="font-size:36px" class="zf-tr zf-b">3</text><text x="320" y="330" text-anchor="middle" style="font-size:25px" class="zf-b">共同的乘起來 = GCD，全部乘起來 = LCM</text>
 </svg>

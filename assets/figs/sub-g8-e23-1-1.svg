@@ -1,19 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="平行四邊形角度對照：對角相等、鄰角互補">
-<rect x="40" y="36" width="180" height="42" class="zf-ln zf-fill"/>
-<text x="130.0" y="63" text-anchor="middle" class="zf-l zf-b">關係</text>
-<rect x="220" y="36" width="260" height="42" class="zf-ln zf-fill"/>
-<text x="350.0" y="63" text-anchor="middle" class="zf-l zf-b">結果</text>
-<rect x="40" y="78" width="180" height="42" class="zf-ln zf-bg"/>
-<text x="130.0" y="105" text-anchor="middle" class="zf-l">對角</text>
-<rect x="220" y="78" width="260" height="42" class="zf-ln zf-bg"/>
-<text x="350.0" y="105" text-anchor="middle" class="zf-l">相等</text>
-<rect x="40" y="120" width="180" height="42" class="zf-ln zf-bg"/>
-<text x="130.0" y="147" text-anchor="middle" class="zf-l">鄰角</text>
-<rect x="220" y="120" width="260" height="42" class="zf-ln zf-bg"/>
-<text x="350.0" y="147" text-anchor="middle" class="zf-l">和 180°</text>
-<rect x="40" y="162" width="180" height="42" class="zf-ln zf-bg"/>
-<text x="130.0" y="189" text-anchor="middle" class="zf-l">周長</text>
-<rect x="220" y="162" width="260" height="42" class="zf-ln zf-bg"/>
-<text x="350.0" y="189" text-anchor="middle" class="zf-l">2×鄰邊和</text>
-<text x="260" y="238" text-anchor="middle" class="zf-b zf-a">已知一角，其餘都定</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="平行四邊形對角六十五度與一百一十五度，對邊等長記號">
+<polygon points="150,280 430,280 510,110 230,110" class="zf-ln zf-fill"/>
+<line x1="290" y1="271" x2="290" y2="289" class="zf-ln zf-trap"/>
+<line x1="370" y1="101" x2="370" y2="119" class="zf-ln zf-trap"/>
+<line x1="180" y1="195" x2="196" y2="203" class="zf-ln zf-trap"/><line x1="184" y1="187" x2="200" y2="195" class="zf-ln zf-trap"/>
+<line x1="460" y1="195" x2="476" y2="203" class="zf-ln zf-trap"/><line x1="464" y1="187" x2="480" y2="195" class="zf-ln zf-trap"/>
+<text x="135" y="312" text-anchor="middle" class="zf-b" style="font-size:27px">A</text>
+<text x="445" y="312" text-anchor="middle" class="zf-b" style="font-size:27px">B</text>
+<text x="528" y="102" text-anchor="middle" class="zf-b" style="font-size:27px">C</text>
+<text x="212" y="92" text-anchor="middle" class="zf-b" style="font-size:27px">D</text>
+<text x="205" y="262" text-anchor="middle" class="zf-b zf-a" style="font-size:26px">65°</text>
+<text x="392" y="262" text-anchor="middle" class="zf-b zf-tr" style="font-size:26px">115°</text>
+<text x="462" y="140" text-anchor="middle" class="zf-b zf-a" style="font-size:26px">65°</text>
+<text x="268" y="140" text-anchor="middle" class="zf-b zf-tr" style="font-size:26px">115°</text>
+<text x="290" y="315" text-anchor="middle" class="zf-b" style="font-size:26px">8</text>
+<text x="160" y="185" text-anchor="middle" class="zf-b" style="font-size:26px">5</text>
+<text x="320" y="342" text-anchor="middle" class="zf-b zf-a" style="font-size:27px">對角相等，鄰角和 180°</text>
 </svg>

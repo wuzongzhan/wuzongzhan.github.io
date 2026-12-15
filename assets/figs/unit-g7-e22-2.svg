@@ -1,14 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="垂直與中垂線：等距是核心：中垂線等距與三角形周長、中垂線轉移周長、點到直線距離、摺紙中垂線與垂線段最短判別">
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="59" text-anchor="middle" class="zf-s zf-b">中垂線等距與三角形周長</text>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="103" text-anchor="middle" class="zf-s zf-b">中垂線轉移周長</text>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="147" text-anchor="middle" class="zf-s zf-b">點到直線距離</text>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="191" text-anchor="middle" class="zf-s zf-b">摺紙中垂線與垂線段最短判別</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="線段AB的中垂線上取一點P,P到A與到B的距離相等">
+<line x1="140" y1="270" x2="500" y2="270" class="zf-ln" stroke-width="4"/><circle cx="140" cy="270" r="9" class="zf-solid"/><circle cx="500" cy="270" r="9" class="zf-solid"/><text x="140" y="312" text-anchor="middle" style="font-size:28px" class="zf-b">A</text><text x="500" y="312" text-anchor="middle" style="font-size:28px" class="zf-b">B</text><circle cx="320" cy="270" r="8" class="zf-solid zf-mut"/><text x="320" y="312" text-anchor="middle" style="font-size:23px" class="zf-m">中點</text><line x1="320" y1="60" x2="320" y2="270" class="zf-ln zf-acc zf-dash" stroke-width="3"/><polyline points="320,244 346,244 346,270" class="zf-ln zf-acc"/><circle cx="320" cy="110" r="10" class="zf-solid zf-trap"/><text x="352" y="104" text-anchor="middle" style="font-size:28px" class="zf-tr zf-b">P</text><line x1="320" y1="110" x2="140" y2="270" class="zf-ln zf-trap" stroke-width="3.5"/><line x1="320" y1="110" x2="500" y2="270" class="zf-ln zf-trap" stroke-width="3.5"/><line x1="221.05790717186156" y1="181.99756437995563" x2="238.94209282813844" y2="198.00243562004437" class="zf-ln zf-trap" stroke-width="3.5"/><line x1="401.05790717186153" y1="198.00243562004437" x2="418.94209282813847" y2="181.99756437995563" class="zf-ln zf-trap" stroke-width="3.5"/><text x="320" y="48" text-anchor="middle" style="font-size:28px" class="zf-b">中垂線上的 P：PA = PB</text>
 </svg>

@@ -1,14 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="幾何符號與三視圖：記號決定圖形：線段射線計數與記號辨析、互餘互補與角平分線、三視圖最少最多、三視圖唯一解與右視圖鏡像">
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="59" text-anchor="middle" class="zf-s zf-b">線段射線計數與記號辨析</text>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="103" text-anchor="middle" class="zf-s zf-b">互餘互補與角平分線</text>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="147" text-anchor="middle" class="zf-s zf-b">三視圖最少最多</text>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="191" text-anchor="middle" class="zf-s zf-b">三視圖唯一解與右視圖鏡像</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="直線兩端都有箭頭,射線一端是端點一端箭頭,線段兩端都是端點">
+<text x="120" y="96" text-anchor="middle" style="font-size:27px" class="zf-b">直線</text><line x1="330" y1="86" x2="205" y2="86" class="zf-ln zf-acc" stroke-width="4"/><polygon points="205,86 216.5,79.9 216.5,92.1" class="zf-solid zf-acc"/><line x1="330" y1="86" x2="560" y2="86" class="zf-ln zf-acc" stroke-width="4"/><polygon points="560,86 548.5,92.1 548.5,79.9" class="zf-solid zf-acc"/><circle cx="300" cy="86" r="8" class="zf-solid zf-acc"/><circle cx="430" cy="86" r="8" class="zf-solid zf-acc"/><text x="300" y="58" text-anchor="middle" style="font-size:25px" class="zf-b">A</text><text x="430" y="58" text-anchor="middle" style="font-size:25px" class="zf-b">B</text><text x="120" y="196" text-anchor="middle" style="font-size:27px" class="zf-b">射線</text><circle cx="230" cy="186" r="9" class="zf-solid zf-trap"/><text x="230" y="158" text-anchor="middle" style="font-size:25px" class="zf-tr zf-b">A</text><line x1="230" y1="186" x2="560" y2="186" class="zf-ln zf-trap" stroke-width="4"/><polygon points="560,186 548.5,192.1 548.5,179.9" class="zf-solid zf-trap"/><circle cx="430" cy="186" r="8" class="zf-solid zf-trap"/><text x="430" y="158" text-anchor="middle" style="font-size:25px" class="zf-tr zf-b">B</text><text x="120" y="296" text-anchor="middle" style="font-size:27px" class="zf-b">線段</text><line x1="230" y1="286" x2="500" y2="286" class="zf-ln" stroke-width="5"/><circle cx="230" cy="286" r="9" class="zf-solid"/><circle cx="500" cy="286" r="9" class="zf-solid"/><text x="230" y="258" text-anchor="middle" style="font-size:25px" class="zf-b">A</text><text x="500" y="258" text-anchor="middle" style="font-size:25px" class="zf-b">B</text><text x="320" y="344" text-anchor="middle" style="font-size:24px" class="zf-m">箭頭 = 無限延伸，端點 = 到此為止</text>
 </svg>

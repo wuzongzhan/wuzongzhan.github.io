@@ -1,19 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="數值速算對照：接近整百的平方與兩數乘積">
-<rect x="40" y="36" width="180" height="42" class="zf-ln zf-fill"/>
-<text x="130.0" y="63" text-anchor="middle" class="zf-l zf-b">型式</text>
-<rect x="220" y="36" width="260" height="42" class="zf-ln zf-fill"/>
-<text x="350.0" y="63" text-anchor="middle" class="zf-l zf-b">拆法</text>
-<rect x="40" y="78" width="180" height="42" class="zf-ln zf-bg"/>
-<text x="130.0" y="105" text-anchor="middle" class="zf-l">103²</text>
-<rect x="220" y="78" width="260" height="42" class="zf-ln zf-bg"/>
-<text x="350.0" y="105" text-anchor="middle" class="zf-l">(100+3)²</text>
-<rect x="40" y="120" width="180" height="42" class="zf-ln zf-bg"/>
-<text x="130.0" y="147" text-anchor="middle" class="zf-l">48×52</text>
-<rect x="220" y="120" width="260" height="42" class="zf-ln zf-bg"/>
-<text x="350.0" y="147" text-anchor="middle" class="zf-l">(50−2)(50+2)</text>
-<rect x="40" y="162" width="180" height="42" class="zf-ln zf-bg"/>
-<text x="130.0" y="189" text-anchor="middle" class="zf-l">9.8²</text>
-<rect x="220" y="162" width="260" height="42" class="zf-ln zf-bg"/>
-<text x="350.0" y="189" text-anchor="middle" class="zf-l">(10−0.2)²</text>
-<text x="260" y="238" text-anchor="middle" class="zf-b zf-a">湊整十整百，再套公式</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="邊長 100 加 1 的正方形分割成 10000、兩塊 100 與 1">
+<rect x="80" y="45" width="210" height="210" class="zf-ln zf-fill"/>
+<rect x="290" y="45" width="55" height="210" class="zf-ln zf-fill2"/>
+<rect x="80" y="255" width="210" height="55" class="zf-ln zf-fill2"/>
+<rect x="290" y="255" width="55" height="55" class="zf-ln zf-fill"/>
+<text x="185" y="35" text-anchor="middle" class="zf-b" style="font-size:28px">100</text>
+<text x="318" y="35" text-anchor="middle" class="zf-b" style="font-size:28px">1</text>
+<text x="50" y="158" text-anchor="middle" class="zf-b" style="font-size:26px">100</text>
+<text x="50" y="290" text-anchor="middle" class="zf-b" style="font-size:28px">1</text>
+<text x="185" y="160" text-anchor="middle" class="zf-b" style="font-size:32px">10000</text>
+<text x="318" y="160" text-anchor="middle" class="" style="font-size:24px">100</text>
+<text x="185" y="290" text-anchor="middle" class="" style="font-size:26px">100</text>
+<text x="318" y="290" text-anchor="middle" class="zf-b" style="font-size:26px">1</text>
+<text x="485" y="130" text-anchor="middle" class="zf-b zf-a" style="font-size:30px">101² = (100+1)²</text>
+<text x="485" y="185" text-anchor="middle" class="" style="font-size:26px">大塊加兩條</text>
+<text x="485" y="230" text-anchor="middle" class="" style="font-size:26px">再加小角落</text>
+<text x="320" y="342" text-anchor="middle" class="zf-b zf-a" style="font-size:27px">湊整百再套公式，四塊相加</text>
 </svg>

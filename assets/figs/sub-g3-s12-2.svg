@@ -1,3 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 142" class="zf" role="img" aria-label="長方形方格一排 8 格共 5 排，面積 40 平方公分">
-<rect x="20" y="5" width="25" height="25" class="zf-ln zf-fill"/><rect x="45" y="5" width="25" height="25" class="zf-ln zf-fill"/><rect x="70" y="5" width="25" height="25" class="zf-ln zf-fill"/><rect x="95" y="5" width="25" height="25" class="zf-ln zf-fill"/><rect x="120" y="5" width="25" height="25" class="zf-ln zf-fill"/><rect x="145" y="5" width="25" height="25" class="zf-ln zf-fill"/><rect x="170" y="5" width="25" height="25" class="zf-ln zf-fill"/><rect x="195" y="5" width="25" height="25" class="zf-ln zf-fill"/><rect x="20" y="30" width="25" height="25" class="zf-ln zf-bg"/><rect x="45" y="30" width="25" height="25" class="zf-ln zf-bg"/><rect x="70" y="30" width="25" height="25" class="zf-ln zf-bg"/><rect x="95" y="30" width="25" height="25" class="zf-ln zf-bg"/><rect x="120" y="30" width="25" height="25" class="zf-ln zf-bg"/><rect x="145" y="30" width="25" height="25" class="zf-ln zf-bg"/><rect x="170" y="30" width="25" height="25" class="zf-ln zf-bg"/><rect x="195" y="30" width="25" height="25" class="zf-ln zf-bg"/><rect x="20" y="55" width="25" height="25" class="zf-ln zf-bg"/><rect x="45" y="55" width="25" height="25" class="zf-ln zf-bg"/><rect x="70" y="55" width="25" height="25" class="zf-ln zf-bg"/><rect x="95" y="55" width="25" height="25" class="zf-ln zf-bg"/><rect x="120" y="55" width="25" height="25" class="zf-ln zf-bg"/><rect x="145" y="55" width="25" height="25" class="zf-ln zf-bg"/><rect x="170" y="55" width="25" height="25" class="zf-ln zf-bg"/><rect x="195" y="55" width="25" height="25" class="zf-ln zf-bg"/><rect x="20" y="80" width="25" height="25" class="zf-ln zf-bg"/><rect x="45" y="80" width="25" height="25" class="zf-ln zf-bg"/><rect x="70" y="80" width="25" height="25" class="zf-ln zf-bg"/><rect x="95" y="80" width="25" height="25" class="zf-ln zf-bg"/><rect x="120" y="80" width="25" height="25" class="zf-ln zf-bg"/><rect x="145" y="80" width="25" height="25" class="zf-ln zf-bg"/><rect x="170" y="80" width="25" height="25" class="zf-ln zf-bg"/><rect x="195" y="80" width="25" height="25" class="zf-ln zf-bg"/><rect x="20" y="105" width="25" height="25" class="zf-ln zf-bg"/><rect x="45" y="105" width="25" height="25" class="zf-ln zf-bg"/><rect x="70" y="105" width="25" height="25" class="zf-ln zf-bg"/><rect x="95" y="105" width="25" height="25" class="zf-ln zf-bg"/><rect x="120" y="105" width="25" height="25" class="zf-ln zf-bg"/><rect x="145" y="105" width="25" height="25" class="zf-ln zf-bg"/><rect x="170" y="105" width="25" height="25" class="zf-ln zf-bg"/><rect x="195" y="105" width="25" height="25" class="zf-ln zf-bg"/><text x="120" y="132" text-anchor="middle" class="zf-s">一排 8 格、共 5 排，8 × 5 = 40 平方公分</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="長6公分寬4公分的長方形格子，每排6格共4排">
+<rect x="152" y="72" width="56" height="56" class="zf-ln zf-fill2" style="stroke-width:2.5"/>
+<rect x="208" y="72" width="56" height="56" class="zf-ln zf-fill2" style="stroke-width:2.5"/>
+<rect x="264" y="72" width="56" height="56" class="zf-ln zf-fill2" style="stroke-width:2.5"/>
+<rect x="320" y="72" width="56" height="56" class="zf-ln zf-fill2" style="stroke-width:2.5"/>
+<rect x="376" y="72" width="56" height="56" class="zf-ln zf-fill2" style="stroke-width:2.5"/>
+<rect x="432" y="72" width="56" height="56" class="zf-ln zf-fill2" style="stroke-width:2.5"/>
+<rect x="152" y="128" width="56" height="56" class="zf-ln zf-fill" style="stroke-width:2.5"/>
+<rect x="208" y="128" width="56" height="56" class="zf-ln zf-fill" style="stroke-width:2.5"/>
+<rect x="264" y="128" width="56" height="56" class="zf-ln zf-fill" style="stroke-width:2.5"/>
+<rect x="320" y="128" width="56" height="56" class="zf-ln zf-fill" style="stroke-width:2.5"/>
+<rect x="376" y="128" width="56" height="56" class="zf-ln zf-fill" style="stroke-width:2.5"/>
+<rect x="432" y="128" width="56" height="56" class="zf-ln zf-fill" style="stroke-width:2.5"/>
+<rect x="152" y="184" width="56" height="56" class="zf-ln zf-fill" style="stroke-width:2.5"/>
+<rect x="208" y="184" width="56" height="56" class="zf-ln zf-fill" style="stroke-width:2.5"/>
+<rect x="264" y="184" width="56" height="56" class="zf-ln zf-fill" style="stroke-width:2.5"/>
+<rect x="320" y="184" width="56" height="56" class="zf-ln zf-fill" style="stroke-width:2.5"/>
+<rect x="376" y="184" width="56" height="56" class="zf-ln zf-fill" style="stroke-width:2.5"/>
+<rect x="432" y="184" width="56" height="56" class="zf-ln zf-fill" style="stroke-width:2.5"/>
+<rect x="152" y="240" width="56" height="56" class="zf-ln zf-fill" style="stroke-width:2.5"/>
+<rect x="208" y="240" width="56" height="56" class="zf-ln zf-fill" style="stroke-width:2.5"/>
+<rect x="264" y="240" width="56" height="56" class="zf-ln zf-fill" style="stroke-width:2.5"/>
+<rect x="320" y="240" width="56" height="56" class="zf-ln zf-fill" style="stroke-width:2.5"/>
+<rect x="376" y="240" width="56" height="56" class="zf-ln zf-fill" style="stroke-width:2.5"/>
+<rect x="432" y="240" width="56" height="56" class="zf-ln zf-fill" style="stroke-width:2.5"/>
+<path d="M152 62 V52 H488 V62" class="zf-ln zf-acc" style="stroke-width:3"/><text x="320.0" y="36" text-anchor="middle" class="zf-a" style="font-size:26px;font-weight:700;">長 6 公分（每排 6 格）</text>
+<path d="M134 72 H122 V296 H134" class="zf-ln zf-trap" style="stroke-width:3"/>
+<text x="100" y="194" text-anchor="middle" class="zf-tr" style="font-size:26px;font-weight:700;">4 排</text>
+<text x="320" y="338" text-anchor="middle" style="font-size:27px;font-weight:700;">6 格×4 排＝24 平方公分</text>
 </svg>

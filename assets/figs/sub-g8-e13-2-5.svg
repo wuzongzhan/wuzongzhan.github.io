@@ -1,11 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="由兩根反推方程：根 r 對應因式 x 減 r">
-<rect x="70" y="52" width="380" height="70" rx="12" class="zf-ln zf-fill"/>
-<text x="260" y="97" text-anchor="middle" class="zf-l zf-b">兩根 r1、r2</text>
-<rect x="76" y="146" width="114" height="46" rx="8" class="zf-ln zf-bg"/>
-<text x="133.0" y="175" text-anchor="middle" class="zf-s zf-b">(x−r1)</text>
-<rect x="202" y="146" width="114" height="46" rx="8" class="zf-ln zf-bg"/>
-<text x="259.0" y="175" text-anchor="middle" class="zf-s zf-b">(x−r2)</text>
-<rect x="328" y="146" width="114" height="46" rx="8" class="zf-ln zf-bg"/>
-<text x="385.0" y="175" text-anchor="middle" class="zf-s zf-b">相乘展開</text>
-<text x="260" y="248" text-anchor="middle" class="zf-b zf-a">根與因式互換</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="拋物線交 x 軸於負一與四，對應因式 x 加一與 x 減四">
+<line x1="45" y1="260" x2="590" y2="260" class="zf-ln zf-thick"/>
+<polygon points="597,260 585,265 585,255" class="zf-solid"/>
+<polyline points="80,200 88,207 95,214 102,220 110,226 118,232 125,238 132,244 140,250 148,255 155,260 162,265 170,270 178,274 185,278 192,282 200,286 208,290 215,294 222,297 230,300 238,303 245,306 253,308 260,310 268,312 275,314 282,316 290,318 298,319 305,320 312,321 320,322 328,322 335,322 342,322 350,322 358,322 365,322 372,321 380,320 388,319 395,318 402,316 410,314 418,312 425,310 432,308 440,306 448,303 455,300 462,297 470,294 478,290 485,286 492,282 500,278 508,274 515,270 522,265 530,260 538,255 545,250 552,244 560,238 568,232 575,226 582,220 590,214 598,207 605,200" class="zf-ln zf-acc zf-thick"/>
+<circle cx="155" cy="260" r="9" class="zf-solid zf-acc"/>
+<circle cx="530" cy="260" r="9" class="zf-solid zf-acc"/>
+<text x="155" y="300" text-anchor="middle" class="zf-b" style="font-size:26px">根 −1</text>
+<text x="530" y="300" text-anchor="middle" class="zf-b" style="font-size:26px">根 4</text>
+<text x="155" y="338" text-anchor="middle" class="zf-b zf-a" style="font-size:25px">因式 (x+1)</text>
+<text x="530" y="338" text-anchor="middle" class="zf-b zf-a" style="font-size:25px">因式 (x−4)</text>
+<text x="345" y="75" text-anchor="middle" class="zf-b" style="font-size:29px">y = (x+1)(x−4)</text>
 </svg>

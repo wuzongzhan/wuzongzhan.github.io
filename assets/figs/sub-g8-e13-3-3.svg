@@ -1,19 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="漲價收入對照：售價增加、銷量減少、收入是乘積">
-<rect x="40" y="36" width="150" height="42" class="zf-ln zf-fill"/>
-<text x="115.0" y="63" text-anchor="middle" class="zf-l zf-b">量</text>
-<rect x="190" y="36" width="290" height="42" class="zf-ln zf-fill"/>
-<text x="335.0" y="63" text-anchor="middle" class="zf-l zf-b">式子</text>
-<rect x="40" y="78" width="150" height="42" class="zf-ln zf-bg"/>
-<text x="115.0" y="105" text-anchor="middle" class="zf-l">售價</text>
-<rect x="190" y="78" width="290" height="42" class="zf-ln zf-bg"/>
-<text x="335.0" y="105" text-anchor="middle" class="zf-l">30+x</text>
-<rect x="40" y="120" width="150" height="42" class="zf-ln zf-bg"/>
-<text x="115.0" y="147" text-anchor="middle" class="zf-l">銷量</text>
-<rect x="190" y="120" width="290" height="42" class="zf-ln zf-bg"/>
-<text x="335.0" y="147" text-anchor="middle" class="zf-l">400−10x</text>
-<rect x="40" y="162" width="150" height="42" class="zf-ln zf-bg"/>
-<text x="115.0" y="189" text-anchor="middle" class="zf-l">收入</text>
-<rect x="190" y="162" width="290" height="42" class="zf-ln zf-bg"/>
-<text x="335.0" y="189" text-anchor="middle" class="zf-l">售價×銷量</text>
-<text x="260" y="238" text-anchor="middle" class="zf-b zf-a">兩者都含 x，故為二次</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="收入對漲價的倒 U 形曲線，頂點是收入最高">
+<line x1="105" y1="305" x2="575" y2="305" class="zf-ln zf-thick"/>
+<polygon points="582,305 570,310 570,300" class="zf-solid"/>
+<line x1="105" y1="305" x2="105" y2="45" class="zf-ln zf-thick"/>
+<polygon points="105,38 110,50 100,50" class="zf-solid"/>
+<text x="600" y="338" text-anchor="end" class="zf-b" style="font-size:25px">漲價 x</text>
+<text x="70" y="60" text-anchor="middle" class="zf-b" style="font-size:25px">收入</text>
+<polyline points="140,300 148,283 156,266 164,250 172,235 180,221 188,207 196,194 204,182 212,170 220,159 228,149 236,139 244,131 252,123 260,115 268,109 276,103 284,97 292,93 300,89 308,86 316,83 324,81 332,80 340,80 348,80 356,81 364,83 372,86 380,89 388,93 396,97 404,103 412,109 420,115 428,123 436,131 444,139 452,149 460,159 468,170 476,182 484,194 492,207 500,221 508,235 516,250 524,266 532,283 540,300" class="zf-ln zf-acc zf-thick"/>
+<circle cx="340" cy="80" r="9" class="zf-solid zf-acc"/>
+<line x1="340" y1="80" x2="340" y2="305" class="zf-thin zf-dash"/>
+<text x="340" y="62" text-anchor="middle" class="zf-b zf-a" style="font-size:26px">收入最高</text>
+<text x="185" y="150" text-anchor="middle" class="" style="font-size:26px">售價 ↑</text>
+<text x="495" y="150" text-anchor="middle" class="zf-tr" style="font-size:26px">銷量 ↓</text>
+<text x="320" y="342" text-anchor="middle" class="zf-b zf-a" style="font-size:27px">收入 = 售價 × 銷量，先升後降</text>
 </svg>

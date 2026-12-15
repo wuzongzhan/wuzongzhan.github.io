@@ -13,6 +13,8 @@
 {{ range site.Data.notes }}{{ if and (or (not $g) (eq .grade $g)) (or (not $stage) (in (index $stageGrades $stage) .grade)) }}{{ if eq $unitMode (isset . "order") }}{{ $cards = $cards | append . }}{{ end }}{{ end }}{{ end }}
 {{ $names := dict }}
 {{ range site.Data.grades }}{{ $names = merge $names (dict .id .label) }}{{ end }}
+{{ $bodies := dict }}
+{{ if $unitMode }}{{ range $cards }}{{ $b := "" }}{{ with .intro }}{{ $b = printf "%s<div class=\"zz-note__intro\">%s</div>" $b ($p.RenderString (dict "display" "block") .) }}{{ end }}{{ with .pic }}{{ $b = printf "%s%s" $b (partial "zz-pic.html" .) }}{{ end }}{{ range .points }}{{ $b = printf "%s<section class=\"zz-note__pt\"><p class=\"zz-note__h\">%s</p><div>%s</div></section>" $b ($p.RenderString .h) ($p.RenderString (dict "display" "block") .b) }}{{ end }}{{ with .example }}{{ $b = printf "%s<div class=\"zz-callout zz-callout--note\"><p class=\"zz-callout__title\">小例子</p><div>%s</div></div>" $b ($p.RenderString (dict "display" "block") .) }}{{ end }}{{ with .trap }}{{ $b = printf "%s<div class=\"zz-callout zz-callout--trap\"><p class=\"zz-callout__title\">常見陷阱</p><div>%s</div></div>" $b ($p.RenderString (dict "display" "block") .) }}{{ end }}{{ $bodies = merge $bodies (dict .id $b) }}{{ end }}{{ end }}
 {{ with $cards }}
 <h2 id="{{ cond $unitMode "unit-notes" "notes" }}">{{ $title }}</h2>
 <div class="zz-notes" data-notes-section>
@@ -21,15 +23,17 @@
 {{ $sc := .scope | default (index (index site.Data.exam_scope .grade | default dict) (.bankunit | default .unit)) }}{{ $scv := 99 }}{{ $scl := "" }}{{ with $sc }}{{ $scv = add (mul (index . 0) 10) (index . 1) }}{{ range $sem := slice 1 2 }}{{ range $ex := slice 1 2 3 }}{{ if eq $scv (add (mul $sem 10) $ex) }}{{ $scl = printf "%s %s%s第%s次段考 %s第%s次" $scl (index $names $card.grade) (cond (eq $sem 1) "上" "下") (index (slice "" "一" "二" "三") $ex) (index $names $card.grade) (index (slice "" "一" "二" "三") $ex) }}{{ end }}{{ end }}{{ end }}{{ end }}<article class="zz-note{{ if eq .kind "sub" }} zz-note--sub{{ end }}" id="{{ .id }}" data-grade="{{ .grade }}" data-stage="{{ cond (in (slice "g3" "g4" "g5" "g6") .grade) "elem" (cond (in (slice "g7" "g8" "g9") .grade) "junior" "senior") }}" data-scope="{{ $scv }}" data-t="{{ lower (printf "%s %s %s %s" .unit .title (index $names .grade) $scl) }}">
   <p class="zz-note__meta"><span>{{ index $names .grade | default .grade }}</span>{{ .unit }}{{ if eq .kind "sub" }}・小節{{ end }}{{ with .date }}<em>{{ . }}</em>{{ end }}</p>
   <h3 class="zz-note__title">{{ .title }}</h3>
+  {{ if $unitMode }}<button type="button" class="zz-btn zz-btn--sm zz-note__toggle" aria-expanded="false">展開重點</button><div class="zz-note__body" hidden></div>{{ else }}
   {{ with .intro }}<div class="zz-note__intro">{{ $p.RenderString (dict "display" "block") . }}</div>{{ end }}
   {{ with .pic }}{{ partial "zz-pic.html" . }}{{ end }}
   {{ range .points }}<section class="zz-note__pt"><p class="zz-note__h">{{ $p.RenderString .h }}</p><div>{{ $p.RenderString (dict "display" "block") .b }}</div></section>{{ end }}
   {{ with .example }}<div class="zz-callout zz-callout--note"><p class="zz-callout__title">小例子</p><div>{{ $p.RenderString (dict "display" "block") . }}</div></div>{{ end }}
-  {{ with .trap }}<div class="zz-callout zz-callout--trap"><p class="zz-callout__title">常見陷阱</p><div>{{ $p.RenderString (dict "display" "block") . }}</div></div>{{ end }}
+  {{ with .trap }}<div class="zz-callout zz-callout--trap"><p class="zz-callout__title">常見陷阱</p><div>{{ $p.RenderString (dict "display" "block") . }}</div></div>{{ end }}{{ end }}
   {{ $more := .practice | default slice }}
   {{ if .bankunit }}{{ $n := partial "zz-unitcount.html" (dict "g" .grade "u" .bankunit) }}{{ if gt $n 0 }}{{ $more = $more | append (dict "t" (printf "到題庫練這個單元（%d 題）" $n) "u" (printf "problems/#%s" (printf "%s-%s" .grade .bankunit | anchorize))) }}{{ end }}{{ end }}
   {{ with $more }}<p class="zz-note__more">{{ range . }}<a class="zz-btn zz-btn--sm" href="{{ .u | relURL }}">{{ .t }}</a>{{ end }}</p>{{ end }}
 </article>
 {{ end }}
 </div>
+{{ if $unitMode }}{{ $res := resources.FromString (printf "notes-bodies-%s.json" ($stage | default "all")) ($bodies | jsonify) }}<script>window.__zzNotesBodies=window.__zzNotesBodies||{};window.__zzNotesBodies["{{ $stage }}"]="{{ $res.RelPermalink }}";</script>{{ end }}
 {{ end }}

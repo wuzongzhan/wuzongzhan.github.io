@@ -1,11 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="十位個位數字對調：位值列式：原數:36、對調:63、差:27">
-<rect x="90" y="54" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="54" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="81" text-anchor="middle" class="zf-s zf-b">原數:36</text>
-<rect x="90" y="98" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="98" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="125" text-anchor="middle" class="zf-s zf-b">對調:63</text>
-<rect x="90" y="142" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="142" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="169" text-anchor="middle" class="zf-s zf-b">差:27</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="十位卡a與個位卡b交換位置,原數10a加b變成10b加a">
+<text x="320" y="56" text-anchor="middle" style="font-size:27px" class="zf-b">十位 a、個位 b</text><rect x="170" y="84" width="110" height="110" class="zf-ln zf-fill"/><text x="225" y="158" text-anchor="middle" style="font-size:54px" class="zf-a zf-b zf-i">a</text><rect x="360" y="84" width="110" height="110" class="zf-ln zf-fill2"/><text x="415" y="158" text-anchor="middle" style="font-size:54px" class="zf-tr zf-b zf-i">b</text><text x="225" y="232" text-anchor="middle" style="font-size:24px" class="zf-m">十位</text><text x="415" y="232" text-anchor="middle" style="font-size:24px" class="zf-m">個位</text><text x="320" y="282" text-anchor="middle" style="font-size:30px" class="zf-b">原數 = 10a + b</text><path d="M225,84 Q320,20 415,84" class="zf-ln zf-trap" stroke-width="3"/><line x1="400" y1="66" x2="415" y2="84" class="zf-ln zf-trap" stroke-width="3"/><polygon points="415,84 403.9,79.5 412.6,72.2" class="zf-solid zf-trap"/><text x="320" y="336" text-anchor="middle" style="font-size:26px" class="zf-tr zf-b">對調後 = 10b + a，差是 9 的倍數</text>
 </svg>

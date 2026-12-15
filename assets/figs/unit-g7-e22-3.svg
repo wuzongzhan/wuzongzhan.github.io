@@ -1,14 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="線對稱：對摺重合、對應等距：對稱軸數量與對角線判別、線對稱三性質求邊角周長、箏形對角線與面積、摺紙剪洞展開">
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="59" text-anchor="middle" class="zf-s zf-b">對稱軸數量與對角線判別</text>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="103" text-anchor="middle" class="zf-s zf-b">線對稱三性質求邊角周長</text>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="147" text-anchor="middle" class="zf-s zf-b">箏形對角線與面積</text>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="191" text-anchor="middle" class="zf-s zf-b">摺紙剪洞展開</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="對稱圖形沿中間虛線對摺重合,對應點到對稱軸等距">
+<polygon points="320,56 440,170 385,170 430,300 320,244 210,300 255,170 200,170" class="zf-ln zf-fill"/><line x1="320" y1="36" x2="320" y2="330" class="zf-ln zf-trap zf-dash" stroke-width="3"/><text x="320" y="356" text-anchor="middle" style="font-size:23px" class="zf-tr zf-b">對稱軸</text><circle cx="440" cy="170" r="9" class="zf-solid zf-trap"/><circle cx="200" cy="170" r="9" class="zf-solid zf-trap"/><line x1="200" y1="170" x2="440" y2="170" class="zf-ln zf-mut zf-dash" stroke-width="2"/><line x1="200" y1="140" x2="320" y2="140" class="zf-ln zf-acc" stroke-width="3"/><line x1="200" y1="132" x2="200" y2="148" class="zf-ln zf-acc" stroke-width="3"/><line x1="320" y1="132" x2="320" y2="148" class="zf-ln zf-acc" stroke-width="3"/><text x="260.0" y="124" text-anchor="middle" style="font-size:23px" class="zf-a zf-b">等距</text><line x1="320" y1="140" x2="440" y2="140" class="zf-ln zf-acc" stroke-width="3"/><line x1="320" y1="132" x2="320" y2="148" class="zf-ln zf-acc" stroke-width="3"/><line x1="440" y1="132" x2="440" y2="148" class="zf-ln zf-acc" stroke-width="3"/><text x="380.0" y="124" text-anchor="middle" style="font-size:23px" class="zf-a zf-b">等距</text><text x="320" y="214" text-anchor="middle" style="font-size:25px" class="zf-a zf-b">對摺</text><text x="320" y="248" text-anchor="middle" style="font-size:25px" class="zf-a zf-b">重合</text>
 </svg>

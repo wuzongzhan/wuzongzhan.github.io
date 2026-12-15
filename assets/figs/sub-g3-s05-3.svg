@@ -1,3 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 134" class="zf" role="img" aria-label="3 乘 3 方格，框出一個 2 乘 2 的正方形">
-<rect x="70" y="12" width="34" height="34" class="zf-ln zf-bg"/><rect x="104" y="12" width="34" height="34" class="zf-ln zf-bg"/><rect x="138" y="12" width="34" height="34" class="zf-ln zf-bg"/><rect x="70" y="46" width="34" height="34" class="zf-ln zf-bg"/><rect x="104" y="46" width="34" height="34" class="zf-ln zf-bg"/><rect x="138" y="46" width="34" height="34" class="zf-ln zf-bg"/><rect x="70" y="80" width="34" height="34" class="zf-ln zf-bg"/><rect x="104" y="80" width="34" height="34" class="zf-ln zf-bg"/><rect x="138" y="80" width="34" height="34" class="zf-ln zf-bg"/><rect x="70" y="12" width="68" height="68" class="zf-ln zf-acc"/><text x="121" y="128" text-anchor="middle" class="zf-s">分大小數正方形</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="3乘3方格，框出最小的、合起來的和最大的正方形">
+<rect x="80" y="52" width="72" height="72" class="zf-ln zf-fill2" style="stroke-width:2"/>
+<line x1="80" y1="52" x2="80" y2="268" class="zf-ln" style="stroke-width:2.5"/>
+<line x1="80" y1="52" x2="296" y2="52" class="zf-ln" style="stroke-width:2.5"/>
+<line x1="152" y1="52" x2="152" y2="268" class="zf-ln" style="stroke-width:2.5"/>
+<line x1="80" y1="124" x2="296" y2="124" class="zf-ln" style="stroke-width:2.5"/>
+<line x1="224" y1="52" x2="224" y2="268" class="zf-ln" style="stroke-width:2.5"/>
+<line x1="80" y1="196" x2="296" y2="196" class="zf-ln" style="stroke-width:2.5"/>
+<line x1="296" y1="52" x2="296" y2="268" class="zf-ln" style="stroke-width:2.5"/>
+<line x1="80" y1="268" x2="296" y2="268" class="zf-ln" style="stroke-width:2.5"/>
+<rect x="80" y="52" width="144" height="144" class="zf-ln zf-acc" style="stroke-width:6"/>
+<rect x="80" y="52" width="216" height="216" class="zf-ln" style="stroke-width:4"/>
+<rect x="362.0" y="210" width="40" height="40" class="zf-ln zf-fill2" style="stroke-width:2.5"/>
+<text x="382" y="284" text-anchor="middle" style="font-size:25px;font-weight:700;">小</text>
+<rect x="424.0" y="174" width="76" height="76" class="zf-ln zf-acc" style="stroke-width:4"/>
+<text x="462" y="284" text-anchor="middle" style="font-size:25px;font-weight:700;">合起來</text>
+<rect x="506.0" y="138" width="112" height="112" class="zf-ln" style="stroke-width:4"/>
+<text x="562" y="284" text-anchor="middle" style="font-size:25px;font-weight:700;">最大</text>
+<text x="188" y="300" text-anchor="middle" class="zf-m" style="font-size:25px;">3×3 方格</text>
+<text x="320" y="338" text-anchor="middle" style="font-size:27px;font-weight:700;">小的、合起來的、最大的都要數</text>
 </svg>

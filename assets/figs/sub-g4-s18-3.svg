@@ -1,3 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="堆疊積木示意，三柱高度分別3層2層1層，看不見的也要數">
-<text x="220" y="32" text-anchor="middle" class="zf-b">堆疊積木：看不見的也要數</text><rect x="140" y="120" width="52" height="38" class="zf-ln zf-fill"/><rect x="140" y="80" width="52" height="38" class="zf-ln zf-fill"/><rect x="140" y="40" width="52" height="38" class="zf-ln zf-fill zf-acc"/><rect x="196" y="120" width="52" height="38" class="zf-ln zf-fill"/><rect x="196" y="80" width="52" height="38" class="zf-ln zf-fill"/><rect x="252" y="120" width="52" height="38" class="zf-ln zf-fill"/><text x="220" y="190" text-anchor="middle" class="zf-s">逐柱數高度再相加，被擋住的積木也要算</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="等角堆疊積木，旁邊俯視圖標出每柱高度">
+<polygon points="188,126 232,148 232,192 188,170" class="zf-ln zf-fillm" style="stroke-width:2.5;fill-opacity:.45"/><polygon points="276,126 232,148 232,192 276,170" class="zf-ln zf-fill" style="stroke-width:2.5;fill-opacity:.45"/><polygon points="232,104 276,126 232,148 188,126" class="zf-ln zf-fill2" style="stroke-width:2.5;fill-opacity:.5"/>
+<polygon points="188,82 232,104 232,148 188,126" class="zf-ln zf-fillm" style="stroke-width:2.5;fill-opacity:.45"/><polygon points="276,82 232,104 232,148 276,126" class="zf-ln zf-fill" style="stroke-width:2.5;fill-opacity:.45"/><polygon points="232,60 276,82 232,104 188,82" class="zf-ln zf-fill2" style="stroke-width:2.5;fill-opacity:.5"/>
+<polygon points="232,148 276,170 276,214 232,192" class="zf-ln zf-fillm" style="stroke-width:2.5;fill-opacity:.45"/><polygon points="320,148 276,170 276,214 320,192" class="zf-ln zf-fill" style="stroke-width:2.5;fill-opacity:.45"/><polygon points="276,126 320,148 276,170 232,148" class="zf-ln zf-fill2" style="stroke-width:2.5;fill-opacity:.5"/>
+<polygon points="276,170 320,192 320,236 276,214" class="zf-ln zf-fillm" style="stroke-width:2.5;fill-opacity:.45"/><polygon points="364,170 320,192 320,236 364,214" class="zf-ln zf-fill" style="stroke-width:2.5;fill-opacity:.45"/><polygon points="320,148 364,170 320,192 276,170" class="zf-ln zf-fill2" style="stroke-width:2.5;fill-opacity:.5"/>
+<polygon points="144,148 188,170 188,214 144,192" class="zf-ln zf-fillm" style="stroke-width:2.5;fill-opacity:.45"/><polygon points="232,148 188,170 188,214 232,192" class="zf-ln zf-fill" style="stroke-width:2.5;fill-opacity:.45"/><polygon points="188,126 232,148 188,170 144,148" class="zf-ln zf-fill2" style="stroke-width:2.5;fill-opacity:.5"/>
+<polygon points="188,170 232,192 232,236 188,214" class="zf-ln zf-fillm" style="stroke-width:2.5;fill-opacity:.45"/><polygon points="276,170 232,192 232,236 276,214" class="zf-ln zf-fill" style="stroke-width:2.5;fill-opacity:.45"/><polygon points="232,148 276,170 232,192 188,170" class="zf-ln zf-fill2" style="stroke-width:2.5;fill-opacity:.5"/>
+<polygon points="188,126 232,148 232,192 188,170" class="zf-ln zf-fillm" style="stroke-width:2.5;fill-opacity:.45"/><polygon points="276,126 232,148 232,192 276,170" class="zf-ln zf-fill" style="stroke-width:2.5;fill-opacity:.45"/><polygon points="232,104 276,126 232,148 188,126" class="zf-ln zf-fill2" style="stroke-width:2.5;fill-opacity:.5"/>
+<polygon points="232,192 276,214 276,258 232,236" class="zf-ln zf-fillm" style="stroke-width:2.5;fill-opacity:.45"/><polygon points="320,192 276,214 276,258 320,236" class="zf-ln zf-fill" style="stroke-width:2.5;fill-opacity:.45"/><polygon points="276,170 320,192 276,214 232,192" class="zf-ln zf-fill2" style="stroke-width:2.5;fill-opacity:.5"/>
+<text x="232" y="300" text-anchor="middle" class="zf-m" style="font-size:25px;">堆疊的積木</text>
+<text x="526" y="66" text-anchor="middle" style="font-size:26px;font-weight:700;">從上面看</text>
+<rect x="448" y="92" width="52" height="52" class="zf-ln zf-fill2" style="stroke-width:3"/>
+<text x="474.0" y="129.0" text-anchor="middle" style="font-size:30px;font-weight:700;">2</text>
+<rect x="500" y="92" width="52" height="52" class="zf-ln zf-bg" style="stroke-width:3"/>
+<text x="526.0" y="129.0" text-anchor="middle" style="font-size:30px;font-weight:700;">1</text>
+<rect x="552" y="92" width="52" height="52" class="zf-ln zf-bg" style="stroke-width:3"/>
+<text x="578.0" y="129.0" text-anchor="middle" style="font-size:30px;font-weight:700;">1</text>
+<rect x="448" y="144" width="52" height="52" class="zf-ln zf-bg" style="stroke-width:3"/>
+<text x="474.0" y="181.0" text-anchor="middle" style="font-size:30px;font-weight:700;">1</text>
+<rect x="500" y="144" width="52" height="52" class="zf-ln zf-fill2" style="stroke-width:3"/>
+<text x="526.0" y="181.0" text-anchor="middle" style="font-size:30px;font-weight:700;">2</text>
+<rect x="552" y="144" width="52" height="52" class="zf-ln zf-bg" style="stroke-width:3"/>
+<text x="578.0" y="181.0" text-anchor="middle" style="font-size:30px;font-weight:700;">1</text>
+<text x="526" y="232" text-anchor="middle" class="zf-m" style="font-size:24px;">數字＝這柱幾層</text>
+<text x="320" y="338" text-anchor="middle" style="font-size:27px;font-weight:700;">被擋住的也要數：逐柱加高度</text>
 </svg>

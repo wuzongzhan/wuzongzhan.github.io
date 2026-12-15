@@ -1,14 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="解一元一次方程式：等量公理與移項：等量公理與移項、分數係數方程式、小數係數與相反數條件、共同解求參數">
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="59" text-anchor="middle" class="zf-s zf-b">等量公理與移項</text>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="103" text-anchor="middle" class="zf-s zf-b">分數係數方程式</text>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="147" text-anchor="middle" class="zf-s zf-b">小數係數與相反數條件</text>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="191" text-anchor="middle" class="zf-s zf-b">共同解求參數</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="天平左邊2個x加3、右邊11,保持平衡,兩邊同做一件事等式不變">
+<line x1="320" y1="120" x2="320" y2="290" class="zf-ln" stroke-width="5"/><polygon points="270,310 370,310 320,290" class="zf-ln zf-fillm"/><line x1="90" y1="120" x2="550" y2="120" class="zf-ln" stroke-width="5"/><circle cx="320" cy="120" r="10" class="zf-solid"/><line x1="88" y1="120" x2="98" y2="196" class="zf-ln zf-mut" stroke-width="2.5"/><line x1="212" y1="120" x2="202" y2="196" class="zf-ln zf-mut" stroke-width="2.5"/><polygon points="72,196 228,196 202,224 98,224" class="zf-ln zf-fillm"/><line x1="428" y1="120" x2="438" y2="196" class="zf-ln zf-mut" stroke-width="2.5"/><line x1="552" y1="120" x2="542" y2="196" class="zf-ln zf-mut" stroke-width="2.5"/><polygon points="412,196 568,196 542,224 438,224" class="zf-ln zf-fillm"/><rect x="88" y="128" width="56" height="56" class="zf-ln zf-fill"/><text x="116" y="166" text-anchor="middle" style="font-size:34px" class="zf-a zf-b zf-i">x</text><rect x="150" y="128" width="56" height="56" class="zf-ln zf-fill"/><text x="178" y="166" text-anchor="middle" style="font-size:34px" class="zf-a zf-b zf-i">x</text><rect x="212" y="144" width="40" height="40" class="zf-ln zf-fill2"/><text x="232" y="173" text-anchor="middle" style="font-size:26px" class="zf-tr zf-b">3</text><rect x="458" y="120" width="64" height="64" class="zf-ln zf-fillm"/><text x="490" y="163" text-anchor="middle" style="font-size:32px" class="zf-b">11</text><text x="150" y="84" text-anchor="middle" style="font-size:32px" class="zf-a zf-b">2x + 3</text><text x="490" y="84" text-anchor="middle" style="font-size:32px" class="zf-b">11</text><text x="320" y="352" text-anchor="middle" style="font-size:25px" class="zf-m">兩邊同做一件事，天平不傾斜</text>
 </svg>

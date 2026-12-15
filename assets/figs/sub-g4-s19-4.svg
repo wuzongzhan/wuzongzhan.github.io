@@ -1,3 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="20乘14公尺花園中有寬2公尺十字路，把路推到邊上算剩下面積">
-<text x="220" y="30" text-anchor="middle" class="zf-b">十字小路：把路推到邊上</text><rect x="80" y="55" width="280" height="140" class="zf-ln zf-fill"/><rect x="80" y="112" width="280" height="26" class="zf-ln zf-fill zf-acc"/><rect x="207" y="55" width="26" height="140" class="zf-ln zf-fill zf-acc"/><text x="220" y="48" text-anchor="middle" class="zf-b">20 公尺</text><text x="392" y="130" text-anchor="middle" class="zf-b">14</text><text x="220" y="214" text-anchor="middle" class="zf-s">路寬 2 公尺，剩下 (20－2)×(14－2)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="十字路花園把路推到邊上，剩下長方形長寬各扣路寬">
+<rect x="48" y="84" width="248" height="180" class="zf-ln zf-fill" style="stroke-width:3.5"/><rect x="156.0" y="84" width="32" height="180" class="zf-ln zf-bg" style="stroke-width:2.5"/><rect x="48" y="158.0" width="248" height="32" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<text x="172" y="62" text-anchor="middle" style="font-size:25px;font-weight:700;">花園 16×10，路寬 2</text>
+<path d="M312 174 H340 M328 158 L344 174 L328 190" class="zf-ln zf-acc" style="stroke-width:4"/>
+<rect x="356" y="84" width="248" height="180" class="zf-ln zf-fill" style="stroke-width:3.5"/><rect x="356" y="84" width="32" height="180" class="zf-ln zf-bg" style="stroke-width:2.5"/><rect x="356" y="84" width="248" height="32" class="zf-ln zf-bg" style="stroke-width:2.5"/><rect x="388" y="116" width="216" height="148" class="zf-ln zf-acc" style="stroke-width:4"/>
+<text x="480" y="62" text-anchor="middle" class="zf-a" style="font-size:25px;font-weight:700;">把路推到邊上</text>
+<text x="496" y="186" text-anchor="middle" class="zf-a" style="font-size:24px;font-weight:700;">(16－2)×(10－2)</text>
+<text x="172" y="296" text-anchor="middle" class="zf-m" style="font-size:25px;">十字路</text>
+<text x="480" y="296" text-anchor="middle" class="zf-m" style="font-size:25px;">剩下一個長方形</text>
+<text x="320" y="338" text-anchor="middle" style="font-size:27px;font-weight:700;">長和寬各扣掉一個路寬</text>
 </svg>

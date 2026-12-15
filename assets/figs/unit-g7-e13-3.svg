@@ -1,14 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="應用問題（一）：先找不變的量：盈虧分配、成本定價打折、年齡問題、連續奇數與月曆規律">
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="59" text-anchor="middle" class="zf-s zf-b">盈虧分配</text>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="103" text-anchor="middle" class="zf-s zf-b">成本定價打折</text>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="147" text-anchor="middle" class="zf-s zf-b">年齡問題</text>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="191" text-anchor="middle" class="zf-s zf-b">連續奇數與月曆規律</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="同一總數兩種分法畫成等長長條,令兩種表示法相等列方程式">
+<text x="320" y="56" text-anchor="middle" style="font-size:28px" class="zf-b">總數不變，兩種分法一樣長</text><rect x="80" y="96" width="264.0" height="60" class="zf-ln zf-fill"/><text x="212.0" y="135.0" text-anchor="middle" style="font-size:25px" class="zf-a zf-b">分法一：每人 3 個</text><rect x="344.0" y="96" width="216.0" height="60" class="zf-ln zf-fill2"/><text x="452.0" y="135.0" text-anchor="middle" style="font-size:25px" class="zf-tr zf-b">多 5</text><rect x="80" y="196" width="360.0" height="60" class="zf-ln zf-fill"/><text x="260.0" y="235.0" text-anchor="middle" style="font-size:25px" class="zf-a zf-b">分法二：每人 4 個</text><rect x="440.0" y="196" width="120.0" height="60" class="zf-ln zf-fill2"/><text x="500.0" y="235.0" text-anchor="middle" style="font-size:25px" class="zf-tr zf-b">少 3</text><line x1="80" y1="84" x2="80" y2="268" class="zf-ln zf-mut zf-dash" stroke-width="2"/><line x1="560" y1="84" x2="560" y2="268" class="zf-ln zf-mut zf-dash" stroke-width="2"/><text x="320" y="322" text-anchor="middle" style="font-size:26px" class="zf-b">兩條一樣長 → 令它們相等列式</text>
 </svg>

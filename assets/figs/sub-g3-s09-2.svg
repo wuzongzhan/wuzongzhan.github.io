@@ -1,3 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 114" class="zf" role="img" aria-label="長條平分 9 份，塗 2 份再塗 4 份共 6 份">
-<rect x="15.0" y="25" width="23.3" height="34" class="zf-ln zf-fill"/><rect x="38.3" y="25" width="23.3" height="34" class="zf-ln zf-fill"/><rect x="61.6" y="25" width="23.3" height="34" class="zf-ln zf-fill"/><rect x="84.9" y="25" width="23.3" height="34" class="zf-ln zf-fill"/><rect x="108.2" y="25" width="23.3" height="34" class="zf-ln zf-fill"/><rect x="131.5" y="25" width="23.3" height="34" class="zf-ln zf-fill"/><rect x="154.8" y="25" width="23.3" height="34" class="zf-ln zf-bg"/><rect x="178.1" y="25" width="23.3" height="34" class="zf-ln zf-bg"/><rect x="201.4" y="25" width="23.3" height="34" class="zf-ln zf-bg"/><text x="38" y="80" text-anchor="middle" class="zf-s">2/9</text><text x="108" y="80" text-anchor="middle" class="zf-s">4/9</text><text x="120" y="104" text-anchor="middle" class="zf-s">平分 9 份，2 份加 4 份共 6 份</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="長條平分7份，先塗2份再塗3份，共5份">
+<rect x="68" y="130" width="72" height="84" class="zf-ln zf-fill" style="stroke-width:3"/>
+<rect x="140" y="130" width="72" height="84" class="zf-ln zf-fill" style="stroke-width:3"/>
+<rect x="212" y="130" width="72" height="84" class="zf-ln zf-fill2" style="stroke-width:3"/>
+<rect x="284" y="130" width="72" height="84" class="zf-ln zf-fill2" style="stroke-width:3"/>
+<rect x="356" y="130" width="72" height="84" class="zf-ln zf-fill2" style="stroke-width:3"/>
+<rect x="428" y="130" width="72" height="84" class="zf-ln zf-bg" style="stroke-width:3"/>
+<rect x="500" y="130" width="72" height="84" class="zf-ln zf-bg" style="stroke-width:3"/>
+<path d="M68 122 V112 H212 V122" class="zf-ln zf-acc" style="stroke-width:3"/><text x="140.0" y="96" text-anchor="middle" class="zf-a" style="font-size:30px;font-weight:700;">2/7</text>
+<path d="M212 122 V112 H428 V122" class="zf-ln zf-trap" style="stroke-width:3"/><text x="320.0" y="96" text-anchor="middle" class="zf-tr" style="font-size:30px;font-weight:700;">3/7</text>
+<path d="M68 226 V236 H428 V226" class="zf-ln zf-acc" style="stroke-width:3"/><text x="248.0" y="280" text-anchor="middle" class="zf-a" style="font-size:30px;font-weight:700;">共 5/7</text>
+<text x="320" y="338" text-anchor="middle" style="font-size:27px;font-weight:700;">每份一樣大：2 份＋3 份，分母 7 不變</text>
 </svg>

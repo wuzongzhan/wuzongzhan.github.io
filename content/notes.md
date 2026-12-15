@@ -34,6 +34,19 @@ count.textContent=n;}
 [q,grade,stage,sem,exam].forEach(function(el){el.addEventListener('input',apply);el.addEventListener('change',apply);});apply();})();
 </script>
 
+<script>
+(function(){var cache={};
+document.addEventListener('click',function(e){var btn=e.target.closest('.zz-note__toggle');if(!btn)return;
+var card=btn.closest('.zz-note'),body=card.querySelector('.zz-note__body');
+if(!body.hidden){body.hidden=true;btn.textContent='展開重點';btn.setAttribute('aria-expanded','false');return;}
+function show(html){body.innerHTML=html;body.hidden=false;btn.textContent='收合';btn.setAttribute('aria-expanded','true');
+if(window.renderMathInElement)renderMathInElement(body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});}
+var stage=card.dataset.stage;
+if(cache[stage]){show(cache[stage][card.id]||'');return;}
+btn.textContent='載入中…';
+fetch(window.__zzNotesBodies[stage]).then(function(r){return r.json();}).then(function(d){cache[stage]=d;show(d[card.id]||'');}).catch(function(){btn.textContent='載入失敗，再點一次';});});})();
+</script>
+
 ## 國小
 
 {{< notes kind="unit" stage="elem" >}}

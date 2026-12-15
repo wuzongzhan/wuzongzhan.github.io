@@ -1,10 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="比例分配：總量除以總份數">
-<rect x="60" y="60" width="60" height="34" class="zf-ln zf-fill"/>
-<text x="90.0" y="82" text-anchor="middle" class="zf-s">2 份</text>
-<rect x="60" y="120" width="90" height="34" class="zf-ln zf-fill"/>
-<text x="105.0" y="142" text-anchor="middle" class="zf-s">3 份</text>
-<rect x="60" y="180" width="150" height="34" class="zf-ln zf-fill"/>
-<text x="135.0" y="202" text-anchor="middle" class="zf-s">5 份</text>
-<text x="135" y="245" text-anchor="middle" class="zf-s">每份 = k</text>
-<text x="400" y="95" text-anchor="middle" class="zf-b zf-a zf-l">比例分配</text><text x="400" y="140" text-anchor="middle" class="zf-s zf-m">看圖記關係</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="總量切成十等份，按二三五份分配的長條">
+<line x1="70" y1="92" x2="570" y2="92" class="zf-ln"/>
+<line x1="70" y1="82" x2="70" y2="102" class="zf-ln"/>
+<line x1="570" y1="82" x2="570" y2="102" class="zf-ln"/>
+<text x="320" y="72" text-anchor="middle" class="zf-b" style="font-size:28px">總量 = 10 份</text>
+<rect x="70" y="122" width="50" height="84" class="zf-ln zf-fill"/>
+<rect x="120" y="122" width="50" height="84" class="zf-ln zf-fill"/>
+<text x="120" y="174" text-anchor="middle" class="zf-b" style="font-size:29px">2 份</text>
+<rect x="170" y="122" width="50" height="84" class="zf-ln zf-fillm"/>
+<rect x="220" y="122" width="50" height="84" class="zf-ln zf-fillm"/>
+<rect x="270" y="122" width="50" height="84" class="zf-ln zf-fillm"/>
+<text x="245" y="174" text-anchor="middle" class="zf-b" style="font-size:29px">3 份</text>
+<rect x="320" y="122" width="50" height="84" class="zf-ln zf-fill2"/>
+<rect x="370" y="122" width="50" height="84" class="zf-ln zf-fill2"/>
+<rect x="420" y="122" width="50" height="84" class="zf-ln zf-fill2"/>
+<rect x="470" y="122" width="50" height="84" class="zf-ln zf-fill2"/>
+<rect x="520" y="122" width="50" height="84" class="zf-ln zf-fill2"/>
+<text x="445" y="174" text-anchor="middle" class="zf-b" style="font-size:29px">5 份</text>
+<text x="320" y="248" text-anchor="middle" class="zf-b zf-a" style="font-size:27px">每份 = k</text>
+<text x="320" y="342" text-anchor="middle" class="zf-b zf-a" style="font-size:27px">先求每份，再乘各人的份數</text>
 </svg>

@@ -1,3 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190" class="zf" role="img" aria-label="長五寬三高二長方體展開圖">
-<rect x="110" y="78" width="70" height="28" class="zf-ln zf-fill"/><text x="145.0" y="96.0" text-anchor="middle" class="zf-s">5×2</text><rect x="110" y="36" width="70" height="42" class="zf-ln zf-fill"/><text x="145.0" y="61.0" text-anchor="middle" class="zf-s">5×3</text><rect x="110" y="106" width="70" height="42" class="zf-ln zf-fill"/><text x="145.0" y="131.0" text-anchor="middle" class="zf-s">5×3</text><rect x="68" y="78" width="42" height="28" class="zf-ln zf-fill"/><text x="89.0" y="96.0" text-anchor="middle" class="zf-s">3×2</text><rect x="180" y="78" width="42" height="28" class="zf-ln zf-fill"/><text x="201.0" y="96.0" text-anchor="middle" class="zf-s">3×2</text><rect x="110" y="8" width="70" height="28" class="zf-ln zf-fill"/><text x="145.0" y="26.0" text-anchor="middle" class="zf-s">5×2</text><text x="160" y="182" text-anchor="middle" class="zf-s">三組相對面，每組算一個再乘 2</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="長方體三個可見面與三組相對面，每組乘2">
+<polygon points="64,150 122,102 290,102 232,150" class="zf-ln zf-fill" style="stroke-width:3.5"/>
+<polygon points="232,150 290,102 290,194 232,242" class="zf-ln zf-fillm" style="stroke-width:3.5"/>
+<rect x="64" y="150" width="168" height="92" class="zf-ln zf-fill2" style="stroke-width:3.5"/>
+<text x="177.0" y="136.0" text-anchor="middle" class="zf-a" style="font-size:27px;font-weight:700;">5×3</text>
+<text x="148.0" y="206.0" text-anchor="middle" class="zf-tr" style="font-size:27px;font-weight:700;">5×2</text>
+<text x="261.0" y="182.0" text-anchor="middle" style="font-size:25px;font-weight:700;">3×2</text>
+<text x="178" y="292" text-anchor="middle" class="zf-m" style="font-size:25px;">長 5、寬 3、高 2</text>
+<text x="356" y="98.0" text-anchor="end" style="font-size:26px;font-weight:700;">上下</text>
+<rect x="394" y="68" width="118" height="64" class="zf-ln zf-fill" style="stroke-width:2.5"/>
+<rect x="380" y="56" width="118" height="64" class="zf-ln zf-bg" style="stroke-width:3"/>
+<rect x="380" y="56" width="118" height="64" class="zf-ln zf-fill" style="stroke-width:3"/>
+<text x="439.0" y="98.0" text-anchor="middle" style="font-size:25px;font-weight:700;">5×3</text>
+<text x="536" y="98.0" text-anchor="middle" class="zf-a" style="font-size:28px;font-weight:700;">×2</text>
+<text x="356" y="186.0" text-anchor="end" style="font-size:26px;font-weight:700;">前後</text>
+<rect x="394" y="166" width="118" height="44" class="zf-ln zf-fill2" style="stroke-width:2.5"/>
+<rect x="380" y="154" width="118" height="44" class="zf-ln zf-bg" style="stroke-width:3"/>
+<rect x="380" y="154" width="118" height="44" class="zf-ln zf-fill2" style="stroke-width:3"/>
+<text x="439.0" y="186.0" text-anchor="middle" style="font-size:25px;font-weight:700;">5×2</text>
+<text x="536" y="186.0" text-anchor="middle" class="zf-a" style="font-size:28px;font-weight:700;">×2</text>
+<text x="356" y="264.0" text-anchor="end" style="font-size:26px;font-weight:700;">左右</text>
+<rect x="394" y="244" width="72" height="44" class="zf-ln zf-fillm" style="stroke-width:2.5"/>
+<rect x="380" y="232" width="72" height="44" class="zf-ln zf-bg" style="stroke-width:3"/>
+<rect x="380" y="232" width="72" height="44" class="zf-ln zf-fillm" style="stroke-width:3"/>
+<text x="416.0" y="264.0" text-anchor="middle" style="font-size:25px;font-weight:700;">3×2</text>
+<text x="536" y="264.0" text-anchor="middle" class="zf-a" style="font-size:28px;font-weight:700;">×2</text>
+<text x="320" y="338" text-anchor="middle" style="font-size:27px;font-weight:700;">三組相對面，每組算一個再乘 2</text>
 </svg>

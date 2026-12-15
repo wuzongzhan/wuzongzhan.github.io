@@ -1,14 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="應用問題（二）：行程抓時間、幾何抓周長：人數異動與比例倍數、來回速率、幾何周長與邊長增減、同時間行程差與預算方案">
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="32" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="59" text-anchor="middle" class="zf-s zf-b">人數異動與比例倍數</text>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="76" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="103" text-anchor="middle" class="zf-s zf-b">來回速率</text>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="120" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="147" text-anchor="middle" class="zf-s zf-b">幾何周長與邊長增減</text>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="164" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="191" text-anchor="middle" class="zf-s zf-b">同時間行程差與預算方案</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="從A到B的路線分成三段,每段是一小時走的速率距離,合起來是總距離">
+<text x="320" y="60" text-anchor="middle" style="font-size:30px" class="zf-b">距離 = 速率 × 時間</text><circle cx="90" cy="190" r="12" class="zf-solid zf-acc"/><text x="90" y="150" text-anchor="middle" style="font-size:32px" class="zf-a zf-b">A</text><circle cx="550" cy="190" r="12" class="zf-solid zf-trap"/><text x="550" y="150" text-anchor="middle" style="font-size:32px" class="zf-tr zf-b">B</text><line x1="104.0" y1="190" x2="229.33333333333334" y2="190" class="zf-ln zf-acc" stroke-width="4"/><polygon points="229.33333333333334,190 217.9,196.1 217.9,183.9" class="zf-solid zf-acc"/><text x="166.66666666666669" y="244" text-anchor="middle" style="font-size:24px" class="zf-a">1 小時</text><text x="166.66666666666669" y="150" text-anchor="middle" style="font-size:24px" class="zf-m">速率</text><line x1="257.33333333333337" y1="190" x2="382.6666666666667" y2="190" class="zf-ln zf-acc" stroke-width="4"/><polygon points="382.6666666666667,190 371.2,196.1 371.2,183.9" class="zf-solid zf-acc"/><text x="320.0" y="244" text-anchor="middle" style="font-size:24px" class="zf-a">1 小時</text><text x="320.0" y="150" text-anchor="middle" style="font-size:24px" class="zf-m">速率</text><line x1="243.33333333333334" y1="172" x2="243.33333333333334" y2="208" class="zf-ln zf-mut" stroke-width="2.5"/><line x1="410.6666666666667" y1="190" x2="536.0" y2="190" class="zf-ln zf-acc" stroke-width="4"/><polygon points="536.0,190 524.5,196.1 524.5,183.9" class="zf-solid zf-acc"/><text x="473.33333333333337" y="244" text-anchor="middle" style="font-size:24px" class="zf-a">1 小時</text><text x="473.33333333333337" y="150" text-anchor="middle" style="font-size:24px" class="zf-m">速率</text><line x1="396.6666666666667" y1="172" x2="396.6666666666667" y2="208" class="zf-ln zf-mut" stroke-width="2.5"/><line x1="90" y1="292" x2="550" y2="292" class="zf-ln zf-acc" stroke-width="3"/><line x1="90" y1="284" x2="90" y2="300" class="zf-ln zf-acc" stroke-width="3"/><line x1="550" y1="284" x2="550" y2="300" class="zf-ln zf-acc" stroke-width="3"/><text x="320.0" y="328" text-anchor="middle" style="font-size:27px" class="zf-a zf-b">總距離</text>
 </svg>

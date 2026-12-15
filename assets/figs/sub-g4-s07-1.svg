@@ -1,3 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="長度單位公里公尺公分毫米，進率依序1000、100、10">
-<text x="220" y="32" text-anchor="middle" class="zf-b">長度單位：大換小乘進率，小換大除以進率</text><rect x="52" y="70" width="76" height="48" class="zf-ln zf-fill"/><text x="90" y="100" text-anchor="middle" class="zf-b zf-l">公里</text><text x="136" y="92" text-anchor="middle" class="zf-a zf-b">→</text><text x="136" y="138" text-anchor="middle" class="zf-a zf-s">×1000</text><rect x="144" y="70" width="76" height="48" class="zf-ln zf-fill"/><text x="182" y="100" text-anchor="middle" class="zf-b zf-l">公尺</text><text x="228" y="92" text-anchor="middle" class="zf-a zf-b">→</text><text x="228" y="138" text-anchor="middle" class="zf-a zf-s">×100</text><rect x="236" y="70" width="76" height="48" class="zf-ln zf-fill"/><text x="274" y="100" text-anchor="middle" class="zf-b zf-l">公分</text><text x="320" y="92" text-anchor="middle" class="zf-a zf-b">→</text><text x="320" y="138" text-anchor="middle" class="zf-a zf-s">×10</text><rect x="328" y="70" width="76" height="48" class="zf-ln zf-fill"/><text x="366" y="100" text-anchor="middle" class="zf-b zf-l">毫米</text><text x="220" y="168" text-anchor="middle" class="zf-b">1 公里＝1000 公尺，1 公尺＝100 公分，1 公分＝10 毫米</text><text x="220" y="196" text-anchor="middle" class="zf-s">4 公尺 6 公分＝406 公分，中間補 0</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="長度單位放大圖：1公里是1000公尺，1公尺切10段，1公分切10毫米">
+<line x1="150" y1="52" x2="570" y2="52" class="zf-ln" style="stroke-width:3"/>
+<path d="M150 52 l16 -8 v16 Z" class="zf-solid"/>
+<path d="M570 52 l-16 -8 v16 Z" class="zf-solid"/>
+<text x="360" y="40" text-anchor="middle" style="font-size:26px;font-weight:700;">1 公里＝1000 個 1 公尺</text>
+<text x="140" y="116" text-anchor="end" style="font-size:26px;font-weight:700;">1 公尺</text>
+<rect x="156.0" y="86" width="41.4" height="40" class="zf-ln zf-fill2" style="stroke-width:2.5"/>
+<rect x="197.4" y="86" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="238.8" y="86" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="280.2" y="86" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="321.6" y="86" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="363.0" y="86" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="404.4" y="86" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="445.8" y="86" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="487.2" y="86" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="528.6" y="86" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<text x="140" y="152" text-anchor="end" class="zf-m" style="font-size:21px;">每段10公分</text>
+<line x1="156" y1="126" x2="156" y2="162" class="zf-ln zf-trap zf-dash" style="stroke-width:2.5"/>
+<line x1="197.4" y1="126" x2="570" y2="162" class="zf-ln zf-trap zf-dash" style="stroke-width:2.5"/>
+<text x="140" y="192" text-anchor="end" style="font-size:26px;font-weight:700;">10 公分</text>
+<rect x="156.0" y="162" width="41.4" height="40" class="zf-ln zf-fill2" style="stroke-width:2.5"/>
+<rect x="197.4" y="162" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="238.8" y="162" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="280.2" y="162" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="321.6" y="162" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="363.0" y="162" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="404.4" y="162" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="445.8" y="162" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="487.2" y="162" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="528.6" y="162" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<text x="140" y="228" text-anchor="end" class="zf-m" style="font-size:21px;">每段1公分</text>
+<line x1="156" y1="202" x2="156" y2="238" class="zf-ln zf-trap zf-dash" style="stroke-width:2.5"/>
+<line x1="197.4" y1="202" x2="570" y2="238" class="zf-ln zf-trap zf-dash" style="stroke-width:2.5"/>
+<text x="140" y="268" text-anchor="end" style="font-size:26px;font-weight:700;">1 公分</text>
+<rect x="156.0" y="238" width="41.4" height="40" class="zf-ln zf-fill2" style="stroke-width:2.5"/>
+<rect x="197.4" y="238" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="238.8" y="238" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="280.2" y="238" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="321.6" y="238" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="363.0" y="238" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="404.4" y="238" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="445.8" y="238" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="487.2" y="238" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<rect x="528.6" y="238" width="41.4" height="40" class="zf-ln zf-bg" style="stroke-width:2.5"/>
+<text x="140" y="304" text-anchor="end" class="zf-m" style="font-size:21px;">每段1毫米</text>
+<text x="320" y="338" text-anchor="middle" style="font-size:27px;font-weight:700;">放大看：每放大一級，切成 10 份</text>
 </svg>

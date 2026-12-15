@@ -1,3 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="全部結果分成至少一個與一個都沒有兩部分，機率相加為一">
-<rect x="55.0" y="55.0" width="265.0" height="160.0" class="zf-ln"/><rect x="55.0" y="55.0" width="265.0" height="160.0" class="zf-ln zf-fill"/><rect x="235.0" y="140.0" width="85.0" height="75.0" class="zf-ln zf-fill2"/><rect x="235.0" y="140.0" width="85.0" height="75.0" class="zf-ln zf-trap"/><text x="150.0" y="115.0" text-anchor="middle" class="zf-b zf-a zf-l">至少一個</text><text x="277.0" y="175.0" text-anchor="middle" class="zf-s zf-tr">一個都</text><text x="277.0" y="196.0" text-anchor="middle" class="zf-s zf-tr">沒有</text><text x="187.0" y="40.0" text-anchor="middle" class="zf-s zf-m">全部結果</text><text x="430.0" y="95.0" text-anchor="middle" class="zf-b zf-a zf-l">餘事件</text><text x="430.0" y="128.0" text-anchor="middle" class="zf-s">至少 = 1 − 都沒有</text><text x="430.0" y="168.0" text-anchor="middle" class="zf-s zf-m">防漏算</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="三硬幣樹狀圖八個結果，亮起全反這一個餘事件">
+<line x1="80" y1="165" x2="215" y2="85" class="zf-thin"/>
+<line x1="80" y1="165" x2="215" y2="245" class="zf-thin"/>
+<line x1="215" y1="85" x2="350" y2="45" class="zf-thin"/>
+<line x1="215" y1="85" x2="350" y2="125" class="zf-thin"/>
+<line x1="215" y1="245" x2="350" y2="205" class="zf-thin"/>
+<line x1="215" y1="245" x2="350" y2="285" class="zf-thin"/>
+<line x1="350" y1="45" x2="485" y2="25" class="zf-thin"/>
+<line x1="350" y1="45" x2="485" y2="65" class="zf-thin"/>
+<line x1="350" y1="125" x2="485" y2="105" class="zf-thin"/>
+<line x1="350" y1="125" x2="485" y2="145" class="zf-thin"/>
+<line x1="350" y1="205" x2="485" y2="185" class="zf-thin"/>
+<line x1="350" y1="205" x2="485" y2="225" class="zf-thin"/>
+<line x1="350" y1="285" x2="485" y2="265" class="zf-thin"/>
+<line x1="350" y1="285" x2="485" y2="305" class="zf-ln zf-trap"/>
+<circle cx="80" cy="165" r="6" class="zf-solid zf-mut"/>
+<circle cx="215" cy="85" r="6" class="zf-solid zf-mut"/>
+<circle cx="215" cy="245" r="6" class="zf-solid zf-mut"/>
+<circle cx="350" cy="45" r="6" class="zf-solid zf-mut"/>
+<circle cx="350" cy="125" r="6" class="zf-solid zf-mut"/>
+<circle cx="350" cy="205" r="6" class="zf-solid zf-mut"/>
+<circle cx="350" cy="285" r="6" class="zf-solid zf-mut"/>
+<circle cx="485" cy="25" r="6" class="zf-solid zf-mut"/>
+<circle cx="485" cy="65" r="6" class="zf-solid zf-mut"/>
+<circle cx="485" cy="105" r="6" class="zf-solid zf-mut"/>
+<circle cx="485" cy="145" r="6" class="zf-solid zf-mut"/>
+<circle cx="485" cy="185" r="6" class="zf-solid zf-mut"/>
+<circle cx="485" cy="225" r="6" class="zf-solid zf-mut"/>
+<circle cx="485" cy="265" r="6" class="zf-solid zf-mut"/>
+<circle cx="485" cy="305" r="9" class="zf-solid zf-trap"/>
+<text x="148" y="110" text-anchor="middle" class="zf-b" style="font-size:24px">正</text>
+<text x="148" y="232" text-anchor="middle" class="zf-b" style="font-size:24px">反</text>
+<text x="545" y="313" text-anchor="middle" class="zf-b zf-tr" style="font-size:26px">全反</text>
+<text x="545" y="33" text-anchor="middle" class="zf-m" style="font-size:24px">全正</text>
+<text x="320" y="342" text-anchor="middle" class="zf-b zf-a" style="font-size:27px">至少一正 = 全部 − 全反，只算餘事件</text>
 </svg>

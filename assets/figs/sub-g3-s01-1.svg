@@ -1,3 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" class="zf" role="img" aria-label="位值表：4826 的千百十個位">
-<rect x="20" y="15" width="50" height="40" class="zf-ln zf-bg"/><text x="45" y="42" text-anchor="middle" class="zf-l zf-b">4</text><text x="45" y="72" text-anchor="middle" class="zf-s">千位</text><rect x="70" y="15" width="50" height="40" class="zf-ln zf-bg"/><text x="95" y="42" text-anchor="middle" class="zf-l zf-b">8</text><text x="95" y="72" text-anchor="middle" class="zf-s">百位</text><rect x="120" y="15" width="50" height="40" class="zf-ln zf-bg"/><text x="145" y="42" text-anchor="middle" class="zf-l zf-b">2</text><text x="145" y="72" text-anchor="middle" class="zf-s">十位</text><rect x="170" y="15" width="50" height="40" class="zf-ln zf-bg"/><text x="195" y="42" text-anchor="middle" class="zf-l zf-b">6</text><text x="195" y="72" text-anchor="middle" class="zf-s">個位</text><text x="120" y="92" text-anchor="middle" class="zf-s">4826：4 個千、8 個百、2 個十、6 個一</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="位值積木圖：3057 是3個千、0個百、5個十、7個一，0要占位">
+<text x="110" y="58" text-anchor="middle" style="font-size:46px;font-weight:700;">3</text>
+<text x="110" y="94" text-anchor="middle" class="zf-m" style="font-size:25px;">千位</text>
+<text x="240" y="58" text-anchor="middle" class="zf-a" style="font-size:46px;font-weight:700;">0</text>
+<text x="240" y="94" text-anchor="middle" class="zf-m" style="font-size:25px;">百位</text>
+<text x="370" y="58" text-anchor="middle" style="font-size:46px;font-weight:700;">5</text>
+<text x="370" y="94" text-anchor="middle" class="zf-m" style="font-size:25px;">十位</text>
+<text x="500" y="58" text-anchor="middle" style="font-size:46px;font-weight:700;">7</text>
+<text x="500" y="94" text-anchor="middle" class="zf-m" style="font-size:25px;">個位</text>
+<rect x="52" y="116" width="58" height="58" class="zf-ln zf-fill" style="stroke-width:3"/>
+<text x="81" y="154" text-anchor="middle" class="zf-a" style="font-size:21px;font-weight:700;">1000</text>
+<rect x="118" y="116" width="58" height="58" class="zf-ln zf-fill" style="stroke-width:3"/>
+<text x="147" y="154" text-anchor="middle" class="zf-a" style="font-size:21px;font-weight:700;">1000</text>
+<rect x="85" y="184" width="58" height="58" class="zf-ln zf-fill" style="stroke-width:3"/>
+<text x="114" y="222" text-anchor="middle" class="zf-a" style="font-size:21px;font-weight:700;">1000</text>
+<rect x="192" y="126" width="96" height="110" class="zf-ln zf-dash zf-mut" style="stroke-width:3"/>
+<text x="240" y="176" text-anchor="middle" class="zf-tr" style="font-size:25px;font-weight:700;">沒有百</text>
+<text x="240" y="210" text-anchor="middle" class="zf-tr" style="font-size:25px;font-weight:700;">0 占位</text>
+<rect x="318" y="126" width="15" height="110" class="zf-ln zf-fill2" style="stroke-width:2.5"/>
+<line x1="318" y1="137" x2="333" y2="137" class="zf-thin"/>
+<line x1="318" y1="148" x2="333" y2="148" class="zf-thin"/>
+<line x1="318" y1="159" x2="333" y2="159" class="zf-thin"/>
+<line x1="318" y1="170" x2="333" y2="170" class="zf-thin"/>
+<line x1="318" y1="181" x2="333" y2="181" class="zf-thin"/>
+<line x1="318" y1="192" x2="333" y2="192" class="zf-thin"/>
+<line x1="318" y1="203" x2="333" y2="203" class="zf-thin"/>
+<line x1="318" y1="214" x2="333" y2="214" class="zf-thin"/>
+<line x1="318" y1="225" x2="333" y2="225" class="zf-thin"/>
+<rect x="340" y="126" width="15" height="110" class="zf-ln zf-fill2" style="stroke-width:2.5"/>
+<line x1="340" y1="137" x2="355" y2="137" class="zf-thin"/>
+<line x1="340" y1="148" x2="355" y2="148" class="zf-thin"/>
+<line x1="340" y1="159" x2="355" y2="159" class="zf-thin"/>
+<line x1="340" y1="170" x2="355" y2="170" class="zf-thin"/>
+<line x1="340" y1="181" x2="355" y2="181" class="zf-thin"/>
+<line x1="340" y1="192" x2="355" y2="192" class="zf-thin"/>
+<line x1="340" y1="203" x2="355" y2="203" class="zf-thin"/>
+<line x1="340" y1="214" x2="355" y2="214" class="zf-thin"/>
+<line x1="340" y1="225" x2="355" y2="225" class="zf-thin"/>
+<rect x="362" y="126" width="15" height="110" class="zf-ln zf-fill2" style="stroke-width:2.5"/>
+<line x1="362" y1="137" x2="377" y2="137" class="zf-thin"/>
+<line x1="362" y1="148" x2="377" y2="148" class="zf-thin"/>
+<line x1="362" y1="159" x2="377" y2="159" class="zf-thin"/>
+<line x1="362" y1="170" x2="377" y2="170" class="zf-thin"/>
+<line x1="362" y1="181" x2="377" y2="181" class="zf-thin"/>
+<line x1="362" y1="192" x2="377" y2="192" class="zf-thin"/>
+<line x1="362" y1="203" x2="377" y2="203" class="zf-thin"/>
+<line x1="362" y1="214" x2="377" y2="214" class="zf-thin"/>
+<line x1="362" y1="225" x2="377" y2="225" class="zf-thin"/>
+<rect x="384" y="126" width="15" height="110" class="zf-ln zf-fill2" style="stroke-width:2.5"/>
+<line x1="384" y1="137" x2="399" y2="137" class="zf-thin"/>
+<line x1="384" y1="148" x2="399" y2="148" class="zf-thin"/>
+<line x1="384" y1="159" x2="399" y2="159" class="zf-thin"/>
+<line x1="384" y1="170" x2="399" y2="170" class="zf-thin"/>
+<line x1="384" y1="181" x2="399" y2="181" class="zf-thin"/>
+<line x1="384" y1="192" x2="399" y2="192" class="zf-thin"/>
+<line x1="384" y1="203" x2="399" y2="203" class="zf-thin"/>
+<line x1="384" y1="214" x2="399" y2="214" class="zf-thin"/>
+<line x1="384" y1="225" x2="399" y2="225" class="zf-thin"/>
+<rect x="406" y="126" width="15" height="110" class="zf-ln zf-fill2" style="stroke-width:2.5"/>
+<line x1="406" y1="137" x2="421" y2="137" class="zf-thin"/>
+<line x1="406" y1="148" x2="421" y2="148" class="zf-thin"/>
+<line x1="406" y1="159" x2="421" y2="159" class="zf-thin"/>
+<line x1="406" y1="170" x2="421" y2="170" class="zf-thin"/>
+<line x1="406" y1="181" x2="421" y2="181" class="zf-thin"/>
+<line x1="406" y1="192" x2="421" y2="192" class="zf-thin"/>
+<line x1="406" y1="203" x2="421" y2="203" class="zf-thin"/>
+<line x1="406" y1="214" x2="421" y2="214" class="zf-thin"/>
+<line x1="406" y1="225" x2="421" y2="225" class="zf-thin"/>
+<text x="370" y="282" text-anchor="middle" class="zf-m" style="font-size:24px;">5 個十</text>
+<rect x="452" y="140" width="24" height="24" class="zf-ln zf-fillm" style="stroke-width:2.5"/>
+<rect x="482" y="140" width="24" height="24" class="zf-ln zf-fillm" style="stroke-width:2.5"/>
+<rect x="512" y="140" width="24" height="24" class="zf-ln zf-fillm" style="stroke-width:2.5"/>
+<rect x="542" y="140" width="24" height="24" class="zf-ln zf-fillm" style="stroke-width:2.5"/>
+<rect x="452" y="184" width="24" height="24" class="zf-ln zf-fillm" style="stroke-width:2.5"/>
+<rect x="482" y="184" width="24" height="24" class="zf-ln zf-fillm" style="stroke-width:2.5"/>
+<rect x="512" y="184" width="24" height="24" class="zf-ln zf-fillm" style="stroke-width:2.5"/>
+<text x="500" y="282" text-anchor="middle" class="zf-m" style="font-size:24px;">7 個一</text>
+<text x="110" y="282" text-anchor="middle" class="zf-m" style="font-size:24px;">3 個千</text>
+<text x="320" y="338" text-anchor="middle" style="font-size:27px;font-weight:700;">3057 的 0 不能省，省掉就變 357</text>
 </svg>

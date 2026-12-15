@@ -1,19 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" class="zf" role="img" aria-label="平方根定義對照：根號只取正、平方根有正負">
-<rect x="40" y="36" width="200" height="42" class="zf-ln zf-fill"/>
-<text x="140.0" y="63" text-anchor="middle" class="zf-l zf-b">寫法</text>
-<rect x="240" y="36" width="240" height="42" class="zf-ln zf-fill"/>
-<text x="360.0" y="63" text-anchor="middle" class="zf-l zf-b">意思</text>
-<rect x="40" y="78" width="200" height="42" class="zf-ln zf-bg"/>
-<text x="140.0" y="105" text-anchor="middle" class="zf-l">√49</text>
-<rect x="240" y="78" width="240" height="42" class="zf-ln zf-bg"/>
-<text x="360.0" y="105" text-anchor="middle" class="zf-l">只取 7</text>
-<rect x="40" y="120" width="200" height="42" class="zf-ln zf-bg"/>
-<text x="140.0" y="147" text-anchor="middle" class="zf-l">49 的平方根</text>
-<rect x="240" y="120" width="240" height="42" class="zf-ln zf-bg"/>
-<text x="360.0" y="147" text-anchor="middle" class="zf-l">±7</text>
-<rect x="40" y="162" width="200" height="42" class="zf-ln zf-bg"/>
-<text x="140.0" y="189" text-anchor="middle" class="zf-l">√((−7)²)</text>
-<rect x="240" y="162" width="240" height="42" class="zf-ln zf-bg"/>
-<text x="360.0" y="189" text-anchor="middle" class="zf-l">7</text>
-<text x="260" y="238" text-anchor="middle" class="zf-b zf-a">分清「平方根」與「√」</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="數線上負七與正七，根號四十九只指向正七">
+<line x1="60" y1="205" x2="575" y2="205" class="zf-ln zf-thick"/>
+<polygon points="582,205 570,210 570,200" class="zf-solid"/>
+<circle cx="150" cy="205" r="9" class="zf-solid zf-mut"/>
+<circle cx="320" cy="205" r="7" class="zf-solid"/>
+<circle cx="490" cy="205" r="11" class="zf-solid zf-acc"/>
+<text x="150" y="252" text-anchor="middle" class="zf-b" style="font-size:29px">−7</text>
+<text x="320" y="252" text-anchor="middle" class="" style="font-size:26px">0</text>
+<text x="490" y="252" text-anchor="middle" class="zf-b" style="font-size:29px">7</text>
+<text x="150" y="150" text-anchor="middle" class="zf-m" style="font-size:24px">49 的平方根之一</text>
+<text x="490" y="140" text-anchor="middle" class="zf-b zf-a" style="font-size:34px">√49 = 7</text>
+<text x="150" y="105" text-anchor="middle" class="zf-m" style="font-size:25px">(−7)² = 49</text>
+<text x="490" y="95" text-anchor="middle" class="" style="font-size:25px">7² = 49</text>
+<text x="320" y="342" text-anchor="middle" class="zf-b zf-a" style="font-size:27px">平方根有 ±7，√49 只取正的</text>
 </svg>

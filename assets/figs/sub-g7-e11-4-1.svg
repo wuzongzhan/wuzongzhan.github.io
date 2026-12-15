@@ -1,11 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="負底數括號陷阱：誰被平方：(-3)²:9、-3²:-9、(-2)³:-8">
-<rect x="90" y="54" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="54" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="81" text-anchor="middle" class="zf-s zf-b">(-3)²:9</text>
-<rect x="90" y="98" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="98" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="125" text-anchor="middle" class="zf-s zf-b">-3²:-9</text>
-<rect x="90" y="142" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="142" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="169" text-anchor="middle" class="zf-s zf-b">(-2)³:-8</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="左邊括號涵蓋負3平方得9,右邊平方只管3、負號在外面得負9">
+<text x="175" y="120" text-anchor="middle" style="font-size:56px" class="zf-b">(−3)²</text><text x="465" y="120" text-anchor="middle" style="font-size:56px" class="zf-b">−3²</text><line x1="108" y1="148" x2="218" y2="148" class="zf-ln zf-acc" stroke-width="3"/><line x1="108" y1="140" x2="108" y2="156" class="zf-ln zf-acc" stroke-width="3"/><line x1="218" y1="140" x2="218" y2="156" class="zf-ln zf-acc" stroke-width="3"/><text x="163.0" y="184" text-anchor="middle" style="font-size:24px" class="zf-a zf-b">底數是 −3</text><line x1="465" y1="148" x2="505" y2="148" class="zf-ln zf-trap" stroke-width="3"/><line x1="465" y1="140" x2="465" y2="156" class="zf-ln zf-trap" stroke-width="3"/><line x1="505" y1="140" x2="505" y2="156" class="zf-ln zf-trap" stroke-width="3"/><text x="485.0" y="184" text-anchor="middle" style="font-size:24px" class="zf-tr zf-b">底數只有 3</text><text x="175" y="262" text-anchor="middle" style="font-size:44px" class="zf-a zf-b">= 9</text><text x="465" y="262" text-anchor="middle" style="font-size:44px" class="zf-tr zf-b">= −9</text><line x1="320" y1="50" x2="320" y2="300" class="zf-ln zf-mut zf-dash" stroke-width="2"/><text x="320" y="344" text-anchor="middle" style="font-size:24px" class="zf-m">括號決定負號在不在底數裡</text>
 </svg>

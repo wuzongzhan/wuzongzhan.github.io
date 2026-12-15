@@ -1,11 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="方程式圖形：解就是直線上的點：已知兩點求直線與點在直線上、兩直線交點與水平鉛垂線、直線與兩軸圍成三角形面積">
-<rect x="90" y="54" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="54" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="81" text-anchor="middle" class="zf-s zf-b">已知兩點求直線與點在直線上</text>
-<rect x="90" y="98" width="340" height="38" rx="8" class="zf-fillm"/>
-<rect x="90" y="98" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="125" text-anchor="middle" class="zf-s zf-b">兩直線交點與水平鉛垂線</text>
-<rect x="90" y="142" width="340" height="38" rx="8" class="zf-fill"/>
-<rect x="90" y="142" width="340" height="38" rx="8" class="zf-ln zf-thin"/>
-<text x="260" y="169" text-anchor="middle" class="zf-s zf-b">直線與兩軸圍成三角形面積</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="坐標平面上兩條直線相交於一點,交點就是聯立方程式的解">
+<line x1="110" y1="310" x2="550" y2="310" class="zf-ln" stroke-width="3"/><polygon points="550,310 538.5,316.1 538.5,303.9" class="zf-solid"/><line x1="110" y1="310" x2="110" y2="50" class="zf-ln" stroke-width="3"/><polygon points="110,50 116.1,61.5 103.9,61.5" class="zf-solid"/><text x="562" y="318" text-anchor="middle" style="font-size:26px" class="zf-b zf-i">x</text><text x="94" y="44" text-anchor="middle" style="font-size:26px" class="zf-b zf-i">y</text><line x1="150" y1="290" x2="510" y2="70" class="zf-ln zf-acc" stroke-width="4"/><line x1="150" y1="80" x2="510" y2="280" class="zf-ln zf-trap" stroke-width="4"/><circle cx="330" cy="180" r="11" class="zf-solid"/><text x="330" y="140" text-anchor="middle" style="font-size:28px" class="zf-b">交點</text><text x="330" y="108" text-anchor="middle" style="font-size:24px" class="zf-m">= 聯立的解</text><text x="492" y="60" text-anchor="middle" style="font-size:26px" class="zf-a zf-b">①</text><text x="492" y="312" text-anchor="middle" style="font-size:26px" class="zf-tr zf-b">②</text><text x="320" y="350" text-anchor="middle" style="font-size:24px" class="zf-m">交點同時在兩條線上 → 同時滿足兩式</text>
 </svg>
