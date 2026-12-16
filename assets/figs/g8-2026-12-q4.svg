@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="甲蠟燭長 24 公分可以燒 6 小時，乙蠟燭長 18 公分可以燒 9 小時，兩根同時點燃、均勻變短">
+<rect x="104" y="36" width="32" height="144" rx="3" class="zf-ln zf-fill2"/>
+<line x1="120" y1="36" x2="120" y2="26" class="zf-ln zf-thin"/>
+<polygon points="120,10 113,24 120,28 127,24" class="zf-ln zf-trap zf-fill"/>
+<text x="150" y="113" text-anchor="start" class="zf-b">24 公分</text>
+<text x="120" y="206" text-anchor="middle" class="zf-s zf-b">甲：燒 6 小時</text>
+<rect x="284" y="72" width="32" height="108" rx="3" class="zf-ln zf-fillm"/>
+<line x1="300" y1="72" x2="300" y2="62" class="zf-ln zf-thin"/>
+<polygon points="300,46 293,60 300,64 307,60" class="zf-ln zf-trap zf-fill"/>
+<text x="330" y="131" text-anchor="start" class="zf-b">18 公分</text>
+<text x="300" y="206" text-anchor="middle" class="zf-s zf-b">乙：燒 9 小時</text>
+<line x1="60" y1="180" x2="400" y2="180" class="zf-ln"/>
+</svg>

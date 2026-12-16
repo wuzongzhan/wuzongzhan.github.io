@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 200" class="zf" role="img" aria-label="從家到學校同一段路。每分鐘騎 240 公尺，早 5 分鐘到；每分鐘騎 180 公尺，遲到 3 分鐘。距離和出門到上課的時間是問號">
+<rect x="20" y="70" width="60" height="50" rx="6" class="zf-ln zf-fill2"/>
+<text x="50" y="100" text-anchor="middle" class="zf-b">家</text>
+<rect x="380" y="70" width="60" height="50" rx="6" class="zf-ln zf-fillm"/>
+<text x="410" y="100" text-anchor="middle" class="zf-b">學校</text>
+<line x1="88" y1="82" x2="372" y2="82" class="zf-ln zf-acc"/>
+<polygon points="372,82 364.8,85.5 364.8,78.5" class="zf-solid zf-acc"/>
+<text x="230" y="70" text-anchor="middle" class="zf-s zf-a">每分鐘 240 公尺 → 早到 5 分鐘</text>
+<line x1="88" y1="110" x2="372" y2="110" class="zf-ln zf-trap"/>
+<polygon points="372,110 364.8,113.5 364.8,106.5" class="zf-solid zf-trap"/>
+<text x="230" y="134" text-anchor="middle" class="zf-s zf-tr">每分鐘 180 公尺 → 遲到 3 分鐘</text>
+<text x="230" y="180" text-anchor="middle" class="zf-b">距離 ？公尺　出門到上課 ？分鐘</text>
+</svg>

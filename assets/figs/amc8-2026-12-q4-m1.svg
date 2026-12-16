@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" class="zf" role="img" aria-label="表格：n 等於 2 的 a 次方乘 3 的 b 次方。2n 是平方數要 a 加 1、b 是偶數；3n 是立方數要 a、b 加 1 是 3 的倍數；最小 a 等於 3，b 等於 2">
+<line x1="20" y1="20" x2="20" y2="180" class="zf-ln zf-thin"/>
+<line x1="180" y1="20" x2="180" y2="180" class="zf-ln zf-thin"/>
+<line x1="320" y1="20" x2="320" y2="180" class="zf-ln zf-thin"/>
+<line x1="460" y1="20" x2="460" y2="180" class="zf-ln zf-thin"/>
+<line x1="20" y1="20" x2="460" y2="20" class="zf-ln zf-thin"/>
+<line x1="20" y1="60" x2="460" y2="60" class="zf-ln zf-thin"/>
+<line x1="20" y1="100" x2="460" y2="100" class="zf-ln zf-thin"/>
+<line x1="20" y1="140" x2="460" y2="140" class="zf-ln zf-thin"/>
+<line x1="20" y1="180" x2="460" y2="180" class="zf-ln zf-thin"/>
+<rect x="20" y="20" width="440" height="40" class="zf-nostroke zf-fill2"/>
+<text x="100" y="46" text-anchor="middle" class="zf-b">條件</text>
+<text x="250" y="46" text-anchor="middle" class="zf-b">2 的次方 a</text>
+<text x="390" y="46" text-anchor="middle" class="zf-b">3 的次方 b</text>
+<text x="100" y="86" text-anchor="middle" class="zf-s">2n 是平方數</text>
+<text x="250" y="86" text-anchor="middle" class="zf-s">a + 1 是偶數</text>
+<text x="390" y="86" text-anchor="middle" class="zf-s">b 是偶數</text>
+<text x="100" y="126" text-anchor="middle" class="zf-s">3n 是立方數</text>
+<text x="250" y="126" text-anchor="middle" class="zf-s">a 是 3 的倍數</text>
+<text x="390" y="126" text-anchor="middle" class="zf-s">b + 1 是 3 的倍數</text>
+<text x="100" y="166" text-anchor="middle" class="zf-b zf-a">最小</text>
+<text x="250" y="166" text-anchor="middle" class="zf-b zf-a">a = 3</text>
+<text x="390" y="166" text-anchor="middle" class="zf-b zf-a">b = 2</text>
+</svg>
