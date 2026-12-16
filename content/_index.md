@@ -126,18 +126,16 @@ sections:
           pdf: /uploads/quiz-samples/g7/g7a-3.pdf
           pic: g7-trip
         - grade: 國二
-          topic: 梯形
-          hook: 等腰梯形三邊都是 6 公分，底角 60°，面積是多少？
-          cta: 看三種解法
-          url: courses/g8-math/#g8b-3-q7
-          pic: card-g8-trap
+          topic: 一元二次方程式
+          hook: 直角三角形兩股相差 1 公分，面積 210 平方公分，斜邊多長？
+          cta: 看解法
+          url: courses/g8-math/#g8a-3-q10
           pdf: /uploads/quiz-samples/g8/g8a-3.pdf
         - grade: 國三
-          topic: 相似形
-          hook: 身高 1.6 公尺的人走近路燈 2 公尺，影子從 2.4 公尺變成 1.6 公尺，路燈多高？
-          cta: 看兩種解法
-          url: courses/g9-math/#g9a-1-q7
-          pic: g9a-1-q7
+          topic: 三角形的外心、內心、重心
+          hook: 等腰三角形兩腰都是 10、底邊 12，外接圓半徑是多少？
+          cta: 看解法
+          url: courses/g9-math/#g9a-3-q5
           pdf: /uploads/quiz-samples/g9/g9a-3.pdf
   - block: zz-zones
     id: senior
