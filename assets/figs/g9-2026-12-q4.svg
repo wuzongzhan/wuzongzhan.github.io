@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="靠著長 12 公尺的牆圍長方形菜園，靠牆的邊不用籬笆，另外三邊用掉 36 公尺籬笆；和牆垂直的邊是 x，和牆平行的邊是 36 減 2x，不能超過 12">
+<rect x="60" y="30" width="300" height="14" class="zf-nostroke zf-fillm"/>
+<line x1="60" y1="44" x2="360" y2="44" class="zf-ln zf-thick"/>
+<text x="210" y="24" text-anchor="middle" class="zf-s zf-b">牆長 12 公尺</text>
+<polyline points="150,44 150,170 300,170 300,44" class="zf-ln zf-acc zf-thick"/>
+<rect x="152" y="46" width="146" height="122" class="zf-nostroke zf-fill2"/>
+<text x="225" y="112" text-anchor="middle" class="zf-b">菜園</text>
+<text x="140" y="112" text-anchor="end" class="zf-i zf-b">x</text>
+<text x="310" y="112" text-anchor="start" class="zf-i zf-b">x</text>
+<text x="225" y="194" text-anchor="middle" class="zf-s zf-b zf-tr">36 − 2x（不能超過 12）</text>
+<text x="400" y="112" text-anchor="middle" class="zf-s zf-a">籬笆</text>
+<text x="400" y="134" text-anchor="middle" class="zf-s zf-b zf-a">36 公尺</text>
+</svg>

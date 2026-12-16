@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 260" class="zf" role="img" aria-label="總價和杯數的圖：30 杯以內要加外送費，30 杯是 830 元；31 杯起免運，總價掉到 775 元；1000 元的橫線碰到 40 杯">
+<line x1="60" y1="220" x2="461" y2="220" class="zf-ln"/>
+<polygon points="461,220 454.7,223 454.7,217" class="zf-solid zf-ink"/>
+<line x1="60" y1="220" x2="60" y2="16" class="zf-ln"/>
+<polygon points="60,16 63,22.3 57,22.3" class="zf-solid zf-ink"/>
+<line x1="145" y1="216" x2="145" y2="224" class="zf-ln zf-thin"/>
+<text x="145" y="240" text-anchor="middle" class="zf-s zf-m">10</text>
+<line x1="230" y1="216" x2="230" y2="224" class="zf-ln zf-thin"/>
+<text x="230" y="240" text-anchor="middle" class="zf-s zf-m">20</text>
+<line x1="315" y1="216" x2="315" y2="224" class="zf-ln zf-thin"/>
+<text x="315" y="240" text-anchor="middle" class="zf-s zf-m">30</text>
+<line x1="400" y1="216" x2="400" y2="224" class="zf-ln zf-thin"/>
+<text x="400" y="240" text-anchor="middle" class="zf-s zf-m">40</text>
+<line x1="56" y1="130" x2="64" y2="130" class="zf-ln zf-thin"/>
+<text x="52" y="135" text-anchor="end" class="zf-s zf-m">500</text>
+<line x1="56" y1="40" x2="64" y2="40" class="zf-ln zf-thin"/>
+<text x="52" y="45" text-anchor="end" class="zf-s zf-m">1000</text>
+<text x="457" y="254" text-anchor="end" class="zf-s zf-m">杯數</text>
+<text x="68" y="24" text-anchor="start" class="zf-s zf-m">總價（元）</text>
+<line x1="60" y1="205.6" x2="315" y2="70.6" class="zf-ln zf-trap"/>
+<line x1="323.5" y1="80.5" x2="434" y2="22" class="zf-ln zf-acc"/>
+<circle cx="315" cy="70.6" r="4" class="zf-solid zf-trap"/>
+<circle cx="323.5" cy="80.5" r="4" class="zf-solid zf-acc"/>
+<line x1="60" y1="40" x2="451" y2="40" class="zf-ln zf-thin zf-mut zf-dash"/>
+<circle cx="400" cy="40" r="4.5" class="zf-solid zf-acc"/>
+<text x="309" y="60.6" text-anchor="end" class="zf-s zf-tr">30 杯 830</text>
+<text x="331.5" y="98.5" text-anchor="start" class="zf-s zf-a">31 杯 775</text>
+<text x="394" y="30" text-anchor="end" class="zf-s zf-b zf-a">40 杯 1000</text>
+<text x="128" y="144.4" text-anchor="middle" class="zf-s zf-tr">要付外送費</text>
+</svg>

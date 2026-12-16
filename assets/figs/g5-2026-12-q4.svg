@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" class="zf" role="img" aria-label="左邊時鐘早上 8 點調準；右邊同一個時鐘下午顯示 4 點，它每過真正 1 小時就多走 4 分鐘，真正的時間是問號">
+<circle cx="90" cy="95" r="62" class="zf-ln zf-bg"/>
+<line x1="90" y1="40" x2="90" y2="34" class="zf-ln"/>
+<line x1="119" y1="44.8" x2="120.5" y2="42.2" class="zf-ln zf-thin"/>
+<line x1="140.2" y1="66" x2="142.8" y2="64.5" class="zf-ln zf-thin"/>
+<line x1="145" y1="95" x2="151" y2="95" class="zf-ln"/>
+<line x1="140.2" y1="124" x2="142.8" y2="125.5" class="zf-ln zf-thin"/>
+<line x1="119" y1="145.2" x2="120.5" y2="147.8" class="zf-ln zf-thin"/>
+<line x1="90" y1="150" x2="90" y2="156" class="zf-ln"/>
+<line x1="61" y1="145.2" x2="59.5" y2="147.8" class="zf-ln zf-thin"/>
+<line x1="39.8" y1="124" x2="37.2" y2="125.5" class="zf-ln zf-thin"/>
+<line x1="35" y1="95" x2="29" y2="95" class="zf-ln"/>
+<line x1="39.8" y1="66" x2="37.2" y2="64.5" class="zf-ln zf-thin"/>
+<line x1="61" y1="44.8" x2="59.5" y2="42.2" class="zf-ln zf-thin"/>
+<text x="90" y="54" text-anchor="middle" class="zf-s zf-m">12</text>
+<text x="135" y="99" text-anchor="middle" class="zf-s zf-m">3</text>
+<text x="90" y="144" text-anchor="middle" class="zf-s zf-m">6</text>
+<text x="45" y="99" text-anchor="middle" class="zf-s zf-m">9</text>
+<line x1="90" y1="95" x2="63.2" y2="110.5" class="zf-ln zf-thick"/>
+<line x1="90" y1="95" x2="90" y2="46.6" class="zf-ln zf-acc"/>
+<circle cx="90" cy="95" r="3" class="zf-solid zf-ink"/>
+<text x="90" y="186" text-anchor="middle" class="zf-s zf-b">早上 8:00 調準</text>
+<line x1="170" y1="95" x2="262" y2="95" class="zf-ln zf-acc"/>
+<polygon points="262,95 254.8,98.5 254.8,91.5" class="zf-solid zf-acc"/>
+<text x="216" y="80" text-anchor="middle" class="zf-s zf-m">每真正 1 小時</text>
+<text x="216" y="122" text-anchor="middle" class="zf-s zf-b zf-tr">快 4 分鐘</text>
+<circle cx="340" cy="95" r="62" class="zf-ln zf-bg"/>
+<line x1="340" y1="40" x2="340" y2="34" class="zf-ln"/>
+<line x1="369" y1="44.8" x2="370.5" y2="42.2" class="zf-ln zf-thin"/>
+<line x1="390.2" y1="66" x2="392.8" y2="64.5" class="zf-ln zf-thin"/>
+<line x1="395" y1="95" x2="401" y2="95" class="zf-ln"/>
+<line x1="390.2" y1="124" x2="392.8" y2="125.5" class="zf-ln zf-thin"/>
+<line x1="369" y1="145.2" x2="370.5" y2="147.8" class="zf-ln zf-thin"/>
+<line x1="340" y1="150" x2="340" y2="156" class="zf-ln"/>
+<line x1="311" y1="145.2" x2="309.5" y2="147.8" class="zf-ln zf-thin"/>
+<line x1="289.8" y1="124" x2="287.2" y2="125.5" class="zf-ln zf-thin"/>
+<line x1="285" y1="95" x2="279" y2="95" class="zf-ln"/>
+<line x1="289.8" y1="66" x2="287.2" y2="64.5" class="zf-ln zf-thin"/>
+<line x1="311" y1="44.8" x2="309.5" y2="42.2" class="zf-ln zf-thin"/>
+<text x="340" y="54" text-anchor="middle" class="zf-s zf-m">12</text>
+<text x="385" y="99" text-anchor="middle" class="zf-s zf-m">3</text>
+<text x="340" y="144" text-anchor="middle" class="zf-s zf-m">6</text>
+<text x="295" y="99" text-anchor="middle" class="zf-s zf-m">9</text>
+<line x1="340" y1="95" x2="366.8" y2="110.5" class="zf-ln zf-thick"/>
+<line x1="340" y1="95" x2="340" y2="46.6" class="zf-ln zf-acc"/>
+<circle cx="340" cy="95" r="3" class="zf-solid zf-ink"/>
+<text x="340" y="186" text-anchor="middle" class="zf-s zf-b zf-tr">鐘顯示 4:00，真正是？</text>
+</svg>
