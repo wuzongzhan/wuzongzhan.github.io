@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" class="zf" role="img" aria-label="直式加法：十位 a、個位 b 的兩位數，加上對調後的數，和是 11 乘 a 加 b；這個和要是平方數，只能是 121，所以 a 加 b 等於 11">
+<text x="150" y="40" text-anchor="middle" class="zf-b">10a + b</text>
+<text x="80" y="74" text-anchor="middle" class="zf-b">+</text>
+<text x="150" y="74" text-anchor="middle" class="zf-b">10b + a</text>
+<line x1="60" y1="88" x2="230" y2="88" class="zf-ln"/>
+<text x="150" y="116" text-anchor="middle" class="zf-b zf-a">11a + 11b</text>
+<text x="150" y="146" text-anchor="middle" class="zf-b zf-a">= 11 × (a + b)</text>
+<text x="150" y="186" text-anchor="middle" class="zf-s zf-m">例：29 + 92 = 121</text>
+<rect x="270" y="40" width="150" height="120" rx="10" class="zf-ln zf-fill"/>
+<text x="345" y="72" text-anchor="middle" class="zf-s">11 的倍數</text>
+<text x="345" y="94" text-anchor="middle" class="zf-s">又是平方數</text>
+<text x="345" y="116" text-anchor="middle" class="zf-s">在 22～198 之間</text>
+<text x="345" y="138" text-anchor="middle" class="zf-b zf-tr">只有 121</text>
+</svg>

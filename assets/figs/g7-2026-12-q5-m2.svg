@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" class="zf" role="img" aria-label="四個時刻：0 秒相距 20；3 秒 A 在 1、B 在 6，相距 5；4 秒兩點在 4 相遇；5 秒 A 在 7、B 在 2，又相距 5">
+<line x1="110" y1="50" x2="429" y2="50" class="zf-ln zf-thin"/>
+<line x1="124.5" y1="46" x2="124.5" y2="54" class="zf-ln zf-thin"/>
+<text x="124.5" y="70" text-anchor="middle" class="zf-s zf-m">−8</text>
+<line x1="240.5" y1="46" x2="240.5" y2="54" class="zf-ln zf-thin"/>
+<text x="240.5" y="70" text-anchor="middle" class="zf-s zf-m">0</text>
+<line x1="298.5" y1="46" x2="298.5" y2="54" class="zf-ln zf-thin"/>
+<text x="298.5" y="70" text-anchor="middle" class="zf-s zf-m">4</text>
+<line x1="414.5" y1="46" x2="414.5" y2="54" class="zf-ln zf-thin"/>
+<text x="414.5" y="70" text-anchor="middle" class="zf-s zf-m">12</text>
+<text x="20" y="55" text-anchor="start" class="zf-b">0 秒</text>
+<line x1="124.5" y1="38" x2="414.5" y2="38" class="zf-ln zf-thin zf-mut"/>
+<circle cx="124.5" cy="50" r="5" class="zf-solid zf-acc"/>
+<circle cx="414.5" cy="50" r="5" class="zf-solid zf-trap"/>
+<text x="124.5" y="30" text-anchor="middle" class="zf-s zf-i zf-b zf-a">A</text>
+<text x="414.5" y="30" text-anchor="middle" class="zf-s zf-i zf-b zf-tr">B</text>
+<text x="490" y="55" text-anchor="end" class="zf-s zf-b">相距 20</text>
+<line x1="110" y1="116" x2="429" y2="116" class="zf-ln zf-thin"/>
+<line x1="124.5" y1="112" x2="124.5" y2="120" class="zf-ln zf-thin"/>
+<text x="124.5" y="136" text-anchor="middle" class="zf-s zf-m">−8</text>
+<line x1="240.5" y1="112" x2="240.5" y2="120" class="zf-ln zf-thin"/>
+<text x="240.5" y="136" text-anchor="middle" class="zf-s zf-m">0</text>
+<line x1="298.5" y1="112" x2="298.5" y2="120" class="zf-ln zf-thin"/>
+<text x="298.5" y="136" text-anchor="middle" class="zf-s zf-m">4</text>
+<line x1="414.5" y1="112" x2="414.5" y2="120" class="zf-ln zf-thin"/>
+<text x="414.5" y="136" text-anchor="middle" class="zf-s zf-m">12</text>
+<text x="20" y="121" text-anchor="start" class="zf-b">3 秒</text>
+<line x1="255" y1="104" x2="327.5" y2="104" class="zf-ln zf-thin zf-acc"/>
+<circle cx="255" cy="116" r="5" class="zf-solid zf-acc"/>
+<circle cx="327.5" cy="116" r="5" class="zf-solid zf-trap"/>
+<text x="255" y="96" text-anchor="middle" class="zf-s zf-i zf-b zf-a">A</text>
+<text x="327.5" y="96" text-anchor="middle" class="zf-s zf-i zf-b zf-tr">B</text>
+<text x="490" y="121" text-anchor="end" class="zf-s zf-b zf-a">相距 5 ✓</text>
+<line x1="110" y1="182" x2="429" y2="182" class="zf-ln zf-thin"/>
+<line x1="124.5" y1="178" x2="124.5" y2="186" class="zf-ln zf-thin"/>
+<text x="124.5" y="202" text-anchor="middle" class="zf-s zf-m">−8</text>
+<line x1="240.5" y1="178" x2="240.5" y2="186" class="zf-ln zf-thin"/>
+<text x="240.5" y="202" text-anchor="middle" class="zf-s zf-m">0</text>
+<line x1="298.5" y1="178" x2="298.5" y2="186" class="zf-ln zf-thin"/>
+<text x="298.5" y="202" text-anchor="middle" class="zf-s zf-m">4</text>
+<line x1="414.5" y1="178" x2="414.5" y2="186" class="zf-ln zf-thin"/>
+<text x="414.5" y="202" text-anchor="middle" class="zf-s zf-m">12</text>
+<text x="20" y="187" text-anchor="start" class="zf-b">4 秒</text>
+<circle cx="298.5" cy="182" r="5" class="zf-solid zf-acc"/>
+<circle cx="298.5" cy="182" r="5" class="zf-solid zf-trap"/>
+<text x="490" y="187" text-anchor="end" class="zf-s zf-b">相遇</text>
+<line x1="110" y1="248" x2="429" y2="248" class="zf-ln zf-thin"/>
+<line x1="124.5" y1="244" x2="124.5" y2="252" class="zf-ln zf-thin"/>
+<text x="124.5" y="268" text-anchor="middle" class="zf-s zf-m">−8</text>
+<line x1="240.5" y1="244" x2="240.5" y2="252" class="zf-ln zf-thin"/>
+<text x="240.5" y="268" text-anchor="middle" class="zf-s zf-m">0</text>
+<line x1="298.5" y1="244" x2="298.5" y2="252" class="zf-ln zf-thin"/>
+<text x="298.5" y="268" text-anchor="middle" class="zf-s zf-m">4</text>
+<line x1="414.5" y1="244" x2="414.5" y2="252" class="zf-ln zf-thin"/>
+<text x="414.5" y="268" text-anchor="middle" class="zf-s zf-m">12</text>
+<text x="20" y="253" text-anchor="start" class="zf-b">5 秒</text>
+<line x1="269.5" y1="236" x2="342" y2="236" class="zf-ln zf-thin zf-acc"/>
+<circle cx="342" cy="248" r="5" class="zf-solid zf-acc"/>
+<circle cx="269.5" cy="248" r="5" class="zf-solid zf-trap"/>
+<text x="342" y="228" text-anchor="middle" class="zf-s zf-i zf-b zf-a">A</text>
+<text x="269.5" y="228" text-anchor="middle" class="zf-s zf-i zf-b zf-tr">B</text>
+<text x="490" y="253" text-anchor="end" class="zf-s zf-b zf-a">相距 5 ✓</text>
+</svg>

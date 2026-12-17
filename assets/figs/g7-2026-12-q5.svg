@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 130" class="zf" role="img" aria-label="數線上 A 在負 8，每秒向右 3 單位；B 在 12，每秒向左 2 單位，兩點同時出發">
+<line x1="20" y1="80" x2="484" y2="80" class="zf-ln"/>
+<polygon points="484,80 477.7,83 477.7,77" class="zf-solid zf-ink"/>
+<line x1="30" y1="75" x2="30" y2="85" class="zf-ln zf-thin"/>
+<text x="30" y="102" text-anchor="middle" class="zf-s zf-m">−10</text>
+<line x1="66.7" y1="75" x2="66.7" y2="85" class="zf-ln zf-thin"/>
+<text x="66.7" y="102" text-anchor="middle" class="zf-s zf-m">−8</text>
+<line x1="103.3" y1="75" x2="103.3" y2="85" class="zf-ln zf-thin"/>
+<text x="103.3" y="102" text-anchor="middle" class="zf-s zf-m">−6</text>
+<line x1="140" y1="75" x2="140" y2="85" class="zf-ln zf-thin"/>
+<text x="140" y="102" text-anchor="middle" class="zf-s zf-m">−4</text>
+<line x1="176.7" y1="75" x2="176.7" y2="85" class="zf-ln zf-thin"/>
+<text x="176.7" y="102" text-anchor="middle" class="zf-s zf-m">−2</text>
+<line x1="213.3" y1="75" x2="213.3" y2="85" class="zf-ln zf-thin"/>
+<text x="213.3" y="102" text-anchor="middle" class="zf-s zf-m">0</text>
+<line x1="250" y1="75" x2="250" y2="85" class="zf-ln zf-thin"/>
+<text x="250" y="102" text-anchor="middle" class="zf-s zf-m">2</text>
+<line x1="286.7" y1="75" x2="286.7" y2="85" class="zf-ln zf-thin"/>
+<text x="286.7" y="102" text-anchor="middle" class="zf-s zf-m">4</text>
+<line x1="323.3" y1="75" x2="323.3" y2="85" class="zf-ln zf-thin"/>
+<text x="323.3" y="102" text-anchor="middle" class="zf-s zf-m">6</text>
+<line x1="360" y1="75" x2="360" y2="85" class="zf-ln zf-thin"/>
+<text x="360" y="102" text-anchor="middle" class="zf-s zf-m">8</text>
+<line x1="396.7" y1="75" x2="396.7" y2="85" class="zf-ln zf-thin"/>
+<text x="396.7" y="102" text-anchor="middle" class="zf-s zf-m">10</text>
+<line x1="433.3" y1="75" x2="433.3" y2="85" class="zf-ln zf-thin"/>
+<text x="433.3" y="102" text-anchor="middle" class="zf-s zf-m">12</text>
+<line x1="470" y1="75" x2="470" y2="85" class="zf-ln zf-thin"/>
+<text x="470" y="102" text-anchor="middle" class="zf-s zf-m">14</text>
+<circle cx="66.7" cy="80" r="5" class="zf-solid zf-acc"/>
+<text x="66.7" y="60" text-anchor="middle" class="zf-i zf-b zf-a">A</text>
+<circle cx="433.3" cy="80" r="5" class="zf-solid zf-trap"/>
+<text x="433.3" y="60" text-anchor="middle" class="zf-i zf-b zf-tr">B</text>
+<line x1="76.7" y1="40" x2="136.7" y2="40" class="zf-ln zf-acc"/>
+<polygon points="136.7,40 130.4,43 130.4,37" class="zf-solid zf-acc"/>
+<text x="106.7" y="30" text-anchor="middle" class="zf-s zf-a">每秒 3</text>
+<line x1="423.3" y1="40" x2="363.3" y2="40" class="zf-ln zf-trap"/>
+<polygon points="363.3,40 369.6,37 369.6,43" class="zf-solid zf-trap"/>
+<text x="393.3" y="30" text-anchor="middle" class="zf-s zf-tr">每秒 2</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 200" class="zf" role="img" aria-label="左圖：底 10 公分、斜邊 6 公分，這條底上的高最多只有 6 公分，8 公分的高不可能；右圖：底 6 公分、斜邊 10 公分，高 8 公分，面積 6 乘 8 等於 48">
+<polygon points="30,150 150,150 193.2,92.4 73.2,92.4" class="zf-ln zf-fill2"/>
+<text x="90" y="167" text-anchor="middle" class="zf-b">10</text>
+<text x="42" y="119" text-anchor="middle" class="zf-b">6</text>
+<line x1="184" y1="150" x2="184" y2="78" class="zf-ln zf-thin zf-mut zf-dash"/>
+<text x="190" y="119" text-anchor="start" class="zf-s zf-m">最高 6</text>
+<line x1="24" y1="150" x2="24" y2="54" class="zf-ln zf-trap zf-dash"/>
+<text x="34" y="46" text-anchor="start" class="zf-s zf-b zf-tr">高 8？比斜邊 6 還高 ✗</text>
+<text x="110" y="192" text-anchor="middle" class="zf-s zf-tr">8 不是「底 10」的高</text>
+<polygon points="290,150 362,150 434,54 362,54" class="zf-ln zf-fill2"/>
+<text x="326" y="167" text-anchor="middle" class="zf-b">6</text>
+<text x="316.4" y="99.8" text-anchor="middle" class="zf-b">10</text>
+<line x1="362" y1="54" x2="362" y2="150" class="zf-ln zf-acc zf-dash"/>
+<polyline points="371,150 371,141 362,141" class="zf-ln zf-thin zf-acc"/>
+<text x="370" y="107" text-anchor="start" class="zf-s zf-b zf-a">高 8</text>
+<line x1="290" y1="150" x2="362" y2="150" class="zf-ln zf-thin zf-mut zf-dash"/>
+<text x="360" y="192" text-anchor="middle" class="zf-s zf-b zf-a">8 是「底 6」的高：6 × 8 = 48 ✓</text>
+</svg>

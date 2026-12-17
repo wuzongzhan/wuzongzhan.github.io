@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 345" class="zf" role="img" aria-label="把直角三角形 ABC 繞 M 轉半圈，補成長方形 ACBD；長方形兩條對角線一樣長、互相平分，所以 MC 等於 AB 的一半">
+<polygon points="40,155 227.9,23.4 320,155 132.1,286.6" class="zf-ln zf-fill2"/>
+<polygon points="40,155 320,155 227.9,23.4" class="zf-ln"/>
+<line x1="227.9" y1="23.4" x2="132.1" y2="286.6" class="zf-ln zf-acc zf-thick"/>
+<line x1="40" y1="155" x2="320" y2="155" class="zf-ln zf-acc zf-thick"/>
+<polyline points="219.7,29.2 225.4,37.4 233.6,31.6" class="zf-ln zf-thin"/>
+<polyline points="126.4,278.4 134.6,272.6 140.3,280.8" class="zf-ln zf-thin zf-mut"/>
+<text x="26" y="161" text-anchor="middle" class="zf-i zf-l">A</text>
+<text x="334" y="161" text-anchor="middle" class="zf-i zf-l">B</text>
+<text x="232.7" y="12.3" text-anchor="middle" class="zf-i zf-l">C</text>
+<text x="127.3" y="309.7" text-anchor="middle" class="zf-i zf-l">D</text>
+<circle cx="180" cy="155" r="3.5" class="zf-solid zf-ink"/>
+<text x="196" y="175" text-anchor="middle" class="zf-i zf-l">M</text>
+<text x="180" y="338" text-anchor="middle" class="zf-s zf-b zf-a">長方形對角線 CD = AB，M 是兩條的中點</text>
+</svg>
