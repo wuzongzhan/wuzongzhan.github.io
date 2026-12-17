@@ -12,8 +12,8 @@ sections:
     content:
       h1: true
       kicker: 數學腦開發中・今日一題
-      title: 今天想練哪一題？
-      lead: 國小、國中、高中都有。先選學段和年級，自己算，再看兩三種解法。<span class="zz-nb">全部免費</span>，<span class="zz-nb">不用登入</span>。
+      title: 段考的題目，講到你會。
+      lead: 國小、國中、高中都有。照段考範圍選年級，自己算，再看兩三種解法，卡住就看重點卡。<span class="zz-nb">全部免費</span>，<span class="zz-nb">不用登入</span>。
       start: '2026-12-12'
     design:
       spacing:
@@ -26,21 +26,21 @@ sections:
       items:
         - kind: notes
           icon: 重
-          title: 單元重點
-          stat: 國小到高中
+          title: 這個單元不會
+          stat: 單元重點・國小到高中
           text: 每個單元一張總卡加小節卡，觀念、陷阱、延伸一次看懂。
           url: notes/
         - kind: check
           icon: 測
-          title: 數感檢測
-          stat: 6 題・3 分鐘
+          title: 想知道程度
+          stat: 數感檢測・6 題・3 分鐘
           text: 先測目前程度，拿到診斷報告和下一步練習路線。
           url: check/
         - kind: handouts
           icon: 卷
-          title: 國中精選考卷
-          stat: 免費領取
-          text: 國中段考精選考卷，照段考範圍練，寫完對照解法。
+          title: 明天段考
+          stat: 國中精選考卷・免費領取
+          text: 照段考範圍練一份精選考卷，寫完對照解法。
           url: handouts/
   # 三種練法：練功房、闖關冒險、題庫（題數、章節數自動算）
   - block: zz-teacher
