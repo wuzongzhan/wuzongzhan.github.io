@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 300" class="zf" role="img" aria-label="竹子原本高 18 尺，在某處折斷，上半截斜斜倒下，竹梢碰到地面，碰地點離竹根 6 尺；下半截仍然直立">
+<line x1="80" y1="270" x2="228" y2="270" class="zf-ln"/>
+<line x1="110" y1="270" x2="110" y2="166" class="zf-ln zf-thick zf-acc"/>
+<line x1="110" y1="166" x2="188" y2="270" class="zf-ln zf-thick zf-acc"/>
+<line x1="110" y1="166" x2="110" y2="36" class="zf-ln zf-thin zf-mut zf-dash"/>
+<circle cx="110" cy="166" r="4" class="zf-solid zf-trap"/>
+<polyline points="110,260 120,260 120,270" class="zf-ln zf-thin"/>
+<text x="102" y="292" text-anchor="middle" class="zf-s">竹根</text>
+<text x="188" y="292" text-anchor="middle" class="zf-s">竹梢碰地</text>
+<text x="98" y="171" text-anchor="end" class="zf-s zf-tr">折斷處</text>
+<text x="149" y="261" text-anchor="middle" class="zf-b">6 尺</text>
+<text x="122" y="42" text-anchor="start" class="zf-s zf-m">原本竹梢（高 18 尺）</text>
+<text x="98" y="218" text-anchor="end" class="zf-s zf-b">多高？</text>
+</svg>

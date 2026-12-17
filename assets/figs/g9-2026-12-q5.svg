@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 255" class="zf" role="img" aria-label="直角三角形 ABC，角 C 是直角，角 A 是 35 度，M 是斜邊 AB 的中點，連 CM">
+<polygon points="40,215 420,215 295,36.5" class="zf-ln"/>
+<line x1="295" y1="36.5" x2="230" y2="215" class="zf-ln zf-acc"/>
+<polyline points="286.8,42.2 292.5,50.4 300.7,44.6" class="zf-ln zf-thin"/>
+<polyline points="70,215 69.8,212 69.4,208.9 68.6,206 67.5,203.1 66.2,200.4 64.6,197.8" class="zf-ln zf-thin zf-acc"/>
+<text x="83.9" y="206.2" text-anchor="middle" class="zf-s zf-a">35°</text>
+<text x="26" y="221" text-anchor="middle" class="zf-i zf-l">A</text>
+<text x="434" y="221" text-anchor="middle" class="zf-i zf-l">B</text>
+<text x="299.8" y="25.3" text-anchor="middle" class="zf-i zf-l">C</text>
+<circle cx="230" cy="215" r="3.5" class="zf-solid zf-ink"/>
+<text x="230" y="237" text-anchor="middle" class="zf-i zf-l">M</text>
+<line x1="135" y1="209" x2="135" y2="221" class="zf-ln zf-thin"/>
+<line x1="325" y1="209" x2="325" y2="221" class="zf-ln zf-thin"/>
+</svg>
