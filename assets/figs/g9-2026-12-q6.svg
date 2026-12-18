@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200" class="zf" role="img" aria-label="鈍角三角形 ABC，角 A 是鈍角，I 是內心，B I 和 C I 是兩條角平分線，角 BIC 是 140 度">
+<polygon points="136.4,55.1 40,170 335.4,170" class="zf-ln zf-fill2"/>
+<line x1="40" y1="170" x2="147.8" y2="119.7" class="zf-ln zf-thin zf-acc"/>
+<line x1="335.4" y1="170" x2="147.8" y2="119.7" class="zf-ln zf-thin zf-acc"/>
+<line x1="136.4" y1="55.1" x2="147.8" y2="119.7" class="zf-ln zf-thin zf-mut zf-dash"/>
+<circle cx="147.8" cy="119.7" r="3" class="zf-solid zf-ink"/>
+<polyline points="136,125.2 136.7,126.4 137.5,127.6 138.3,128.6 139.3,129.6 140.4,130.4 141.6,131.2 142.9,131.7 144.2,132.2 145.5,132.5 146.9,132.7 148.3,132.7 149.6,132.6 151,132.3 152.3,131.9 153.6,131.4 154.8,130.7 155.9,129.9 156.9,129 157.9,128 158.7,126.9 159.4,125.7 159.9,124.4 160.4,123.1" class="zf-ln zf-thin zf-acc"/>
+<text x="150.3" y="152.6" text-anchor="middle" class="zf-s zf-b zf-a">140°</text>
+<text x="134" y="47.3" text-anchor="middle" class="zf-i zf-l">A</text>
+<text x="27.3" y="181.9" text-anchor="middle" class="zf-i zf-l">B</text>
+<text x="349" y="179.6" text-anchor="middle" class="zf-i zf-l">C</text>
+<text x="133.8" y="109.7" text-anchor="middle" class="zf-i zf-l">I</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 140" class="zf" role="img" aria-label="角 A 等於 30 度，AB 等於 8，從 B 往直線 AC 作垂線，高是 4，垂足 H 離 A 是 4 根號 3。以 B 為圓心、5 為半徑畫弧，和直線交在 C1、C2 兩點，都離 H 為 3">
+<line x1="30" y1="105" x2="232.8" y2="105" class="zf-ln"/>
+<line x1="30" y1="105" x2="147.8" y2="37" class="zf-ln"/>
+<line x1="147.8" y1="37" x2="96.8" y2="105" class="zf-ln zf-acc"/>
+<line x1="147.8" y1="37" x2="198.8" y2="105" class="zf-ln zf-acc"/>
+<line x1="147.8" y1="37" x2="147.8" y2="105" class="zf-ln zf-thin zf-mut zf-dash"/>
+<polyline points="147.8,97 155.8,97 155.8,105" class="zf-ln zf-thin zf-mut"/>
+<polyline points="212.9,91.6 206.6,98.4 199.5,104.4 191.9,109.7 183.7,114 175.1,117.5 166.2,120 157,121.5 147.8,122 138.5,121.5 129.4,120 120.5,117.5 111.9,114 103.7,109.7 96,104.4 89,98.4 82.7,91.6" class="zf-ln zf-thin zf-mut zf-dash"/>
+<polyline points="52,105 51.9,103.1 51.7,101.2 51.3,99.3 50.7,97.5 49.9,95.7 49.1,94" class="zf-ln zf-thin zf-acc"/>
+<text x="68.6" y="99.6" text-anchor="middle" class="zf-s zf-b">30°</text>
+<text x="82.9" y="65.6" text-anchor="middle" class="zf-b">8</text>
+<text x="141.8" y="57" text-anchor="end" class="zf-s zf-m">4</text>
+<text x="131.9" y="83.2" text-anchor="middle" class="zf-b zf-a">5</text>
+<text x="163.7" y="83.2" text-anchor="middle" class="zf-b zf-a">5</text>
+<text x="122.3" y="127" text-anchor="middle" class="zf-s zf-b zf-tr">3</text>
+<text x="173.3" y="127" text-anchor="middle" class="zf-s zf-b zf-tr">3</text>
+<text x="20" y="119" text-anchor="middle" class="zf-i zf-l">A</text>
+<text x="147.8" y="25" text-anchor="middle" class="zf-i zf-l">B</text>
+<text x="147.8" y="133" text-anchor="middle" class="zf-i">H</text>
+<text x="96.8" y="133" text-anchor="middle" class="zf-i">C₁</text>
+<text x="198.8" y="133" text-anchor="middle" class="zf-i">C₂</text>
+</svg>
