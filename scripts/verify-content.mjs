@@ -218,16 +218,35 @@ for (const x of shortUnits) warn(`題庫單元 ${x} 不到 10 題，版本單元
 // 重點整理卡與首頁、頁面裡用到的附圖
 for (const c of json('data/notes.json')) if (c.pic) needPic(c.pic, `notes.json ${c.id}`);
 
-// 數學史故事小框：對應的單元卡要存在，全文頁要存在
+// 側欄小框（數學史小故事 stories.json、這個數學用在哪 uses.json）：對應的單元卡要存在，有全文頁的頁要存在，框內展開的要有內文和出處
 {
   const noteIds = new Set(json('data/notes.json').map((c) => c.id));
-  for (const s of json('data/stories.json').list) {
-    for (const u of s.units) if (!noteIds.has(u)) err(`stories.json ${s.id} 對應的單元卡 ${u} 不在 notes.json`);
-    const md = path.join('content', s.page.replace(/\/$/, '') + '.md');
-    if (!fs.existsSync(path.join(ROOT, md))) err(`stories.json ${s.id} 的全文頁 ${md} 不存在`);
-    if (!s.hook || s.hook.length > 80) err(`stories.json ${s.id} 的 hook 要有，而且不超過 80 字`);
-    if (!s.q || s.q.length > 24) err(`stories.json ${s.id} 的 q（大字問題）要有，而且不超過 24 字，手機才放得下`);
-    if (s.pic) needPic(s.pic, `stories.json ${s.id}`);
+  const ids = new Set();
+  for (const file of ['data/stories.json', 'data/uses.json']) {
+    if (!fs.existsSync(path.join(ROOT, file))) continue;
+    const perUnit = new Map();
+    for (const s of json(file).list) {
+      const tag = `${path.basename(file)} ${s.id}`;
+      if (ids.has(s.id)) err(`${tag} 的 id 重複`);
+      ids.add(s.id);
+      for (const u of s.units) {
+        if (!noteIds.has(u)) err(`${tag} 對應的單元卡 ${u} 不在 notes.json`);
+        if (perUnit.has(u)) err(`${tag} 和 ${perUnit.get(u)} 掛在同一張卡 ${u}，一張卡每種小框只放一個`);
+        perUnit.set(u, s.id);
+      }
+      if (s.page) {
+        const md = path.join('content', s.page.replace(/\/$/, '') + '.md');
+        if (!fs.existsSync(path.join(ROOT, md))) err(`${tag} 的全文頁 ${md} 不存在`);
+      } else {
+        if (!s.body) err(`${tag} 沒有 page，就要有 body（框裡展開的內文）`);
+        if (!Array.isArray(s.src) || !s.src.length) err(`${tag} 沒有出處 src`);
+        for (const x of s.src || []) if (!x.t || !/^https:\/\//.test(x.u || '')) err(`${tag} 的出處要有名稱和 https 網址`);
+      }
+      if (!s.title || !s.title.includes('：')) err(`${tag} 的 title 要寫成「主題：一句話」`);
+      if (!s.hook || s.hook.length > 80) err(`${tag} 的 hook 要有，而且不超過 80 字`);
+      if (!s.q || s.q.length > 24) err(`${tag} 的 q（大字問題）要有，而且不超過 24 字，手機才放得下`);
+      if (s.pic) needPic(s.pic, tag);
+    }
   }
 }
 (function walk(d) {

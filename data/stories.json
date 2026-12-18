@@ -1,5 +1,5 @@
 {
-  "_說明": "數學史故事小框：units 是 data/notes.json 單元卡的 id，卡片底部會出現這則故事的小框（收合時也看得到），點了到 page 的全文。q 是一句大字問題（吸引注意），hook 一兩句寫給學生看，pic 是 assets/figs 的小插圖（只放有助理解的圖）。外觀由共用的側欄小框元件決定，見 docs/side-box.md。全文在 content/stories/。",
+  "_說明": "數學史故事小框：units 是 data/notes.json 單元卡的 id，卡片底部會出現這則故事的小框（收合時也看得到）。有 page 的點了到 content/ 的全文頁；沒有 page 的用 body（Markdown，可寫 $...$）在框裡展開，底下列 src 出處。q 是一句大字問題（≤24 字），hook 一兩句（≤80 字），title 冒號前的字會出現在按鈕上。facts 是查證紀錄（哪句話根據哪個來源），不會顯示在網站上；from 是取自吳宗展《數學史故事》庫的哪一則。外觀由共用的側欄小框元件決定，見 docs/side-box.md。",
   "list": [
     {
       "id": "J015",
@@ -8,7 +8,9 @@
       "q": "圓是彎的，要怎麼用直尺算出 π？",
       "hook": "你課本上的 3.14，一千七百多年前的劉徽就在用了。他靠的是一刀一刀，把多邊形切得越來越像圓。",
       "pic": "story-liuhui",
-      "units": ["unit-g6-s50"]
+      "units": [
+        "unit-g6-s50"
+      ]
     },
     {
       "id": "J017",
@@ -17,7 +19,9 @@
       "q": "一隻蒼蠅，真的讓笛卡兒發明了坐標？",
       "hook": "這個故事很有名，可惜是傳說。真的是：笛卡兒的學校准他每天躺到十一點，很多想法是躺著想出來的。",
       "pic": "story-descartes",
-      "units": ["unit-g7-e22-4"]
+      "units": [
+        "unit-g7-e22-4"
+      ]
     },
     {
       "id": "J020",
@@ -26,7 +30,950 @@
       "q": "美國總統也證明過畢氏定理？",
       "hook": "1876 年，還是眾議員的加菲爾德，只用一個梯形就證出來了。",
       "pic": "story-garfield",
-      "units": ["unit-g8-e12-2"]
+      "units": [
+        "unit-g8-e12-2"
+      ]
+    },
+    {
+      "id": "st-g3-hindu-numerals",
+      "units": [
+        "unit-g3-s01"
+      ],
+      "title": "阿拉伯數字：其實來自印度",
+      "q": "阿拉伯數字，真的是阿拉伯人發明的嗎？",
+      "hook": "你每天寫的 0 到 9，名字其實叫錯了。它們從印度出發，經過阿拉伯世界，繞了大半個地球才走進你的課本。",
+      "body": "我們用的 $0$ 到 $9$ 這十個符號，源頭在印度。印度人想出一個好辦法：同一個數字放在不同的位置，代表的大小就不同。這就是你這個單元學的**位值**。\n\n後來這套寫法傳進阿拉伯世界。義大利人費波那契年輕時，跟著在北非港口布吉亞海關工作的父親，學會了這套「印度的九個數字」。1202 年，他寫了《計算之書》，書裡說：用這九個數字，再加上阿拉伯人叫作 zephir 的符號 $0$，任何數都寫得出來。\n\n歐洲人是從阿拉伯人那裡學來的，所以就叫它「阿拉伯數字」。\n\n想一想：$3657$ 裡的 $3$ 代表 $3$ 個千，$7$ 只代表 $7$ 個一。只要十個符號加上位值，再大的數都寫得出來。",
+      "src": [
+        {
+          "t": "Wikipedia〈Liber Abaci〉",
+          "u": "https://en.wikipedia.org/wiki/Liber_Abaci"
+        },
+        {
+          "t": "MacTutor〈Leonardo Pisano Fibonacci〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Fibonacci/"
+        }
+      ],
+      "facts": [
+        "《計算之書》1202 年、介紹印度九個數字加 0（zephir）→ Wikipedia Liber Abaci（引文 With these nine figures, and with the sign 0 which the Arabs call zephir）",
+        "父親在布吉亞海關工作、他在那裡學到印度數字 → Wikipedia Liber Abaci",
+        "布吉亞即今阿爾及利亞的貝賈亞（北非地中海港口）、父親是當地海關的公證人 → MacTutor Fibonacci",
+        "數字源於印度、經阿拉伯傳到歐洲 → Wikipedia Liber Abaci（Hindu-Arabic numeral system）"
+      ],
+      "from": "E001"
+    },
+    {
+      "id": "st-g3-magic-square",
+      "units": [
+        "unit-g3-s02"
+      ],
+      "title": "幻方：每一排加起來都一樣",
+      "q": "九個數字怎麼排，每一排都加成 15？",
+      "hook": "中國傳說裡，一隻烏龜的背上就有答案。五百多年前，德國畫家杜勒還把年份偷偷藏進了一個幻方裡。",
+      "body": "把 $1$ 到 $9$ 排成三橫排、三直行，讓每一橫排、每一直行、兩條斜線加起來都一樣，這叫**幻方**。中國的「洛書」就是一個：\n\n$4\\ 9\\ 2$／$3\\ 5\\ 7$／$8\\ 1\\ 6$\n\n$4+9+2=15$，$4+3+8=15$，$4+5+6=15$，每一條都是 $15$。傳說大禹治水時，洛水裡爬出一隻烏龜，背上就有這個圖。這只是傳說，比較清楚的記載要到西元 80 年左右才出現。\n\n1514 年，德國畫家杜勒在版畫《憂鬱 I》裡放了一個四排四行的幻方，每一排加起來都是 $34$。最下面一排是 $4,15,14,1$，中間兩格拼起來正好是作品的年份 $1514$。\n\n挑戰：杜勒幻方第一排是 $16,3,2,13$，加起來是不是 $34$？",
+      "src": [
+        {
+          "t": "Wikipedia〈Luoshu Square〉",
+          "u": "https://en.wikipedia.org/wiki/Luoshu_Square"
+        },
+        {
+          "t": "Wikipedia〈Albrecht Dürer's magic square〉",
+          "u": "https://en.wikipedia.org/wiki/Albrecht_D%C3%BCrer%27s_magic_square"
+        },
+        {
+          "t": "MathWorld〈Dürer's Magic Square〉",
+          "u": "https://mathworld.wolfram.com/DuerersMagicSquare.html"
+        }
+      ],
+      "facts": [
+        "洛書排列 4 9 2 / 3 5 7 / 8 1 6、每線和 15 → Wikipedia Luoshu Square",
+        "大禹、洛水、神龜是傳說 → Wikipedia Luoshu Square（a Chinese legend）",
+        "最早清楚提到幻方約西元 80 年 → Wikipedia Luoshu Square（first clear reference dates to 80 CE）",
+        "杜勒《憂鬱 I》幻方、魔數 34、各格數字 → Wikipedia Albrecht Dürer's magic square",
+        "最下排中間 15、14 表示 1514 年 → MathWorld Dürer's Magic Square",
+        "16+3+2+13=34 為自行計算"
+      ],
+      "from": "E004"
+    },
+    {
+      "id": "st-g3-ruler-numberline",
+      "units": [
+        "unit-g3-s03"
+      ],
+      "title": "數線：往前走是加，往後退是減",
+      "q": "把數排成一條線，是誰先想到的？",
+      "hook": "1685 年，英國數學家沃利斯在書裡請讀者想像一個人在路上走：往前走是加，往後退是減。數線就這樣走進了數學。",
+      "body": "把數排成一直線，往右越來越大、往左越來越小，這就是數線。目前知道最早拿數線來說明加減的人，是英國數學家約翰・沃利斯。他在 1685 年出版的《代數論》裡，用一個人在路上前進、後退來說明加法和減法。\n\n更早在 1616 年，一本講對數表的書裡，就畫過把 $1$ 到 $12$ 排成一排的圖，只是沒有拿來計算。\n\n你也可以在數線上走走看：從 $3$ 出發往右走 $5$ 格，停在 $8$，所以 $3+5=8$；再往左退 $2$ 格，停在 $6$，所以 $8-2=6$。\n\n你的尺其實就是一條數線，每一小格是 $1$ 毫米，$10$ 小格是 $1$ 公分。",
+      "src": [
+        {
+          "t": "Wikipedia〈Number line〉",
+          "u": "https://en.wikipedia.org/wiki/Real_axis"
+        }
+      ],
+      "facts": [
+        "沃利斯 1685 年《Treatise of Algebra》最早用數線做運算、用人前進後退比喻加減 → Wikipedia Number line",
+        "1616 年 Napier《A Description of the Admirable Table of Logarithmes》畫出 1 到 12 排一列但沒做運算 → Wikipedia Number line",
+        "尺上 1 小格 1 毫米、10 小格 1 公分 → 單元卡本身內容"
+      ]
+    },
+    {
+      "id": "st-g3-tsinghua-table",
+      "units": [
+        "unit-g3-s04"
+      ],
+      "title": "清華簡：兩千多年前的乘法表",
+      "q": "世界上最古老的十進位乘法表在哪裡？",
+      "hook": "清華大學收到一批戰國時代的竹簡。研究者拼來拼去，發現其中 21 支排起來，竟然是一張乘法表。",
+      "body": "這批竹簡經過碳定年，大約是西元前 305 年、中國戰國時代留下來的。捐給清華大學的人，是從香港的市場上買到的。2014 年，研究者公布：其中 $21$ 支竹簡排好以後，會變成一張格子表，可以拿來算乘法。\n\n這張表比九九乘法表還厲害，不只能算整數，連「幾又半個」的乘法也能查。遇到大一點的數，就把數拆開，分段查表再加起來。這跟直式乘法從個位乘起、一段一段算，是同一個想法。\n\n研究者說，這是目前世界上最古老的十進位乘法表。巴比倫人在大約四千年前就有乘法表，比它更早，但巴比倫人用的是 60 進位，不是我們用的 10 進位。",
+      "src": [
+        {
+          "t": "Scientific American〈Ancient Times Table Hidden in Chinese Bamboo Strips〉",
+          "u": "https://www.scientificamerican.com/article/ancient-times-table-hidden-in-chinese-bamboo-strips/"
+        }
+      ],
+      "facts": [
+        "碳定年約西元前 305 年、戰國 → Scientific American",
+        "21 支竹簡排成乘法表；可算 0.5 到 99.5 的整數與半數；大數拆開分段查 → Scientific American",
+        "捐贈者在香港市場購得 → Scientific American",
+        "世界最古老的十進位乘法表（Joseph Dauben 說法）→ Scientific American",
+        "巴比倫乘法表約 4000 年、60 進位 → Scientific American",
+        "2014 年公布 → Scientific American 文章（2014 年 1 月）"
+      ]
+    },
+    {
+      "id": "st-g3-brahmagupta-zero",
+      "units": [
+        "unit-g3-s06"
+      ],
+      "title": "婆羅摩笈多：替 0 訂規則的人",
+      "q": "可以除以 0 嗎？1400 年前就有人煩惱",
+      "hook": "西元 628 年，印度數學家婆羅摩笈多寫下 0 的計算規則。加和減都對了，只有除法那一條，讓後人想了很久。",
+      "body": "婆羅摩笈多生於西元 598 年，是印度的天文學家和數學家。628 年，他寫成一本天文數學書，把 $0$ 當成一個真正的數來算，還寫下規則，例如：一個數加上 $0$ 或減去 $0$，還是原來的數。\n\n他也試著回答除以 $0$ 的問題。他說 $0\\div0=0$，這一條後來被認為是錯的；至於別的數除以 $0$，他只寫成「分母是 $0$ 的分數」，沒有說出答案是多少。\n\n用平分來想想看：$12$ 顆糖平分給 $3$ 人，每人 $4$ 顆，驗算 $3\\times4=12$。可是 $12$ 顆糖要平分給 $0$ 個人呢？找不到哪個數乘以 $0$ 會等於 $12$。所以現在的數學規定：**除數不能是 $0$**。",
+      "src": [
+        {
+          "t": "MacTutor〈Brahmagupta〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Brahmagupta/"
+        }
+      ],
+      "facts": [
+        "生於 598 年、628 年寫成 Brahmasphutasiddhanta → MacTutor",
+        "加減 0 數不變的規則 → MacTutor 引文 When zero is added to a number or subtracted from a number, the number remains unchanged",
+        "0÷0=0、被 MacTutor 指為錯誤 → MacTutor",
+        "正負數除以 0 寫成以 0 為分母的分數 → MacTutor 引文",
+        "除數不能是 0 的說明為本文自寫"
+      ],
+      "from": "E013"
+    },
+    {
+      "id": "st-g3-zero-gwalior",
+      "units": [
+        "unit-g3-s10"
+      ],
+      "title": "數字 0：一個代表「空」的符號",
+      "q": "寫數字的時候，為什麼一定要有 0？",
+      "hook": "印度瓜廖爾一座鑿在岩石裡的小廟，刻著西元 876 年的「270」和「50」。那兩個小圓圈，是目前已知最早刻在石頭上的圓形 0。",
+      "body": "沒有 $0$，$27$ 和 $270$、$35$ 和 $305$ 就分不清楚了。$0$ 告訴你：這一位有位置，只是裡面是空的。\n\n印度中部的瓜廖爾，有一座在岩石上鑿出來的小廟。廟裡的碑文記著西元 876 年，當地人種了一座花園，大小是 $187$ 乘 $270$ 個「手肘長」，花園每天要送 $50$ 個花環給神廟。$270$ 和 $50$ 最後那個小圓圈，就是 $0$。這是目前已知最早刻在石頭上的圓形 $0$。\n\n做除法直式時，$0$ 一樣不能漏。$618\\div3$：百位 $6\\div3=2$；十位 $1$ 不夠分給 $3$，商要寫 $0$；再和個位合成 $18\\div3=6$。答案是 $206$。如果漏寫那個 $0$，就變成 $26$，差了好多。",
+      "src": [
+        {
+          "t": "Wikipedia〈Chaturbhuj Temple, Gwalior〉",
+          "u": "https://en.wikipedia.org/wiki/Chaturbhuj_Temple,_Gwalior"
+        }
+      ],
+      "facts": [
+        "碑文日期 876 年 → Wikipedia（文中另一處說 875 年開鑿，取碑文日期 876）",
+        "花園 187 乘 270 hastas、每天 50 個花環、270 和 50 末位為圓形 0 → Wikipedia",
+        "最早已知的圓形 0 石刻 → Wikipedia（earliest known inscription of the circular symbol O；更早的巴克沙利手稿用點表示，故只說「刻在石頭上」）",
+        "hasta 譯為「手肘長」→ Wikipedia 說 1 hasta = 1.5 英尺，hasta 為肘尺",
+        "618÷3=206 為自行計算"
+      ],
+      "from": "E002"
+    },
+    {
+      "id": "st-g3-litre",
+      "units": [
+        "unit-g3-s07"
+      ],
+      "title": "公升：曾經比現在大一點點",
+      "q": "1 公升，曾經不是剛好 1000 立方公分？",
+      "hook": "1 公升到底多大？法國人在 1795 年定下它，1901 年改了一次，1964 年又改回原來的樣子。",
+      "body": "公升是 1795 年在法國誕生的，當時定成「邊長 $10$ 公分的正方體能裝的量」，也就是 $1000$ 立方公分。\n\n1901 年，國際上改用另一種說法：$1$ 公斤的純水占的空間，就是 $1$ 公升。聽起來差不多，可是後來量得更準，發現這樣定出來的公升，比 $1000$ 立方公分多了一點點，大約多了萬分之零點三。\n\n同一個單位有兩種定法，科學家很困擾。1964 年，大家決定改回去：$1$ 公升就是 $1000$ 立方公分，剛剛好。\n\n所以 $1$ 公升 $=1000$ 毫升，$1$ 毫升就是 $1$ 立方公分。$1$ 公升 $200$ 毫升加 $800$ 毫升，就是 $2000$ 毫升，剛好 $2$ 公升。",
+      "src": [
+        {
+          "t": "Wikipedia〈Litre〉",
+          "u": "https://en.wikipedia.org/wiki/Litre"
+        }
+      ],
+      "facts": [
+        "1795 年法國定為 1 立方公寸 → Wikipedia Litre",
+        "1901 年第 3 屆 CGPM 改為 1 公斤純水的體積，約 1.000028 dm³ → Wikipedia Litre（萬分之零點三 = 0.000028 取近似）",
+        "1964 年第 12 屆 CGPM 改回剛好 1 dm³ → Wikipedia Litre",
+        "1 L = 1000 cm³、1 mL = 1 cm³ → Wikipedia Litre"
+      ]
+    },
+    {
+      "id": "st-g3-kilogram",
+      "units": [
+        "unit-g3-s11"
+      ],
+      "title": "公斤原器：一塊金屬管全世界",
+      "q": "全世界的 1 公斤，曾經只靠一塊金屬？",
+      "hook": "從 1889 年起的一百多年，「1 公斤有多重」是由法國一塊高不到 4 公分的金屬圓柱決定的。2019 年，它才退休。",
+      "body": "1889 年，國際度量衡大會選定一塊用鉑和銥做成的金屬圓柱，直徑和高都大約 $39$ 毫米，叫作「國際公斤原器」。它的重量就是 $1$ 公斤的標準，保存在法國塞夫爾的國際度量衡局。\n\n麻煩的是，各國的複製品拿回來比，一百年下來和原器差了大約 $50$ 微克，也就是 $1$ 公克的兩萬分之一。到底是誰變了？沒有人說得準。\n\n2019 年 5 月 20 日起，公斤改用一個自然界固定不變的數（普朗克常數）來定義，原器退休了。\n\n不過在你的生活裡，$1$ 公斤還是 $1000$ 公克：一包 $400$ 公克的麵粉，$5$ 包是 $2000$ 公克，也就是 $2$ 公斤。",
+      "src": [
+        {
+          "t": "BIPM〈The international prototype of the kilogram〉",
+          "u": "https://www.bipm.org/mass-metrology/ipk"
+        },
+        {
+          "t": "NIST〈Kilogram: The Present〉",
+          "u": "https://www.nist.gov/si-redefinition/kilogram-present"
+        }
+      ],
+      "facts": [
+        "1889 年第 1 屆 CGPM 認可、90% 鉑 10% 銥、直徑和高約 39 mm、保存在 BIPM（地址 Sèvres）→ BIPM IPK 頁",
+        "新定義 2019 年 5 月 20 日生效 → BIPM IPK 頁；以普朗克常數定義 → NIST",
+        "複製品相對原器平均約 50 微克／100 年 → NIST",
+        "50 微克 = 0.00005 公克 = 1 公克的兩萬分之一，自行換算"
+      ]
+    },
+    {
+      "id": "st-g3-nile-land",
+      "units": [
+        "unit-g3-s12"
+      ],
+      "title": "量土地：面積從尼羅河邊開始",
+      "q": "河水把田沖走了，要怎麼算少了多少？",
+      "hook": "兩千四百多年前，希臘歷史學家希羅多德記下一個說法：埃及人為了重新量被河水沖掉的田，練出了量土地的本事。",
+      "body": "古埃及人靠尼羅河種田。希臘歷史學家希羅多德在《歷史》裡寫道：埃及國王把土地平均分給人民，每年照土地收稅。如果河水沖走了某個人的一部分田，國王就派人去量，算出土地少了多少，稅也跟著減少。\n\n希羅多德說，他認為希臘人量土地的本事，就是從這裡學來的。\n\n量面積，就是數裡面能鋪幾個一樣大的正方形。一塊長方形的田，一排能鋪 $6$ 個邊長 $1$ 公尺的正方形，共 $4$ 排，面積是 $6\\times4=24$ 平方公尺。如果河水沖掉其中 $1$ 排，剩下 $6\\times3=18$ 平方公尺，少了 $24-18=6$ 平方公尺。這就跟數方格紙上的 $1$ 平方公分一樣，只是每格大了很多。",
+      "src": [
+        {
+          "t": "Herodotus《Histories》2.109（Perseus 英譯）",
+          "u": "https://fgh.perseids.org/read/greekLit/tlg0016/tlg001/perseus-eng2/2.109.1-2.109.3"
+        }
+      ],
+      "facts": [
+        "國王平均分地、每年收稅、河水沖走土地就派人量、少收稅 → Herodotus 2.109",
+        "希臘人從這裡學會量土地是希羅多德的看法 → Herodotus 2.109（From this, in my opinion, the Greeks learned the art of measuring land）",
+        "希羅多德為西元前 5 世紀人（約兩千四百多年前）→ 一般史實，未另查網頁",
+        "面積例子為自寫"
+      ]
+    },
+    {
+      "id": "st-g3-stevin",
+      "units": [
+        "unit-g3-s14"
+      ],
+      "title": "斯蒂文：讓小數流行起來",
+      "q": "小數以前是怎麼寫的？",
+      "hook": "1585 年，一位當過會計的工程師出了一本只有 29 頁的小書，告訴商人和工匠：用十分之一、百分之一來算，比分數方便多了。",
+      "body": "西蒙・斯蒂文 1548 年生在布魯日（今天的比利時），當過會計，後來成為工程師。1585 年，他出版一本只有 $29$ 頁的小書《十分之一》，教大家用十分之一、百分之一來計算。\n\n他的寫法和我們不一樣。$7.3486$ 他寫成 7⓪3①4②8③6④，每個數字後面的圓圈告訴你，這一位是幾個十分之一、幾個百分之一。後來大家改用一個小數點，就簡單多了。\n\n斯蒂文不是第一個用小數的人，但他的書讓小數在歐洲流行起來。他還希望錢、重量和長度都改用十進位來算。\n\n用他的寫法，$0.7$ 就是 0⓪7①，意思是 $7$ 個 $\\dfrac1{10}$。",
+      "src": [
+        {
+          "t": "MacTutor〈Simon Stevin〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Stevin/"
+        },
+        {
+          "t": "Wikipedia〈De Thiende〉",
+          "u": "https://en.wikipedia.org/wiki/De_Thiende"
+        }
+      ],
+      "facts": [
+        "1548 年生於布魯日；早年當會計、出納，後為工程師 → MacTutor",
+        "1585 年 29 頁小書 → MacTutor（twenty-nine page booklet）；荷蘭文 De Thiende → Wikipedia De Thiende",
+        "圓圈記號 7⓪3①4②8③6④ → Wikipedia De Thiende（引 Princeton Companion）",
+        "不是第一個用小數的人、讓小數在歐洲普及 → Wikipedia De Thiende",
+        "主張錢幣、重量、度量用十進位 → Wikipedia De Thiende、MacTutor"
+      ]
+    },
+    {
+      "id": "st-g3-egypt-doubling",
+      "units": [
+        "unit-g3-s15"
+      ],
+      "title": "埃及算法：只會加倍也能乘除",
+      "q": "古埃及人只靠加倍，怎麼算乘法和除法？",
+      "hook": "三千五百多年前，一位叫阿姆士的書記抄下一卷數學紙草書。裡面的乘法和除法，只用到「加倍」和「加起來」。",
+      "body": "《萊因德紙草書》是古埃及書記阿姆士在大約西元前 1550 年抄下的。1858 年，蘇格蘭人萊因德在埃及買到它，現在大部分收藏在大英博物館。\n\n埃及人算乘法，只要一直加倍。例如 $13\\times6$：\n$1$ 個 $6$ 是 $6$，$2$ 個是 $12$，$4$ 個是 $24$，$8$ 個是 $48$。\n因為 $13=8+4+1$，所以 $13\\times6=48+24+6=78$。\n\n除法就把乘法倒過來想。$78\\div6$ 是在問：幾個 $6$ 合起來是 $78$？從加倍表裡挑出 $48+24+6=78$，它們分別是 $8$ 個、$4$ 個、$1$ 個 $6$，$8+4+1=13$，所以商是 $13$。\n\n這正是這個單元說的：乘法和除法互相倒過來。",
+      "src": [
+        {
+          "t": "Wikipedia〈Rhind Mathematical Papyrus〉",
+          "u": "https://en.wikipedia.org/wiki/Rhind_Mathematical_Papyrus"
+        },
+        {
+          "t": "MacTutor〈Mathematics in Egyptian Papyri〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/HistTopics/Egyptian_papyri/"
+        }
+      ],
+      "facts": [
+        "約西元前 1550 年、書記 Ahmes 抄寫、1858 年 Rhind 在 Luxor 購得、大英博物館收藏大部分 → Wikipedia Rhind",
+        "乘法靠加倍再相加、除法把除數加倍找出湊成被除數的組合 → MacTutor Egyptian papyri（原例 41×59、1495÷65）",
+        "13×6 與 78÷6 是自己設計的小例子，不是紙草書原題"
+      ]
+    },
+    {
+      "id": "st-g3-sexagesimal",
+      "units": [
+        "unit-g3-s16"
+      ],
+      "title": "60 進位：一小時為什麼是 60 分",
+      "q": "一小時為什麼是 60 分，不是 100 分？",
+      "hook": "一天 24 小時來自古埃及，一小時 60 分來自美索不達米亞。60 這個數有一個大優點：非常好分。",
+      "body": "一天分成 $24$ 小時，來自古埃及人：他們把白天分成 $12$ 段，夜晚也分成 $12$ 段。\n\n至於 $1$ 小時 $=60$ 分、$1$ 分 $=60$ 秒，要感謝古代美索不達米亞的蘇美人和巴比倫人。他們的數學用 60 進位。後來天文學家托勒密把角度的 $1$ 度分成 $60$ 分、每分再分成 $60$ 秒，時間也用上了這套分法。\n\n為什麼選 $60$？因為它很好分：$1,2,3,4,5,6$ 都能把 $60$ 整除，$60$ 是最小的這種數。半小時是 $30$ 分，三分之一小時是 $20$ 分，一刻鐘是 $15$ 分，通通是整數。\n\n試試看：$90$ 分是幾小時幾分？$90=60+30$，就是 $1$ 小時 $30$ 分。",
+      "src": [
+        {
+          "t": "Scientific American（Ask the Experts：一天、一小時、一分鐘為什麼這樣分）",
+          "u": "https://www.scientificamerican.com/article/experts-time-division-days-hours-minutes/"
+        }
+      ],
+      "facts": [
+        "埃及人把白天和夜晚各分 12 段 → Scientific American",
+        "蘇美人、巴比倫人的 60 進位影響分、秒 → Scientific American",
+        "托勒密把 1 度分成 60 分、每分 60 秒 → Scientific American",
+        "60 是最小能被 1 到 6 整除的數 → Scientific American；自行驗算 lcm(1..6)=60"
+      ]
+    },
+    {
+      "id": "st-g3-ishango",
+      "units": [
+        "unit-g3-s17"
+      ],
+      "title": "伊尚戈骨：兩萬年前的刻痕",
+      "q": "兩萬年前的骨頭上，刻了什麼規律？",
+      "hook": "一根大約 10 公分長的骨頭，上面有一排排刻痕。有人說是計數，有人說藏著規律，到現在還沒有定論。",
+      "body": "1950 年，比利時地質學家德海因澤林在非洲剛果的伊尚戈附近挖到一根骨頭，大約 $10$ 公分長，上面刻了很多短線，排成三行。收藏它的比利時皇家自然科學研究所說，它大約有兩萬年歷史。\n\n中間那一行的刻痕，一組一組是 $3,6,4,8,10,5,5,7$。發現了嗎？$3$ 和 $6$、$4$ 和 $8$、$5$ 和 $10$，後面都是前面的 $2$ 倍。另一行有人讀成 $11,13,17,19$，這四個數都只能被 $1$ 和自己整除。\n\n不過，這些都只是猜測，連年代都還有爭議。刻的人可能只是在記數量，也可能只是巧合。能確定的是：很久很久以前，人類就開始用刻痕整理數量了。",
+      "src": [
+        {
+          "t": "Wikipedia〈Ishango bone〉",
+          "u": "https://en.wikipedia.org/wiki/Ishango_bone"
+        },
+        {
+          "t": "Royal Belgian Institute of Natural Sciences〈The Ishango bone〉",
+          "u": "https://www.naturalsciences.be/en/museum/exhibitions-activities/exhibitions/250-years-of-natural-sciences/the-ishango-bone"
+        },
+        {
+          "t": "MathWorld〈Ishango Bone〉",
+          "u": "https://mathworld.wolfram.com/IshangoBone.html"
+        }
+      ],
+      "facts": [
+        "1950 年 Jean de Heinzelin 發現、地點剛果 Ishango → Wikipedia、比利時博物館頁（博物館稱他為 geologist）",
+        "約 10 公分、將近兩萬年 → 比利時博物館頁",
+        "刻痕排成三行、年代有爭議 → Wikipedia",
+        "中間一行 3,6,4,8,10,5,5,7 → MathWorld；3 與 6、4 與 8、5 與 10 成對 → 博物館頁",
+        "另一行被讀成 10 到 20 之間的質數，可能是巧合 → Wikipedia",
+        "收藏於布魯塞爾的皇家自然科學研究所 → Wikipedia"
+      ],
+      "from": "E003"
+    },
+    {
+      "id": "st-g3-burger",
+      "units": [
+        "unit-g3-s08"
+      ],
+      "title": "三分之一磅：輸給四分之一磅的漢堡",
+      "q": "三分之一磅和四分之一磅，哪個比較大？",
+      "hook": "1980 年代，美國一家速食店推出肉比較多的漢堡，結果賣不好。據說原因是：很多客人以為 3 比 4 小，三分之一就比較少。",
+      "body": "1980 年代，美國速食店 A&W 想和麥當勞的「四分之一磅漢堡」打對台，推出「三分之一磅漢堡」，肉比較多、價錢一樣。\n\n結果賣得很差。根據當時老闆陶布曼的說法，公司請人做市場調查，發現很多人以為三分之一磅比四分之一磅少，覺得花一樣的錢卻吃得少。他們只看到 $3$ 比 $4$ 小。\n\n用這個單元的方法想：$\\dfrac13$ 是把 $1$ 磅平分成 $3$ 份、取 $1$ 份；$\\dfrac14$ 是平分成 $4$ 份、取 $1$ 份。分得越多份，每一份就越小，所以 $\\dfrac13>\\dfrac14$。\n\n這個故事主要來自陶布曼自己的說法。它提醒我們：比分數大小，要想「整體平分成幾份」，不能只看數字大不大。",
+      "src": [
+        {
+          "t": "Wikipedia〈Third-pound burger〉",
+          "u": "https://en.wikipedia.org/wiki/Third-pound_burger"
+        }
+      ],
+      "facts": [
+        "A&W 在 1980 年代推出三分之一磅漢堡對抗麥當勞 Quarter Pounder、同價更多肉 → Wikipedia",
+        "銷售不佳、陶布曼找市調公司、焦點團體許多人以為 1/3 比 1/4 小 → Wikipedia（依 Taubman 說法，另有 NYT、CBC 報導）",
+        "故事主要來自當事人說法，內文已標明"
+      ],
+      "from": "E005"
+    },
+    {
+      "id": "st-g4-lattice",
+      "units": [
+        "unit-g4-s02"
+      ],
+      "title": "格子乘法：把乘法畫成窗格",
+      "q": "有一種乘法，算起來像在畫窗格子？",
+      "hook": "這種畫斜線格子的乘法，在北非、中國和義大利的古書裡都出現過。義大利人叫它 gelosia，意思是窗戶上的格柵。",
+      "body": "格子乘法這樣算 $47\\times36$：畫一個兩排兩行的方格，每格畫一條斜線。上面寫 $4,7$，右邊寫 $3,6$。每一格填上下兩個數相乘的結果，十位寫在斜線上方、個位寫在下方：$4\\times3=12$、$7\\times3=21$、$4\\times6=24$、$7\\times6=42$。最後沿著斜線一條一條加，進位往左送，得到 $1692$。\n\n它和直式乘法其實一樣，都是把數拆開分段乘，只是每一段寫進格子裡，位值不容易亂。\n\n這方法在 13 世紀晚期北非伊本・班納的算術書裡就有記載；1450 年中國吳敬的《九章算法比類大全》也用到它；1478 年義大利特雷維索印的算術書裡也看得到。",
+      "src": [
+        {
+          "t": "Wikipedia〈Lattice multiplication〉",
+          "u": "https://en.wikipedia.org/wiki/Lattice_multiplication"
+        }
+      ],
+      "facts": [
+        "Ibn al-Banna' 13 世紀晚期馬格里布（北非）最早的阿拉伯記錄 → Wikipedia",
+        "吳敬《九章算法比類大全》1450 年 → Wikipedia",
+        "1478 年 Treviso Arithmetic → Wikipedia",
+        "gelosia 意為窗戶格柵 → Wikipedia",
+        "47×36=1692 為自行計算；原本想寫的「鋪地錦／算法統宗」沒查到可靠出處，已刪"
+      ]
+    },
+    {
+      "id": "st-g4-degree",
+      "units": [
+        "unit-g4-s03"
+      ],
+      "title": "360 度：為什麼一圈是 360",
+      "q": "為什麼一圈是 360 度，不是 100 度？",
+      "hook": "答案是：沒有人能確定。不過有幾個很有道理的猜測，跟太陽、巴比倫人的 60 進位，還有「很好分」有關。",
+      "body": "一圈分成 $360$ 度，最早是誰決定的？其實沒有確定答案，歷史學家提出了幾種說法。\n\n第一種跟太陽有關：古代天文學家看到太陽在天上每天大約往前移一小步，而巴比倫和波斯的曆法用過一年 $360$ 天的算法。第二種跟巴比倫人的 60 進位有關：把正三角形的一個角分成 $60$ 份當單位，六個正三角形圍一圈，就是 $360$ 份。\n\n不管哪個原因，$360$ 真的很好用。$1$ 到 $10$ 裡，除了 $7$ 以外，每個數都能把 $360$ 整除。所以直角 $90°$ 是一圈的四分之一，平角 $180°$ 是一半，三角板的 $30°$、$45°$、$60°$ 也都是整數。",
+      "src": [
+        {
+          "t": "Wikipedia〈Degree (angle)〉",
+          "u": "https://en.wikipedia.org/wiki/Degree_(angle)"
+        }
+      ],
+      "facts": [
+        "選 360 的原始動機不明 → Wikipedia（The original motivation ... is unknown）",
+        "太陽每天約移一度、巴比倫與波斯曆法 360 天 → Wikipedia",
+        "巴比倫人可能以正三角形的角為單位再分 60 份 → Wikipedia",
+        "360 可被 1 到 10 中除 7 以外的數整除 → Wikipedia"
+      ]
+    },
+    {
+      "id": "st-g4-metre",
+      "units": [
+        "unit-g4-s07"
+      ],
+      "title": "公尺：用地球量出來的長度",
+      "q": "1 公尺有多長，是誰決定的？",
+      "hook": "1790 年代的法國，科學家想要一個大家都能用的長度單位。他們決定：拿地球來量。",
+      "body": "法國大革命時，各地的長度單位五花八門。1790 年，法國科學院決定：從北極到赤道的距離，分成一千萬份，一份就是 $1$ 公尺。\n\n天文學家德朗布爾和梅尚花了好幾年，量出法國敦克爾克到西班牙巴塞隆納之間的距離，1799 年完成。同一年，法國用鉑做了一根尺當作標準公尺。後來發現，它比原本的定義短了大約 $0.2$ 毫米，不過大家就這樣一直用了下去。\n\n照這個定義，北極到赤道大約是 $10000000$ 公尺，也就是 $10000$ 公里。換算一下：$1$ 公里 $=1000$ 公尺 $=100000$ 公分 $=1000000$ 毫米。",
+      "src": [
+        {
+          "t": "Wikipedia〈History of the metre〉",
+          "u": "https://en.wikipedia.org/wiki/Prototype_metre"
+        }
+      ],
+      "facts": [
+        "1790 年法國科學院決定 1 公尺 = 北極到赤道距離的一千萬分之一 → Wikipedia",
+        "Delambre 與 Méchain 測 Dunkirk 到 Barcelona 子午線，1799 完成 → Wikipedia",
+        "1799 年鉑製公尺原器（Mètre des Archives）→ Wikipedia",
+        "比原定義短 0.197 毫米 → Wikipedia"
+      ]
+    },
+    {
+      "id": "st-g4-decimal-point",
+      "units": [
+        "unit-g4-s09",
+        "unit-g4-s17"
+      ],
+      "title": "小數點：比課本說的早 150 年",
+      "q": "小數點是誰最先點下去的？",
+      "hook": "以前大家以為小數點最早出現在 1593 年。2024 年，一位數學史家在 1440 年代的手稿裡，發現一位威尼斯商人早就這樣寫了。",
+      "body": "很長一段時間，歷史學家認為小數點最早是德國數學家克拉維烏斯在 1593 年寫天文學時用的。\n\n後來數學史家范布魯梅倫讀到威尼斯商人比安基尼在 1441 到 1450 年間寫的天文表，發現裡面已經寫著 $10.4$ 這樣的數，還示範怎麼把它乘以 $8$。2024 年 2 月，他在《數學史》期刊發表這個發現。他說，比安基尼用小數點的方式，就跟我們一樣，也知道怎麼拿它計算。\n\n我們也來算算看：$10.4\\times8$，先當成 $104\\times8=832$；$10.4$ 有一位小數，積也點一位，得到 $83.2$。\n\n比安基尼用小數，是為了把天文表算得更細，好推算行星的位置。",
+      "src": [
+        {
+          "t": "Smithsonian Magazine〈The Decimal Point May Be 150 Years Older Than We Thought〉",
+          "u": "https://www.smithsonianmag.com/smart-news/decimal-point-may-be-150-years-older-than-we-thought-180983863/"
+        }
+      ],
+      "facts": [
+        "過去認為 Clavius 1593 年最早使用 → Smithsonian",
+        "Bianchini 威尼斯商人、文件在 1441–1450 年 → Smithsonian",
+        "Van Brummelen 發現、2024 年 2 月刊於 Historia Mathematica → Smithsonian",
+        "寫 10.4 並示範乘以 8；用於計算行星位置的三角表 → Smithsonian",
+        "「就跟我們一樣」改寫自 Van Brummelen 引言（he's using it just as we do, and he knows how to do calculations with it），非逐字",
+        "10.4×8=83.2 為自行計算"
+      ]
+    },
+    {
+      "id": "st-g4-playfair",
+      "units": [
+        "unit-g4-s11"
+      ],
+      "title": "普萊費爾：發明長條圖的人",
+      "q": "長條圖和折線圖，是誰發明的？",
+      "hook": "1786 年，一位蘇格蘭人想讓大家一眼看懂國家的貿易，於是把一堆數字畫成了線和長條。",
+      "body": "威廉・普萊費爾 1759 年生在蘇格蘭，年輕時當過蒸汽機名人瓦特的助手。1786 年，他出版《商業與政治地圖集》，在書裡用折線畫出貿易隨著年份的變化，也畫了長條圖。\n\n長條圖的誕生有點意外。他想介紹蘇格蘭的貿易，可是手上沒有很多年的資料，只有一年的。沒有時間可以連成線，他就把蘇格蘭和十幾個地方的貿易量各畫成一根長條，排在一起比。1801 年，他又畫出了可能是最早的圓形圖。\n\n這也說明兩種圖怎麼選：想看「隨時間怎麼變」，用折線圖；想比「哪一類多、哪一類少」，用長條圖。",
+      "src": [
+        {
+          "t": "Wikipedia〈William Playfair〉",
+          "u": "https://en.wikipedia.org/wiki/William_Playfair"
+        }
+      ],
+      "facts": [
+        "1759 年生於蘇格蘭、當過 James Watt 的助手 → Wikipedia",
+        "1786 年《Commercial and Political Atlas》引入折線圖、面積圖、長條圖 → Wikipedia",
+        "因缺蘇格蘭的時間序列資料，改畫一年內與 17 個貿易對象的長條 → Wikipedia（內文寫十幾個）",
+        "1801 年《Statistical Breviary》可能最早的圓形圖 → Wikipedia"
+      ]
+    },
+    {
+      "id": "st-g4-napier-bones",
+      "units": [
+        "unit-g4-s12"
+      ],
+      "title": "納皮爾骨：會算乘法的小棒子",
+      "q": "四百年前，有人用小棒子算大數乘法？",
+      "hook": "1617 年，蘇格蘭的納皮爾出版一本書，教大家用刻了乘法表的小棒子，把大數乘法變成查表加法。",
+      "body": "約翰・納皮爾是蘇格蘭人，1617 年在愛丁堡出版一本書，介紹一組計算棒，後來被叫作「納皮爾骨」。棒子用金屬、木頭或象牙做成，每一根上面刻著一個數字的乘法表，每格用斜線分成十位和個位。\n\n要算 $2345\\times6$，就把寫著 $2,3,4,5$ 的四根棒子並排，看第 $6$ 列：$12$、$18$、$24$、$30$。沿著斜線把相鄰的數字加起來，十位往左進位，得到 $14070$。\n\n乘兩位數也一樣，例如 $2345\\times36$：查出 $\\times6$ 得 $14070$，查出 $\\times3$ 得 $7035$ 再補一個 $0$ 變 $70350$，兩段相加得 $84420$，和直式分段乘一模一樣。",
+      "src": [
+        {
+          "t": "Wikipedia〈Napier's bones〉",
+          "u": "https://en.wikipedia.org/wiki/Napier%27s_bones"
+        }
+      ],
+      "facts": [
+        "John Napier、1617 年愛丁堡出版 Rabdologiae → Wikipedia",
+        "材料金屬、木頭、象牙；每根刻乘法表、格子以斜線分開 → Wikipedia",
+        "查表後沿斜線相加並進位的用法 → Wikipedia",
+        "2345×6=14070、2345×36=84420 為自行計算（後者與單元卡例題一致）"
+      ]
+    },
+    {
+      "id": "st-g4-magellan-day",
+      "units": [
+        "unit-g4-s21"
+      ],
+      "title": "麥哲倫船隊：繞地球一圈，少了一天",
+      "q": "環遊世界回來，日記為什麼少一天？",
+      "hook": "1522 年，麥哲倫船隊的倖存者回到維德角。船上的日記寫著星期三，岸上的人卻說今天是星期四。",
+      "body": "1519 年，麥哲倫帶著船隊從西班牙出發，一路往西航行。麥哲倫自己在 1521 年死在菲律賓，最後只有 $18$ 個人完成了這趟繞地球一圈的航行。船員皮加費塔每天寫日記，一天都沒有漏。\n\n1522 年 7 月，他們回程經過非洲外海的維德角群島。照日記算，那天是星期三，可是岸上的葡萄牙人說，今天是星期四。\n\n皮加費塔後來想通了：他們一直往西走，跟著太陽跑，每一天都比待在原地的人長一點點。繞完一整圈，總共多出 $24$ 小時，所以日記上少算了一天。\n\n地球一圈 $360°$ 對應 $24$ 小時，每 $15°$ 差 $1$ 小時。現在地圖上的「國際換日線」，就是為了處理這種跨日的問題。",
+      "src": [
+        {
+          "t": "Robert van Gent〈The Discovery of the Calendrical Date Line〉",
+          "u": "https://webspace.science.uu.nl/~gent0113/idl/idl_discovery.htm"
+        },
+        {
+          "t": "Wikipedia〈Antonio Pigafetta〉",
+          "u": "https://en.wikipedia.org/wiki/Antonio_Pigafetta"
+        }
+      ],
+      "facts": [
+        "1519 年從西班牙出發、麥哲倫 1521 年死於菲律賓 Mactan、18 人完成環航、1522 年回西班牙 → Wikipedia Pigafetta",
+        "1522 年 7 月 9 日到維德角，船上以為星期三、葡萄牙人說星期四；Pigafetta 每天記錄未中斷；往西跟著太陽而多得 24 小時 → van Gent（Utrecht 大學）頁",
+        "360°÷24=15° → Wikipedia Degree (angle)（24 時區各 15°）"
+      ]
+    },
+    {
+      "id": "st-g5-playfair",
+      "units": [
+        "unit-g5-s22"
+      ],
+      "title": "統計圖：第一張折線圖和長條圖",
+      "q": "長條圖和折線圖是誰發明的？",
+      "hook": "兩百多年前，一位蘇格蘭人覺得一整頁的數字太難看懂，乾脆把它們畫成圖。",
+      "body": "1786 年，蘇格蘭人威廉・普萊菲（William Playfair）在倫敦出版了《商業與政治地圖集》。他用折線畫出英格蘭這些年和其他國家做生意的情形，線往上、往下，一眼就看出變化。他被認為是折線圖和長條圖的發明人。\n\n書裡有一張圖很特別。普萊菲手上沒有蘇格蘭好幾年的貿易資料，只有 1781 年一年的，畫不成折線，他就把蘇格蘭和 17 個地方的進口、出口，各畫成一條長條來比大小。\n\n1801 年，他又在《統計簡要》裡畫出已知最早的圓形圖。所以你五年級學的長條圖、折線圖，和六年級要學的圓形圖，都和這位普萊菲有關。",
+      "src": [
+        {
+          "t": "Wikipedia〈William Playfair〉",
+          "u": "https://en.wikipedia.org/wiki/William_Playfair"
+        },
+        {
+          "t": "Wikipedia〈Pie chart〉",
+          "u": "https://en.wikipedia.org/wiki/Pie_chart"
+        }
+      ],
+      "facts": [
+        "1786 年在倫敦出版 The Commercial and Political Atlas，發明折線圖、長條圖（面積圖） → Wikipedia William Playfair",
+        "折線圖畫英格蘭與其他國家的貿易差額 → Wikipedia William Playfair",
+        "蘇格蘭長條圖：只有 1781 一年資料、與 17 個貿易對象的進出口 → Wikipedia William Playfair",
+        "1801 年 The Statistical Breviary 中的圓形圖是已知最早的 → Wikipedia William Playfair、Pie chart"
+      ]
+    },
+    {
+      "id": "st-g5-stevin",
+      "units": [
+        "unit-g5-s23"
+      ],
+      "title": "小數：一本 35 頁的小冊子",
+      "q": "以前的人怎麼寫小數？",
+      "hook": "1585 年，有人寫了一本小冊子，教大家把分數都改成十分之幾、百分之幾來算。只是他的寫法和今天很不一樣。",
+      "body": "1585 年，比利時一帶的數學家斯蒂文（Simon Stevin），出版了一本只有 35 頁的小冊子《論十進》。他告訴商人和測量師：把分數都改成十分之幾、百分之幾、千分之幾來算，加減乘除就像整數一樣。\n\n小數不是斯蒂文第一個想到的，更早的伊斯蘭世界數學家就大量用過。可是讓一般人每天都用小數算帳，是從他這本書開始的。\n\n他的寫法很麻煩：在每個數字後面加一個圈圈數字，標出它是第幾位。我們寫的 184.54290，他寫成 184⓪5①4②2③9④0。小數點對齊、同一個位值才相加減，背後就是斯蒂文說的：每往右一位，就是十分之一。",
+      "src": [
+        {
+          "t": "Wikipedia〈Simon Stevin〉",
+          "u": "https://en.wikipedia.org/wiki/Simon_Stevin"
+        }
+      ],
+      "facts": [
+        "1585 年出版 35 頁小冊子 De Thiende → Wikipedia Simon Stevin",
+        "生於布魯日（推定）、1548–1620 → Wikipedia Simon Stevin",
+        "伊斯蘭數學家最早大量使用小數；在斯蒂文之前沒人讓小數日常化 → Wikipedia Simon Stevin",
+        "記法 184⓪5①4②2③9④0 表示 184.54290 → Wikipedia Simon Stevin"
+      ]
+    },
+    {
+      "id": "st-g5-perfect",
+      "units": [
+        "unit-g5-s24"
+      ],
+      "title": "完全數：因數加起來剛好等於自己",
+      "q": "哪些數的因數加起來等於自己？",
+      "hook": "6 的因數 1、2、3 加起來剛好是 6。這種數叫完全數，兩千多年來，有一個問題還沒有人答得出來。",
+      "body": "把一個數「自己以外」的因數全部加起來，如果剛好等於它，這個數就叫完全數。$6$ 的因數是 $1、2、3、6$，$1+2+3=6$；$28$ 也是：$1+2+4+7+14=28$。古希臘人只知道四個完全數：$6、28、496、8128$。\n\n古希臘數學家歐幾里得在《幾何原本》裡，寫出一個造出完全數的方法。大約兩千年後，十八世紀的數學家歐拉證明：只要是偶數的完全數，都能用這個方法找到。\n\n到 2024 年 10 月為止，人類只找到 $52$ 個完全數，而且全是偶數。到底有沒有奇數的完全數？到今天還沒有人知道。你可以拿 $12$ 試試：$1+2+3+4+6=16$，比 $12$ 大，所以 $12$ 不是完全數。",
+      "src": [
+        {
+          "t": "Wikipedia〈Perfect number〉",
+          "u": "https://en.wikipedia.org/wiki/Perfect_number"
+        }
+      ],
+      "facts": [
+        "6、28、496、8128 是早期希臘數學僅知的四個 → Wikipedia Perfect number",
+        "歐幾里得《原本》IX.36 給出偶完全數的造法；歐拉在 18 世紀證明所有偶完全數都是此形式 → Wikipedia Perfect number",
+        "2024 年 10 月時已知 52 個梅森質數，對應 52 個偶完全數；未知是否有奇完全數 → Wikipedia Perfect number"
+      ],
+      "from": "E010"
+    },
+    {
+      "id": "st-g5-honeycomb",
+      "units": [
+        "unit-g5-s25"
+      ],
+      "title": "蜂巢猜想：六邊形最省材料",
+      "q": "蜜蜂為什麼把房間蓋成六邊形？",
+      "hook": "兩千多年前就有人猜：蓋成六邊形最省材料。這個猜想一直到 1999 年才被數學家證明。",
+      "body": "蜂巢一格一格幾乎都是六邊形。西元前 36 年，羅馬學者瓦羅就寫下一個想法：六邊形大概是最省材料的形狀。這個想法後來也常被算在古希臘數學家帕普斯（約西元 290～350 年）名下，叫做「蜂巢猜想」。\n\n猜想說的是：要把一大片平面分成面積一樣的格子，又要讓所有格子的邊加起來最短，正六邊形最好。聽起來很簡單，卻難倒數學家兩千多年，一直到 1999 年，美國數學家黑爾斯（Thomas Hales）才完整證明。\n\n用內角和也能看出六邊形的好處：正六邊形的內角和是 $(6-2)\\times180^\\circ=720^\\circ$，每個角 $720^\\circ\\div6=120^\\circ$。三格圍在一點，$3\\times120^\\circ=360^\\circ$，剛好一整圈，一格接一格不留縫。",
+      "src": [
+        {
+          "t": "Wikipedia〈Honeycomb conjecture〉",
+          "u": "https://en.wikipedia.org/wiki/Honeycomb_conjecture"
+        }
+      ],
+      "facts": [
+        "最早記錄為西元前 36 年 Varro → Wikipedia Honeycomb conjecture",
+        "常歸於 Pappus（c. 290–c. 350） → Wikipedia Honeycomb conjecture",
+        "Thomas C. Hales 1999 年證明 → Wikipedia Honeycomb conjecture"
+      ]
+    },
+    {
+      "id": "st-g5-kepler-snow",
+      "units": [
+        "unit-g5-s27"
+      ],
+      "title": "雪花：克卜勒的新年禮物",
+      "q": "雪花為什麼都是六個角？",
+      "hook": "1611 年，天文學家克卜勒送給朋友一份新年禮物：一本小書，問的是雪花為什麼總是六個角。",
+      "body": "1611 年，克卜勒在布拉格擔任皇帝的宮廷數學家。他寫了一本小書《新年禮物：論六角形的雪花》，送給朋友瓦克爾。書裡問：雪花為什麼不會有四個角、五個角或七個角，總是六個？\n\n他想到蜂巢的六邊形、石榴裡擠得滿滿的種子，猜這可能和「怎麼排最緊密」有關，可是最後他承認沒有找到答案。\n\n今天我們知道，冰的結晶天生是六邊形，雪花從一個小小的六邊形開始長，六個角各長出一支枝枒。一片理想的雪花有六條對稱軸，沿任何一條對摺，兩邊都會重合。不過真正的雪花很少完美對稱，能接近理想六角形的不到千分之一。",
+      "src": [
+        {
+          "t": "牛津大學 St Edmund Hall〈Johannes Kepler on Snowflakes〉",
+          "u": "https://www.seh.ox.ac.uk/blog/johannes-kepler-on-snowflakes"
+        },
+        {
+          "t": "Wikipedia〈Snowflake〉",
+          "u": "https://en.wikipedia.org/wiki/Snowflake"
+        }
+      ],
+      "facts": [
+        "1611 年寫 Strena seu de nive sexangula，送給 Wacker von Wackenfels；當時在布拉格任宮廷數學家 → St Edmund Hall blog",
+        "比較蜂巢與石榴種子、猜與堆積效率有關，最後沒有結論 → St Edmund Hall blog",
+        "六重對稱源自冰的六方晶體；從小六邊形長出六支枝；完美六重對稱的少於 0.1% → Wikipedia Snowflake",
+        "理想六角對稱圖形有 6 條對稱軸為數學事實"
+      ]
+    },
+    {
+      "id": "st-g5-rubik",
+      "units": [
+        "unit-g5-s28"
+      ],
+      "title": "魔術方塊：一個正方體的天文數字",
+      "q": "魔術方塊能轉出幾種花樣？",
+      "hook": "1974 年，一位匈牙利的建築學教授做出魔術方塊。它能轉出的排列超過四千京種，可是最多 20 步就能轉回來。",
+      "body": "魔術方塊是匈牙利雕塑家、建築學教授魯比克（Ernő Rubik）在 1974 年發明的。它是一個正方體：$6$ 個面、$12$ 條邊、$8$ 個頂點，每個面切成 $3\\times3$ 個小格。\n\n數數零件：$8$ 個頂點上各有一塊角塊，$12$ 條邊的中間各有一塊邊塊，一共 $8+12=20$ 塊會跑來跑去的小方塊，正方體的頂點和邊在這裡變成了零件。\n\n光靠轉動能排出的樣子，一共有 $43252003274489856000$ 種，四位一級來讀，大約是四千三百多京（一京是一萬兆）。\n\n2010 年，研究人員用電腦證明：不管方塊被打得多亂，最多 $20$ 步就能轉回原狀。這個 $20$ 被叫做「上帝之數」。",
+      "src": [
+        {
+          "t": "Wikipedia〈Rubik's Cube〉",
+          "u": "https://en.wikipedia.org/wiki/Rubik%27s_Cube"
+        }
+      ],
+      "facts": [
+        "Ernő Rubik，匈牙利雕塑家、建築學教授，1974 年發明 → Wikipedia Rubik's Cube",
+        "可轉出 43,252,003,274,489,856,000 種排列 → Wikipedia Rubik's Cube",
+        "2010 年 7 月證明上帝之數為 20 → Wikipedia Rubik's Cube",
+        "一個核心加 20 塊小塊 → Wikipedia Rubik's Cube"
+      ]
+    },
+    {
+      "id": "st-g5-jiuzhang",
+      "units": [
+        "unit-g5-s26"
+      ],
+      "title": "更相減損：兩千年前的約分法",
+      "q": "古人怎麼找出約分要除的數？",
+      "hook": "中國古書《九章算術》教約分：能除以 2 就先除，不行就大減小、一直減，減到兩數相等為止。",
+      "body": "《九章算術》是中國很古老的數學書，由好幾代人寫成，大約在西元一世紀成形，三國時代的劉徽在 263 年替它寫了注解。第一章就教分數的約分。\n\n書上的方法是：「可半者半之；不可半者，副置分母、子之數，以少減多，更相減損，求其等也。以等數約之。」意思是：分子分母都是偶數，就先同除以 $2$；不行的話，就用大的減小的，輪流一直減，減到兩個數相等，就用那個數來約分。\n\n書上的例題 $\\dfrac{49}{91}$：$91-49=42$，$49-42=7$，接著 $42$ 一直減 $7$，得到 $35、28、21、14、7$，最後是 $7$ 和 $7$。分子分母同除以 $7$，得到 $\\dfrac7{13}$。這個「等數」$7$，就是 $49$ 和 $91$ 的最大公因數。",
+      "src": [
+        {
+          "t": "哈佛大學 Knill 課程展示〈九章算術 卷一原文〉",
+          "u": "https://legacy-www.math.harvard.edu/~knill/teaching/math22a2018/exhibits/ninechapters/ninechapters1.pdf"
+        },
+        {
+          "t": "Wikipedia〈The Nine Chapters on the Mathematical Art〉",
+          "u": "https://en.wikipedia.org/wiki/The_Nine_Chapters_on_the_Mathematical_Art"
+        }
+      ],
+      "facts": [
+        "約分術原文「可半者半之；不可半者，副置分母、子之數，以少減多，更相減損，求其等也。以等數約之。」與例題 49/91→7/13 → 哈佛 Knill 九章 PDF",
+        "由多代學者寫成，最晚階段為西元一世紀；劉徽 263 年作注；第一章含分數約分 → Wikipedia Nine Chapters"
+      ]
+    },
+    {
+      "id": "st-g5-symbols",
+      "units": [
+        "unit-g5-s32"
+      ],
+      "title": "運算符號：等號是誰發明的",
+      "q": "等號為什麼是兩條橫線？",
+      "hook": "1557 年，一位數學家說：再也沒有兩樣東西，比兩條一樣長的平行線更相等了。於是有了等號。",
+      "body": "今天我們寫 $8+12\\times5-3=65$，覺得理所當然，可是這些符號都比你想的年輕。\n\n$+$ 和 $-$ 最早出現在印刷的書上，是 1489 年德國萊比錫出版的一本算術書，作者是韋德曼。那時它們還不是加和減，而是表示「多出來」和「不夠」。$+$ 可能是拉丁文 et（和）簡化來的。\n\n等號出自 1557 年英國人雷科德的書《礪智石》。他說他用兩條一樣長的平行線，因為「沒有兩樣東西能比它們更相等」。他畫的等號比現在長很多。乘號 $\\times$ 則出現在 1631 年英國人奧特雷德的書裡。\n\n在這些符號出現之前，算式要用一大段文字寫。有了符號，一長串計算才能寫成短短一行。",
+      "src": [
+        {
+          "t": "Wikipedia〈Equals sign〉",
+          "u": "https://en.wikipedia.org/wiki/Equals_sign"
+        },
+        {
+          "t": "Wikipedia〈Plus and minus signs〉",
+          "u": "https://en.wikipedia.org/wiki/Plus_and_minus_signs"
+        },
+        {
+          "t": "Wikipedia〈Multiplication sign〉",
+          "u": "https://en.wikipedia.org/wiki/Multiplication_sign"
+        }
+      ],
+      "facts": [
+        "Recorde 1557 年 The Whetstone of Witte 發明等號，理由 noe .2. thynges can be moare equalle，原符號較長 → Wikipedia Equals sign",
+        "Widmann 1489 年萊比錫的書首見 + −，當時表示盈餘與不足；+ 可能源自 et → Wikipedia Plus and minus signs",
+        "Oughtred 1631 年 Clavis Mathematicae 使用 ×（1618 年附錄可能更早） → Wikipedia Multiplication sign"
+      ]
+    },
+    {
+      "id": "st-g5-cards",
+      "units": [
+        "unit-g5-s37"
+      ],
+      "title": "52 張牌：大到讀不完的數",
+      "q": "一副撲克牌能洗出幾種順序？",
+      "hook": "52 張撲克牌能排出的順序，是一個 68 位數。兩副真正洗亂的牌剛好一樣，機會小到幾乎是零。",
+      "body": "$3$ 張牌能排出 $3\\times2\\times1=6$ 種順序，$4$ 張有 $24$ 種，$5$ 張有 $120$ 種。每多一張牌，就再乘一次。\n\n一副 $52$ 張的撲克牌，排法有 $52\\times51\\times50\\times\\cdots\\times2\\times1$ 種，記作 $52!$。它大約是 $8$ 後面再接 $67$ 個位數，一共 $68$ 位。用個、萬、億、兆四位一級來分，兆級只到第 $16$ 位，這個數還要再往上好多級才寫得完。\n\n因為排法實在太多，兩副真正洗亂的牌剛好排得一模一樣，機會小到幾乎不可能。研究洗牌的數學家還算過：用交叉洗牌法，大約要洗 $7$ 次，牌才算真正洗亂。",
+      "src": [
+        {
+          "t": "Wikipedia〈Shuffling〉",
+          "u": "https://en.wikipedia.org/wiki/Shuffling"
+        }
+      ],
+      "facts": [
+        "52! 約 8.0658×10^67（68 位數） → Wikipedia Shuffling",
+        "兩副真正隨機的牌相同的機率極小 → Wikipedia Shuffling",
+        "Bayer 與 Diaconis（1992）：交叉洗牌約 7 次才真正隨機 → Wikipedia Shuffling",
+        "原故事庫說法「宇宙歷史中從未出現」來源未直接支持，已改寫"
+      ],
+      "from": "E011"
+    },
+    {
+      "id": "st-g5-crown",
+      "units": [
+        "unit-g5-s38"
+      ],
+      "title": "阿基米德：澡盆裡的王冠問題",
+      "q": "洗澡時真的能想出數學嗎？",
+      "hook": "國王懷疑金冠被偷摻了銀，又不准弄壞它。傳說阿基米德在澡盆裡想到辦法，但這個故事可能沒那麼簡單。",
+      "body": "傳說西西里島敘拉古的國王希倫二世做了一頂金冠，懷疑工匠偷偷摻了比較便宜的銀，就請阿基米德在不弄壞金冠的情況下查清楚。阿基米德跨進澡盆，看到水位上升，興奮得光著身子跑上街，大喊「Eureka！」（我發現了）。\n\n這個故事最早寫在羅馬建築師維特魯威的書裡，那時離事情發生已經大約兩百年，不一定可靠。有學者指出，金冠放進水裡，水位只會上升一點點，當時很難量得那麼準。\n\n故事裡的想法就是排水法：形狀奇怪的東西沉進水裡，上升的那一塊水，體積就等於它的體積。底面積 $50$ 平方公分的水槽，水位上升 $3$ 公分，東西的體積就是 $50\\times3=150$ 立方公分。",
+      "src": [
+        {
+          "t": "Wikipedia〈Eureka (word)〉",
+          "u": "https://en.wikipedia.org/wiki/Eureka_(word)"
+        }
+      ],
+      "facts": [
+        "故事最早見於 Vitruvius（約西元 20–30 年），事後約兩百年 → Wikipedia Eureka (word)",
+        "希倫（Hiero II）的金冠、澡盆水位、裸奔大喊 Eureka → Wikipedia Eureka (word)",
+        "學者質疑排水量太小、當時難以量測 → Wikipedia Eureka (word)",
+        "故事庫原稿「金的密度約是銀的兩倍」等細節未用"
+      ],
+      "from": "E007"
+    },
+    {
+      "id": "st-g5-percent",
+      "units": [
+        "unit-g5-s44"
+      ],
+      "title": "百分號：從「每一百」變成 %",
+      "q": "% 這個符號是怎麼來的？",
+      "hook": "古代義大利人寫「每一百」時越寫越快、越寫越潦草，最後變成今天的 %。",
+      "body": "「百分率」就是「每一百份裡有幾份」。六百多年前的義大利，算數的書裡常寫 per cento（每一百），也簡寫成 p 100 或 p cento。\n\n大約 1435 年，有一位抄寫的人把它寫成 pc，再在後面加一個小圈圈。後來的人越寫越快，到了 1650 年左右，這個符號已經變成像一個小小的分數記號，連 per 都不見了。這就是今天 % 的祖先。\n\n所以 $25\\%$ 讀作「百分之二十五」，意思就是 $\\dfrac{25}{100}=0.25$，每一百份裡有 $25$ 份。類似的還有千分號 ‰，表示每一千份裡有幾份。",
+      "src": [
+        {
+          "t": "Wikipedia〈Percent sign〉",
+          "u": "https://en.wikipedia.org/wiki/Percent_sign"
+        }
+      ],
+      "facts": [
+        "1339 年的算術書用 per cento、p 100、p cento 等縮寫 → Wikipedia Percent sign",
+        "1425 年文本中後加的頁（約 1435 年）出現 pc 加小圈 → Wikipedia Percent sign",
+        "1650 年時已成為水平分數記號、per 消失 → Wikipedia Percent sign",
+        "‰ 表示每一千 → Wikipedia Percent sign"
+      ]
+    },
+    {
+      "id": "st-g6-mersenne",
+      "units": [
+        "unit-g6-s45"
+      ],
+      "title": "最大的質數：四千多萬位數",
+      "q": "目前找到最大的質數有多大？",
+      "hook": "質數有無限多個，可是越大越難確認。2024 年找到的紀錄保持者，寫出來有四千一百多萬位。",
+      "body": "質數有無限多個，古希臘的歐幾里得在《幾何原本》裡就證明了。可是數越大，要確定它是不是質數就越難，因為要確定它沒有任何比 $1$ 大、比它小的因數。\n\n數學家特別愛找一種形狀是「$2$ 連乘幾次再減 $1$」的質數，叫梅森質數。例如 $2\\times2-1=3$、$2\\times2\\times2-1=7$、$2^5-1=31$ 都是質數；但 $2^4-1=15=3\\times5$ 就不是，用短除法一下就拆開了。\n\n2024 年 10 月，參加網路合作計畫 GIMPS 的美國研究員杜蘭特，找到 $2^{136279841}-1$，也就是把 $136279841$ 個 $2$ 連乘再減 $1$。它寫出來有 $41024320$ 位，是目前已知最大的質數。",
+      "src": [
+        {
+          "t": "Wikipedia〈Largest known prime number〉",
+          "u": "https://en.wikipedia.org/wiki/Largest_known_prime_number"
+        },
+        {
+          "t": "Wikipedia〈Euclid's theorem〉",
+          "u": "https://en.wikipedia.org/wiki/Euclid%27s_theorem"
+        }
+      ],
+      "facts": [
+        "質數無限多，歐幾里得在《原本》IX.20 首先證明 → Wikipedia Euclid's theorem",
+        "最大已知質數 2^136279841−1，41,024,320 位，2024-10-12 由 Luke Durant（GIMPS）發現；頁面標示至 2026 年 9 月仍是紀錄 → Wikipedia Largest known prime number",
+        "3、7、31 為梅森質數、15=3×5 為數學事實"
+      ]
+    },
+    {
+      "id": "st-g6-pythagoras",
+      "units": [
+        "unit-g6-s49"
+      ],
+      "title": "畢達哥拉斯：琴弦裡的比",
+      "q": "好聽的聲音裡藏著簡單的比？",
+      "hook": "傳說畢達哥拉斯聽見打鐵鋪的鐵鎚聲，發現音樂裡的比。這個故事是假的，但琴弦上的比是真的。",
+      "body": "古希臘流傳一個故事：畢達哥拉斯經過打鐵鋪，聽到幾把鐵鎚一起敲，有的聲音很和諧、有的很刺耳。他發現鐵鎚的重量是 $12、9、8、6$，好聽的聲音都對應簡單的比。這個故事最早寫在西元二世紀左右尼可馬科斯的書裡，離畢達哥拉斯已經好幾百年；而且物理上是錯的，鐵鎚的音高不是由重量決定的。\n\n不過換成琴弦，簡單的比就是真的。同樣鬆緊的弦，長度比 $2:1$，兩個音差一個八度；$3:2$ 是五度，$4:3$ 是四度，聽起來都很和諧。\n\n你可以檢查故事裡的數：$12:6=2:1$，$12:8=3:2$，$12:9=4:3$。前項後項同除以最大公因數，剛好化成這三個最簡整數比。",
+      "src": [
+        {
+          "t": "Wikipedia〈Pythagorean hammers〉",
+          "u": "https://en.wikipedia.org/wiki/Pythagorean_hammers"
+        }
+      ],
+      "facts": [
+        "傳說：鐵鎚重 12、9、8、6，聽出和諧音程 → Wikipedia Pythagorean hammers",
+        "最早記載見尼可馬科斯約二世紀的《和聲手冊》 → Wikipedia Pythagorean hammers",
+        "傳說在物理上不成立，音高取決於長度和材料而非重量 → Wikipedia Pythagorean hammers",
+        "弦長比 2:1 八度、3:2 五度、4:3 四度 → Wikipedia Pythagorean hammers"
+      ]
+    },
+    {
+      "id": "st-g6-eratosthenes",
+      "units": [
+        "unit-g6-s51"
+      ],
+      "title": "埃拉托斯特尼：用影子量地球",
+      "q": "兩千多年前怎麼量出地球多大？",
+      "hook": "一位圖書館館長發現，同一天中午，兩座城市的影子不一樣長。他用扇形的比例，算出整個地球一圈有多長。",
+      "body": "埃拉托斯特尼（約西元前 276～194 年）是古埃及亞歷山卓圖書館的館長。他知道夏至中午，南方的賽伊尼太陽會直直照進井底；同一時間，北方的亞歷山卓卻還有影子。\n\n他量出亞歷山卓的影子角度大約是 $7.2^\\circ$，剛好是一整圈 $360^\\circ$ 的 $\\dfrac1{50}$。他推論：兩座城之間那段地面，就是地球大圓上圓心角 $7.2^\\circ$ 的弧，長度是整圈的 $\\dfrac1{50}$。兩城相距大約 $5000$ 斯塔德（古希臘的長度單位），所以地球一圈約是 $5000\\times50=250000$ 斯塔德。\n\n斯塔德有多長還有爭論，但照某些學者的換算，他的答案可能只差百分之幾。這正是扇形的道理：圓心角佔 $360^\\circ$ 的幾分之幾，弧長就佔圓周長的幾分之幾。",
+      "src": [
+        {
+          "t": "MacTutor〈Eratosthenes biography〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Eratosthenes/"
+        },
+        {
+          "t": "Wikipedia〈Eratosthenes〉",
+          "u": "https://en.wikipedia.org/wiki/Eratosthenes"
+        }
+      ],
+      "facts": [
+        "約前 276–前 194；約前 240 年成為亞歷山卓第三任圖書館館長 → MacTutor Eratosthenes",
+        "夏至正午賽伊尼陽光直射井底、亞歷山卓仍有影；角度約 7.2°（1/50 圈）；兩地約 5000 斯塔德；得 250,000 斯塔德 → Wikipedia Eratosthenes",
+        "精確度取決於斯塔德長度，仍有爭論；一種估法誤差約 1% → Wikipedia Eratosthenes、MacTutor"
+      ]
+    },
+    {
+      "id": "st-g6-peixiu",
+      "units": [
+        "unit-g6-s53"
+      ],
+      "title": "裴秀：地圖第一條規矩是比例尺",
+      "q": "一千七百多年前的地圖有比例尺嗎？",
+      "hook": "中國晉朝的裴秀整理出畫地圖的六條原則，排第一的「分率」，就是今天說的比例尺。",
+      "body": "裴秀（224～271 年）是中國晉朝的大臣。他整理畫地圖的方法，提出「製圖六體」六條原則，排在第一條的叫「分率」，意思就是決定地圖的比例尺：圖上的一段長度，代表實際多遠。\n\n他也研究古書《禹貢》，畫了一套十八張的歷史地圖，獻給晉武帝，收藏在宮中。\n\n為什麼比例尺排第一？沒有它，地圖只能看出「哪裡在哪裡旁邊」，卻量不出「到底多遠」。有了比例尺，圖上量 $3$ 公分，乘上比例尺的倍數，就是實際距離。例如比例尺 $1:50000$，圖上 $3$ 公分代表 $3\\times50000=150000$ 公分，也就是 $1.5$ 公里。",
+      "src": [
+        {
+          "t": "Wikipedia〈Pei Xiu〉",
+          "u": "https://en.wikipedia.org/wiki/Pei_Xiu"
+        }
+      ],
+      "facts": [
+        "裴秀 224–271 年 → Wikipedia Pei Xiu",
+        "製圖六體第一條「分率」，即決定比例尺的方法 → Wikipedia Pei Xiu",
+        "依《禹貢》作十八張歷史地圖，獻晉武帝、藏於宮中 → Wikipedia Pei Xiu"
+      ]
+    },
+    {
+      "id": "st-g6-sunzi",
+      "units": [
+        "unit-g6-s54"
+      ],
+      "title": "雞兔同籠：一千多年前的考題",
+      "q": "雞兔同籠最早出自哪本書？",
+      "hook": "你寫的雞兔同籠，最早出自中國古書《孫子算經》，原本是野雞和兔子。古人的解法比假設法還短。",
+      "body": "《孫子算經》大約寫成於西元三到五世紀。書裡有一道題：「今有雉兔同籠，上有三十五頭，下有九十四足，問雉兔各幾何？」雉就是野雞。籠子裡一共 $35$ 個頭、$94$ 隻腳，野雞和兔子各幾隻？\n\n書上的解法只有一句：「上置頭，下置足，半其足，以頭除足，以足除頭，即得。」先把腳數砍一半：$94\\div2=47$。這時每隻野雞算 $1$ 隻腳、每隻兔子算 $2$ 隻腳，比頭數多出來的 $47-35=12$，就是兔子的數量；野雞是 $35-12=23$ 隻。這裡的「除」是減去的意思。\n\n答案「雉二十三，兔十二」，和你用假設法算的一樣：假設全是雞，有 $35\\times2=70$ 隻腳，少了 $94-70=24$ 隻，每換一隻兔子多 $2$ 隻腳，兔子就是 $24\\div2=12$ 隻。",
+      "src": [
+        {
+          "t": "京都大學數理解析研究所講究錄〈1195-10〉（孫子算經雉兔同籠原文）",
+          "u": "https://www.kurims.kyoto-u.ac.jp/%7Ekyodo/kokyuroku/contents/pdf/1195-10.pdf"
+        },
+        {
+          "t": "Wikipedia〈Sunzi Suanjing〉",
+          "u": "https://en.wikipedia.org/wiki/Sunzi_Suanjing"
+        }
+      ],
+      "facts": [
+        "原題「今有雉兎同籠、上有三十五頭、下有九十四足。問雉兎各幾何」、答「雉二十三、兎十二」、術「上置頭、下置足。半其足、以頭除足、以足除頭、即得」 → 京大講究錄 1195-10",
+        "《孫子算經》成書於西元 3 至 5 世紀 → Wikipedia Sunzi Suanjing"
+      ]
+    },
+    {
+      "id": "st-g6-archimedes-tomb",
+      "units": [
+        "unit-g6-s58"
+      ],
+      "title": "阿基米德的墓碑：圓柱裡的一顆球",
+      "q": "阿基米德最得意的發現刻在哪？",
+      "hook": "阿基米德希望墓碑上刻一顆球和一個圓柱。一百多年後，羅馬的西塞羅在雜草堆裡找到了它。",
+      "body": "阿基米德是古希臘最偉大的數學家之一，住在西西里島的敘拉古。西元前 212 年羅馬軍隊攻進城時，他被一個士兵殺死。流傳很廣的那句遺言「不要弄亂我的圓」，古書裡其實找不到，是後人加上去的。\n\n他最得意的發現之一：把一顆球剛好裝進一個圓柱，球的體積是圓柱的 $\\dfrac23$。他希望墓碑上刻著球和圓柱。西元前 75 年，到西西里的羅馬人西塞羅，在雜草堆裡看到一根柱子刻著球和圓柱，認出這就是阿基米德的墓。\n\n用你學的柱體體積試試：半徑 $3$ 公分、高 $6$ 公分的圓柱，體積 $=3\\times3\\times3.14\\times6=169.56$ 立方公分。剛好裝進去的球，體積是它的 $\\dfrac23$，也就是 $113.04$ 立方公分。",
+      "src": [
+        {
+          "t": "MacTutor〈Archimedes biography〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes/"
+        },
+        {
+          "t": "Wikipedia〈Archimedes〉",
+          "u": "https://en.wikipedia.org/wiki/Archimedes"
+        }
+      ],
+      "facts": [
+        "西元前 212 年羅馬攻陷敘拉古時被殺 → MacTutor Archimedes",
+        "「不要弄亂我的圓」不見於任何古代文獻 → Wikipedia Archimedes",
+        "墓碑刻球與圓柱；西塞羅前 75 年在西西里找到荒廢的墓 → MacTutor Archimedes",
+        "球的體積是外切圓柱的 2/3 → MacTutor、Wikipedia Archimedes",
+        "故事庫原稿把傳說遺言當真，已改為說明是後人附會"
+      ],
+      "from": "E006"
+    },
+    {
+      "id": "st-g6-pigeonhole",
+      "units": [
+        "unit-g6-s59"
+      ],
+      "title": "鴿巢原理：一定有人頭髮一樣多",
+      "q": "不數也能確定兩人頭髮一樣多？",
+      "hook": "一座大城市裡，一定有人頭髮根數一模一樣。不用一根一根數，用一個除法就能說明。",
+      "body": "一般人頭上大約有 $15$ 萬根頭髮。我們大方一點，假設沒有人超過 $100$ 萬根，那麼頭髮根數只有 $0、1、2、\\ldots、1000000$ 這 $1000001$ 種可能，就像 $1000001$ 個鴿子籠。\n\n倫敦大約有 $900$ 萬 $2000$ 人。讓每個人住進「自己頭髮根數」那個籠子：$9002000\\div1000001$ 大約是 $9.002$，比 $9$ 大，所以至少有一個籠子住了 $10$ 個人以上。也就是說，倫敦至少有 $10$ 個人頭髮根數完全一樣。\n\n這就是鴿巢原理：鴿子比籠子多，一定有籠子住兩隻以上。1622 年，法國的勒雷雄在書裡就寫過「一定有兩個人頭髮數一樣多」；1834 年德國數學家狄利克雷用它來證明數學問題，所以它也叫「抽屜原理」。",
+      "src": [
+        {
+          "t": "Wikipedia〈Pigeonhole principle〉",
+          "u": "https://en.wikipedia.org/wiki/Pigeonhole_principle"
+        }
+      ],
+      "facts": [
+        "平均約 15 萬根頭髮、以 100 萬為上限；倫敦人口 900.2 萬，至少 10 人頭髮數相同 → Wikipedia Pigeonhole principle",
+        "1622 年 Leurechon《Selectæ Propositiones》最早文字記載頭髮例 → Wikipedia Pigeonhole principle",
+        "1834 年 Dirichlet 稱為 Schubfachprinzip（抽屜原理） → Wikipedia Pigeonhole principle",
+        "故事庫原稿用台北人口 270 萬、頭髮上限 20 萬，數字未查證，改用 Wikipedia 的倫敦例子"
+      ],
+      "from": "E012"
     }
   ]
 }

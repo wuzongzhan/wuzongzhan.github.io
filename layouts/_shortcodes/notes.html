@@ -2,7 +2,7 @@
      {{< notes grade="g9" >}}：每日重點整理（沒有 order 的卡），最新的排最前面；不給 grade 就列出全部年級。
      {{< notes grade="g3" kind="unit" >}}：單元重點整理（有 order 的卡），依 order 排，卡片底下連到題庫那個單元。
      沒有卡片時什麼都不輸出。年級名稱讀 data/grades.yaml。
-     單元卡如果在 data/stories.json 有對應的故事，卡片最底下會多一個「數學史小故事」側欄小框（收合時也看得到），連到故事全文。小框用共用元件 _partials/zz-side.html，規則見 docs/side-box.md。 */}}
+     單元卡如果在 data/stories.json 有對應的故事、在 data/uses.json 有對應的用途，卡片最底下會多「數學史小故事」「這個數學用在哪」側欄小框（收合時也看得到）。有 page 的連到全文頁；沒有 page 的用 body（Markdown）和 src（出處）在框裡展開。小框用共用元件 _partials/zz-side.html，規則見 docs/side-box.md。 */}}
 {{ $p := .Page }}
 {{ $g := .Get "grade" }}
 {{ $kind := .Get "kind" | default "daily" }}
@@ -33,7 +33,7 @@
   {{ $more := .practice | default slice }}
   {{ if .bankunit }}{{ $n := partial "zz-unitcount.html" (dict "g" .grade "u" .bankunit) }}{{ if gt $n 0 }}{{ $more = $more | append (dict "t" (printf "到題庫練這個單元（%d 題）" $n) "u" (printf "problems/#%s" (printf "%s-%s" .grade .bankunit | anchorize))) }}{{ end }}{{ end }}
   {{ with $more }}<p class="zz-note__more">{{ range . }}<a class="zz-btn zz-btn--sm" href="{{ .u | relURL }}">{{ .t }}</a>{{ end }}</p>{{ end }}
-  {{ $cid := .id }}{{ range (index site.Data.stories "list") }}{{ if in .units $cid }}{{ partial "zz-side.html" (dict "kind" "story" "q" .q "hook" .hook "pic" .pic "href" .page "cta" (printf "讀故事：%s" (index (split .title "：") 0))) }}{{ end }}{{ end }}
+  {{ $cid := .id }}{{ range (slice (dict "kind" "story" "list" (index site.Data.stories "list")) (dict "kind" "use" "list" (index (site.Data.uses | default dict) "list"))) }}{{ $sk := .kind }}{{ range .list }}{{ if in .units $cid }}{{ $tag := index (split .title "：") 0 }}{{ if .page }}{{ partial "zz-side.html" (dict "kind" $sk "q" .q "hook" .hook "pic" .pic "href" .page "cta" (printf "讀故事：%s" $tag)) }}{{ else }}{{ $src := slice }}{{ range .src }}{{ $src = $src | append (printf "<a href=\"%s\" target=\"_blank\" rel=\"noopener\">%s</a>" .u (.t | htmlEscape)) }}{{ end }}{{ $html := printf "%s%s" ($p.RenderString (dict "display" "block") .body) (cond (gt (len $src) 0) (printf "<p class=\"zz-side__src\">出處：%s</p>" (delimit $src "、")) "") }}{{ partial "zz-side.html" (dict "kind" $sk "q" .q "hook" .hook "pic" .pic "body" $html "cta" (cond (eq $sk "story") (printf "讀故事：%s" $tag) (printf "看看怎麼用：%s" $tag))) }}{{ end }}{{ end }}{{ end }}{{ end }}
 </article>
 {{ end }}
 </div>
