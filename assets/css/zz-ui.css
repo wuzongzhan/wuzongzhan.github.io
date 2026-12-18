@@ -514,3 +514,41 @@ html.dark footer { border-top: 1px solid rgb(255 255 255 / 0.05); }
   .zz-pfilter__sel select { width: 100%; }
   .zz-page__body table { display: block; overflow-x: auto; }
 }
+
+/* ---------- 闖關世界地圖（world-map 短碼，程式在 assets/js/zz-worldmap.js） ----------
+   桌機上比文字欄寬，讓三座島排成一列；手機和窄視窗改成上下排。 */
+.zz-wm {
+  margin: 1.5rem calc(50% - min(50vw - 1.25rem, 45rem)) 2rem;
+  border: 1px solid var(--zz-line); border-radius: var(--zz-r-lg); overflow: hidden;
+  background: #b9e4f0; box-shadow: var(--zz-shadow);
+}
+.prose .zz-wm__stat, .zz-wm__stat {
+  margin: 0 !important; padding: 0.6rem 1rem; background: var(--zz-card); border-bottom: 1px solid var(--zz-line);
+  color: var(--zz-ink); font-size: 0.95rem; font-weight: 700; text-align: center;
+}
+.zz-wm__map { min-height: 12rem; }
+.zz-wm__map noscript { display: block; padding: 1rem; color: var(--zz-ink); }
+.zz-wm__svg { display: block; width: 100%; height: auto; max-width: none; margin: 0 auto; }
+.zz-wm__svg[viewBox^="0 0 640 "] { max-width: 640px; }
+.zz-wm__svg text { font-family: var(--zz-heading-font, var(--zz-font)); text-anchor: middle; }
+.zz-wm__nm { font-weight: 800; fill: #24344d; }
+.zz-wm__sb { font-weight: 500; fill: #5d6c82; }
+.zz-wm__isle { font-weight: 800; fill: #fff; letter-spacing: 0.08em; }
+.zz-wm__spot { cursor: pointer; text-decoration: none; }
+.zz-wm__spot .zz-wm__pill { transition: transform 0.15s ease; transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 2px 2px rgb(30 42 74 / 0.18)); }
+.zz-wm__spot:hover .zz-wm__pill, .zz-wm__spot:focus-visible .zz-wm__pill { transform: scale(1.06); }
+.zz-wm__spot:focus-visible { outline: none; }
+.zz-wm__spot:focus-visible .zz-wm__pill { stroke: var(--zz-primary); stroke-width: 3; }
+html.dark .zz-wm { background: #2b5b70; }
+@keyframes zz-wm-wave { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.6; } }
+@keyframes zz-wm-flag { 0%, 100% { transform: skewY(0deg); } 50% { transform: skewY(-6deg); } }
+@keyframes zz-wm-glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.78; } }
+@keyframes zz-wm-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.zz-wm__wave { animation: zz-wm-wave 5s ease-in-out infinite; }
+.zz-wm__flag { animation: zz-wm-flag 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
+.zz-wm__glow { animation: zz-wm-glow 2.2s ease-in-out infinite; }
+.zz-wm__bob { animation: zz-wm-bob 3.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .zz-wm__wave, .zz-wm__flag, .zz-wm__glow, .zz-wm__bob { animation: none; }
+  .zz-wm__spot .zz-wm__pill { transition: none; }
+}

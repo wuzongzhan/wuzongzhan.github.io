@@ -1,0 +1,29 @@
+{{/* 闖關世界地圖：國小島、國中島、高中島，一格六角形一個章節。
+     自動找出用了 {{< chapter >}} 的頁面，依 data/grades.yaml 的年級順序排；新章節不用改這裡。
+     破關狀態只看這台裝置的進度（localStorage），畫圖的程式在 assets/js/zz-worldmap.js。 */}}
+{{- $quests := slice -}}
+{{- range site.RegularPages }}{{ if .HasShortcode "chapter" }}{{ $quests = $quests | append . }}{{ end }}{{ end -}}
+{{- $list := slice -}}
+{{- range partial "zz-grades.html" (dict "all" true) -}}
+  {{- $g := . -}}
+  {{- $mine := slice -}}
+  {{- range $quests }}{{ if and $g.url (eq (strings.TrimPrefix "/" .Parent.RelPermalink) $g.url) }}{{ $mine = $mine | append . }}{{ end }}{{ end -}}
+  {{- range sort $mine "Weight" -}}
+    {{- $p := . -}}
+    {{- $m := findRESubmatch `chapter "([^"]+)"` $p.RawContent 1 -}}
+    {{- if $m -}}
+      {{- $d := index site.Data.chapters (index (index $m 0) 1) -}}
+      {{- if $d -}}
+        {{- $list = $list | append (dict "id" $d.id "place" $d.place "unit" $d.unit "grade" $g.short "stage" $g.stage "url" $p.RelPermalink) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if $list }}
+<div class="zz-wm">
+  <p class="zz-wm__stat">共 {{ len $list }} 個章節，點一格就能進去闖關。</p>
+  <div class="zz-wm__map"><noscript>開啟 JavaScript 就能看到闖關地圖；下面的章節列表一樣可以直接點。</noscript></div>
+  <script type="application/json">{{ jsonify $list | safeJS }}</script>
+</div>
+{{ with resources.Get "js/zz-worldmap.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+{{- end }}
