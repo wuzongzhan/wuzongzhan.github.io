@@ -974,6 +974,1380 @@
         "故事庫原稿用台北人口 270 萬、頭髮上限 20 萬，數字未查證，改用 Wikipedia 的倫敦例子"
       ],
       "from": "E012"
+    },
+    {
+      "id": "st-g7-absurd-negative",
+      "units": [
+        "unit-g7-e11-1"
+      ],
+      "title": "負數：曾被叫做荒謬的數",
+      "q": "比零還少的數，以前有人說它荒謬？",
+      "hook": "今天溫度計上天天看得到負數，但在歐洲，它被懷疑了好幾百年。中國卻早就在用了。",
+      "body": "古希臘的丟番圖解方程式時，如果答案是負數，就把這種方程式說成「荒謬」。到了 1544 年，德國數學家施蒂費爾（Michael Stifel）還把負數叫做「荒謬的數」（numeri absurdi）。隔年 1545 年，卡爾達諾在《大術》裡，才給出歐洲第一套像樣的負數處理方式。\n\n中國早得多。漢代定型的《九章算術》已經在用負數，三國時代的劉徽注解說：紅色算籌是正，黑色算籌是負。\n\n歐洲人卡住的地方，正是這個單元的第一句話：負數不是「比沒有還少的東西」，而是相對於基準的另一個方向。把海平面當 $0$，往上 $3$ 公尺記 $+3$，往下 $2$ 公尺記 $-2$。",
+      "src": [
+        {
+          "t": "Wikipedia〈Negative number〉",
+          "u": "https://en.wikipedia.org/wiki/Negative_number"
+        }
+      ],
+      "facts": [
+        "丟番圖把需要負數解的方程式說成荒謬 → Wikipedia Negative number：equations requiring negative solutions were described as absurd",
+        "施蒂費爾 1544 年稱負數為 numeri absurdi → Wikipedia Negative number",
+        "卡爾達諾 1545 年《大術》是歐洲第一套令人滿意的負數處理 → Wikipedia Negative number：In 1545, Gerolamo Cardano, in his Ars Magna, provided the first satisfactory treatment of negative numbers in Europe",
+        "《九章算術》已用負數，現存形式定型於漢代 → Wikipedia Negative number",
+        "劉徽：紅算籌為正、黑算籌為負 → Wikipedia Negative number 引劉徽：Red counting rods are positive, black counting rods are negative"
+      ],
+      "from": "J001"
+    },
+    {
+      "id": "st-g7-zhengfu",
+      "units": [
+        "unit-g7-e11-2"
+      ],
+      "title": "正負術：兩千年前的減法口訣",
+      "q": "減負數的規則，古書裡早就寫好了？",
+      "hook": "《九章算術》裡有一段「正負術」，用十六個字講完了整數的減法。你這節課學的，它全都有。",
+      "body": "《九章算術》是好幾代學者累積寫成的算書，最後定型大約在西元一世紀。書裡有一段「正負術」，減法的口訣是：「同名相除，異名相益，正無入負之，負無入正之。」\n\n「名」是正負號，「除」是減去，「益」是加上。意思是：同號的兩數相減，把大小相減；異號的兩數相減，把大小相加；從 $0$ 減去正數得負數，從 $0$ 減去負數得正數。\n\n換成今天的寫法：「異名相益」就是 $5-(-3)=5+3=8$；「正無入負之」就是 $0-4=-4$；「負無入正之」就是 $0-(-4)=4$。\n\n古人沒有「減法變加相反數」這句話，但規則一模一樣。後來劉徽注解這本書時說：紅色算籌代表正，黑色代表負。",
+      "src": [
+        {
+          "t": "哈佛大學數學系展示資料〈九章算術原文〉",
+          "u": "https://legacy-www.math.harvard.edu/~knill/teaching/math22a2018/exhibits/ninechapters/ninechapters1.pdf"
+        },
+        {
+          "t": "Wikipedia〈The Nine Chapters on the Mathematical Art〉",
+          "u": "https://en.wikipedia.org/wiki/The_Nine_Chapters_on_the_Mathematical_Art"
+        },
+        {
+          "t": "Wikipedia〈Negative number〉",
+          "u": "https://en.wikipedia.org/wiki/Negative_number"
+        }
+      ],
+      "facts": [
+        "正負術原文「同名相除，異名相益，正無入負之，負無入正之」 → 哈佛 PDF 原文",
+        "成書歷經多代、最後階段在西元一世紀 → Wikipedia Nine Chapters：composed ... from the 10th–2nd century BCE, its latest stage being from the 1st century CE",
+        "減法口訣譯為 divide by the same name, benefit by different names → Wikipedia Nine Chapters",
+        "劉徽注：紅算籌正、黑算籌負 → Wikipedia Negative number",
+        "口訣的現代解讀（除＝減、益＝加）為作者依原文解釋，例題 5-(-3)、0-4、0-(-4) 為作者自擬"
+      ],
+      "from": "J001"
+    },
+    {
+      "id": "st-g7-debt-rules",
+      "units": [
+        "unit-g7-e11-3"
+      ],
+      "title": "負負得正：一千四百年前的債務規則",
+      "q": "兩筆欠債相乘，怎麼會變成財產？",
+      "hook": "西元 628 年，印度的婆羅摩笈多把正數叫財產、負數叫欠債，還一條一條寫下了計算規則。",
+      "body": "西元 628 年，印度數學家、天文學家婆羅摩笈多（Brahmagupta）在比拉馬拉（今天的比馬爾）寫成一部天文學巨著。書裡把正數叫「財產」，負數叫「欠債」，並且一條一條寫下計算規則，例如「欠債減零，還是欠債」、「從零減去財產，得到欠債」。\n\n乘除的規則是：「兩筆欠債的積或商，是一筆財產。」用今天的話說，就是 $(-3)\\times(-4)=12$，負負得正；而「財產乘欠債」得到欠債，就是 $(-3)\\times4=-12$。\n\n他也寫錯過一條：他說零除以零等於零，今天我們知道零不能當除數。再偉大的數學家也會出錯，規則要經得起一再檢查，才留得下來。",
+      "src": [
+        {
+          "t": "MacTutor〈Brahmagupta 傳記〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Brahmagupta/"
+        }
+      ],
+      "facts": [
+        "628 年寫成 Brahmasphutasiddhanta，地點 Bhillamala（今 Bhinmal） → MacTutor",
+        "以 fortunes、debts 表示正負，規則「A debt minus zero is a debt」「A fortune subtracted from zero is a debt」 → MacTutor",
+        "「The product or quotient of two debts is one fortune」 → MacTutor",
+        "他說零除以零等於零，MacTutor 指出這是錯的 → MacTutor",
+        "「財產乘欠債得欠債」MacTutor 摘錄未逐字列出，正文只以現代例子 (-3)×4=-12 說明，屬一般符號規則"
+      ],
+      "from": "J002"
+    },
+    {
+      "id": "st-g7-sand-reckoner",
+      "units": [
+        "unit-g7-e11-4"
+      ],
+      "title": "數沙者：阿基米德的超大數",
+      "q": "填滿整個宇宙，要幾粒沙？",
+      "hook": "兩千多年前，有人說沙子多到數不清。阿基米德寫信給國王：我算給你看。",
+      "body": "西元前三世紀，阿基米德寫了一篇《數沙者》，寫給敘拉古的國王格隆（Gelon）。開頭說：國王啊，有些人認為沙子的數目是無窮的。阿基米德偏要算出填滿整個宇宙需要多少粒。\n\n麻煩的是，希臘人最大的數字單位是「萬」。阿基米德就把「萬萬」，也就是 $10^8$，當成新的單位，再一層一層往上疊，造出更大的數。\n\n他假設一顆罌粟籽裡可以放一萬粒沙，再用當時天文學家估的宇宙大小去算，結論是：不超過 $10^{63}$ 粒。\n\n用科學記號寫，只要幾個字；如果寫成一般數字，$1$ 後面要接 $63$ 個 $0$。把大得嚇人的數寫短、還能比大小，這就是科學記號的用處。",
+      "src": [
+        {
+          "t": "Wikipedia〈The Sand Reckoner〉",
+          "u": "https://en.wikipedia.org/wiki/The_Sand_Reckoner"
+        }
+      ],
+      "facts": [
+        "西元前三世紀，寫給敘拉古國王 Gelo II（Gelon） → Wikipedia The Sand Reckoner",
+        "開頭「There are some, king Gelon, who think that the number of the sand is infinite in multitude」 → Wikipedia",
+        "myriad＝10^4，myriad myriads＝10^8 當新單位往上疊 → Wikipedia",
+        "假設一顆罌粟籽可容一萬粒沙（文中說無證據） → Wikipedia",
+        "結論不超過 10^63 粒 → Wikipedia：would require no more than 10^63 grains",
+        "宇宙大小用的是阿里斯塔克斯的日心模型 → Wikipedia（正文只寫「當時天文學家估的宇宙大小」）"
+      ]
+    },
+    {
+      "id": "st-g7-euclid-primes",
+      "units": [
+        "unit-g7-e12-1"
+      ],
+      "title": "質數無窮多：歐幾里得的短證明",
+      "q": "質數會不會有用完的一天？",
+      "hook": "兩千三百年前，歐幾里得用「全部乘起來再加 1」的招數，證明質數永遠找不完。",
+      "body": "歐幾里得大約活在西元前 300 年前後，在埃及的亞歷山卓教書，寫了十三卷的《幾何原本》。第九卷第二十命題說：質數比任何給定的一群質數還要多。也就是說，質數永遠找不完。\n\n證明只用到這個單元的觀念。假設質數只有 $2$、$3$、$5$ 這幾個，把它們全部乘起來再加 $1$：\n\n$2\\times3\\times5+1=31$\n\n這個數除以 $2$、$3$、$5$ 都餘 $1$，所以它的質因數都不在名單裡，名單一定漏了質數。\n\n不管名單多長，這招都能用，所以質數有無窮多個。你做質因數分解時遇到的每個質數，都在這張永遠寫不完的名單上。",
+      "src": [
+        {
+          "t": "MacTutor〈Euclid of Alexandria〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Euclid/"
+        },
+        {
+          "t": "Wikipedia〈Euclid's theorem〉",
+          "u": "https://en.wikipedia.org/wiki/Euclid%27s_theorem"
+        }
+      ],
+      "facts": [
+        "歐幾里得約前 325–前 265 年，在亞歷山卓教書，《幾何原本》十三卷 → MacTutor",
+        "《幾何原本》第九卷命題 20：The prime numbers are more numerous than any proposed multitude of prime numbers → Wikipedia Euclid's theorem",
+        "證明：乘起來加 1，質因數不在原名單 → Wikipedia Euclid's theorem",
+        "2×3×5+1=31 為作者自擬例子"
+      ],
+      "from": "J003"
+    },
+    {
+      "id": "st-g7-sunzi",
+      "units": [
+        "unit-g7-e12-2"
+      ],
+      "title": "物不知數：孫子算經的猜數題",
+      "q": "三個三個數剩二，這堆東西有幾個？",
+      "hook": "一千多年前的《孫子算經》有一道猜數謎。答案不只一個，每個答案之間，都差一個最小公倍數。",
+      "body": "《孫子算經》下卷有一題：「有物不知其數，三三數之剩二，五五數之剩三，七七數之剩二。問物幾何？」書上的答案是 $23$。\n\n驗算：$23=3\\times7+2=5\\times4+3=7\\times3+2$，三個條件都對。可是答案只有 $23$ 嗎？\n\n$3$、$5$、$7$ 的最小公倍數是 $105$。在 $23$ 上加 $105$，除以 $3$、$5$、$7$ 的餘數都不變，所以 $128$、$233$ 也都符合。三種數法要同時回到相同的狀態，得等一個最小公倍數，這正是「等待重合」的想法。\n\n這個問題後來發展成「中國剩餘定理」，又叫「韓信點兵」。南宋秦九韶在 1247 年的《數書九章》裡，最早給出完整、有系統的解法。",
+      "src": [
+        {
+          "t": "維基百科〈中國剩餘定理〉",
+          "u": "https://zh.wikipedia.org/wiki/中国剩余定理"
+        },
+        {
+          "t": "Wikipedia〈Chinese remainder theorem〉",
+          "u": "https://en.wikipedia.org/wiki/Chinese_remainder_theorem"
+        }
+      ],
+      "facts": [
+        "原題「有物不知其數，三三數之剩二，五五數之剩三，七七數之剩二。問物幾何？」為《孫子算經》卷下第二十六題 → 維基百科中國剩餘定理",
+        "答案 23 → 維基百科中國剩餘定理、英文 Wikipedia（remainder is 23, 105 = 3×5×7）",
+        "別稱「韓信點兵」 → 維基百科中國剩餘定理",
+        "秦九韶 1247 年《數書九章》最早給出完整系統解答 → 維基百科中國剩餘定理；英文 Wikipedia 記 Qin Jiushao's 1247 treatise",
+        "成書年代：英文 Wikipedia 說 3 至 5 世紀，中文維基《孫子算經》說約南北朝；hook 只寫「一千多年前」以涵蓋兩說",
+        "128、233 的推論為作者計算"
+      ],
+      "from": "J004"
+    },
+    {
+      "id": "st-g7-googol",
+      "units": [
+        "unit-g7-e12-4"
+      ],
+      "title": "Googol：九歲小孩取的大數名字",
+      "q": "1 後面接 100 個 0，叫什麼？",
+      "hook": "1920 年，一個九歲的小孩替這個大數取了名字，順便還發明了一個更大、大到寫不完的數。",
+      "body": "1920 年，美國數學家卡斯納（Edward Kasner）九歲的外甥西羅塔（Milton Sirotta）替 $10^{100}$ 取了名字：googol。卡斯納在 1940 年的書《數學與想像》裡介紹它，這個字就傳開了。\n\n用指數律看 googol：\n\n$10^{100}=(10^{10})^{10}$，因為 $(a^m)^n=a^{mn}$。\n$10^{100}=10^{60}\\times10^{40}$，同底相乘，次方相加。\n\n小外甥還提了一個更大的 googolplex，原本的定義是「寫一個 $1$，後面一直寫 $0$，寫到手痠為止」。後來改成 $10$ 的 googol 次方，也就是 $10^{10^{100}}$。天文學家薩根說過，要把它完整寫出來，整個已知宇宙的空間都不夠。\n\n搜尋引擎 Google 的名字，念起來也和 googol 一樣。",
+      "src": [
+        {
+          "t": "Wikipedia〈Googol〉",
+          "u": "https://en.wikipedia.org/wiki/Googol"
+        },
+        {
+          "t": "Wikipedia〈Googolplex〉",
+          "u": "https://en.wikipedia.org/wiki/Googolplex"
+        }
+      ],
+      "facts": [
+        "1920 年由九歲的 Milton Sirotta（Kasner 的外甥）命名 → Wikipedia Googol",
+        "Kasner 1940 年《Mathematics and the Imagination》推廣 → Wikipedia Googol",
+        "googolplex 原定義 one, followed by writing zeroes until you get tired，後改為 10^googol → Wikipedia Googolplex",
+        "Sagan：寫出 googolplex 需要比已知宇宙更多的空間 → Wikipedia Googolplex",
+        "Googol is a homophone of the company name → Wikipedia Googol"
+      ]
+    },
+    {
+      "id": "st-g7-why-x",
+      "units": [
+        "unit-g7-e13-1"
+      ],
+      "title": "為什麼是 x：字母當未知數的由來",
+      "q": "未知數為什麼偏偏叫 x？",
+      "hook": "流傳最廣的說法跟印刷廠有關，但沒有確切證據。比較確定的，是笛卡兒立下的寫法習慣。",
+      "body": "用字母代表數，是代數的一大步。1591 年，法國數學家韋達（François Viète）用母音字母代表未知數，用子音字母代表已知數。\n\n1637 年，笛卡兒在《幾何學》裡換了一套規則：字母表開頭的字母代表已知量，最後幾個字母代表未知量。今天課本用 $a$、$b$ 當常數、用 $x$、$y$ 當未知數，就是沿用這個習慣。\n\n至於為什麼最常用 $x$，有一個說法是：印刷時字母快不夠了，師傅問用哪個字母有沒有差，笛卡兒說都可以。也有人認為是排版上的原因。這些都只是說法，沒有確切證據。\n\n網路上常見「$x$ 來自阿拉伯文」的說法，數學史家卡約里和《牛津英語詞典》都說沒有證據。",
+      "src": [
+        {
+          "t": "MacTutor〈Earliest Uses of Symbols for Variables〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Miller/mathsym/variables/"
+        }
+      ],
+      "facts": [
+        "Viète 1591 年《In artem analyticem isagoge》以母音表未知數、子音表已知數 → MacTutor Miller 頁（引 Cajori）",
+        "Descartes 1637《La géometrie》Without comment 以字母表開頭字母表已知、末尾字母表未知 → MacTutor Miller 頁",
+        "印刷師傅字母不足、問笛卡兒用哪個字母都無所謂的故事出自 Johnson，只是說法 → MacTutor Miller 頁",
+        "Eneström：x 較常用是 typographical reasons → MacTutor Miller 頁",
+        "x 來自阿拉伯文 shei 的說法：Cajori 說無證據，OED 說 There is no evidence in support → MacTutor Miller 頁"
+      ],
+      "from": "J014"
+    },
+    {
+      "id": "st-g7-aljabr",
+      "units": [
+        "unit-g7-e13-2"
+      ],
+      "title": "al-jabr：「代數」原本是一個動作",
+      "q": "「代數」這個詞，原來是解方程式的步驟？",
+      "hook": "九世紀巴格達的花拉子密寫了一本解方程式的書，書名裡的一個字，後來變成了 algebra。",
+      "body": "花拉子密（al-Khwarizmi）約生於 780 年，在巴格達的「智慧宮」工作，寫了一本解方程式的書，書名的意思是「用補全和對消來計算的書」。其中「補全」的阿拉伯文是 al-jabr，後來演變成英文的 algebra，也就是代數。\n\nal-jabr 是什麼動作？把方程式裡減掉的項補回來：兩邊同加一樣的量，負的項就消失了。例如\n\n$3x-5=10$，兩邊同加 $5$，得 $3x=15$。\n\n另一個詞 al-muqabala（對消），是把兩邊同類的項消掉。這就是你學的等量公理和移項。\n\n他的書全部用文字寫，一個符號都沒有。英文的「演算法」（algorithm），也是從他的名字變來的。",
+      "src": [
+        {
+          "t": "MacTutor〈Al-Khwarizmi 傳記〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/"
+        }
+      ],
+      "facts": [
+        "約 780 年生、在巴格達智慧宮工作 → MacTutor",
+        "書名 Hisab al-jabr w'al-muqabala，意為 Complete book on calculation by completion and balancing → MacTutor",
+        "al-jabr＝completion，移去方程式中的負項；al-muqabala＝balancing，消去兩邊同次的正項 → MacTutor",
+        "書名給了 algebra 這個字；algorithm 來自他的名字 → MacTutor",
+        "全書 done entirely in words with no symbols → MacTutor",
+        "3x-5=10 為作者自擬例子"
+      ],
+      "from": "J013"
+    },
+    {
+      "id": "st-g7-yingbuzu",
+      "units": [
+        "unit-g7-e13-3"
+      ],
+      "title": "盈不足：兩千年前的分錢問題",
+      "q": "每人出 8 多 3，出 7 少 4，有幾個人？",
+      "hook": "這不是補習班講義，是《九章算術》「盈不足」章的第一題，連答案都寫在書上。",
+      "body": "《九章算術》有一章叫「盈不足」，專門處理「多了」和「不夠」的問題。第一題是：「今有共買物，人出八，盈三；人出七，不足四。問人數、物價各幾何？」一群人合買東西，每人出 $8$ 元會多 $3$ 元，每人出 $7$ 元會少 $4$ 元。\n\n用這個單元的招數：找不變的量。東西的價錢不變，設有 $x$ 人，\n\n$8x-3=7x+4$\n\n解得 $x=7$，物價是 $8\\times7-3=53$。書上的答案正是「七人，物價五十三」。\n\n古人用的是另一套固定步驟，後來在西方叫「試位法」。但關鍵一樣：同一個量用兩種方式寫出來，讓它們相等。",
+      "src": [
+        {
+          "t": "哈佛大學數學系展示資料〈九章算術原文〉",
+          "u": "https://legacy-www.math.harvard.edu/~knill/teaching/math22a2018/exhibits/ninechapters/ninechapters1.pdf"
+        },
+        {
+          "t": "Wikipedia〈The Nine Chapters on the Mathematical Art〉",
+          "u": "https://en.wikipedia.org/wiki/The_Nine_Chapters_on_the_Mathematical_Art"
+        }
+      ],
+      "facts": [
+        "盈不足章第一題原文與答案「七人，物價五十三」 → 哈佛 PDF",
+        "第七章 Excess and deficit 以 rule of false position 解兩未知數線性問題 → Wikipedia Nine Chapters",
+        "方程 8x-3=7x+4 為作者以現代方法列式"
+      ]
+    },
+    {
+      "id": "st-g7-achilles",
+      "units": [
+        "unit-g7-e13-4"
+      ],
+      "title": "阿基里斯追烏龜：古老的悖論",
+      "q": "跑最快的人，永遠追不上烏龜？",
+      "hook": "古希臘的芝諾說：追的人得先跑到烏龜剛才的位置，可那時烏龜又往前了一點。真的追不上嗎？",
+      "body": "芝諾（Zeno of Elea）大約生活在西元前 490 到 430 年。他的著作沒有留下來，我們是從柏拉圖、亞里斯多德等人的書裡知道他的論證。其中一個說：賽跑時，最快的人永遠追不上最慢的人，因為追的人必須先跑到對方剛才的位置，而那時對方又往前了一點。\n\n聽起來很有道理，但用這個單元的方程式，一行就能算出何時追上。假設烏龜先走 $100$ 公尺，阿基里斯每秒跑 $10$ 公尺，烏龜每秒爬 $1$ 公尺。設 $t$ 秒後追上：\n\n$10t=100+t$，$t=\\dfrac{100}{9}\\approx11.1$ 秒\n\n悖論裡的「無限多步」，加起來只是有限的時間。追趕問題的關鍵，就是寫出「兩人到達同一點」的等式。",
+      "src": [
+        {
+          "t": "Wikipedia〈Zeno's paradoxes〉",
+          "u": "https://en.wikipedia.org/wiki/Zeno%27s_paradoxes"
+        }
+      ],
+      "facts": [
+        "Zeno of Elea c. 490–430 BCE → Wikipedia Zeno's paradoxes",
+        "原著失傳，經由 Plato、Aristotle 等人得知 → Wikipedia",
+        "In a race, the quickest runner can never overtake the slowest... → Wikipedia（Achilles and the tortoise 段）",
+        "先讓 100 公尺為 Wikipedia 的示例；速度 10 與 1 為作者自擬"
+      ]
+    },
+    {
+      "id": "st-g7-fangcheng",
+      "units": [
+        "unit-g7-e21-2"
+      ],
+      "title": "方程術：兩千年前的消去法",
+      "q": "古代中國人怎麼解聯立方程式？",
+      "hook": "《九章算術》第八章就叫「方程」。它解聯立方程式的做法，和今天的加減消去法是同一個原理。",
+      "body": "《九章算術》第八章「方程」的第一題是：「今有上禾三秉，中禾二秉，下禾一秉，實三十九斗；上禾二秉，中禾三秉，下禾一秉，實三十四斗；上禾一秉，中禾二秉，下禾三秉，實二十六斗。」問上、中、下禾每一捆各收多少斗穀。\n\n用今天的寫法，就是三元聯立方程式：\n\n$3x+2y+z=39$，$2x+3y+z=34$，$x+2y+3z=26$\n\n古人把這些數排成方陣，用一組的倍數去減另一組，把未知數一個一個消掉，和你學的加減消去法同一個原理。書上的答案是上禾 $9\\dfrac{1}{4}$ 斗、中禾 $4\\dfrac{1}{4}$ 斗、下禾 $2\\dfrac{3}{4}$ 斗，代回三式都成立。\n\n這種方法，西方後來叫「高斯消去法」。",
+      "src": [
+        {
+          "t": "哈佛大學數學系展示資料〈九章算術原文〉",
+          "u": "https://legacy-www.math.harvard.edu/~knill/teaching/math22a2018/exhibits/ninechapters/ninechapters1.pdf"
+        },
+        {
+          "t": "Wikipedia〈The Nine Chapters on the Mathematical Art〉",
+          "u": "https://en.wikipedia.org/wiki/The_Nine_Chapters_on_the_Mathematical_Art"
+        }
+      ],
+      "facts": [
+        "第八章為方程（方程, Fangcheng） → Wikipedia Nine Chapters",
+        "方程章第一題全文與答案（九斗四分斗之一、四斗四分斗之一、二斗四分斗之三） → 哈佛 PDF",
+        "方程章的解法 indistinguishable from the modern form of Gaussian elimination；Fang Cheng Shi best known today as Gaussian elimination → Wikipedia",
+        "三式代入驗算為作者計算：3(9.25)+2(4.25)+2.75=39 等"
+      ]
+    },
+    {
+      "id": "st-g7-fermat",
+      "units": [
+        "unit-g7-e21-4"
+      ],
+      "title": "費馬：方程式畫出一條線",
+      "q": "一個方程式，為什麼會畫成一條直線？",
+      "hook": "和笛卡兒差不多同時，一位法國律師也想到用方程式描述圖形，而且他是從方程式出發的。",
+      "body": "費馬（Pierre de Fermat，1601–1665）的正職是法國土魯斯議會的律師和官員，數學是他工作之餘的研究。大約 1629 年，他寫了《平面與立體軌跡引論》，在朋友間傳抄，直到過世後的 1679 年才正式出版。\n\n費馬和笛卡兒各自獨立發明了解析幾何，但出發點不同：笛卡兒從圖形出發，找出它的方程式；費馬總是從方程式出發，問「滿足它的點排成什麼圖形」。他推導出直線等簡單曲線的方程式。\n\n這正是本單元的想法：$x+y=5$ 的每一組解 $(x,y)$ 都是一個點，像 $(0,5)$、$(2,3)$、$(5,0)$，這些點排成一條直線。兩條直線的交點，就是兩個方程式的共同解。",
+      "src": [
+        {
+          "t": "MacTutor〈Pierre de Fermat 傳記〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Fermat/"
+        },
+        {
+          "t": "Wikipedia〈Analytic geometry〉",
+          "u": "https://en.wikipedia.org/wiki/Analytic_geometry"
+        },
+        {
+          "t": "Encyclopedia.com〈The Development of Analytic Geometry〉",
+          "u": "https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/development-analytic-geometry"
+        }
+      ],
+      "facts": [
+        "1601–1665，法國律師和政府官員，自 1631 年任土魯斯議會議員 → MacTutor",
+        "Introduction to Plane and Solid Loci 寫於 1629，在朋友間流傳，1679 年才出版 → Encyclopedia.com",
+        "解析幾何由笛卡兒與費馬各自獨立發明；費馬從方程式出發描述曲線，笛卡兒從曲線出發找方程式 → Wikipedia Analytic geometry",
+        "費馬推導出包括直線在內的簡單曲線方程式 → Encyclopedia.com",
+        "x+y=5 的例子為作者自擬"
+      ]
+    },
+    {
+      "id": "st-g7-monge",
+      "units": [
+        "unit-g7-e22-1"
+      ],
+      "title": "蒙日：被當成軍事機密的畫法",
+      "q": "三視圖的畫法，曾經是軍事機密？",
+      "hook": "十八世紀一位年輕的繪圖員，用畫圖取代一整週的計算。他的方法後來被法國當成軍事機密好幾年。",
+      "body": "蒙日（Gaspard Monge，1746–1818）年輕時在法國梅濟耶爾的軍事工程學校當繪圖員。他接到一個要塞設計的問題：要讓城牆後的守軍不被外面高處的敵人看見、射到。傳統做法是派人到現場量，或做大約一週的計算。\n\n蒙日改用作圖，直接在圖上求出答案，只花了兩天。因為太快，一開始還被退回；仔細檢查後，大家才承認它是對的。\n\n他把這套方法發展成「畫法幾何」，法國把它當軍事機密保存了好幾年，1799 年才正式出版。畫法幾何就是今天所說的正投影：把立體投影到互相垂直的平面上。工程圖上的前視圖、上視圖、側視圖，都是它的後代。",
+      "src": [
+        {
+          "t": "Wikipedia〈Gaspard Monge〉",
+          "u": "https://en.wikipedia.org/wiki/Gaspard_Monge"
+        },
+        {
+          "t": "MacTutor〈Gaspard Monge 傳記〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Monge/"
+        },
+        {
+          "t": "Wikipedia〈Descriptive geometry〉",
+          "u": "https://en.wikipedia.org/wiki/Descriptive_geometry"
+        }
+      ],
+      "facts": [
+        "1746–1818 → MacTutor",
+        "在 Mézières 的 École Royale du Génie；要塞 défilement 問題；傳統方法為派兵量測或約一週計算；他以作圖兩天完成，起初被拒、細查後被肯定 → Wikipedia Gaspard Monge",
+        "畫法幾何 kept as a French military secret for years；1799 年出版 → Wikipedia Gaspard Monge",
+        "géométrie descriptive 今稱 orthographic projection → MacTutor",
+        "畫法幾何是技術製圖的一種，含前、上、側等正投影視圖 → Wikipedia Descriptive geometry"
+      ]
+    },
+    {
+      "id": "st-g7-snow-map",
+      "units": [
+        "unit-g7-e22-2"
+      ],
+      "title": "斯諾的地圖：離哪台抽水機最近",
+      "q": "一張地圖，怎麼找出霍亂的源頭？",
+      "hook": "1854 年倫敦爆發霍亂。醫師斯諾把病例標在地圖上，矛頭指向寬街的一台公共抽水機。",
+      "body": "1854 年 8 月 31 日，倫敦蘇活區爆發嚴重的霍亂。英國醫師約翰·斯諾（John Snow）懷疑問題出在飲水，他把病例標在地圖上，發現它們圍繞著寬街（Broad Street）的一台公共抽水機。9 月 7 日晚上他向教區官員報告，隔天抽水機的把手就被拆掉了。\n\n後人說，他的分析就是今天所謂的「沃羅諾伊圖」：把地圖分成一塊一塊，每一塊裡的點都離同一台抽水機最近。離寬街抽水機最近的那一塊，病例最多。\n\n兩台抽水機之間的分界線在哪？就是兩台連線的中垂線。中垂線上的點到兩台一樣遠；往某一邊跨一步，就比較靠近那一邊的抽水機。",
+      "src": [
+        {
+          "t": "Wikipedia〈1854 Broad Street cholera outbreak〉",
+          "u": "https://en.wikipedia.org/wiki/1854_Broad_Street_cholera_outbreak"
+        },
+        {
+          "t": "Wikipedia〈John Snow〉",
+          "u": "https://en.wikipedia.org/wiki/John_Snow"
+        },
+        {
+          "t": "Wikipedia〈Voronoi diagram〉",
+          "u": "https://en.wikipedia.org/wiki/Voronoi_diagram"
+        }
+      ],
+      "facts": [
+        "疫情 1854 年 8 月 31 日開始；斯諾以點地圖顯示病例圍繞抽水機；9 月 7 日晚向教區委員報告，隔天拆把手 → Wikipedia 1854 Broad Street",
+        "John Snow 為 English physician → Wikipedia John Snow",
+        "其方法 what is now known as a Voronoi diagram，最靠近寬街抽水機的區域發病率最高 → Wikipedia 1854 Broad Street",
+        "兩點等距的邊界是連線段的中垂線 → Wikipedia Voronoi diagram",
+        "注意：斯諾實際比較的可能是步行距離，正文只說「後人說…就是今天所謂的沃羅諾伊圖」，中垂線段落是數學說明而非斯諾本人的做法"
+      ]
+    },
+    {
+      "id": "st-g7-leonardo",
+      "units": [
+        "unit-g7-e22-3"
+      ],
+      "title": "達文西的鏡像字：反著寫的筆記",
+      "q": "達文西的筆記，要拿鏡子才看得懂？",
+      "hook": "他的私人筆記大多從右寫到左，每個字母都左右翻轉，就像鏡子裡的字。",
+      "body": "達文西（Leonardo da Vinci）的私人筆記，大部分是用「鏡像字」寫的：從右往左寫，每個字母都左右相反。只有打算給別人看的文字，他才用一般的寫法。\n\n為什麼這樣寫？英國維多利亞與艾伯特博物館的介紹提出幾種猜測：也許他不想讓別人輕易看懂；也許他是左撇子，從右往左寫比較順手。真正原因沒有定論。\n\n用這個單元的眼光看，鏡像字就是把一般文字對一條直立的線做線對稱：每一點翻到對稱軸的另一邊，到軸的距離不變。所以在筆記旁邊立一面鏡子，鏡子裡的字就變回正常。像 A、M、O 這種本身左右對稱的字母，翻過去看起來一樣。",
+      "src": [
+        {
+          "t": "V&A 博物館〈Leonardo da Vinci's notebooks〉",
+          "u": "https://www.vam.ac.uk/articles/leonardo-da-vincis-notebooks"
+        },
+        {
+          "t": "Wikipedia〈Mirror writing〉",
+          "u": "https://en.wikipedia.org/wiki/Mirror_writing"
+        }
+      ],
+      "facts": [
+        "私人筆記多以鏡像字書寫，給別人看才用一般寫法 → Wikipedia Mirror writing",
+        "從右到左、反向；可能想保密或因左撇子較順手；看習慣可以辨讀 → V&A",
+        "字母對稱的說明為作者說明"
+      ]
+    },
+    {
+      "id": "st-g7-harriot",
+      "units": [
+        "unit-g7-e23-1"
+      ],
+      "title": "哈里奧特：小於、大於符號的來歷",
+      "q": "「<」和「>」是誰開始用的？",
+      "hook": "英國人哈里奧特生前很少發表。他的大於、小於符號，是過世十年後，朋友替他出書才印出來的。",
+      "body": "湯瑪斯·哈里奧特（Thomas Harriot，約 1560–1621）是英國數學家、天文學家。1585 年他隨探險隊到北美的羅阿諾克島；1609 年 8 月，他用望遠鏡畫下月亮，比伽利略早了幾個月。\n\n可是他生前發表得很少。1631 年，也就是他過世十年後，朋友華納（Walter Warner）替他整理出版一本代數書，書裡用了 $<$ 和 $>$，這被認為是這兩個符號第一次廣泛使用。至於「小於或等於」的符號，要到 1734 年才出現在法國人布格（Pierre Bouguer）的著作裡。\n\n有了符號，「至少 $2$」寫成 $x\\ge2$，數線上畫實心點往右；「小於 $2$」寫成 $x<2$，畫空心點往左。",
+      "src": [
+        {
+          "t": "Wikipedia〈Thomas Harriot〉",
+          "u": "https://en.wikipedia.org/wiki/Thomas_Harriot"
+        },
+        {
+          "t": "Wikipedia〈Inequality (mathematics)〉",
+          "u": "https://en.wikipedia.org/wiki/Inequality_(mathematics)"
+        }
+      ],
+      "facts": [
+        "Harriot c.1560–1621；1585 年 Roanoke 探險；1609 年 8 月 5 日以望遠鏡畫月，早於伽利略數個月 → Wikipedia Thomas Harriot",
+        "生前發表很少 → Wikipedia Thomas Harriot",
+        "1631 年遺作《Artis Analyticae Praxis》由 Walter Warner 編輯出版；credited with the first widespread use of < and > → Wikipedia Thomas Harriot",
+        "1734 年 ≦ ≧ 出現在 Pierre Bouguer 的著作 → Wikipedia Inequality (mathematics)"
+      ]
+    },
+    {
+      "id": "st-g7-nightingale",
+      "units": [
+        "unit-g7-e23-3"
+      ],
+      "title": "南丁格爾的玫瑰圖：圖表救人命",
+      "q": "一張圖表，怎麼說服政府改善醫院？",
+      "hook": "克里米亞戰爭時，死在醫院的士兵大多不是死於戰傷。南丁格爾決定把數字畫成圖。",
+      "body": "1854 年 11 月初，南丁格爾（Florence Nightingale）抵達土耳其斯庫塔里的英軍醫院。死於斑疹傷寒、霍亂、痢疾等疾病的士兵，大約是死於戰傷的十倍。\n\n1858 年，她在一本談英軍健康與醫院管理的書裡畫了一種圖：每個月一塊扇形，角度都一樣，往外伸得越長代表死亡越多。藍色是可預防的疾病，紅色是戰傷，黑色是其他原因。藍色大得嚇人，一眼就看出問題在衛生。她把這組圖叫「雞冠圖」，今天常叫「玫瑰圖」。\n\n和圓形圖比一比：圓形圖用不同的圓心角表示比例；玫瑰圖角度固定，比的是伸出去的長短。判讀圖表，先看它用什麼表示大小。",
+      "src": [
+        {
+          "t": "Wikipedia〈Florence Nightingale〉",
+          "u": "https://en.wikipedia.org/wiki/Florence_Nightingale"
+        },
+        {
+          "t": "Science Learning Hub〈Causes of mortality in the army in the East〉",
+          "u": "https://www.sciencelearn.org.nz/images/4288-causes-of-mortality-in-the-army-in-the-east"
+        },
+        {
+          "t": "Wikipedia〈Pie chart〉",
+          "u": "https://en.wikipedia.org/wiki/Pie_chart"
+        }
+      ],
+      "facts": [
+        "1854 年 11 月初抵達 Scutari；死於疾病者約為戰傷的十倍 → Wikipedia Florence Nightingale",
+        "她把這組圖叫 coxcomb → Wikipedia Florence Nightingale",
+        "藍＝可預防疾病、紅＝戰傷、黑＝其他；1858 年刊於《Notes on Matters Affecting the Health, Efficiency, and Hospital Administration of the British Army》 → Science Learning Hub",
+        "極座標面積圖各扇形角度相等，比的是離圓心多遠；用於按月死亡數 → Wikipedia Pie chart",
+        "刻意不寫死亡率「42% 降到 2%」，Wikipedia 指出此說有爭議"
+      ],
+      "from": "J005"
+    },
+    {
+      "id": "st-g7-galton-ox",
+      "units": [
+        "unit-g7-e23-4"
+      ],
+      "title": "猜牛重：中位數有多準",
+      "q": "八百人猜一頭牛多重，結果多準？",
+      "hook": "1906 年英國一場牲畜展，八百張猜重量的卡片，後來被統計學家加爾頓拿去算中位數。",
+      "body": "1906 年，英國普利茅斯的一場牲畜展舉辦猜重比賽：花 $6$ 便士買一張卡片，寫下你猜這頭牛宰殺處理後有多重。統計學家加爾頓（Francis Galton）事後拿到卡片，扣掉看不清楚的 $13$ 張，還有 $787$ 張。\n\n他把所有猜測由小排到大，取正中間那一個：中位數是 $1207$ 磅，而他刊出的實際重量是 $1198$ 磅，差不到 $1\\%$。1907 年，他把結果寫成〈民意〉（Vox Populi）刊在《自然》期刊。後來他也公布了全部猜測的平均數，約 $1197$ 磅，同樣非常接近。\n\n中位數有個好處：少數離譜的猜測不太會影響它；平均數則容易被極端值拉走。這次兩個代表值都很準，但它們看的是資料的不同面向。",
+      "src": [
+        {
+          "t": "Kenneth Wallis〈Revisiting Francis Galton's Forecasting Competition〉Statistical Science 2014（arXiv）",
+          "u": "https://arxiv.org/pdf/1410.3989"
+        }
+      ],
+      "facts": [
+        "West of England Fat Stock and Poultry Exhibition，Plymouth，1906 → Wallis",
+        "卡片 6d 一張；剔除 13 張後 787 張 → Wallis",
+        "Galton 刊出中位數 1207 lb、實重 1198 lb（Wallis 指出實重應為 1197，1198 是抄寫誤差） → Wallis",
+        "Galton 回覆中報告全部平均 1197 lb → Wallis",
+        "Galton 1907〈Vox Populi〉Nature 75:450–451 → Wallis",
+        "「中位數不易受極端值影響」為一般統計說明，未說成加爾頓本人的動機"
+      ]
+    },
+    {
+      "id": "st-g8-euclid-square",
+      "units": [
+        "unit-g8-e11-1"
+      ],
+      "title": "幾何原本：用正方形寫的乘法公式",
+      "q": "沒有 x 的年代，怎麼寫完全平方？",
+      "hook": "兩千多年前的《幾何原本》沒有代數符號，卻已經寫下 $(a+b)^2$ 的公式，靠的是一張切成四塊的正方形。",
+      "body": "古希臘的歐幾里得大約在西元前 300 年寫成《幾何原本》。那時還沒有 $x$、$y$ 這些符號，數學家要講數的規律，就畫線段和面積。\n\n第二卷第 4 個命題說：把一條線段任意切成兩段，整條線段上的正方形，等於兩小段各自的正方形，再加上兩段圍成的長方形的兩倍。\n\n把兩段長寫成 $a$、$b$，就是 $(a+b)^2=a^2+2ab+b^2$。歐幾里得的證明就是把大正方形切成四塊：兩個正方形 $a^2$、$b^2$，加上兩個一樣的長方形 $ab$。你在課本上「看圖記公式」的那張圖，正是兩千多年前的證明。",
+      "src": [
+        {
+          "t": "Clark University, D. Joyce〈Euclid's Elements, Book II, Proposition 4〉",
+          "u": "https://mathcs.clarku.edu/~djoyce/elements/bookII/propII4.html"
+        },
+        {
+          "t": "Wikipedia〈Thales's theorem〉（《幾何原本》約西元前 300 年）",
+          "u": "https://en.wikipedia.org/wiki/Thales_theorem"
+        }
+      ],
+      "facts": [
+        "第二卷命題 4 的敘述：整條線上的正方形＝兩段上的正方形＋兩段所圍長方形的兩倍 → Joyce II.4",
+        "Joyce 頁面把它翻成 $(y+z)^2=y^2+z^2+2yz$，並說明證明是把正方形切成兩個正方形和兩個長方形 → Joyce II.4",
+        "《幾何原本》約西元前 300 年 → Wikipedia Thales's theorem 段落「Euclid ... Elements (c. 300 BC)」"
+      ]
+    },
+    {
+      "id": "st-g8-sqrt2-irrational",
+      "units": [
+        "unit-g8-e11-4"
+      ],
+      "title": "根號 2：寫不成分數的數",
+      "q": "根號 2 為什麼寫不成分數？",
+      "hook": "古希臘人發現，正方形的對角線和邊，找不到一把共同的尺可以剛好量完。",
+      "body": "邊長 $1$ 的正方形，對角線長 $\\sqrt2$。古希臘的畢達哥拉斯學派發現：正方形的對角線和邊「不可公度」，不管把單位切得多細，都不能把兩者剛好量成整數倍。換句話說，$\\sqrt2$ 不能寫成分數。\n\n證明很漂亮。假設 $\\sqrt2=\\dfrac ab$，而且已經約到最簡。平方得 $a^2=2b^2$，所以 $a$ 是偶數。令 $a=2k$，代回去得 $b^2=2k^2$，$b$ 也是偶數。兩個都是偶數，和「最簡」矛盾。亞里斯多德討論反證法時也提過：如果可公度，奇數就會等於偶數。\n\n流傳一個故事：學派的希帕索斯因為洩漏這個祕密，在海上淹死。這個說法出自好幾百年後的記載，版本前後不一，沒有可靠證據。",
+      "src": [
+        {
+          "t": "Wikipedia〈Square root of 2〉",
+          "u": "https://en.wikipedia.org/wiki/Square_root_of_2"
+        },
+        {
+          "t": "Wikipedia〈Hippasus〉",
+          "u": "https://en.wikipedia.org/wiki/Hippasus"
+        }
+      ],
+      "facts": [
+        "畢達哥拉斯學派發現對角線與邊不可公度 → Wikipedia Square root of 2 History",
+        "反證法步驟 a²=2b²、a 偶、b 偶、矛盾 → 同頁 Proofs",
+        "亞里斯多德討論反證法時提到「奇數會等於偶數」 → 同頁註腳",
+        "希帕索斯淹死的故事出自 Iamblichus（西元 3 世紀）等晚期記載，版本不一，古代作者並未明確把無理數歸給他 → Wikipedia Hippasus"
+      ],
+      "from": "J012"
+    },
+    {
+      "id": "st-g8-radical-sign",
+      "units": [
+        "unit-g8-e12-1"
+      ],
+      "title": "根號：1525 年第一次印在書上",
+      "q": "根號 √ 這個符號是誰想出來的？",
+      "hook": "根號第一次出現在印刷書上是 1525 年，但上面那條橫線，要再等一百多年才接上去。",
+      "body": "你寫 $\\sqrt{50}=5\\sqrt2$ 用的根號，第一次出現在印刷書上，是 1525 年德國數學家魯道夫寫的代數書《Coss》。那時候的根號只有前面那個勾，上面沒有橫線。\n\n1637 年，笛卡兒在《幾何學》裡把根號和上面的橫線連在一起，才變成今天的樣子。這條橫線很重要，它告訴你根號管到哪裡：$\\sqrt2+3$ 和 $\\sqrt{2+3}$ 差很多。\n\n至於那個勾是怎麼來的，到現在沒有定論。歐拉認為它是從拉丁文「根」radix 的字母 r 變來的；也有人認為和阿拉伯數學家的寫法有關，這些都還是推測。",
+      "src": [
+        {
+          "t": "Wikipedia〈Radical symbol〉",
+          "u": "https://en.wikipedia.org/wiki/Radical_symbol"
+        }
+      ],
+      "facts": [
+        "1525 年首次印在魯道夫《Die Coss》，沒有上方橫線 → Wikipedia Radical symbol",
+        "1637 年笛卡兒把根號和橫線（vinculum）結合 → 同頁",
+        "起源大多是推測；歐拉認為來自 radix 的 r；也有人歸於阿拉伯數學家 → 同頁"
+      ]
+    },
+    {
+      "id": "st-g8-fermat-factor",
+      "units": [
+        "unit-g8-e12-3"
+      ],
+      "title": "費馬分解法：用平方差拆大數",
+      "q": "2027651281 是哪兩個數相乘？",
+      "hook": "1643 年，費馬在一封信裡示範：把一個奇數寫成兩個平方數的差，就能把它拆開。",
+      "body": "1643 年，法國數學家費馬寫信給梅森，介紹一個分解大數的方法，用的正是平方差公式：$N=a^2-b^2=(a+b)(a-b)$。\n\n做法是從 $\\sqrt N$ 往上找整數 $a$，看 $a^2-N$ 是不是完全平方數。例如 $N=899$：$30^2-899=1=1^2$，所以 $899=(30+1)(30-1)=31\\times29$。\n\n費馬在信裡拆的是 $2027651281$，答案是 $44021\\times46061$，用這個方法試 12 輪就找到了。兩個因數越接近，這個方法越快；兩個因數差很多時，就要試非常多輪。所以因式分解的第一步「看出平方差」，在數論裡也是一把好用的刀。",
+      "src": [
+        {
+          "t": "Prime Curios!〈2027651281〉",
+          "u": "https://t5k.org/curios/page.php/2027651281.html"
+        },
+        {
+          "t": "Wikipedia〈Fermat's factorization method〉",
+          "u": "https://en.wikipedia.org/wiki/Fermat%27s_factorization_method"
+        }
+      ],
+      "facts": [
+        "1643 年費馬寫信給梅森描述此法 → Prime Curios",
+        "2027651281 = 44021 × 46061，12 次迭代 → Prime Curios（Scientific American 也寫 12 rounds）",
+        "方法基於把奇數表示成兩平方數之差 → Wikipedia",
+        "899 例子為自己計算：30²=900"
+      ]
+    },
+    {
+      "id": "st-g8-viete",
+      "units": [
+        "unit-g8-e12-4"
+      ],
+      "title": "韋達：破解密碼的代數學家",
+      "q": "西班牙國王說法國人用了黑魔法？",
+      "hook": "律師出身的韋達替法王破解西班牙密碼信。據說西班牙國王只好向教宗抱怨：法國人用了黑魔法。",
+      "body": "法國的韋達（1540–1603）本行是律師，數學是業餘。1589 年，法王亨利四世的宮廷截到一封西班牙密碼信，請他破解。1590 年 3 月 15 日，他交出完整的解讀。據說西班牙國王腓力二世以為密碼不可能被破，知道計畫外洩後，向教宗抱怨法國人用了黑魔法。\n\n韋達也是代數的大功臣。1591 年他開始有系統地用字母代表數，還知道方程式的根和係數之間的關係，「係數」這個詞也被認為是他取的。\n\n十字交乘用的就是這個關係：$(x-p)(x-q)=x^2-(p+q)x+pq$。找「相乘等於常數項、相加配出中間項」的兩個數，其實就是在找方程式的根。",
+      "src": [
+        {
+          "t": "MacTutor〈François Viète〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Viete/"
+        }
+      ],
+      "facts": [
+        "1540 生、1603 年 12 月 13 日卒，律師、業餘數學家 → MacTutor",
+        "1589 年 10 月 28 日的西班牙密碼信，1590 年 3 月 15 日交出解讀 → MacTutor",
+        "腓力二世向教宗抱怨黑魔法（MacTutor 用 reportedly，故寫「據說」） → MacTutor",
+        "1591 年《分析術入門》用母音代表未知數、子音代表已知數；知道根與係數的關係；coefficient 一詞歸於他 → MacTutor"
+      ]
+    },
+    {
+      "id": "st-g8-harriot",
+      "units": [
+        "unit-g8-e13-1"
+      ],
+      "title": "哈利奧特：把方程式拆成因式",
+      "q": "比伽利略更早畫月亮的數學家？",
+      "hook": "英國的哈利奧特在 1609 年用望遠鏡畫下月亮。他留下的代數書，把方程式看成一個個因式乘出來的。",
+      "body": "英國的哈利奧特是數學家也是天文學家。1609 年夏天，他用望遠鏡畫下月亮，比伽利略的觀測早了大約四個月。不等號「$<$」「$>$」能廣泛使用，也要歸功於他。\n\n他生前很少出版。1621 年過世後，朋友整理他的代數手稿，在 1631 年出版《解析術實踐》。書裡有一整部分，講怎麼把 $a-b$、$a-c$ 這樣的因式乘起來，得到方程式。\n\n反過來看，就是你在這個單元學的事：如果 $(x-2)(x-5)=0$，兩個數相乘等於 $0$，至少有一個是 $0$，所以 $x=2$ 或 $x=5$。把方程式寫成因式相乘，根就直接看得出來。",
+      "src": [
+        {
+          "t": "Wikipedia〈Thomas Harriot〉",
+          "u": "https://en.wikipedia.org/wiki/Thomas_Harriot"
+        },
+        {
+          "t": "17centurymaths.com〈Harriot's Artis Analyticae Praxis〉",
+          "u": "https://17centurymaths.com/contents/contentspraxis.htm"
+        }
+      ],
+      "facts": [
+        "1609 年 7 月 26 日（舊曆）畫月亮，比伽利略 11 月 30 日早約四個月 → Wikipedia",
+        "廣泛使用 < > 符號首功 → Wikipedia「first widespread use」",
+        "1621 年卒，1631 年遺作出版，由 Walter Warner 整理 → Wikipedia、17centurymaths",
+        "第二部分講由 a−b、a−c 型因式相乘導出方程式 → 17centurymaths"
+      ]
+    },
+    {
+      "id": "st-g8-al-khwarizmi",
+      "units": [
+        "unit-g8-e13-2"
+      ],
+      "title": "花拉子米：真的把正方形補起來",
+      "q": "「配方」原本真的是在補正方形？",
+      "hook": "九世紀的巴格達，花拉子米解 $x^2+10x=39$ 時，畫了一個正方形，再把缺的角補上。",
+      "body": "九世紀，花拉子米（約 780–850）在巴格達的智慧宮工作，寫了一本講「還原與對消」的書。書名裡的 al-jabr，就是英文 algebra（代數）的由來；他的名字則變成了 algorithm（演算法）。\n\n書裡有一題：一個平方加上十個根等於三十九，也就是 $x^2+10x=39$。他的解法是：把 $10$ 折半得 $5$，$5$ 自乘得 $25$，加上 $39$ 得 $64$，開方得 $8$，再減去 $5$，得 $x=3$。\n\n他還畫圖說明為什麼：$x^2$ 是正方形，$10x$ 切成長條貼在旁邊，缺的角補上 $25$，就湊成邊長 $x+5$ 的大正方形，$(x+5)^2=64$。這就是你學的配方法。",
+      "src": [
+        {
+          "t": "MacTutor〈Al-Khwarizmi〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi.html"
+        }
+      ],
+      "facts": [
+        "約 780 生、約 850 卒，巴格達智慧宮 → MacTutor",
+        "Hisab al-jabr w'al-muqabala，algebra 一詞來源；algorithm 來自他的名字 → MacTutor",
+        "x²+10x=39：10 折半 5，自乘 25，加 39 得 64，開方 8，減 5 得 3；有幾何圖解 → MacTutor"
+      ],
+      "from": "J021"
+    },
+    {
+      "id": "st-g8-bm13901",
+      "units": [
+        "unit-g8-e13-3"
+      ],
+      "title": "巴比倫泥板：古老的二次應用題",
+      "q": "三千多年前的人也在解二次方程式？",
+      "hook": "大英博物館一塊泥板寫著：「我把正方形的面積和邊長加起來，得到 45′。」",
+      "body": "大英博物館收藏一塊編號 BM 13901 的泥板，大約是西元前十八世紀古巴比倫時期的作品，上面寫著一連串和正方形有關的題目。第一題是：「我把正方形的面積和邊長加起來，得到 $45'$。」\n\n巴比倫人用六十進位，$45'$ 就是 $\\dfrac{45}{60}=\\dfrac34$。設邊長 $x$，題目就是 $x^2+x=\\dfrac34$。泥板的解法相當於配方：把 $1$ 折半得 $\\dfrac12$，自乘得 $\\dfrac14$，加上 $\\dfrac34$ 得 $1$，開方得 $1$，再減去 $\\dfrac12$，邊長是 $\\dfrac12$，也就是 $30'$。\n\n這類泥板寫法很像教材，學者推測是書吏學校的老師用來教學的。和你做應用題一樣：先把文字翻成方程式，再解，最後確認邊長是正的。",
+      "src": [
+        {
+          "t": "Max Planck Research Library, Høyrup〈“Useless mathematics”〉",
+          "u": "https://www.mprl-series.mpg.de/textbooks/2/2/index.html"
+        },
+        {
+          "t": "LibreTexts, Høyrup《Algebra in Cuneiform》3.1",
+          "u": "https://math.libretexts.org/Bookshelves/Applied_Mathematics/Book%3A_Algebra_in_Cuneiform_(Hyrup)/03%3A_The_Fundamental_Techniques_for_the_Second_Degree/3.01%3A_New_Page"
+        }
+      ],
+      "facts": [
+        "BM 13901 是大英博物館泥板，這是第一題，年代為西元前十八世紀 → MPRL Høyrup",
+        "題文「I have added the surface and (the side of) my square: 45′」→ MPRL",
+        "45′=3/4，答案 30′=1/2，用補成邊長 1 的正方形的方法 → LibreTexts 3.1",
+        "教材性質、作者可能是學校老師 → MPRL「we may reasonably assume that they were school teachers」"
+      ]
+    },
+    {
+      "id": "st-g8-graunt",
+      "units": [
+        "unit-g8-e13-4"
+      ],
+      "title": "葛蘭特：從死亡紀錄看出規律",
+      "q": "一個雜貨商開創了人口統計？",
+      "hook": "1662 年，倫敦一位服飾雜貨商整理教區的出生和死亡紀錄，看出了沒人注意過的規律。",
+      "body": "十七世紀的倫敦，各教區每週公布「死亡週報」，記錄出生人數、死亡人數和死因。服飾雜貨商葛蘭特（1620–1674）把這些紀錄整理成表，1662 年出版《對死亡週報的自然與政治觀察》。\n\n他估計了倫敦的人口，發現出生時男嬰比女嬰多，還做出被認為是史上第一份的「生命表」，估計人活到各年齡的比例。因為這些工作，他被稱為人口學的奠基者，也是最早的流行病學家之一。\n\n他做的事，用的就是這個單元的想法：每年出生、死亡的總數都不一樣，直接比人數看不出規律；換成「占總數的比例」，不同年份、不同地區才能放在一起比較。",
+      "src": [
+        {
+          "t": "Wikipedia〈John Graunt〉",
+          "u": "https://en.wikipedia.org/wiki/John_Graunt"
+        },
+        {
+          "t": "University of Pittsburgh, Supercourse〈John Graunt〉",
+          "u": "https://sites.pitt.edu/~super1/lecture/lec6741/004.htm"
+        }
+      ],
+      "facts": [
+        "1620–1674，haberdasher，1662 年出版該書，死亡週報內容 → Wikipedia",
+        "估計倫敦人口、第一份生命表、人口學奠基者、早期流行病學家 → Wikipedia",
+        "出生時男性比例較高 → Pitt Supercourse「higher sex ratio in favor of males at birth」",
+        "最後一段是對單元的連結，不是史實宣稱"
+      ]
+    },
+    {
+      "id": "st-g8-fibonacci",
+      "units": [
+        "unit-g8-e21-1"
+      ],
+      "title": "費波那契：一道兔子題",
+      "q": "一對兔子，一年後會變成幾對？",
+      "hook": "1202 年，義大利的費波那契在《計算之書》裡出了一道兔子題，答案排出了一個有名的數列。",
+      "body": "義大利比薩的李奧納多，後來被稱為費波那契。他在 1202 年完成《計算之書》，裡面有一道題：把一對剛出生的兔子放進圍欄，每對兔子滿一個月大就能交配，到第二個月底生下一對新兔子，之後每個月都生一對，而且兔子永遠不死。一年後有幾對？\n\n一個月一個月數下去，對數是 $1,2,3,5,8,13,21,\\dots$，每一項都是前兩項的和，數到第十二個月是 $377$ 對。這就是「先看相鄰項的關係，再寫規律」。\n\n真的兔子當然不會這樣生，這只是一道理想化的題目。而且這個數列在印度更早就出現了，數學家在計算詩歌節拍的排法時就碰到它，比費波那契早了好幾百年。",
+      "src": [
+        {
+          "t": "Wikipedia〈Fibonacci sequence〉",
+          "u": "https://en.wikipedia.org/wiki/Fibonacci_sequence"
+        }
+      ],
+      "facts": [
+        "1202 年《計算之書》兔子題，假設：新生一對、一個月大開始交配、第二個月末生一對、永遠不死 → Wikipedia",
+        "逐月數到第 XII 個月為 377 → Wikipedia 表格",
+        "模型在生物上不實際 → Wikipedia「biologically unrealistic」",
+        "印度早在計算梵文詩歌音節組合時出現（Pingala、Virahanka 約 700 年、Hemachandra 約 1150 年） → Wikipedia"
+      ],
+      "from": "E009"
+    },
+    {
+      "id": "st-g8-rhind-loaves",
+      "units": [
+        "unit-g8-e21-2"
+      ],
+      "title": "萊因德紙草書：古埃及的等差分麵包",
+      "q": "一百個麵包怎麼分給五個人？",
+      "hook": "三千多年前的古埃及數學書裡，有一題要把麵包分成等差數列，而且條件刁鑽。",
+      "body": "《萊因德數學紙草書》是古埃及的數學書，抄寫年代大約在西元前 1600 年前後，抄寫的書吏叫阿默斯，原文更古老。書裡第 40 題是：把 $100$ 個麵包分給 $5$ 個人，每個人比下一個人多固定的數量，而且多的三人合起來的 $\\dfrac17$，等於少的兩人合起來。\n\n用今天的方法：五份是 $a,\\ a+d,\\ a+2d,\\ a+3d,\\ a+4d$，總和 $5a+10d=100$；再由第二個條件 $7(2a+d)=3a+9d$，得 $d=\\dfrac{11}{2}a$。解出 $a=1\\dfrac23$、$d=9\\dfrac16$，五份是 $1\\dfrac23,\\ 10\\dfrac56,\\ 20,\\ 29\\dfrac16,\\ 38\\dfrac13$。\n\n通項 $a_n=a_1+(n-1)d$ 的想法，三千多年前的書吏已經在用了。",
+      "src": [
+        {
+          "t": "Wikipedia〈Rhind Mathematical Papyrus〉",
+          "u": "https://en.wikipedia.org/wiki/Rhind_Mathematical_Papyrus"
+        },
+        {
+          "t": "The Open University〈The Rhind papyrus〉",
+          "u": "https://www.open.edu/openlearn/science-maths-technology/mathematics-statistics/egyptian-mathematics/content-section-1.1.1"
+        },
+        {
+          "t": "Math is Fun〈Rhind Papyrus 100 Loaves 5 Men〉",
+          "u": "https://mathsisfun.com/puzzles/rhind-papyrus-100-loaves-5-men-solution.html"
+        }
+      ],
+      "facts": [
+        "Wikipedia 說約西元前 1550 年、由阿默斯抄自更早文本；Open University 說約西元前 1650 年抄自早兩世紀的文本 → 寫「約西元前 1600 年前後」",
+        "第 40 題：100 個麵包分 5 人，每人比下一人多固定數量 → Open University",
+        "「前兩人得到的是其餘三人的七分之一」與答案 10/6、65/6、120/6、175/6、230/6 → Math is Fun",
+        "解方程為自己計算並驗算：總和 600/6=100，三大份和 525/6 的 1/7 = 75/6 = 兩小份和"
+      ]
+    },
+    {
+      "id": "st-g8-gauss-sum",
+      "units": [
+        "unit-g8-e21-3"
+      ],
+      "title": "高斯：一到一百的傳說",
+      "q": "高斯小時候真的秒算 1 加到 100？",
+      "hook": "這個故事你一定聽過。有人追查了一百多個版本，發現最早的記載裡根本沒有「1 到 100」。",
+      "body": "故事是這樣的：德國布倫瑞克的小學老師布特納出了一題很長的加法給全班，想讓學生忙一陣子，小高斯卻一下子就交出答案。如果題目是 $1+2+\\cdots+100$，方法是首末配對：$1+100,\\ 2+99,\\dots$ 每對都是 $101$，共 $50$ 對，總和 $5050$，也就是 $S_n=\\dfrac{n(a_1+a_n)}2$。\n\n美國作家海斯收集了這個故事一百多個版本、八種語言。最早的出處是高斯過世後隔年，1856 年出版的紀念傳記，裡面只說老師出了「一個等差級數」，沒有說是哪些數，也沒寫高斯怎麼算。「1 到 100」要到 1938 年的另一本傳記才出現。\n\n海斯的結論是：事情是不是真的這樣發生，已經查不到了。但首末配對這招，是真的好用。",
+      "src": [
+        {
+          "t": "American Scientist, Brian Hayes〈Gauss's Day of Reckoning〉",
+          "u": "https://www.americanscientist.org/node/4372"
+        }
+      ],
+      "facts": [
+        "最早出處是 Sartorius von Waltershausen 1856 年紀念文集，高斯卒於 1855 → American Scientist",
+        "老師名叫 Büttner，布倫瑞克的學校 → 同文",
+        "原文只說 eine arithmetischen Reihe，沒有數字也沒寫方法；1 到 100 追溯到 1938 年 Bieberbach 的傳記 → 同文",
+        "收集超過一百個版本、八種語言；無法確定是否真的發生 → 同文"
+      ],
+      "from": "E008"
+    },
+    {
+      "id": "st-g8-hanoi",
+      "units": [
+        "unit-g8-e21-4"
+      ],
+      "title": "河內塔：一個自己編的傳說",
+      "q": "搬完 64 片金盤，世界就會毀滅？",
+      "hook": "河內塔的「古老傳說」，其實是發明這個玩具的法國數學家自己寫的廣告。",
+      "body": "1883 年，法國數學家盧卡斯推出一個玩具：三根柱子，一疊大小不同的圓盤，每次只能搬一片，大的不能壓在小的上面。他用的筆名 N. Claus (de Siam)，是自己名字 Lucas d'Amiens 的重組字。附贈的小冊子寫了一個傳說：印度一座神廟裡，僧侶搬著 $64$ 片金盤，搬完時世界就會結束。這個傳說是編出來的，後來還流傳出很多版本。\n\n$n$ 片圓盤最少要搬 $2^n-1$ 次：$1,3,7,15,31,\\dots$ 每一項加 $1$ 之後是 $2,4,8,16,32$，正好是公比 $2$ 的等比數列。\n\n$64$ 片要搬 $2^{64}-1$ 次。就算一秒搬一次，也要大約 $5850$ 億年，是目前估計宇宙年齡的四十多倍。",
+      "src": [
+        {
+          "t": "Wikipedia〈Tower of Hanoi〉",
+          "u": "https://en.wikipedia.org/wiki/Tower_of_Hanoi"
+        }
+      ],
+      "facts": [
+        "盧卡斯 1883 年以筆名 N. Claus (de Siam) 推出，是 Lucas d'Amiens 的重組字 → Wikipedia",
+        "小冊子中的傳說：貝拿勒斯神廟、64 片金盤、搬完世界結束；有很多變體 → Wikipedia",
+        "最少 2^n−1 步；64 片一秒一步約 5850 億年，約宇宙年齡的 42 倍 → Wikipedia"
+      ],
+      "from": "J023"
+    },
+    {
+      "id": "st-g8-pascal-angles",
+      "units": [
+        "unit-g8-e22-1"
+      ],
+      "title": "帕斯卡：偷學幾何的小孩",
+      "q": "沒人教，他自己推出三角形內角和？",
+      "hook": "父親不准他學數學，小帕斯卡就自己發明名字、自己畫圖，一路推到《幾何原本》第一卷第 32 個命題。",
+      "body": "這個故事出自帕斯卡的姊姊吉爾貝特寫的傳記。父親艾蒂安擔心兒子學了數學就荒廢拉丁文，刻意不讓他碰幾何，什麼都不教他。\n\n小帕斯卡不知道正式名稱，就把圓叫「圈」，把直線叫「棍子」，自己畫圖摸索，一路推到《幾何原本》第一卷第 32 個命題：三角形三個內角的和等於兩個直角，也就是 $180^\\circ$。父親發現後非常震撼，一句話也沒說就走開了。後來在他十二歲時，父親讓他讀歐幾里得。\n\n第 32 個命題還說了另一件事：三角形的外角，等於兩個不相鄰內角的和。你在這個單元學的兩件事，就是這一個命題。",
+      "src": [
+        {
+          "t": "MacTutor〈Gilberte Pascal: The life of Pascal〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Extras/Pascal_life/"
+        },
+        {
+          "t": "Clark University, D. Joyce〈Euclid's Elements, Book I, Proposition 32〉",
+          "u": "https://mathcs.clarku.edu/~djoyce/elements/bookI/propI32.html"
+        }
+      ],
+      "facts": [
+        "出自姊姊 Gilberte 的傳記；父親怕他荒廢拉丁文，不讓他學數學 → MacTutor",
+        "他把圓叫 round、直線叫 rod，推到 Euclid 第一卷命題 32 → MacTutor",
+        "父親驚訝到一句話沒說就離開；十二歲時父親讓他讀歐幾里得 → MacTutor",
+        "命題 I.32：外角等於兩內對角和、內角和等於兩直角 → Joyce I.32"
+      ]
+    },
+    {
+      "id": "st-g8-gauss-17gon",
+      "units": [
+        "unit-g8-e22-2"
+      ],
+      "title": "正十七邊形：十八歲的大發現",
+      "q": "只用尺和圓規，畫得出正十七邊形？",
+      "hook": "兩千年來沒人做到的事，十八歲的高斯做到了，還把它寫成日記的第一頁。",
+      "body": "古希臘人會用沒有刻度的直尺和圓規，畫出正三角形、正方形和正五邊形，也會把已經畫好的正多邊形邊數加倍。可是到了 1796 年，仍然沒有人找到新的可以作圖的正多邊形。\n\n1796 年，十八歲的高斯證明正十七邊形也能尺規作圖。他在 3 月 30 日寫下數學日記的第一則，記的就是這件事。有趣的是，他證明了「做得到」，卻沒有寫出步驟，幾年後才有人給出實際的畫法。\n\n據傳記作者記載，高斯曾對朋友說，希望墓碑刻上正十七邊形。這個願望沒有實現；家鄉布倫瑞克的高斯紀念碑背面刻了一個十七角星，據說石匠認為正十七邊形刻出來會跟圓分不清。",
+      "src": [
+        {
+          "t": "Scientific American〈Why This Great Mathematician Wanted a Heptadecagon on His Tombstone〉",
+          "u": "https://www.scientificamerican.com/article/why-this-great-mathematician-wanted-a-heptadecagon-on-his-tombstone/"
+        },
+        {
+          "t": "Wikipedia〈Gauss's diary〉",
+          "u": "https://en.wikipedia.org/wiki/Gauss%27s_diary"
+        },
+        {
+          "t": "Wikipedia〈Constructible polygon〉",
+          "u": "https://en.wikipedia.org/wiki/Constructible_polygon"
+        }
+      ],
+      "facts": [
+        "18 歲時解決；到 1796 年為止沒有新的可作圖正多邊形 → Scientific American",
+        "日記第一則 1796 年 3 月 30 日，內容是正十七邊形的尺規作圖 → Wikipedia Gauss's diary",
+        "傳記作者 Dunnington 記載他想在墓碑刻正十七邊形，沒有實現；布倫瑞克紀念碑背面刻十七角星；石匠認為和圓分不清 → Scientific American",
+        "古希臘會作 3、4、5 邊形與倍邊；高斯只證明可作圖未給作法，Erchinger 幾年後給出作法 → Wikipedia Constructible polygon"
+      ]
+    },
+    {
+      "id": "st-g8-pons-asinorum",
+      "units": [
+        "unit-g8-e22-3"
+      ],
+      "title": "驢橋定理：全等的第一道關卡",
+      "q": "為什麼有個定理叫「驢子橋」？",
+      "hook": "等腰三角形兩底角相等，是《幾何原本》第一卷第 5 個命題。中世紀以後，它有個不太客氣的綽號。",
+      "body": "《幾何原本》第一卷第 5 個命題說：等腰三角形的兩個底角相等。這個命題的拉丁文綽號是 pons asinorum，意思是「驢橋」。一種說法是證明的圖長得像一座橋；更流行的說法是，它是讀者遇到的第一個真正考驗，過得了這座橋，才走得到後面更難的命題。這個比喻最早有紀錄是在 1645 年。\n\n歐幾里得的證明要多畫好幾條線。後來帕普斯想出一個很短的證法：把 $\\triangle ABC$ 和它「翻過來」的自己 $\\triangle ACB$ 比較。$AB=AC$、$AC=AB$，夾角 $\\angle A$ 是同一個角，由 SAS 得兩個三角形全等，所以 $\\angle B=\\angle C$。\n\n同一個三角形，翻面也能和自己全等。這正是全等證明的精神：找對應，再找判定。",
+      "src": [
+        {
+          "t": "Wikipedia〈Pons asinorum〉",
+          "u": "https://en.wikipedia.org/wiki/Pons_asinorum"
+        }
+      ],
+      "facts": [
+        "等腰三角形底角相等，是《幾何原本》I.5 → Wikipedia",
+        "pons asinorum 意為驢橋；圖像像橋、或是第一個考驗兩種解釋，後者較流行 → Wikipedia",
+        "作為考驗的比喻最早知於 1645 年 → Wikipedia",
+        "帕普斯的證法：對三角形與其鏡像用 SAS → Wikipedia"
+      ],
+      "from": "J009"
+    },
+    {
+      "id": "st-g8-donkey-triangle",
+      "units": [
+        "unit-g8-e22-4"
+      ],
+      "title": "兩邊和大於第三邊：驢子都知道？",
+      "q": "連驢子都懂的定理，為什麼要證明？",
+      "hook": "古希臘伊比鳩魯學派嘲笑這個定理太明顯：驢子要吃草，也知道走直線最近。",
+      "body": "《幾何原本》第一卷第 20 個命題說：三角形任兩邊的和大於第三邊。\n\n根據古代評注家普羅克洛的記載，伊比鳩魯學派嘲笑這個命題「連驢子都看得出來，根本不用證明」：把草料放在三角形的一個頂點，驢子站在另一個頂點，牠會沿著那一條邊直直走過去，不會繞另外兩條邊。\n\n普羅克洛回應：看出一件事是對的，和用證明知道它為什麼對，是兩回事。數學要的是後者。\n\n這個「明顯」的命題用處很大。你判斷三根木棒能不能圍成三角形，只要驗證兩短邊的和大於最長邊；導航軟體算出的直線距離，也永遠不會比繞路長。",
+      "src": [
+        {
+          "t": "Heath《The Thirteen Books of Euclid's Elements》I.20 註解（geometor 線上版）",
+          "u": "https://geometor.github.io/euclid/heath/I/20/index.html"
+        }
+      ],
+      "facts": [
+        "I.20 任兩邊和大於第三邊 → Heath 註",
+        "伊比鳩魯學派嘲笑「evident even to an ass」，草料與驢子在兩個頂點、沿一邊走 → Heath 引普羅克洛",
+        "普羅克洛回應：知道是真的和有科學證明知道為什麼不同 → Heath 註",
+        "最後一段是應用說明，非史實"
+      ]
+    },
+    {
+      "id": "st-g8-varignon",
+      "units": [
+        "unit-g8-e23-1"
+      ],
+      "title": "瓦里尼翁：任何四邊形都藏著平行四邊形",
+      "q": "隨便畫個四邊形，中間藏著什麼？",
+      "hook": "把任意四邊形四邊的中點連起來，一定得到平行四邊形。這個結果以法國數學家瓦里尼翁命名。",
+      "body": "隨便畫一個四邊形，歪的、凹的都可以，再把四條邊的中點依序連起來，得到的一定是平行四邊形。這叫「瓦里尼翁定理」，以法國數學家瓦里尼翁命名，他的證明在他過世後的 1731 年才出版。\n\n為什麼？連一條對角線 $AC$，它把四邊形切成兩個三角形。在 $\\triangle ABC$ 裡，$AB$、$BC$ 中點的連線平行 $AC$，長度是 $AC$ 的一半；在 $\\triangle ACD$ 裡，另一組中點連線也一樣。於是對邊平行而且相等，正是平行四邊形的判定。\n\n更妙的是，這個平行四邊形的面積，剛好是原來四邊形的一半。",
+      "src": [
+        {
+          "t": "Wikipedia〈Varignon's theorem〉",
+          "u": "https://en.wikipedia.org/wiki/Varignon%27s_theorem"
+        }
+      ],
+      "facts": [
+        "任意四邊形中點連成平行四邊形，名為 Varignon parallelogram → Wikipedia",
+        "證明 1731 年遺作出版 → Wikipedia",
+        "面積為原四邊形一半（凸、凹皆成立） → Wikipedia",
+        "中點連線定理的證明思路為一般數學說明（國三才學，此處以結論帶過）"
+      ]
+    },
+    {
+      "id": "st-g8-babylon-jupiter",
+      "units": [
+        "unit-g8-e23-3"
+      ],
+      "title": "巴比倫天文學家：用梯形追木星",
+      "q": "兩千年前就用梯形面積算木星位置？",
+      "hook": "2016 年，學者解讀大英博物館的泥板，發現巴比倫天文學家用梯形面積，算木星 60 天走了多遠。",
+      "body": "大英博物館收藏一批巴比倫泥板，很可能寫於西元前 350 年到前 50 年之間。2016 年，德國洪堡大學的歐森德萊佛發表研究：其中四塊提到一個梯形。\n\n這個梯形畫的是木星在天空中移動速度隨時間的變化。橫軸是天數，共 $60$ 天，兩條平行的底是開始和結束那天的速度。梯形面積 $=\\dfrac{(\\text{上底}+\\text{下底})\\times\\text{高}}{2}$，就是平均速度乘以天數，也就是木星這 $60$ 天走過的距離。他們甚至把梯形切成面積相等的兩個小梯形，求木星什麼時候走完一半。\n\n學者原本以為這種「用面積算距離」的方法，要到十四世紀的歐洲才出現，巴比倫人早了一千四百年左右。",
+      "src": [
+        {
+          "t": "AAAS〈Ancient Babylonians used advanced geometry to track Jupiter〉",
+          "u": "https://www.aaas.org/news/science-ancient-babylonians-used-advanced-geometry-track-jupiter"
+        },
+        {
+          "t": "Science News〈Babylonians used geometry to track Jupiter's movements〉",
+          "u": "https://www.sciencenews.org/article/babylonians-used-geometry-track-jupiters-movements"
+        }
+      ],
+      "facts": [
+        "Ossendrijver（洪堡大學）；泥板很可能寫於西元前 350–50 年；五塊中四塊提到梯形；60 天；切成兩個等面積梯形求半程時間；原以為十四世紀歐洲才有，至少晚 1400 年 → AAAS",
+        "泥板藏於大英博物館；梯形面積用來求木星移動距離 → Science News",
+        "梯形公式與平均速度的說明為自己的解釋"
+      ]
+    },
+    {
+      "id": "st-g8-hooke",
+      "units": [
+        "unit-g8-e23-4"
+      ],
+      "title": "虎克定律：藏在字謎裡的一次函數",
+      "q": "有人把科學定律寫成字謎發表？",
+      "hook": "1676 年，英國的虎克公布了一串亂碼字母。兩年後他才揭曉：那是彈簧的規律。",
+      "body": "十七世紀的科學家怕點子被搶，有時會先發表一串打亂的字母，證明自己先想到，等準備好再公布答案。1676 年，英國的虎克就這樣公布了一個拉丁文字謎；1678 年他揭曉答案：ut tensio, sic vis，意思是「伸長多少，力就多少」。他說自己早在 1660 年就知道了。\n\n寫成今天的式子是 $F=kx$：力 $F$ 和伸長量 $x$ 成正比，$k$ 是彈簧的硬度。這是一條通過原點的直線，斜率 $k$ 越大，彈簧越硬。如果彈簧原長 $10$ 公分，掛 $1$ 公斤伸長 $2$ 公分，總長 $y=2x+10$，斜率和截距各有意義。\n\n不過拉太大力，彈簧會變形回不去，直線關係就不成立了。",
+      "src": [
+        {
+          "t": "Wikipedia〈Hooke's law〉",
+          "u": "https://en.wikipedia.org/wiki/Hooke%27s_law"
+        }
+      ],
+      "facts": [
+        "1676 年以拉丁字謎首次陳述，1678 年公布 ut tensio, sic vis（as the extension, so the force） → Wikipedia",
+        "虎克說 1660 年就知道 → Wikipedia",
+        "F=kx，力過大造成永久變形時不成立 → Wikipedia",
+        "彈簧總長的例子為自設數字",
+        "「怕點子被搶才用字謎」是一般背景說明，審稿可視需要刪去"
+      ]
+    },
+    {
+      "id": "st-g9-deer-sharing",
+      "units": [
+        "unit-g9-e11-1"
+      ],
+      "title": "九章算術：按爵位分五頭鹿",
+      "q": "五個人打到五頭鹿，按官階怎麼分？",
+      "hook": "《九章算術》「衰分」章的第一題：五種爵位的人一起打獵，獵到五頭鹿，要依爵位高低來分。",
+      "body": "《九章算術》是中國古代最重要的數學書之一，由好幾代學者寫成，最晚的部分大約在西元一世紀。第三章叫「衰分」，專講按比例分配。\n\n第一題是：大夫、不更、簪褭、上造、公士五個人一起打獵，共獵到 $5$ 頭鹿，要按爵位高低來分，各得多少？書上的答案是：大夫 $1\\dfrac23$ 頭、不更 $1\\dfrac13$ 頭、簪褭 $1$ 頭、上造 $\\dfrac23$ 頭、公士 $\\dfrac13$ 頭。\n\n這就是連比 $5:4:3:2:1$。用這個單元的方法：設五人各得 $5k,4k,3k,2k,k$，加起來 $15k=5$，$k=\\dfrac13$，大夫得 $5k=\\dfrac53=1\\dfrac23$ 頭。兩千年前的方法是先給每個人一個「衰」（比重），再照比重把總數分下去，和設 $k$ 是同一件事。",
+      "src": [
+        {
+          "t": "《九章算術》維基文庫本（哈佛大學課程網頁存檔）",
+          "u": "https://legacy-www.math.harvard.edu/~knill/teaching/math22a2018/exhibits/ninechapters/ninechapters1.pdf"
+        },
+        {
+          "t": "Wikipedia〈The Nine Chapters on the Mathematical Art〉",
+          "u": "https://en.wikipedia.org/wiki/The_Nine_Chapters_on_the_Mathematical_Art"
+        }
+      ],
+      "facts": [
+        "衰分章第一題題文與答案（大夫 1⅔、不更 1⅓、簪褭 1、上造 ⅔、公士 ⅓） → 九章算術文本 PDF（該 PDF 作「簪裹」，通行本作「簪褭」）",
+        "方法是給各爵一個「衰」再按比分配 → 同上",
+        "成書為多代學者、最晚部分約西元一世紀；第三章衰分講按比例分配 → Wikipedia",
+        "5:4:3:2:1、15k=5 為自己計算"
+      ]
+    },
+    {
+      "id": "st-g9-thales-pyramid",
+      "units": [
+        "unit-g9-e11-2"
+      ],
+      "title": "泰勒斯：用影子量金字塔",
+      "q": "不爬上去，怎麼量金字塔有多高？",
+      "hook": "古希臘的泰勒斯據說用影子量出了金字塔的高度。古書留下兩個版本，一個比一個聰明。",
+      "body": "泰勒斯（約西元前 624–547 年）是古希臘最早的數學家之一。他沒有留下任何著作，故事都來自後人轉述，而且有兩個版本。\n\n第一個版本（第歐根尼引希羅尼穆斯）：他等到人的影子和身高一樣長的那一刻，去量金字塔的影子，那時影子長就等於塔高。第二個版本（普魯塔克）更聰明：在旁邊立一根竿子，太陽光是平行的，所以竿子和它的影子、金字塔和它的影子形成兩個形狀相同的三角形，任何時刻都能用比例算。\n\n例如竿長 $1$ 公尺、影長 $1.5$ 公尺，量到金字塔的影子（從塔底中心算起）$219$ 公尺，塔高就是 $219\\times\\dfrac{1}{1.5}=146$ 公尺。平行的光線，讓長度自動成比例。",
+      "src": [
+        {
+          "t": "MacTutor〈Thales of Miletus〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Thales/"
+        }
+      ],
+      "facts": [
+        "約 624–547 BC；著作沒有流傳 → MacTutor",
+        "Hieronymus（經 Diogenes Laertius）與 Pliny：影子等於身高時量 → MacTutor",
+        "Plutarch 版本：用竿子和兩個相似三角形 → MacTutor",
+        "數字例為自設"
+      ]
+    },
+    {
+      "id": "st-g9-sea-island",
+      "units": [
+        "unit-g9-e11-3",
+        "unit-g9-e23-1"
+      ],
+      "title": "海島算經：兩根竿子量海島",
+      "q": "站在岸邊，怎麼量出海島有多高？",
+      "hook": "西元 263 年，劉徽寫下用兩根竿子量海島的方法，人不用上島，也不用知道島有多遠。",
+      "body": "三國時代的劉徽在 263 年替《九章算術》作注，另外附了一卷測量題，後來單獨成書，就以第一題命名為《海島算經》。\n\n第一題：在海邊立兩根高 $3$ 丈的竿子，前後相距 $1000$ 步，兩根竿子和海島在同一直線上。從前竿往後退 $123$ 步，趴在地上看，竿頂剛好對齊島頂；從後竿往後退 $127$ 步，也剛好對齊。問島高和島有多遠。\n\n每一次觀測，竿子和視線都形成一個小直角三角形，和以島為頂點的大三角形相似。兩次退後的距離差 $127-123=4$ 步，就是關鍵。書上的答案是島高 $4$ 里 $55$ 步，離前竿 $102$ 里 $150$ 步。量不到的距離，靠相似三角形的比例一步一步推出來。",
+      "src": [
+        {
+          "t": "Wikipedia〈Haidao Suanjing〉",
+          "u": "https://en.wikipedia.org/wiki/Haidao_Suanjing"
+        },
+        {
+          "t": "Wikipedia〈Liu Hui〉",
+          "u": "https://en.wikipedia.org/wiki/Liu_Hui"
+        }
+      ],
+      "facts": [
+        "原為《九章算術》第九章的延伸，唐代單獨成書，以第一題「望海島」命名 → Wikipedia Haidao Suanjing",
+        "題目數據 3 丈、1000 步、123 步、127 步；答案高 4 里 55 步、距 102 里 150 步 → 同頁",
+        "用相似直角三角形 → 同頁",
+        "注釋與海島算經都在 263 年 → Wikipedia Liu Hui",
+        "自行以 1 里=300 步、3 丈=5 步驗算：5×1000/4+5=1255 步=4 里 55 步；123×1000/4=30750 步=102 里 150 步（換算單位未在來源中，故正文未寫公式）"
+      ]
+    },
+    {
+      "id": "st-g9-galileo-giants",
+      "units": [
+        "unit-g9-e11-4"
+      ],
+      "title": "伽利略：巨人為什麼不存在",
+      "q": "把人放大十倍，會變成巨人嗎？",
+      "hook": "1638 年，伽利略指出：形狀放大時，面積和體積長大的速度不一樣，所以巨人的骨頭撐不住自己。",
+      "body": "1638 年，伽利略出版《兩門新科學》。當時羅馬宗教裁判所禁止出版他的著作，這本書只好拿到荷蘭萊頓印。書裡提到：兩個相似的物體，體積的比會比表面積的比更大。\n\n用這個單元的話說：邊長放大 $k$ 倍，面積放大 $k^2$ 倍，體積放大 $k^3$ 倍。\n\n想像一個身高是普通人 $10$ 倍、比例完全相同的巨人。他的體重跟著體積放大 $10^3=1000$ 倍，骨頭的截面積卻只放大 $10^2=100$ 倍，每一平方公分的骨頭要撐 $10$ 倍的重量。生物學家霍爾丹在 1928 年就用這個例子說明：大型動物的骨頭，比例上必須比小動物粗得多。電影裡的巨人，照比例放大，早就把自己壓垮了。",
+      "src": [
+        {
+          "t": "Wikipedia〈Square–cube law〉",
+          "u": "https://en.wikipedia.org/wiki/Square%E2%80%93cube_law"
+        },
+        {
+          "t": "Wikipedia〈Two New Sciences〉",
+          "u": "https://en.wikipedia.org/wiki/Two_New_Sciences"
+        }
+      ],
+      "facts": [
+        "伽利略 1638 年《兩門新科學》首先描述：體積比大於表面積比 → Wikipedia Square–cube law",
+        "宗教裁判所禁止出版，由 Elzevir 在萊頓印 → Wikipedia Two New Sciences",
+        "Haldane 1928《On Being the Right Size》：巨人的骨頭每平方吋要撐 10 倍重量；大動物骨頭較粗 → Wikipedia Square–cube law",
+        "巨人例子的數字 10、1000、100 與 Haldane 一致"
+      ]
+    },
+    {
+      "id": "st-g9-thales-semicircle",
+      "units": [
+        "unit-g9-e12-3"
+      ],
+      "title": "泰勒斯定理：半圓裡的直角",
+      "q": "直徑所對的圓周角，為什麼一定是直角？",
+      "hook": "「直徑所對的圓周角是直角」常被叫做泰勒斯定理。古書說他為此宰了一頭牛獻祭，但這個說法很可疑。",
+      "body": "在圓上任取一點 $B$，和直徑兩端 $A$、$C$ 連起來，$\\angle ABC$ 一定是 $90^\\circ$。這個結果傳統上歸功於古希臘的泰勒斯，所以叫「泰勒斯定理」，後來收進《幾何原本》第三卷第 31 個命題。\n\n古羅馬時代的作家帕姆菲拉說，泰勒斯是第一個把直角三角形畫進圓裡的人，還為此宰了一頭牛獻祭。可是帕姆菲拉比泰勒斯晚了好幾百年，另一位古代作家則把這個發現歸給畢達哥拉斯。泰勒斯沒有留下著作，這些說法都只能當傳說。\n\n用你學的定理，證明只要一行：直徑是 $180^\\circ$ 的弧，它所對的圓周角是圓心角的一半，$180^\\circ\\div2=90^\\circ$。",
+      "src": [
+        {
+          "t": "Wikipedia〈Thales's theorem〉",
+          "u": "https://en.wikipedia.org/wiki/Thales_theorem"
+        },
+        {
+          "t": "MacTutor〈Thales of Miletus〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Thales/"
+        }
+      ],
+      "facts": [
+        "定理敘述；《幾何原本》III.31；傳統歸給泰勒斯；Pamphila（1 世紀）說他第一個把直角三角形內接於圓 → Wikipedia Thales's theorem",
+        "Pamphila 經 Diogenes 記載宰牛獻祭；Apollodorus 歸給畢達哥拉斯；Pamphila 晚數百年、來源互相矛盾 → MacTutor",
+        "最後一段證明為自己說明"
+      ]
+    },
+    {
+      "id": "st-g9-al-biruni",
+      "units": [
+        "unit-g9-e12-4"
+      ],
+      "title": "比魯尼：站在山頂量地球",
+      "q": "爬上一座山，就能算出地球半徑？",
+      "hook": "一千年前，比魯尼爬上一座山，量了一個很小的角度，利用「切線垂直半徑」算出地球半徑。",
+      "body": "比魯尼（973 年生）是一位博學的學者。大約一千年前，他在今天巴基斯坦境內的南達納堡，先從平地兩個點量角度，算出旁邊一座山的高度 $h$；再爬上山頂，量出遠方地平線比水平線低了多少度，也就是「地平線的俯角」$\\theta$。\n\n關鍵是：從山頂看向地平線的視線，剛好和地球相切，所以它和那一點的半徑垂直。山頂、地心、切點形成一個直角三角形，斜邊是 $R+h$，一股是 $R$，而地心那個角剛好等於俯角 $\\theta$。知道 $h$ 和 $\\theta$，用高中會學的三角比，就能解出 $R$。\n\n他算出的地球半徑約 $6339.6$ 公里，和今天赤道半徑 $6378.1$ 公里相差不到百分之一。",
+      "src": [
+        {
+          "t": "MacTutor〈Al-Biruni〉（Scotland and the history of mathematics 傳記 PDF）",
+          "u": "https://mathshistory.st-andrews.ac.uk/SH/al_biruni_sh.pdf"
+        },
+        {
+          "t": "arXiv:1312.7288〈Al-Biruni and the Mathematical Geography〉",
+          "u": "https://arxiv.org/pdf/1312.7288"
+        }
+      ],
+      "facts": [
+        "生於 973 年 9 月 4 日；在南達納（今巴基斯坦）結合山高與山頂地平線俯角，估計地球半徑 6339.6 km，現代赤道半徑 6378.1 km → MacTutor PDF",
+        "先由兩點角度量山高，再上山量地平線俯角；地點 Nandana 堡（旁遮普） → arXiv 1312.7288",
+        "來源未寫測量年份，正文只寫「大約一千年前」",
+        "地心角等於俯角、需三角比求 R 為幾何說明"
+      ]
+    },
+    {
+      "id": "st-g9-lincoln-euclid",
+      "units": [
+        "unit-g9-e13-1"
+      ],
+      "title": "林肯與歐幾里得：什麼叫「證明」",
+      "q": "林肯當了議員，還回頭讀幾何？",
+      "hook": "美國總統林肯在自傳裡寫：當上國會議員之後，他研讀、而且幾乎精通了《幾何原本》前六卷。",
+      "body": "《幾何原本》是歐幾里得大約在西元前 300 年寫成的，每個命題都要用前面證過的東西推出來。\n\n1860 年，林肯寫了一份第三人稱的自傳，裡面說：「自從成為國會議員以來，他研讀並幾乎精通了歐幾里得的前六卷。」\n\n還有一則轉述的故事：林肯讀法律時，常看到「證明」（demonstrate）這個詞，他以為自己懂，後來發現其實不懂。於是他回到父親家，一直待到能隨口講出《幾何原本》前六卷任何一個命題的證明為止。這是別人轉述他的話，記在 1874 年出版的書裡。律師說服法官，靠的也是「已知、推導、結論，每步附理由」。",
+      "src": [
+        {
+          "t": "Abraham Lincoln Online〈Lincoln's mind〉",
+          "u": "https://abrahamlincolnonline.abrahamlincolnonline.org/lincoln/mind/index.htm"
+        },
+        {
+          "t": "Nautilus〈Euclid as Founding Father〉",
+          "u": "https://nautil.us/euclid-as-founding-father-236144"
+        },
+        {
+          "t": "Wikipedia〈Thales's theorem〉（《幾何原本》約西元前 300 年）",
+          "u": "https://en.wikipedia.org/wiki/Thales_theorem"
+        }
+      ],
+      "facts": [
+        "1860 年自傳原文 He studied and nearly mastered the six books of Euclid since he was a member of Congress → Abraham Lincoln Online",
+        "demonstrate 故事：1860 年 3 月與 John Gulliver 牧師談話，載於 Frank B. Carpenter 1874 年的書；回父親家直到能 at sight 講出六卷任一命題 → Nautilus",
+        "《幾何原本》約西元前 300 年 → Wikipedia Thales's theorem"
+      ],
+      "from": "J009"
+    },
+    {
+      "id": "st-g9-heron",
+      "units": [
+        "unit-g9-e13-3"
+      ],
+      "title": "海龍公式：內切圓藏在面積裡",
+      "q": "只知道三邊長，就能算面積？",
+      "hook": "古希臘的海龍在《度量論》裡寫下只用三邊長算面積的公式。內切圓半徑，也藏在這個面積裡。",
+      "body": "亞歷山卓的海龍（約活躍於西元 60 年）在《度量論》裡證明：三邊長 $a,b,c$ 的三角形，設半周長 $s=\\dfrac{a+b+c}2$，面積就是 $\\sqrt{s(s-a)(s-b)(s-c)}$。數學史家希斯認為，阿基米德可能早兩百多年就知道這個公式；南宋的秦九韶在 1247 年也寫下等價的公式。\n\n內切圓和面積的關係更直接：從內心連到三個頂點，把三角形切成三塊，每塊的高都是內切圓半徑 $r$，所以面積 $=\\dfrac12r(a+b+c)=rs$，$r=\\dfrac{\\text{面積}}{s}$。\n\n例如三邊 $13,14,15$：$s=21$，面積 $=\\sqrt{21\\times8\\times7\\times6}=\\sqrt{7056}=84$，內切圓半徑 $r=\\dfrac{84}{21}=4$。",
+      "src": [
+        {
+          "t": "Wikipedia〈Heron's formula〉",
+          "u": "https://en.wikipedia.org/wiki/Heron%27s_formula"
+        }
+      ],
+      "facts": [
+        "Heron fl. 60 AD，在 Metrica 給出證明 → Wikipedia",
+        "Heath 認為阿基米德早兩世紀以上就知道 → Wikipedia",
+        "秦九韶 1247 年《數書九章》有等價公式 → Wikipedia",
+        "A = r·s，三角形分成三塊高為 r → Wikipedia",
+        "13-14-15 例子為自己計算"
+      ]
+    },
+    {
+      "id": "st-g9-euler-line",
+      "units": [
+        "unit-g9-e13-4"
+      ],
+      "title": "歐拉線：重心永遠站在 2:1 的位置",
+      "q": "外心、重心、垂心會排成一直線？",
+      "hook": "1765 年，歐拉證明：任何三角形的外心、重心、垂心都在同一條直線上，而且重心把它們隔成 2:1。",
+      "body": "三角形有好幾個「心」：外心是三條中垂線的交點，重心是三條中線的交點，垂心是三條高的交點。隨便畫一個三角形，這三個點看起來毫無關係。\n\n1765 年，瑞士數學家歐拉證明：不管三角形長什麼樣子，外心 $O$、重心 $G$、垂心 $H$ 一定在同一條直線上，後人稱為「歐拉線」。而且重心一定在中間，到垂心的距離是到外心的 $2$ 倍：$HG=2GO$。\n\n這個 $2:1$ 很眼熟吧？重心把每條中線分成 $2:1$，在歐拉線上又出現一次。正三角形是特例：所有的心都擠在同一點上，這條線就縮成一個點了。",
+      "src": [
+        {
+          "t": "Wikipedia〈Euler line〉",
+          "u": "https://en.wikipedia.org/wiki/Euler_line"
+        }
+      ],
+      "facts": [
+        "Euler 1765 年證明垂心、外心、重心共線 → Wikipedia",
+        "G 在 O、H 之間，HG = 2GO → Wikipedia",
+        "正三角形時這些點重合 → Wikipedia"
+      ],
+      "from": "J030"
+    },
+    {
+      "id": "st-g9-galileo-parabola",
+      "units": [
+        "unit-g9-e21-1",
+        "unit-g9-e23-3"
+      ],
+      "title": "伽利略：拋出去的球走拋物線",
+      "q": "丟出去的球，為什麼畫出拋物線？",
+      "hook": "1638 年，伽利略在《兩門新科學》裡證明：不計空氣阻力，拋出去的物體走的是拋物線。",
+      "body": "伽利略晚年被宗教裁判所禁止出版著作，他的《兩門新科學》1638 年改在荷蘭萊頓印出。書裡有兩個關鍵結果。\n\n第一，自然落下的物體，走過的距離和時間的平方成正比：時間變 $2$ 倍，距離變 $4$ 倍。第二，水平拋出的物體同時做兩種運動：水平方向等速前進，鉛直方向像自由落體一樣加速下落。\n\n把兩件事合起來：水平走了 $x=vt$，往下掉了 $y=ct^2$（$c$ 是常數），把 $t=\\dfrac xv$ 代進去，得 $y=\\dfrac{c}{v^2}x^2$，正是 $y=ax^2$ 的形式。所以球、水柱、跳遠選手在空中畫出的，都是拋物線。二次函數從此有了最常見的真實例子。",
+      "src": [
+        {
+          "t": "Wikipedia〈Two New Sciences〉",
+          "u": "https://en.wikipedia.org/wiki/Two_New_Sciences"
+        }
+      ],
+      "facts": [
+        "1638 年在萊頓由 Elzevir 出版，因宗教裁判所禁止出版他的著作 → Wikipedia",
+        "第三天：自然加速運動的距離與時間平方成正比；第四天：拋體軌跡為拋物線，水平等速加鉛直加速 → Wikipedia",
+        "代入消去 t 的推導為自己說明"
+      ]
+    },
+    {
+      "id": "st-g9-apollonius",
+      "units": [
+        "unit-g9-e21-2"
+      ],
+      "title": "阿波羅尼奧斯：替拋物線取名字",
+      "q": "「拋物線」這個名字是誰取的？",
+      "hook": "兩千兩百年前，阿波羅尼奧斯用一個平面去切圓錐，切出三種曲線，還替它們取了名字。",
+      "body": "古希臘的阿波羅尼奧斯（約西元前 262–190 年）寫了八卷《圓錐曲線論》，前四卷有希臘文流傳，前七卷有阿拉伯文譯本。他證明：同一個圓錐，被平面用不同角度切開，就會得到三種曲線。\n\n他替它們取的名字一直用到今天：parabola（拋物線）、ellipse（橢圓）、hyperbola（雙曲線）。這三個字都來自古希臘幾何的「面積貼合」：parabola 和「貼合」有關，ellipse 和「不足」有關，hyperbola 和「超過」有關。\n\n兩千年後，伽利略發現丟出去的球走的正是這種曲線。古人為了純粹的幾何研究它，後來才發現它到處都是。",
+      "src": [
+        {
+          "t": "MacTutor〈Apollonius of Perga〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Apollonius/"
+        },
+        {
+          "t": "Wikipedia〈Apollonius of Perga〉（Conics）",
+          "u": "https://en.wikipedia.org/wiki/Conics"
+        }
+      ],
+      "facts": [
+        "約 262–190 BC；《圓錐曲線論》八卷，前四卷存希臘文、前七卷存阿拉伯文；引入 parabola、ellipse、hyperbola 名稱 → MacTutor",
+        "名稱與 application、deficit、surfeit 有關；三種曲線來自同一圓錐、平面角度決定 → Wikipedia"
+      ]
+    },
+    {
+      "id": "st-g9-dido",
+      "units": [
+        "unit-g9-e21-4"
+      ],
+      "title": "狄多女王：一張牛皮圈多大的地",
+      "q": "一張牛皮，能圈出一座城的地？",
+      "hook": "傳說建立迦太基的狄多女王，只買到「一張牛皮能蓋住的地」，她卻想出了圈地的妙招。",
+      "body": "古羅馬的歷史書記載了一個傳說：狄多來到北非，向當地人買地，對方只肯賣「一張牛皮能蓋住的地」。她把牛皮切成細細的長條，接起來圍住一整座小山，後來這裡成了迦太基城。這是傳說，不是可靠的史實。\n\n不過它變成了一道有名的數學題，叫「狄多問題」：用固定長度的繩子，靠著一條直線（例如海岸）圍地，怎麼圍面積最大？答案是半圓。\n\n國中版本是長方形：用 $100$ 公尺的繩子靠牆圍長方形，寬 $x$、長 $100-2x$，面積 $y=x(100-2x)=-2(x-25)^2+1250$。頂點告訴你：寬 $25$ 公尺、長 $50$ 公尺時最大，$1250$ 平方公尺。",
+      "src": [
+        {
+          "t": "Wikipedia〈Dido〉",
+          "u": "https://en.wikipedia.org/wiki/Dido"
+        },
+        {
+          "t": "Wolfram MathWorld〈Dido's Problem〉",
+          "u": "https://mathworld.wolfram.com/DidosProblem.html"
+        }
+      ],
+      "facts": [
+        "牛皮切條圍住山丘（後稱 Byrsa）的故事出自 Justin 對 Pompeius Trogus 的節錄；狄多是傳說中的迦太基建立者 → Wikipedia Dido",
+        "此故事在數學上被稱為 Dido's Problem（等周問題） → Wikipedia Dido",
+        "固定長度曲線加一條直線圍最大面積，答案為半圓 → MathWorld",
+        "「海岸」為例子用語（古代來源未提海）；100 公尺靠牆例子為自己計算"
+      ]
+    },
+    {
+      "id": "st-g9-euler-polyhedron",
+      "units": [
+        "unit-g9-e22-1"
+      ],
+      "title": "歐拉公式：點、線、面的祕密",
+      "q": "每個多面體都藏著同一個等式？",
+      "hook": "1750 年，歐拉寫信給朋友：任何凸多面體，頂點數減稜數加面數，永遠等於 2。",
+      "body": "數一數正方體：$8$ 個頂點、$12$ 條稜、$6$ 個面。$8-12+6=2$。換成三角錐：$4-6+4=2$。五角柱：$10-15+7=2$。\n\n1750 年，歐拉在給數學家哥德巴赫的信裡寫下這個關係：凸多面體的頂點數 $V$、稜數 $E$、面數 $F$ 滿足 $V-E+F=2$。他後來發表了兩篇論文想證明它，但他的證明並不完全正確，要等後來的數學家補完。更早的笛卡兒其實已經發現了足以推出這個公式的結果，只是差了最後一步。\n\n學空間關係時，你會發現點、線、面之間的關係比想像中更有規律。下次看到足球、骰子或晶體，可以自己數一數，驗證它是不是也等於 $2$。",
+      "src": [
+        {
+          "t": "AMS Feature Column〈Euler's Polyhedral Formula〉",
+          "u": "https://www.ams.org/featurecolumn/archive/eulers-formula.html"
+        }
+      ],
+      "facts": [
+        "1750 年給 Goldbach 的信 → AMS",
+        "後來兩篇論文嘗試證明，證明 was not correct → AMS",
+        "笛卡兒的結果足以推出但沒走最後一步 → AMS",
+        "正方體、三角錐、五角柱的計數為自己計算"
+      ],
+      "from": "J030"
+    },
+    {
+      "id": "st-g9-tukey",
+      "units": [
+        "unit-g9-e22-3"
+      ],
+      "title": "圖基：盒狀圖的發明人",
+      "q": "盒狀圖是誰發明的？",
+      "hook": "1977 年，美國統計學家圖基在《探索性資料分析》裡推出盒狀圖。他也是 bit 這個字的命名者。",
+      "body": "美國統計學家約翰．圖基（1915–2000）在 1977 年出版《探索性資料分析》，書中推出了盒狀圖，這是在更早瑪麗．斯皮爾的圖表設計上發展出來的。他主張：分析資料之前，先畫圖看看資料長什麼樣子。\n\n盒狀圖只用五個數：最小值、$Q_1$、中位數、$Q_3$、最大值。盒子裝著中間一半的資料，盒子越寬，中間那一半就越分散；中位數那條線偏向哪邊，資料就往哪邊擠。幾組資料並排畫，一眼就能比較。\n\n圖基還有另一個你每天都在用的發明：1947 年，他在貝爾實驗室工作時，把 binary digit（二進位數字）縮寫成 bit。你手機的 GB、Mb，都從這個字來。",
+      "src": [
+        {
+          "t": "Wikipedia〈John Tukey〉",
+          "u": "https://en.wikipedia.org/wiki/John_Tukey"
+        }
+      ],
+      "facts": [
+        "1915–2000 → Wikipedia",
+        "1977 年《Exploratory Data Analysis》引入盒狀圖，建立在 Mary Eleanor Spear 的工作上 → Wikipedia",
+        "1947 年在貝爾實驗室把 binary digit 縮成 bit → Wikipedia",
+        "「先畫圖看資料」是 EDA 的一般精神，未逐字引用"
+      ]
+    },
+    {
+      "id": "st-g9-de-mere",
+      "units": [
+        "unit-g9-e22-4",
+        "unit-g9-e23-4"
+      ],
+      "title": "德梅雷的骰子：機率論的起點",
+      "q": "丟 4 次骰子和丟 24 次，哪個好賭？",
+      "hook": "十七世紀的法國賭徒德梅雷覺得兩個賭法機會一樣，結果算出來不一樣。他把問題拿去問帕斯卡。",
+      "body": "法國的德梅雷騎士想過兩個賭法：一顆骰子丟 $4$ 次，至少出現一次 $6$；兩顆骰子丟 $24$ 次，至少出現一次「雙 $6$」。他推論 $4:6=24:36$，兩個機會應該一樣，卻覺得結果不一樣，就去問帕斯卡。\n\n直接數「至少一次」很麻煩，改算餘事件「一次都沒有」：第一種是 $1-\\left(\\dfrac56\\right)^4\\approx0.518$，第二種是 $1-\\left(\\dfrac{35}{36}\\right)^{24}\\approx0.491$。第一種略高於一半，第二種略低於一半。比例看起來一樣，機率並不成比例。\n\n大約 1654 年，德梅雷還問了帕斯卡另一個「賭局中斷要怎麼分錢」的問題，帕斯卡和費馬為此通信討論，被認為是近代機率論的開端。",
+      "src": [
+        {
+          "t": "Utah State University〈Statistics History: Dice〉",
+          "u": "https://www.usu.edu/math/schneit/StatsHistory/ProbabilityPrompts/Dice"
+        },
+        {
+          "t": "Wolfram MathWorld〈de Méré's Problem〉",
+          "u": "https://mathworld.wolfram.com/deMeresProblem.html"
+        },
+        {
+          "t": "Wikipedia〈Problem of points〉",
+          "u": "https://en.wikipedia.org/wiki/Problem_of_points"
+        }
+      ],
+      "facts": [
+        "德梅雷以 4:6=24:36 推論兩者相同；1−(5/6)^4≈0.5177、1−(35/36)^24≈0.4914；帕斯卡指出比例不代表機率成比例 → USU",
+        "德梅雷把問題問帕斯卡，帕斯卡證明他是對的 → MathWorld",
+        "約 1654 年德梅雷向帕斯卡提出點數問題，帕斯卡與費馬討論，開啟近代機率論 → Wikipedia Problem of points"
+      ]
     }
   ]
 }
