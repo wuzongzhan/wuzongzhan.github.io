@@ -2385,6 +2385,524 @@
         "其餘為計算"
       ],
       "from": "科學小框 03（2026-12 存檔原稿，未改寫）"
+    },
+    {
+      "id": "use-g10-ramp",
+      "units": [
+        "unit-g10-line"
+      ],
+      "title": "無障礙坡道：斜率最多 1/12",
+      "q": "輪椅坡道為什麼要做那麼長？",
+      "hook": "美國的無障礙設計標準規定，坡道的斜率最多是 1 比 12。這個數字，就是直線的斜率。",
+      "body": "坡道的側面是一條直線，斜率是「上升高度 ÷ 水平距離」。美國的無障礙設計標準（ADA）規定，輪椅坡道的斜率最多 $1:12$，也就是 $m\\le\\frac1{12}$；每一段最多只能升高 30 英寸（約 76 公分），超過就要分段、中間設平台。\n\n假設門口比人行道高 60 公分，坡道的水平距離 $x$ 至少要多長？\n$$\\frac{60}{x}\\le\\frac1{12}\\ \\Rightarrow\\ x\\ge720\\text{ 公分}$$\n高度只有 60 公分，坡道卻至少要 7.2 公尺，所以好的無障礙坡道常常要轉彎或折返。\n\n斜率再陡一點，推手動輪椅的人就會很吃力。下次看到坡道，可以量量高度和長度，算算它的斜率。",
+      "src": [
+        {
+          "t": "U.S. Access Board〈Chapter 4: Ramps and Curb Ramps〉",
+          "u": "https://www.access-board.gov/ada/guides/chapter-4-ramps-and-curb-ramps/"
+        }
+      ],
+      "facts": [
+        "坡道最大斜率 1:12 → Access Board guide",
+        "每段最多升高 30 英寸 → Access Board guide",
+        "長坡道對手動輪椅使用者吃力 → Access Board guide"
+      ]
+    },
+    {
+      "id": "use-g10-crc",
+      "units": [
+        "unit-g10-polydiv"
+      ],
+      "title": "傳輸檢查碼：除完看餘式",
+      "q": "網路怎麼知道資料傳錯了？",
+      "hook": "電腦把一串 0 和 1 看成多項式，除以約好的除式，把餘式跟著送出去。收到的人再除一次，對不上就是出錯了。",
+      "body": "網路和硬碟常用「循環冗餘檢查」（CRC）來抓錯誤。資料的每一位 0 或 1 被當成多項式的係數，例如 $1101$ 寫成 $x^3+x^2+1$。\n\n傳送前，用雙方約好的除式去除，把餘式附在資料後面。收到的人重算一次，餘式對不上，就知道途中有位元出錯了。乙太網路每個封包都附有 32 位元的 CRC 檢查碼。\n\n最簡單的例子是除式 $x+1$。依餘式定理，餘式是 $f(-1)$。CRC 的係數只用 0 和 1，而且規定 $1+1=0$，這時 $-1$ 和 $1$ 是同一個數，所以餘式就是 $f(1)$：\n$$f(1)=1+1+0+1$$\n三個 1 加起來，結果是 1，意思是「1 的個數是奇數」。這正是最古老的同位檢查位元，它其實就是 1 位元的 CRC。",
+      "src": [
+        {
+          "t": "Wikipedia〈Cyclic redundancy check〉",
+          "u": "https://en.wikipedia.org/wiki/Cyclic_redundancy_check"
+        }
+      ],
+      "facts": [
+        "資料視為係數 0/1 的多項式，除以生成多項式，餘式為檢查值附在後面，接收端重算比對 → Wikipedia CRC",
+        "同位位元是生成多項式 x+1 的 1 位元 CRC → 同上",
+        "乙太網路每個 frame 用 32 位元 FCS → 同上",
+        "f(1) 的推導為數學示範"
+      ]
+    },
+    {
+      "id": "use-g10-codon",
+      "units": [
+        "unit-g10-count"
+      ],
+      "title": "遺傳密碼：4 種字母拼 3 個字",
+      "q": "為什麼遺傳密碼是三個字母一組？",
+      "hook": "DNA 只有 4 種鹼基，卻要指定 20 種胺基酸。兩個一組不夠用，三個一組才夠，還有剩。",
+      "body": "DNA 的訊息用四種鹼基寫成。細胞製造蛋白質時，每三個鹼基一組，叫一個「密碼子」，對應一種胺基酸。標準的遺傳密碼要指定 20 種胺基酸。\n\n用可重複的排列來算，每個位置都有 4 種選擇：\n\n兩個一組：$4^2=16$ 種，比 20 少，不夠用。\n\n三個一組：$4^3=64$ 種，夠用而且有剩。\n\n實際上，64 個密碼子中有 61 個對應胺基酸，另外 3 個是「停止」訊號。因為 61 比 20 多很多，大部分胺基酸都有好幾個密碼子，所以有些拼錯一個字母的突變，做出來的胺基酸還是一樣。\n\n一個簡單的乘法原理，說明了生命密碼為什麼是三個字母一組。",
+      "src": [
+        {
+          "t": "Wikipedia〈Genetic code〉",
+          "u": "https://en.wikipedia.org/wiki/Genetic_code"
+        }
+      ],
+      "facts": [
+        "密碼子為三個核苷酸、四種鹼基共 64 種 → Wikipedia Genetic code",
+        "三個一組最多 64 種，足以對應 20 種標準胺基酸 → 同上",
+        "61 個對應胺基酸、3 個終止密碼子 → 同上",
+        "簡併性：多數胺基酸有多個密碼子，許多單一鹼基錯誤是同義的 → 同上"
+      ]
+    },
+    {
+      "id": "use-g10-birthday",
+      "units": [
+        "unit-g10-prob"
+      ],
+      "title": "生日問題：23 人就過半",
+      "q": "全班 23 人，有人同天生日的機率？",
+      "hook": "直覺說很小，答案卻超過一半。秘訣是先算「全部不同天」，再用 1 去減。",
+      "body": "假設一年 365 天，每天出生的機會一樣（不考慮閏年和雙胞胎）。直接算「至少兩人同一天」要分很多情況，用餘事件比較快：先算「23 個人生日全都不同」。\n\n第一個人隨便，第二個人要避開 1 天，第三個人要避開 2 天，依此類推：\n$$P(\\text{全部不同})=\\frac{365}{365}\\times\\frac{364}{365}\\times\\cdots\\times\\frac{343}{365}\\approx0.4927$$\n所以至少兩人同一天生日的機率是\n$$1-0.4927\\approx0.507$$\n超過一半。人數到 70 人，機率已經是 99.9%。\n\n為什麼這麼高？比的不是「有沒有人和你同一天」，而是 23 人之中任兩人，一共有 $C^{23}_2=253$ 對，每一對都可能撞生日。",
+      "src": [
+        {
+          "t": "Wikipedia〈Birthday problem〉",
+          "u": "https://en.wikipedia.org/wiki/Birthday_problem"
+        }
+      ],
+      "facts": [
+        "23 人時機率約 50.7%，全部不同約 0.492703 → Wikipedia Birthday problem",
+        "假設 365 天等可能、忽略閏年與雙胞胎 → 同上",
+        "70 人約 99.9% → 同上",
+        "253 對為自行計算"
+      ]
+    },
+    {
+      "id": "use-g11-triangulation",
+      "units": [
+        "unit-g11-trig"
+      ],
+      "title": "三角點：一條基線量遍全島",
+      "q": "不走過去，怎麼量出對面山頭多遠？",
+      "hook": "山頂附近常設有三角點，是三角測量留下的記號。量一條邊和兩個角，正弦定理就能算出其他邊。",
+      "body": "三角測量的原理是：三角形只要知道一邊和兩個角，其他的邊都算得出來。測量員先精確量出一條基線，再從基線兩端量出到遠方目標的角度，一個三角形接一個三角形往外推。日治時期的大正年間，台灣各地就做過二等到四等的三角測量，留下許多三角點。\n\n試算看看：基線 $AB=1000$ 公尺，在 $A$ 量到 $\\angle A=75^\\circ$，在 $B$ 量到 $\\angle B=60^\\circ$，所以 $\\angle C=45^\\circ$。由正弦定理\n$$\\frac{AC}{\\sin B}=\\frac{AB}{\\sin C}\\ \\Rightarrow\\ AC=1000\\times\\frac{\\sin60^\\circ}{\\sin45^\\circ}=1000\\sqrt{\\tfrac32}\\approx1225\\text{ 公尺}$$\n人站在河這邊，就知道到對岸山頭有一千兩百多公尺。\n\n1980 年代以後，衛星定位逐漸取代了大範圍的三角測量，但山頂的三角點石樁，很多還留在原地。",
+      "src": [
+        {
+          "t": "Wikipedia〈Triangulation (surveying)〉",
+          "u": "https://en.wikipedia.org/wiki/Triangulation_(surveying)"
+        },
+        {
+          "t": "日本國土地理院〈三角点とは〉",
+          "u": "https://www.gsi.go.jp/sokuchikijun/sankaku-toha.html"
+        },
+        {
+          "t": "中研院人社中心 GIS 專題中心〈大正年間台灣三角點連絡測量成果表清單〉",
+          "u": "https://gis.rchss.sinica.edu.tw/wp-content/uploads/2022/12/大正年間台灣三角點連絡測量成果表清單.pdf"
+        }
+      ],
+      "facts": [
+        "三角點設於山頂附近或視野好的地方，由大三角形到小三角形逐級決定位置 → 日本國土地理院〈三角点とは〉（日本的例子，用來支持 hook 的一般說法）",
+        "知道一邊與兩角即可算出三角形頂點位置；三角點為控制點、許多保留至今；1980 年代起 GNSS 取代 → Wikipedia Triangulation (surveying)",
+        "大正年間（約 1921–1925）台灣二、三、四等三角測量成果表 → 中研院清單（清單只見二至四等，內文寫二等到四等）",
+        "正弦定理計算為自編"
+      ]
+    },
+    {
+      "id": "use-g11-mains",
+      "units": [
+        "unit-g11-func"
+      ],
+      "title": "家用電：每秒 60 次的正弦波",
+      "q": "插座裡的 110 伏特，其實一直在變？",
+      "hook": "台灣的家用電是 60 赫茲的交流電，電壓像正弦波一樣上上下下。110 伏特只是它的「有效值」。",
+      "body": "台灣家用插座的電是交流電，標示 110 伏特、60 赫茲。交流電的電壓隨時間像正弦函數一樣變化，而 110 伏特是「均方根值」，不是最高點。對正弦波來說，最高點是均方根值的 $\\sqrt2$ 倍：\n$$110\\times\\sqrt2\\approx155.6\\text{ 伏特}$$\n\n60 赫茲表示一秒振動 60 次，週期是 $\\frac1{60}$ 秒。所以電壓可以寫成\n$$v(t)=155.6\\sin(120\\pi t)$$\n檢查週期：$\\frac{2\\pi}{120\\pi}=\\frac1{60}$ 秒，正確。振幅 155.6 是最高電壓，$b=120\\pi$ 決定一秒繞幾圈。\n\n也就是說，插座的電壓每秒在 $+155.6$ 和 $-155.6$ 伏特之間來回 60 次。美國是 120 伏特，最高點大約 170 伏特。",
+      "src": [
+        {
+          "t": "Wikipedia〈Mains electricity by country〉",
+          "u": "https://en.wikipedia.org/wiki/Mains_electricity_by_country"
+        },
+        {
+          "t": "Wikipedia〈Root mean square〉",
+          "u": "https://en.wikipedia.org/wiki/Root_mean_square"
+        }
+      ],
+      "facts": [
+        "台灣 110/220 V、60 Hz → Wikipedia Mains electricity by country",
+        "插座電壓以均方根值標示；正弦波峰值 = RMS × √2；美國 120 V 峰值約 170 V → Wikipedia Root mean square",
+        "式子 v(t) 為自編示範"
+      ]
+    },
+    {
+      "id": "use-g11-beats",
+      "units": [
+        "unit-g11-addition"
+      ],
+      "title": "拍頻：調音師聽的嗡嗡聲",
+      "q": "兩個音差一點點，為什麼會一大一小？",
+      "hook": "兩個頻率很接近的音同時響，會聽到聲音規律地一強一弱。調音師就是靠數這個「拍」來調音的。",
+      "body": "兩個頻率很接近的聲音同時響起，音量會週期性地變大變小，這叫「拍」。拍的頻率等於兩個頻率的差。鋼琴和管風琴的調音師，就是數每秒有幾拍來調音。\n\n用和角公式看：$\\sin(x+y)+\\sin(x-y)=2\\sin x\\cos y$。設一個音是 440 赫茲、另一個是 444 赫茲，取 $x=2\\pi\\cdot442t$、$y=2\\pi\\cdot2t$：\n$$\\sin(2\\pi\\cdot444t)+\\sin(2\\pi\\cdot440t)=2\\cos(2\\pi\\cdot2t)\\,\\sin(2\\pi\\cdot442t)$$\n右邊是一個 442 赫茲的音，乘上一個變化很慢的 $\\cos(4\\pi t)$。這個因子的絕對值每秒到達最大 4 次，所以每秒聽到 4 拍，正好是 $444-440$。\n\n把弦慢慢轉緊或放鬆，拍越來越慢，直到消失，兩個音就調準了。",
+      "src": [
+        {
+          "t": "Wikipedia〈Beat (acoustics)〉",
+          "u": "https://en.wikipedia.org/wiki/Beat_(acoustics)"
+        }
+      ],
+      "facts": [
+        "拍頻等於兩頻率之差 → Wikipedia Beat (acoustics)",
+        "調音師數拍來調音 → 同上",
+        "由和差化積恆等式得包絡 → 同上（公式本身為標準恆等式）",
+        "數值例為自編"
+      ]
+    },
+    {
+      "id": "use-g11-bacteria",
+      "units": [
+        "unit-g11-exp"
+      ],
+      "title": "細菌倍增：便當別放太久",
+      "q": "細菌 20 分鐘翻一倍，3 小時後呢？",
+      "hook": "大腸桿菌在最適合的環境下，最快 20 分鐘就分裂一次。指數成長，比你想的快得多。",
+      "body": "細菌用分裂來繁殖，一個變兩個，兩個變四個。在養分充足的「指數期」，數量每隔固定時間就翻倍。大腸桿菌在 37°C 左右長得最好，條件適合時，最快 20 分鐘就能繁殖一代。\n\n假設一開始有 $N_0$ 個，每 20 分鐘翻倍，$t$ 小時後的數量是\n$$N(t)=N_0\\cdot2^{3t}$$\n3 小時後是 $N_0\\cdot2^9=512N_0$，放 5 小時就是 $2^{15}=32768$ 倍。\n\n這就是為什麼食物不宜在溫暖的室溫下放太久。不過指數成長不會永遠持續，養分用完、廢物累積，細菌就會停止增加。真實世界的指數函數，通常只在一段時間內成立。",
+      "src": [
+        {
+          "t": "Wikipedia〈Escherichia coli〉",
+          "u": "https://en.wikipedia.org/wiki/Escherichia_coli"
+        },
+        {
+          "t": "Wikipedia〈Bacterial growth〉",
+          "u": "https://en.wikipedia.org/wiki/Bacterial_growth"
+        }
+      ],
+      "facts": [
+        "E. coli 在有利條件下最快 20 分鐘繁殖一次，最適 37°C → Wikipedia Escherichia coli",
+        "二分裂、指數期倍增、養分用盡廢物累積後停止 → Wikipedia Bacterial growth",
+        "計算為自編"
+      ]
+    },
+    {
+      "id": "use-g11-quake",
+      "units": [
+        "unit-g11-log"
+      ],
+      "title": "地震規模：差一級差 32 倍",
+      "q": "規模 7 比規模 5 強幾倍？",
+      "hook": "地震規模是對數尺度：每大 1 級，能量約變成 32 倍。差 2 級，就差了將近一千倍。",
+      "body": "地震規模用的是對數尺度。美國地質調查所說明：規模每增加 1，地震儀上量到的振幅變 10 倍，釋放的能量大約變 32 倍。\n\n所以差 2 級，能量約差 $32\\times32=1024$ 倍，將近一千倍。1999 年的九二一集集地震，矩規模是 7.7；一個規模 5.7 的地震，能量只有它的大約一千分之一。\n\n反過來問：能量是 1000 倍，規模差幾級？設差 $x$ 級，$32^x=1000$，用換底公式：\n$$x=\\log_{32}1000=\\frac{\\log1000}{\\log32}=\\frac{3}{5\\log2}\\approx\\frac{3}{1.505}\\approx2$$\n規模只差 2，能量卻差一千倍。對數把很大的範圍壓成好讀的小數字。",
+      "src": [
+        {
+          "t": "USGS〈Earthquake Magnitude, Energy Release, and Shaking Intensity〉",
+          "u": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity"
+        },
+        {
+          "t": "Wikipedia〈1999 Jiji earthquake〉",
+          "u": "https://en.wikipedia.org/wiki/1999_Jiji_earthquake"
+        }
+      ],
+      "facts": [
+        "規模每增 1，振幅 10 倍、能量約 32 倍 → USGS",
+        "九二一集集地震 Mw 7.7 → Wikipedia 1999 Jiji earthquake",
+        "換底計算為自編"
+      ]
+    },
+    {
+      "id": "use-g11-work",
+      "units": [
+        "unit-g11-vector"
+      ],
+      "title": "作功：力和位移的內積",
+      "q": "斜斜地拉行李箱，力氣有多少白費？",
+      "hook": "物理的「功」就是力向量和位移向量的內積。斜著拉，只有沿著前進方向的那一份力在做功。",
+      "body": "物理上，一個固定的力 $\\vec F$ 讓物體移動了位移 $\\vec d$，作的功是兩個向量的內積：\n$$W=\\vec F\\cdot\\vec d=|\\vec F||\\vec d|\\cos\\theta$$\n單位是焦耳。力和位移垂直時，$\\cos90^\\circ=0$，完全不作功。\n\n拉行李箱時，拉桿斜向上 $60^\\circ$，用 50 牛頓的力，在平地走了 20 公尺：\n$$W=50\\times20\\times\\cos60^\\circ=500\\text{ 焦耳}$$\n用坐標算也一樣：$\\vec F=(25,\\,25\\sqrt3)$、$\\vec d=(20,\\,0)$，內積是 $25\\times20+25\\sqrt3\\times0=500$。\n\n往上的那一份力 $25\\sqrt3$ 牛頓只是把箱子提起來一點，對前進沒有幫助。這就是投影的意思：只有力在位移方向上的投影在作功。",
+      "src": [
+        {
+          "t": "Wikipedia〈Work (physics)〉",
+          "u": "https://en.wikipedia.org/wiki/Work_(physics)"
+        }
+      ],
+      "facts": [
+        "功是力與位移的內積 W=Fd cosθ，單位焦耳 → Wikipedia Work (physics)",
+        "垂直分量不作功、cos 90°=0 → 同上",
+        "數值例為自編"
+      ]
+    },
+    {
+      "id": "use-g11-torque",
+      "units": [
+        "unit-g11-space"
+      ],
+      "title": "扳手的力矩：外積的方向",
+      "q": "為什麼扳手越長，螺絲越好轉？",
+      "hook": "轉螺絲靠的是力矩，力矩就是外積 r × F。長度、角度、方向，一個外積全說清楚。",
+      "body": "力矩是讓東西轉動的「力」，定義成位置向量和力的外積：\n$$\\vec\\tau=\\vec r\\times\\vec F,\\qquad |\\vec\\tau|=|\\vec r||\\vec F|\\sin\\theta$$\n單位是牛頓・公尺。它的方向同時垂直 $\\vec r$ 和 $\\vec F$，用右手定則決定，指的正是螺絲前進或後退的方向。\n\n用 25 公分的扳手，在末端垂直施力 40 牛頓。設 $\\vec r=(0.25,0,0)$、$\\vec F=(0,40,0)$：\n$$\\vec r\\times\\vec F=(0\\cdot0-0\\cdot40,\\ 0\\cdot0-0.25\\cdot0,\\ 0.25\\cdot40-0\\cdot0)=(0,0,10)$$\n力矩大小 10 牛頓・公尺，方向沿著 $z$ 軸，也就是螺絲的軸。\n\n如果斜著施力，和扳手夾 $30^\\circ$，$\\sin30^\\circ=\\frac12$，力矩只剩一半；順著扳手推（$\\theta=0$），完全轉不動。扳手長一倍，同樣的力氣就有兩倍力矩。",
+      "src": [
+        {
+          "t": "Wikipedia〈Torque〉",
+          "u": "https://en.wikipedia.org/wiki/Torque"
+        }
+      ],
+      "facts": [
+        "力矩 τ=r×F、大小 rF sinθ、方向依右手定則垂直兩向量、單位 N·m → Wikipedia Torque",
+        "力與位置向量平行時力矩為零 → 同上",
+        "數值例為自編"
+      ]
+    },
+    {
+      "id": "use-g11-solar",
+      "units": [
+        "unit-g11-plane"
+      ],
+      "title": "太陽能板：法向量對準太陽",
+      "q": "太陽能板為什麼要斜斜地裝？",
+      "hook": "照在平面上的光有多強，看的是光的方向和平面法向量的夾角。法向量越對準太陽，收到的光越多。",
+      "body": "蘭伯特（Johann Heinrich Lambert）在 1760 年的《光度學》中寫下：一個平面接收到的光照強度，和「光線方向與平面法向量夾角」的餘弦成正比。太陽能板、屋頂、葉子，都照這個規則收光。\n\n設太陽在正上方，光的方向是 $\\vec u=(0,0,1)$。一片屋頂所在的平面是 $y+\\sqrt3z=6$，法向量 $\\vec n=(0,1,\\sqrt3)$，長度 2：\n$$\\cos\\theta=\\frac{\\vec n\\cdot\\vec u}{|\\vec n||\\vec u|}=\\frac{\\sqrt3}{2}\\approx0.87$$\n只收到正對時的 87%。如果太陽在 $\\vec u=\\frac1{\\sqrt2}(0,1,1)$ 的方向：\n$$\\cos\\theta=\\frac{1+\\sqrt3}{2\\sqrt2}\\approx0.97$$\n收到 97%。\n\n所以裝太陽能板，就是把平面的法向量轉向太陽常出現的方向。從平面方程式讀出法向量，再做內積，就知道效率。",
+      "src": [
+        {
+          "t": "Wikipedia〈Lambert's cosine law〉",
+          "u": "https://en.wikipedia.org/wiki/Lambert%27s_cosine_law"
+        }
+      ],
+      "facts": [
+        "蘭伯特 1760 年 Photometria → Wikipedia Lambert's cosine law",
+        "傾斜表面接收的照度與光源方向和法向量夾角的餘弦成正比 → 同上",
+        "計算為自編；太陽能板「依此規則」為原理應用"
+      ]
+    },
+    {
+      "id": "use-g11-rotation",
+      "units": [
+        "unit-g11-matrix"
+      ],
+      "title": "旋轉矩陣：遊戲裡的轉身",
+      "q": "遊戲角色轉身，電腦在算什麼？",
+      "hook": "電腦繪圖用矩陣表示物體。把每個點乘上同一個旋轉矩陣，整個圖形就轉過去了。",
+      "body": "電腦繪圖用矩陣來表示和移動物體。要把平面上的點繞原點逆時針轉 $\\theta$，就乘上旋轉矩陣：\n$$R(\\theta)=\\begin{bmatrix}\\cos\\theta&-\\sin\\theta\\\\ \\sin\\theta&\\cos\\theta\\end{bmatrix}$$\n\n轉 $90^\\circ$ 時，$R=\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}$。點 $(3,1)$ 轉完是\n$$\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}\\begin{bmatrix}3\\\\1\\end{bmatrix}=\\begin{bmatrix}-1\\\\3\\end{bmatrix}$$\n一個角色由很多點組成，每個點都乘同一個矩陣，整個角色就轉了 $90^\\circ$。\n\n連續做兩個變換，就是兩個矩陣相乘。這時順序很重要：先旋轉再沿 $x$ 軸拉長，和先拉長再旋轉，結果不一樣，因為矩陣乘法不能交換。",
+      "src": [
+        {
+          "t": "Wikipedia〈Rotation matrix〉",
+          "u": "https://en.wikipedia.org/wiki/Rotation_matrix"
+        },
+        {
+          "t": "Wikipedia〈Matrix (mathematics)〉",
+          "u": "https://en.wikipedia.org/wiki/Matrix_(mathematics)"
+        }
+      ],
+      "facts": [
+        "2D 旋轉矩陣形式、逆時針旋轉、廣泛用於電腦繪圖 → Wikipedia Rotation matrix",
+        "電腦繪圖用矩陣表示物體；矩陣乘法不可交換 → Wikipedia Matrix (mathematics)",
+        "數值例為自編"
+      ]
+    },
+    {
+      "id": "use-g11-test",
+      "units": [
+        "unit-g11-condprob"
+      ],
+      "title": "篩檢陽性：真的生病了嗎？",
+      "q": "檢驗陽性，一定是真的得病嗎？",
+      "hook": "一個看起來「95% 準確」的檢驗，用在少見的疾病上，陽性結果裡大部分卻是誤判。用假設人數算一次就懂。",
+      "body": "假設某種感染在人群中占 2%。有一種檢驗，真的感染者一定驗出陽性，但沒感染的人也有 5% 會被誤判成陽性。現在有人驗出陽性，他真的感染的機率是多少？\n\n假設 1000 人來檢驗：\n感染者 $1000\\times2\\%=20$ 人，全部陽性。\n沒感染 980 人，其中 $980\\times5\\%=49$ 人誤判陽性。\n\n陽性一共 $20+49=69$ 人，真的感染的只有 20 人：\n$$P(\\text{感染}\\mid\\text{陽性})=\\frac{20}{69}\\approx29\\%$$\n\n檢驗本身不差，問題在感染很少見：沒感染的人太多，5% 的誤判加起來就比真的感染者還多。這就是條件機率「縮小樣本空間」：只看陽性的那 69 人。",
+      "src": [
+        {
+          "t": "Wikipedia〈Base rate fallacy〉",
+          "u": "https://en.wikipedia.org/wiki/Base_rate_fallacy"
+        }
+      ],
+      "facts": [
+        "感染率 2%、偽陽性 5%、無偽陰性；1000 人中 20 真陽性、49 偽陽性，20/69≈29% → Wikipedia Base rate fallacy（Population B 例）"
+      ]
+    },
+    {
+      "id": "use-g12-bounce",
+      "units": [
+        "unit-g12-seqlim"
+      ],
+      "title": "籃球彈跳：無限次也有總距離",
+      "q": "籃球一直彈下去，總共走了多遠？",
+      "hook": "國際籃總規定：比賽用球從 1.8 公尺落下，要彈回 1.035 到 1.085 公尺。每次彈回約六成，總距離是一個無窮等比級數。",
+      "body": "國際籃球總會（FIBA）的器材規則寫著：比賽用球從大約 1800 公釐的高度落下，要彈回 1035 到 1085 公釐之間（都量到球的底部）。取彈回 1080 公釐，彈回比例就是 $\\frac{1080}{1800}=0.6$。\n\n假設每次都彈回上一次的 0.6 倍，球從 1.8 公尺落下，第一次彈到 1.08 公尺，之後每次上去再下來各一趟：\n$$1.8+2(1.08+1.08\\times0.6+1.08\\times0.6^2+\\cdots)=1.8+2\\times\\frac{1.08}{1-0.6}=1.8+5.4=7.2\\text{ 公尺}$$\n彈了無限多次，總共也只走 7.2 公尺。\n\n關鍵是公比 $0.6$ 的絕對值小於 1，級數才收斂。如果有一顆「神奇的球」每次彈回原高度（公比 1），總距離就會無限大。真實的球彈幾次後就停了，但這個模型說明了，為什麼無限多次彈跳的總距離可以是有限的。",
+      "src": [
+        {
+          "t": "FIBA〈Official Basketball Rules 2026: Basketball Equipment〉",
+          "u": "https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-equipment-v1-0.pdf"
+        }
+      ],
+      "facts": [
+        "從約 1800 mm 落下，彈回 1035–1085 mm（皆量至球底）→ FIBA 2026 器材規則 2.4 節",
+        "比例 0.6 與級數計算為自編示範（1080 mm 在規定範圍內）"
+      ]
+    },
+    {
+      "id": "use-g12-speedcam",
+      "units": [
+        "unit-g12-deriv"
+      ],
+      "title": "區間測速：平均速度與瞬間速度",
+      "q": "區間測速和測速照相，量的不一樣？",
+      "hook": "測速照相量的是你經過那一瞬間的速度；區間測速量兩個點之間花了多久，算的是平均速度。兩者的關係，就是導數。",
+      "body": "一般的測速照相用雷達或雷射，量你經過那一瞬間的速度。區間測速則在兩個相隔很遠的點記錄車子通過的時間，用「距離 ÷ 時間」算出這一段的平均速度。\n\n平均速度是割線斜率，瞬間速度是切線斜率。設車子的位置是 $s(t)=20t+t^2$（公尺，$t$ 是秒），從 $t=5$ 到 $t=5+h$ 的平均速度是\n$$\\frac{s(5+h)-s(5)}{h}=\\frac{30h+h^2}{h}=30+h$$\n$h$ 越小越接近 30，所以 $t=5$ 時的瞬間速度是 $s'(5)=30$ 公尺／秒。\n\n如果你用 6 分鐘開完 10 公里，平均時速是 100 公里。均值定理保證：途中至少有一個瞬間，你的時速剛好是 100 公里。所以就算每一台測速照相都沒拍到，區間測速一樣抓得到超速。",
+      "src": [
+        {
+          "t": "Wikipedia〈Traffic enforcement camera〉",
+          "u": "https://en.wikipedia.org/wiki/Traffic_enforcement_camera"
+        }
+      ],
+      "facts": [
+        "區間測速：量通過兩個相距甚遠地點的時間，計算平均速度 → Wikipedia Traffic enforcement camera",
+        "測速照相可用都卜勒雷達、LIDAR 等 → 同上",
+        "導數與均值定理的推導為數學內容，自編示範"
+      ]
+    },
+    {
+      "id": "use-g12-can",
+      "units": [
+        "unit-g12-apply"
+      ],
+      "title": "鋁罐形狀：最省材料的圓柱",
+      "q": "同樣容量的罐子，怎樣最省材料？",
+      "hook": "容量固定時，表面積最小的圓柱，高度剛好等於直徑。拿一罐 355 毫升的汽水量量看，它是這個形狀嗎？",
+      "body": "一個圓柱罐容量 $V$ 固定，半徑 $r$、高 $h$，表面積是\n$$S=2\\pi r^2+2\\pi rh=2\\pi r^2+\\frac{2V}{r}$$\n（用 $V=\\pi r^2h$ 消掉 $h$）。微分：\n$$S'(r)=4\\pi r-\\frac{2V}{r^2}=0\\ \\Rightarrow\\ V=2\\pi r^3$$\n代回 $h=\\frac{V}{\\pi r^2}=2r$。所以最省材料的圓柱，高度等於直徑。\n\n美國標準的 355 毫升汽水罐，高約 12.3 公分，罐身直徑約 6.6 公分，高度幾乎是直徑的兩倍。如果照最省材料的比例：\n$$r=\\sqrt[3]{\\frac{355}{2\\pi}}\\approx3.84\\text{ 公分}$$\n罐子會是直徑和高都約 7.7 公分的矮胖罐。\n\n真實的罐子比較高瘦，表示設計時還有表面積以外的考量。數學告訴你最小值在哪裡，至於要不要選它，還要看其他條件。",
+      "src": [
+        {
+          "t": "Wikipedia〈Drink can〉",
+          "u": "https://en.wikipedia.org/wiki/Drink_can"
+        }
+      ],
+      "facts": [
+        "355 ml 美國標準罐高約 12.3 cm、罐身最寬直徑約 6.60 cm → Wikipedia Drink can",
+        "最小表面積推導為數學示範",
+        "未宣稱實際罐子比例的具體原因（Wikipedia 未說明）"
+      ]
+    },
+    {
+      "id": "use-g12-rain",
+      "units": [
+        "unit-g12-integral"
+      ],
+      "title": "豪雨門檻：雨量是曲線下面積",
+      "q": "雨下多大才算「豪雨」？",
+      "hook": "氣象署說：24 小時累積雨量達 200 毫米就是豪雨。累積雨量，就是降雨強度曲線底下的面積。",
+      "body": "中央氣象署的雨量分級：24 小時累積雨量達 80 毫米以上（或每小時 40 毫米以上）是「大雨」；24 小時達 200 毫米以上，或 3 小時達 100 毫米以上，是「豪雨」；24 小時 350 毫米以上是「大豪雨」，500 毫米以上是「超大豪雨」。\n\n累積雨量是降雨強度（毫米／小時）對時間的積分。假設一場雨的強度在 5 小時內從 0 均勻增加到每小時 40 毫米，再用 5 小時均勻減回 0：\n$$r(t)=\\begin{cases}8t,&0\\le t\\le5\\\\80-8t,&5\\le t\\le10\\end{cases}$$\n$$\\int_0^{10}r(t)\\,dt=\\frac12\\times10\\times40=200\\text{ 毫米}$$\n剛好達到豪雨。雨最大的 3 小時（$t=3.5$ 到 $6.5$）下了\n$$2\\int_{3.5}^{5}8t\\,dt=8\\left(25-12.25\\right)=102\\text{ 毫米}$$\n這個條件也超過 100 毫米。強度曲線的面積，就是落到地面的雨。",
+      "src": [
+        {
+          "t": "中央氣象署〈豪(大)雨特報〉",
+          "u": "https://www.cwa.gov.tw/V8/C/P/Warning/W26.html"
+        }
+      ],
+      "facts": [
+        "大雨、豪雨、大豪雨、超大豪雨門檻 → 中央氣象署豪(大)雨特報頁",
+        "降雨模型與積分為自編示範"
+      ]
+    },
+    {
+      "id": "use-g12-pooling",
+      "units": [
+        "unit-g12-rv"
+      ],
+      "title": "混樣篩檢：用期望值省下八成",
+      "q": "驗一萬人的血，一定要驗一萬次嗎？",
+      "hook": "1943 年，多夫曼提議把好幾個人的血混在一起驗。算一下期望值，就知道能省多少。",
+      "body": "二次大戰期間，美國要篩檢大量入伍者。1943 年，多夫曼（Robert Dorfman）提出「混樣檢驗」：把一組人的血混在一起先驗一次；陰性就整組通過，陽性再逐一檢驗。\n\n設每人陽性的機率 $p=1\\%$，每組 10 人。整組陰性的機率是 $0.99^{10}\\approx0.904$。一組要驗的次數 $X$：\n$X=1$（整組陰性），機率約 $0.904$；\n$X=11$（陽性，再驗 10 人），機率約 $0.096$。\n$$E(X)=1\\times0.904+11\\times0.096\\approx1.96$$\n平均每 10 人只要驗約 1.96 次，每人約 0.196 次，大約省下八成。\n\n這就是期望值的用處：每一組的結果不確定，但驗很多組時，平均次數會接近期望值。盛行率越低，混樣越划算；盛行率太高，大部分組都要重驗，反而不划算。",
+      "src": [
+        {
+          "t": "Wikipedia〈Group testing〉",
+          "u": "https://en.wikipedia.org/wiki/Group_testing"
+        }
+      ],
+      "facts": [
+        "1943 年 Dorfman 報告，起因是二戰入伍者的梅毒篩檢 → Wikipedia Group testing",
+        "分組檢驗、陽性組再逐一檢驗 → 同上",
+        "期望值計算為自編示範（Wikipedia 未給公式）",
+        "「盛行率越低越划算」為由式子推得的數學結論；Dorfman 依盛行率列出最佳組大小 → 同上"
+      ]
+    },
+    {
+      "id": "use-g12-genetics",
+      "units": [
+        "unit-g12-binom"
+      ],
+      "title": "遺傳機率：四個孩子的二項分布",
+      "q": "爸媽都帶隱性基因，孩子會怎樣？",
+      "hook": "兩個帶有隱性基因的人生下的每個孩子，都有 1/4 的機率表現隱性性狀。生四個孩子，就是一個二項分布。",
+      "body": "孟德爾的遺傳規律：父母的基因型都是 $Aa$ 時，孩子可能是 $AA$、$Aa$、$Aa$、$aa$，四種機會一樣，比例 $1:2:1$。只有 $aa$ 會表現隱性性狀，機率是 $\\frac14$；表現顯性和隱性的比例是 $3:1$。\n\n每個孩子的基因組合互不影響，所以生 4 個孩子時，表現隱性性狀的人數 $X$ 服從二項分布，$n=4$、$p=\\frac14$：\n$$P(X=0)=\\left(\\tfrac34\\right)^4=\\tfrac{81}{256}\\approx31.6\\%$$\n$$P(X=1)=C^4_1\\left(\\tfrac14\\right)\\left(\\tfrac34\\right)^3=\\tfrac{108}{256}\\approx42.2\\%$$\n期望值 $E(X)=np=1$ 人。\n\n注意：「機率 $\\frac14$」不代表 4 個孩子中一定剛好 1 個。從上面算的看，剛好 1 個的機率還不到一半，4 個都沒有的機率也有三成。這就是二項分布要你算清楚的事。",
+      "src": [
+        {
+          "t": "Wikipedia〈Dominance (genetics)〉",
+          "u": "https://en.wikipedia.org/wiki/Dominance_(genetics)"
+        }
+      ],
+      "facts": [
+        "Aa×Aa 子代 AA:Aa:aa=1:2:1、表型 3:1、aa 機率 1/4 → Wikipedia Dominance (genetics)",
+        "各子女獨立、二項分布計算為數學示範"
+      ]
+    },
+    {
+      "id": "use-g12-impedance",
+      "units": [
+        "unit-g12-complex"
+      ],
+      "title": "交流電路：工程師用複數算電流",
+      "q": "電機工程師為什麼天天用虛數？",
+      "hook": "交流電路裡，電阻和線圈對電流的阻礙，可以合成一個複數「阻抗」。用極式一除，電流的大小和延遲一次算出來。",
+      "body": "交流電路裡，元件對電流的阻礙叫「阻抗」，寫成複數 $Z=R+jX$：實部 $R$ 是電阻，虛部 $X$ 是電抗（例如線圈造成的）。工程師用 $j$ 代替 $i$，因為 $i$ 已經用來表示電流。交流電的歐姆定律是 $V=IZ$。\n\n設一個電路 $R=30$ 歐姆、$X=40$ 歐姆：\n$$|Z|=\\sqrt{30^2+40^2}=50,\\qquad \\arg Z=\\tan^{-1}\\frac{40}{30}\\approx53^\\circ$$\n接上有效值 110 伏特的電源，電流 $I=\\dfrac VZ$。用極式相除：長度相除、角度相減，\n$$|I|=\\frac{110}{50}=2.2\\text{ 安培}$$\n而電流的角度比電壓少 $53^\\circ$，也就是電流比電壓「慢半拍」。\n\n1893 年，工程師肯內利（Kennelly）開始用複數表示阻抗，後來施泰因梅茨（Steinmetz）把電壓、電流也都寫成複數。把交流電放進複數平面，乘除就是旋轉和伸縮。",
+      "src": [
+        {
+          "t": "Wikipedia〈Electrical impedance〉",
+          "u": "https://en.wikipedia.org/wiki/Electrical_impedance"
+        }
+      ],
+      "facts": [
+        "阻抗 Z=R+jX、工程師以 j 代 i 因 i 表電流、|Z|=√(R²+X²)、相角、V=IZ → Wikipedia Electrical impedance",
+        "數值例為自編",
+        "1893 年 Kennelly 以複數表示阻抗，Steinmetz 推廣到電壓電流 → Wikipedia Electrical impedance"
+      ]
+    },
+    {
+      "id": "use-g12-lithotripsy",
+      "units": [
+        "unit-g12-conic"
+      ],
+      "title": "震波碎石：用橢圓的焦點打結石",
+      "q": "不開刀，怎麼把腎結石打碎？",
+      "hook": "橢圓有個性質：從一個焦點發出的波，反射後全部集中到另一個焦點。醫生就把結石擺在那個焦點上。",
+      "body": "橢圓有一個反射性質：從一個焦點發出的光或聲音，碰到橢圓的邊反射後，都會集中到另一個焦點。\n\n1980 年 2 月，德國開始用「體外震波碎石」治療腎結石。早期的機器在水中放電產生震波，再用橢球形的反射罩把震波聚到第二焦點；治療時，用 X 光把結石對準這個焦點，震波就集中在結石上。\n\n假設反射罩的橢圓長半軸 $a=15$ 公分、短半軸 $b=9$ 公分，焦點到中心的距離\n$$c=\\sqrt{a^2-b^2}=\\sqrt{225-81}=12\\text{ 公分}$$\n兩焦點相距 $2c=24$ 公分，結石就要放在放電點 24 公分外。橢圓上的點到兩焦點距離和固定，每條反射路徑一樣長，震波同時抵達。",
+      "src": [
+        {
+          "t": "Wikipedia〈Ellipse〉",
+          "u": "https://en.wikipedia.org/wiki/Ellipse"
+        },
+        {
+          "t": "Wikipedia〈Extracorporeal shockwave lithotripsy〉",
+          "u": "https://en.wikipedia.org/wiki/Extracorporeal_shockwave_lithotripsy"
+        },
+        {
+          "t": "Qin et al., J. Acoust. Soc. Am. 2010〈Effect of lithotripter focal width on stone comminution〉",
+          "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2865709"
+        }
+      ],
+      "facts": [
+        "一焦點發出的射線經橢圓反射到另一焦點；耳語廊 → Wikipedia Ellipse",
+        "1980 年 2 月首次人體治療（Dornier、慕尼黑大學）→ Wikipedia Extracorporeal shockwave lithotripsy",
+        "HM-3 以水中火花放電產生震波、橢球反射罩、結石在 X 光下對準 F2 → Qin et al. 2010",
+        "反射罩尺寸為假設數字；「路徑等長、同時抵達」由焦點定義推得"
+      ]
+    },
+    {
+      "id": "use-g12-pendulum",
+      "units": [
+        "unit-g12-trigcalc"
+      ],
+      "title": "單擺：角度小時 sin x ≈ x",
+      "q": "單擺的週期，為什麼跟擺幅無關？",
+      "hook": "擺得不大時，sin θ 幾乎等於 θ，單擺的運動就變得很簡單，週期只看擺長。這正是 sin x / x 趨近 1 的用處。",
+      "body": "$\\displaystyle\\lim_{x\\to0}\\frac{\\sin x}{x}=1$ 的意思是：$x$ 很小時（用弧度），$\\sin x\\approx x$。例如\n$$\\sin0.1\\approx0.09983$$\n和 0.1 只差約 0.17%。物理上常說，角度小於約 0.1 弧度（大約 $6^\\circ$）時就可以這樣近似。\n\n單擺的運動方程式裡有 $\\sin\\theta$，很難直接解。擺幅小的時候把 $\\sin\\theta$ 換成 $\\theta$，就得到週期\n$$T\\approx2\\pi\\sqrt{\\frac Lg}$$\n週期只跟擺長 $L$ 有關，跟擺多大無關。擺長 1 公尺時，\n$$T\\approx2\\pi\\sqrt{\\frac{1}{9.8}}\\approx2.0\\text{ 秒}$$\n所以擺長約 1 公尺的擺，單程剛好約 1 秒。\n\n擺幅變大，近似就不準了：擺幅 $10^\\circ$ 時，真正的週期和近似值只差不到 0.2%；擺得更大，誤差就越來越明顯。",
+      "src": [
+        {
+          "t": "Wikipedia〈Pendulum (mechanics)〉",
+          "u": "https://en.wikipedia.org/wiki/Pendulum_(mechanics)"
+        }
+      ],
+      "facts": [
+        "小角度近似 sinθ≈θ，常以小於 0.1 rad（約 6°）為準 → Wikipedia Pendulum (mechanics)",
+        "小擺幅週期 2π√(L/g)（Huygens's law）、與擺幅無關 → 同上",
+        "10° 時精確與線性週期差不到 0.2% → 同上",
+        "sin 0.1 與 T 的數值為自行計算"
+      ]
     }
   ]
 }

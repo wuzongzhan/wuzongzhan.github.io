@@ -2348,6 +2348,693 @@
         "德梅雷把問題問帕斯卡，帕斯卡證明他是對的 → MathWorld",
         "約 1654 年德梅雷向帕斯卡提出點數問題，帕斯卡與費馬討論，開啟近代機率論 → Wikipedia Problem of points"
       ]
+    },
+    {
+      "id": "st-g10-heron",
+      "units": [
+        "unit-g10-num"
+      ],
+      "title": "海龍開方：用平均逼近根號",
+      "q": "沒有計算機，怎麼算出 √720？",
+      "hook": "兩千年前的海龍，只用除法和取平均，就把 √720 算到只差 1/36。這個平均，正好藏著算幾不等式。",
+      "body": "亞歷山大城的海龍（Heron，約西元 10 至 75 年）在《度量論》（Metrica）裡，示範怎麼求一個不是完全平方數的「邊長」，例子就是 $\\sqrt{720}$。\n\n他先找最接近的平方數 $729=27^2$，算 $720\\div27=26\\frac23$，再把兩數平均：$\\dfrac{27+26\\frac23}{2}=26\\frac56$。檢查一下，$\\left(26\\frac56\\right)^2=720\\frac1{36}$，只差 $\\frac1{36}$。他還說，想更準，就拿新的數再做一次。\n\n為什麼會越來越準？如果 $x$ 比 $\\sqrt{720}$ 大，$\\frac{720}{x}$ 就比它小，而這兩數的幾何平均剛好是 $\\sqrt{x\\cdot\\frac{720}{x}}=\\sqrt{720}$。算幾不等式說算術平均 $\\ge$ 幾何平均，所以取平均得到的數不會低於 $\\sqrt{720}$，又落在兩數之間，一次比一次靠近答案。",
+      "src": [
+        {
+          "t": "MacTutor〈Heron of Alexandria〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Heron/"
+        },
+        {
+          "t": "Wikipedia〈Methods of computing square roots〉",
+          "u": "https://en.wikipedia.org/wiki/Methods_of_computing_square_roots"
+        }
+      ],
+      "facts": [
+        "海龍約 AD 10–75 → MacTutor Heron",
+        "《度量論》示範 √720：729=27²，720÷27=26⅔，平均得 26⅚，平方為 720 1/36，再做一次可更準 → MacTutor Heron",
+        "方法記載於 Metrica，原理是平均 x 與 S/x → Wikipedia Methods of computing square roots",
+        "算幾不等式的推理是數學推導，非史實"
+      ]
+    },
+    {
+      "id": "st-g10-apollonius",
+      "units": [
+        "unit-g10-circle"
+      ],
+      "title": "阿波羅尼斯：和三個圓都相切",
+      "q": "和三個圓同時相切的圓有幾個？",
+      "hook": "兩千多年前的希臘難題，原書早已失傳，靠後人的轉述才留下來。一般情況下，答案是 8 個。",
+      "body": "古希臘的阿波羅尼斯（Apollonius，約西元前 262 至 190 年）寫過一本《相切》，裡面有一個題目：給你平面上三個圓，找出和它們都相切的圓。這本書後來失傳，靠西元四世紀帕普斯（Pappus）的記載才流傳下來。\n\n判斷相切，用的就是這個單元的方法：兩圓外切時，圓心距等於半徑和；內切時，圓心距等於半徑差。要找的圓和每個已知圓都可以外切或內切，一般情況下三個已知圓共有 8 個相切的圓。\n\n後來法國數學家韋達（Viète）用尺規作出了解答。1643 年，笛卡兒在給伊莉莎白公主的信中，寫出四個互切圓半徑的關係式，今天叫笛卡兒定理。",
+      "src": [
+        {
+          "t": "Wikipedia〈Problem of Apollonius〉",
+          "u": "https://en.wikipedia.org/wiki/Problem_of_Apollonius"
+        }
+      ],
+      "facts": [
+        "阿波羅尼斯約 262–190 BC，問題出自失傳的《相切》，靠四世紀帕普斯記載 → Wikipedia Problem of Apollonius",
+        "一般有 8 個解 → 同上",
+        "外切圓心距=半徑和、內切=半徑差 → 同上",
+        "韋達尺規解；1643 年笛卡兒致伊莉莎白公主信，笛卡兒定理 → 同上"
+      ]
+    },
+    {
+      "id": "st-g10-qinjiushao",
+      "units": [
+        "unit-g10-polydiv"
+      ],
+      "title": "秦九韶：一路乘一路加",
+      "q": "代入一個數，最少要乘幾次？",
+      "hook": "南宋的秦九韶在 1247 年的書裡，用「乘了再加」的方法解高次方程式。英國人霍納發表同樣的方法，晚了五百多年。",
+      "body": "秦九韶（1202 至 1261 年）是南宋的官員，在為母親守喪期間寫成《數書九章》，1247 年完成。書裡有一題由測量城池推出的方程式，次數高達 10 次。\n\n他解方程式用的是中國傳統的方法，今天常叫「秦九韶算法」或「霍納法」。關鍵是把多項式改寫成一層包一層：\n$$2x^3-3x^2+4x-5=((2x-3)x+4)x-5$$\n代入 $x=2$：$2\\times2-3=1$，$1\\times2+4=6$，$6\\times2-5=7$。只乘 3 次、加 3 次，就得到 $f(2)=7$。\n\n這一串計算就是你學的綜合除法：最後的 7 正是 $f(x)$ 除以 $x-2$ 的餘式，也驗證了餘式定理。英國的霍納在 1819 年發表這個方法，比《數書九章》晚了五百七十多年。",
+      "src": [
+        {
+          "t": "MacTutor〈Qin Jiushao〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Qin_Jiushao/"
+        },
+        {
+          "t": "Wikipedia〈Horner's method〉",
+          "u": "https://en.wikipedia.org/wiki/Horner%27s_method"
+        }
+      ],
+      "facts": [
+        "秦九韶 1202–1261，守母喪時寫《數書九章》，1247 年 → MacTutor Qin Jiushao",
+        "測量城池直徑的題目導出 10 次方程式 → MacTutor",
+        "方法即今稱 Ruffini-Horner method → MacTutor",
+        "霍納 1819；n 次多項式只需 n 次乘法 n 次加法；綜合除法最後一數為餘式 f(r) → Wikipedia Horner's method",
+        "1819−1247=572 年"
+      ],
+      "from": "S004"
+    },
+    {
+      "id": "st-g10-cubic",
+      "units": [
+        "unit-g10-polygraph"
+      ],
+      "title": "三次方程式：一場數學擂台",
+      "q": "解方程式也能比賽，輸了丟飯碗？",
+      "hook": "十六世紀的義大利，解三次方程式的秘訣是打擂台的武器。一場比賽、一個保密承諾，吵了好多年。",
+      "body": "十六世紀初，義大利的德爾費羅（del Ferro）會解 $x^3+mx=n$ 這類三次方程式，卻保密到臨終才告訴學生菲奧爾（Fior）。\n\n1535 年，菲奧爾向塔塔利亞（Tartaglia）下戰帖，反被打敗。1539 年，卡丹諾（Cardano）說服塔塔利亞透露方法，條件是保密。後來卡丹諾認為，發表德爾費羅更早的解法不算違約，1545 年在《大術》中公開，也註明塔塔利亞獨立解出。塔塔利亞不服，和卡丹諾的學生費拉里（Ferrari）對決，卻落敗了。\n\n三次函數的圖形兩端一上一下，一定和 $x$ 軸相交，所以至少有一個實根。當年爭的，就是精確算出這個交點的方法。",
+      "src": [
+        {
+          "t": "Wikipedia〈Cubic equation〉",
+          "u": "https://en.wikipedia.org/wiki/Cubic_equation"
+        }
+      ],
+      "facts": [
+        "德爾費羅解 x³+mx=n、保密到臨終告訴 Fior → Wikipedia Cubic equation",
+        "1535 年 Fior 挑戰塔塔利亞落敗 → 同上",
+        "1539 年卡丹諾說服塔塔利亞、條件是保密 → 同上",
+        "1545 年《大術》發表德爾費羅方法，認為不算違約，並註明塔塔利亞獨立解出 → 同上",
+        "塔塔利亞與費拉里對決落敗，失去名聲與收入 → 同上"
+      ],
+      "from": "S003"
+    },
+    {
+      "id": "st-g10-chessboard",
+      "units": [
+        "unit-g10-seq"
+      ],
+      "title": "棋盤麥粒：每格多一倍",
+      "q": "64 格棋盤放麥粒，國王付得起嗎？",
+      "hook": "傳說發明西洋棋的人只要一點麥子當獎賞：第一格 1 粒，之後每格加倍。國王笑了，後來笑不出來。",
+      "body": "這是一個流傳很久的傳說：發明西洋棋的人向國王討賞，請國王在棋盤第 1 格放 1 粒麥子，第 2 格 2 粒，第 3 格 4 粒，每格都是前一格的兩倍，放滿 64 格。目前所知最早的文字紀錄，是 1256 年伊本・赫里康（Ibn Khallikan）寫下的；故事本身沒有可靠的史實根據。\n\n麥粒總數是首項 1、公比 2 的等比級數：\n$$1+2+2^2+\\cdots+2^{63}=\\frac{2^{64}-1}{2-1}=2^{64}-1$$\n等於 18,446,744,073,709,551,615 粒，大約 $1.8\\times10^{19}$。\n\n這些麥子約重 1.2 兆公噸，是全世界小麥產量的 1,400 多倍。光是第 64 格就有 $2^{63}$ 粒，比前面 63 格加起來還多 1 粒。",
+      "src": [
+        {
+          "t": "Wikipedia〈Wheat and chessboard problem〉",
+          "u": "https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem"
+        }
+      ],
+      "facts": [
+        "最早紀錄 1256 年 Ibn Khallikan → Wikipedia Wheat and chessboard problem",
+        "總數 2⁶⁴−1=18,446,744,073,709,551,615 → 同上",
+        "約 1,199,000,000,000 公噸、超過全球小麥產量 1,400 倍 → 同上",
+        "故事為傳說、版本不一 → 同上"
+      ],
+      "from": "S005"
+    },
+    {
+      "id": "st-g10-yanghui",
+      "units": [
+        "unit-g10-count"
+      ],
+      "title": "楊輝三角：比巴斯卡早四百年",
+      "q": "巴斯卡三角形，中國早就有了？",
+      "hook": "西方叫它巴斯卡三角形，但南宋的楊輝在 1261 年就把它寫進書裡，還說是從北宋賈憲那裡學來的。",
+      "body": "南宋數學家楊輝（約 1238 至 1298 年）在 1261 年寫成《詳解九章算法》，書裡畫了一個數字三角形，排到第六行。楊輝說這是從賈憲的著作學來的，可惜賈憲的書沒有流傳下來。\n\n更早以前，印度和波斯的學者也研究過它。歐洲在 1527 年印出了完整的三角形；法國的巴斯卡（Pascal）寫了一本專書《論算術三角形》，在他過世後的 1665 年出版，還拿它來算機率。後來的數學家就用他的名字稱呼它。\n\n這個三角形第 $n$ 列的第 $k$ 個數，就是從 $n$ 個東西選 $k$ 個的方法數 $C^n_k$。每個數等於它上方兩數的和：\n$$C^n_k=C^{n-1}_{k-1}+C^{n-1}_k$$\n用組合的話說：第 $n$ 個東西選或不選，分成兩類加起來。",
+      "src": [
+        {
+          "t": "MacTutor〈Yang Hui〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Yang_Hui/"
+        },
+        {
+          "t": "Wikipedia〈Pascal's triangle〉",
+          "u": "https://en.wikipedia.org/wiki/Pascal%27s_triangle"
+        }
+      ],
+      "facts": [
+        "楊輝約 1238–1298，1261 年《詳解九章算法》含三角形至第六行，自稱學自賈憲，賈憲書已失傳 → MacTutor Yang Hui",
+        "印度 Pingala/Halayudha、波斯 al-Karaji/Khayyam → Wikipedia Pascal's triangle",
+        "1527 年 Apianus 印出完整三角形 → 同上",
+        "巴斯卡《論算術三角形》1665 年死後出版、應用於機率、後人以其命名 → 同上",
+        "1665−1261=404 年"
+      ],
+      "from": "S023"
+    },
+    {
+      "id": "st-g10-points",
+      "units": [
+        "unit-g10-prob"
+      ],
+      "title": "點數問題：比賽中斷怎麼分",
+      "q": "比賽打到一半停了，獎金怎麼分？",
+      "hook": "1654 年，一個賭局的問題讓巴斯卡和費馬寫了好幾封信。他們的答案，開啟了機率論。",
+      "body": "約好先贏若干局的人拿走全部賭金，比賽卻中途停止，錢該怎麼分？1494 年，帕喬利（Pacioli）主張照已贏局數的比例分；後來塔塔利亞指出，才打一局就停時這樣分很荒謬。\n\n1654 年，德・梅雷騎士（Chevalier de Méré）拿這個問題問巴斯卡，巴斯卡和費馬開始通信討論。他們的關鍵想法是：要看的不是過去贏了幾局，而是每個人「還差幾局」。\n\n例如先贏 3 局者勝，甲 2 勝、乙 1 勝時停止。假想再比 2 局，四種結果一樣可能：甲甲、甲乙、乙甲、乙乙，只有「乙乙」是乙贏。所以甲該拿 $\\frac34$，乙拿 $\\frac14$。\n\n列出所有結果、數有利的個數，這就是古典機率。",
+      "src": [
+        {
+          "t": "Wikipedia〈Problem of points〉",
+          "u": "https://en.wikipedia.org/wiki/Problem_of_points"
+        }
+      ],
+      "facts": [
+        "1494 年 Pacioli 依已贏局數分配；Tartaglia 指出只打一局時荒謬 → Wikipedia Problem of points",
+        "1654 年 de Méré 向巴斯卡提問，巴斯卡與費馬通信 → 同上",
+        "關鍵在各自還需幾局；費馬法：假想再比固定局數列出所有結果 → 同上",
+        "3/4 與 1/4 的計算為自編示範"
+      ],
+      "from": "S081"
+    },
+    {
+      "id": "st-g10-galton",
+      "units": [
+        "unit-g10-data"
+      ],
+      "title": "高爾頓的豌豆：迴歸的由來",
+      "q": "「迴歸」這個詞是從豌豆來的？",
+      "hook": "1875 年，達爾文的表弟高爾頓種起了香豌豆。他發現大種子長出的下一代，沒有上一代那麼大。",
+      "body": "英國的法蘭西斯・高爾頓（Francis Galton，1822 至 1911 年）是達爾文的表弟。大約 1875 年，他種香豌豆，比較親代和子代種子的大小。\n\n他發現每組子代的大小呈常態分布，中心卻不在親代的大小，而是更靠近全體平均：大種子的後代偏小，小種子的後代偏大。他起初稱這個現象為「回復」，後來改稱「迴歸」。1886 年，他又用人的身高資料，寫成論文〈遺傳身高中向平庸的迴歸〉。\n\n高爾頓率先使用迴歸直線，也用字母 $r$ 代表相關係數。你在散布圖上畫的迴歸直線，名字就是從這裡來的。",
+      "src": [
+        {
+          "t": "MacTutor〈Francis Galton〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Galton/"
+        },
+        {
+          "t": "Wikipedia〈Francis Galton〉",
+          "u": "https://en.wikipedia.org/wiki/Francis_Galton"
+        },
+        {
+          "t": "Wikipedia〈Regression toward the mean〉",
+          "u": "https://en.wikipedia.org/wiki/Regression_toward_the_mean"
+        }
+      ],
+      "facts": [
+        "高爾頓 1822–1911，達爾文的 cousin（兩人同為 Erasmus Darwin 之孫）→ MacTutor Galton",
+        "約 1875 年香豌豆實驗，子代向平均回復；先稱 reversion 後改 regression → MacTutor Galton、Wikipedia Francis Galton",
+        "子代每組呈常態、中心較靠近族群平均 → Wikipedia Francis Galton",
+        "1886 年論文 Regression towards mediocrity in hereditary stature → Wikipedia Regression toward the mean",
+        "發明迴歸直線、用 r 表相關係數 → Wikipedia Francis Galton"
+      ],
+      "from": "S091"
+    },
+    {
+      "id": "st-g11-everest",
+      "units": [
+        "unit-g11-trig"
+      ],
+      "title": "聖母峰：用三角形量出世界最高",
+      "q": "沒人爬上去過，怎麼知道它最高？",
+      "hook": "1856 年，英國的印度測量局宣布：一座叫「第十五峰」的山，是世界最高峰。量它的人，離山頂一百多英里。",
+      "body": "「印度大三角測量」從 1802 年開始：先精確量幾條基線，再量角度，把三角形一個個往外接。\n\n尼泊爾不讓英國測量員入境，他們只能在南邊平原遠遠地量。1849 年，尼科爾森（Nicolson）在五個測站做了三十多次觀測，最近的也離山頂 174 公里。1852 年，印度數學家希克達爾（Radhanath Sikdar）用三角學處理數據，算出「第十五峰」最高。1856 年，局長沃（Waugh）公布它高 8,840 公尺。\n\n知道兩個測站的距離和兩個角，正弦定理就能算出到山的距離。今天公認的高度是 8,848.86 公尺，只差不到 9 公尺。",
+      "src": [
+        {
+          "t": "Wikipedia〈Mount Everest〉",
+          "u": "https://en.wikipedia.org/wiki/Mount_Everest"
+        },
+        {
+          "t": "Wikipedia〈Great Trigonometrical Survey〉",
+          "u": "https://en.wikipedia.org/wiki/Great_Trigonometrical_Survey"
+        }
+      ],
+      "facts": [
+        "大三角測量 1802 年起，基線加角度、修正曲率與折射 → Wikipedia Great Trigonometrical Survey",
+        "1849 年 Nicolson 五個測站三十多次觀測，最近 174 km → Wikipedia Mount Everest",
+        "1852 年 Radhanath Sikdar 以三角學算出 Peak XV 最高 → 同上",
+        "1856 年 Waugh 公布 8,840 m → 同上",
+        "2020 年公布 8,848.86 m → 同上",
+        "尼泊爾拒絕英國測量員入境、被迫從尼泊爾南方的 Terai 觀測 → Wikipedia Mount Everest"
+      ]
+    },
+    {
+      "id": "st-g11-fourier",
+      "units": [
+        "unit-g11-func"
+      ],
+      "title": "傅立葉：什麼波都能用正弦拼",
+      "q": "任何形狀的波，都能用正弦波拼出來？",
+      "hook": "1807 年，傅立葉在巴黎宣讀一篇研究熱的論文，主張很多函數都能寫成一堆正弦、餘弦相加。拉格朗日不相信。",
+      "body": "約瑟夫・傅立葉（Joseph Fourier）1798 年曾隨拿破崙遠征埃及。回法國後，他研究熱怎麼在物體裡傳播。\n\n1807 年 12 月 21 日，他在巴黎的法蘭西學會宣讀論文〈固體中熱的傳播〉，提出一個大膽的想法：很多函數都可以展開成一連串正弦和餘弦的和。拉格朗日和拉普拉斯都反對。1811 年他得了獎，評審仍質疑它不夠嚴謹。1822 年，《熱的解析理論》才出版。\n\n這個單元學的 $y=a\\sin(bx+c)$，就是傅立葉的積木：$a$ 決定振幅，$b$ 決定週期。把不同振幅、不同週期的正弦波加起來，就能拼出各種形狀的波。今天叫做「傅立葉級數」。",
+      "src": [
+        {
+          "t": "MacTutor〈Joseph Fourier〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Fourier/"
+        }
+      ],
+      "facts": [
+        "1798 年隨拿破崙遠征埃及任科學顧問 → MacTutor Fourier",
+        "1807/12/21 於巴黎 Institute 宣讀 On the Propagation of Heat in Solid Bodies，提出三角級數展開 → 同上",
+        "拉格朗日、拉普拉斯 1808 年反對 → 同上",
+        "1811 年獲獎，報告質疑一般性與嚴謹性 → 同上",
+        "1822 年《熱的解析理論》出版 → 同上"
+      ],
+      "from": "S063"
+    },
+    {
+      "id": "st-g11-prosthaphaeresis",
+      "units": [
+        "unit-g11-addition"
+      ],
+      "title": "積化和差：把乘法變成加法",
+      "q": "在對數發明前，天文學家怎麼算乘法？",
+      "hook": "十六世紀末，天文學家用三角公式把乘法換成加減。第谷就是最有名的使用者，前後大約用了 25 年。",
+      "body": "十六世紀的天文學家，每天要算大量又長又煩的乘法。1580 年代，一種叫「積化和差」的技巧開始流行：用三角函數的公式，把乘法變成加法和減法。天文學家第谷（Tycho Brahe）是最有名的使用者。在 1614 年對數發明前的大約 25 年裡，它是唯一通用的快速乘法。\n\n它靠的公式，就是從和角公式兩式相加得來的：\n$$\\cos(A+B)+\\cos(A-B)=2\\cos A\\cos B$$\n例如要算 $0.5\\times0.866$，查表知道 $0.5=\\cos60^\\circ$、$0.866\\approx\\cos30^\\circ$，於是\n$$\\cos60^\\circ\\cos30^\\circ=\\tfrac12(\\cos90^\\circ+\\cos30^\\circ)\\approx\\tfrac12(0+0.866)=0.433$$\n只要查表、相加、除以 2，乘法就做完了。\n\n這個方法的發明者不確定。後來納皮爾發明了對數，把乘法變成加法的工作做得更方便，積化和差就退場了。",
+      "src": [
+        {
+          "t": "Wikipedia〈Prosthaphaeresis〉",
+          "u": "https://en.wikipedia.org/wiki/Prosthaphaeresis"
+        }
+      ],
+      "facts": [
+        "1580 年代出現、用三角恆等式把乘積化成和 → Wikipedia Prosthaphaeresis",
+        "1614 年對數出現前約 25 年是唯一通用快速乘法 → 同上",
+        "第谷是最知名使用者；發明者不確定 → 同上",
+        "納皮爾發明對數後取而代之 → 同上",
+        "數值例子為自編"
+      ],
+      "from": "S015"
+    },
+    {
+      "id": "st-g11-libby",
+      "units": [
+        "unit-g11-exp"
+      ],
+      "title": "碳十四：放射性時鐘",
+      "q": "怎麼知道一塊木頭死了幾千年？",
+      "hook": "1949 年，芝加哥大學的利比拿埃及法老墓裡的樣本檢驗，證明碳十四可以當時鐘。11 年後他得了諾貝爾獎。",
+      "body": "生物活著時，體內的碳十四和大氣保持一定比例；死掉之後不再補充，碳十四就照固定的速率衰變。1940 年代後期，美國芝加哥大學的利比（Willard Libby）把這件事變成定年的方法。\n\n1949 年，他和阿諾德在《科學》期刊發表結果，拿已知年代的樣本來檢驗，包括埃及法老左塞爾和斯尼夫魯墓中的樣本，結果吻合。1960 年，利比因此得到諾貝爾化學獎。\n\n碳十四的半衰期約 5730 年，剩下的比例是指數函數：\n$$\\frac{N}{N_0}=\\left(\\frac12\\right)^{t/5730}$$\n若一塊木炭只剩原來的 $\\frac14$，就是過了兩個半衰期，大約 11,460 年。一般方法大約能測到五萬年前。",
+      "src": [
+        {
+          "t": "Nobel Prize〈Willard F. Libby – Facts〉",
+          "u": "https://www.nobelprize.org/prizes/chemistry/1960/libby/facts/"
+        },
+        {
+          "t": "Wikipedia〈Radiocarbon dating〉",
+          "u": "https://en.wikipedia.org/wiki/Radiocarbon_dating"
+        }
+      ],
+      "facts": [
+        "1940 年代後期利比在芝加哥大學發展 → Wikipedia Radiocarbon dating",
+        "1949 年與 Arnold 在 Science 發表，檢驗 Zoser、Sneferu 墓中樣本 → 同上",
+        "1960 年諾貝爾化學獎 → Nobel Prize facts",
+        "半衰期現代值約 5,730 年；一般可測約 50,000 年 → Wikipedia Radiocarbon dating"
+      ],
+      "from": "S007"
+    },
+    {
+      "id": "st-g11-napier",
+      "units": [
+        "unit-g11-log"
+      ],
+      "title": "納皮爾：讓天文學家多活一倍",
+      "q": "為什麼說對數讓天文學家多活一倍？",
+      "hook": "1614 年，蘇格蘭的納皮爾發表對數表。兩百年後，拉普拉斯說它「縮短了勞動，使天文學家的壽命加倍」。",
+      "body": "蘇格蘭人約翰・納皮爾（John Napier，1550 至 1617 年）在 1614 年出版《奇妙的對數表的描述》，介紹他發明的對數。有了對數表，乘法可以換成加法，大大減輕了計算的負擔。\n\n英國數學家布里格斯（Henry Briggs）在 1615 年夏天到愛丁堡拜訪納皮爾，兩人談到以 10 為底的對數。後來布里格斯編出了常用對數表，也就是你課本裡的 $\\log$。\n\n為什麼好用？因為 $\\log(ab)=\\log a+\\log b$。要算兩個大數相乘，先查出兩個對數，加起來，再反查表就得到答案。大約兩百年後，拉普拉斯形容對數「縮短了勞動，使天文學家的壽命加倍」。",
+      "src": [
+        {
+          "t": "MacTutor〈John Napier〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Napier/"
+        }
+      ],
+      "facts": [
+        "納皮爾 1550–1617；1614 年 Mirifici logarithmorum canonis descriptio → MacTutor Napier",
+        "布里格斯 1615 年夏天到愛丁堡拜訪，談以 10 為底 → 同上",
+        "拉普拉斯約兩百年後說 by shortening the labours, doubled the life of the astronomer → 同上",
+        "後來布里格斯編出常用對數表：MacTutor 寫 Briggs 依此建表（built tables on that basis）"
+      ],
+      "from": "S008"
+    },
+    {
+      "id": "st-g11-stevin",
+      "units": [
+        "unit-g11-vector"
+      ],
+      "title": "斯蒂文的球串：力也能分解",
+      "q": "一串珠子，怎麼證明斜面的力學？",
+      "hook": "1586 年，荷蘭工程師斯蒂文畫了一串掛在三角柱上的圓球。這張圖後來被叫做「斯蒂文的墓誌銘」。",
+      "body": "西蒙・斯蒂文（Simon Stevin，1548 至 1620 年）是工程師兼數學家，也是把小數介紹到歐洲的人。1586 年，他出版《秤量術原理》，研究平衡。\n\n書裡有一張很有名的圖：一串間隔相等的圓球，像項鍊一樣套在一個三角柱上。他由這張圖推出：在兩個斜面上保持平衡所需的重量，和斜面的長度成正比。這張圖後來被稱為「斯蒂文的墓誌銘」。\n\n換成向量的語言：物體的重力 $\\vec W$ 可以分解成「沿斜面」和「垂直斜面」兩個分量。沿斜面的分量是 $|\\vec W|\\sin\\theta$，也就是重力在斜面方向上的正射影。斜面越長越緩，$\\sin\\theta=\\frac{\\text{高}}{\\text{斜面長}}$ 就越小，推起來越省力。",
+      "src": [
+        {
+          "t": "Wikipedia〈Simon Stevin〉",
+          "u": "https://en.wikipedia.org/wiki/Simon_Stevin"
+        },
+        {
+          "t": "MacTutor〈Simon Stevin〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Stevin/"
+        },
+        {
+          "t": "Wikipedia〈Inclined plane〉",
+          "u": "https://en.wikipedia.org/wiki/Inclined_plane"
+        }
+      ],
+      "facts": [
+        "斯蒂文 1548–1620，可能生於布魯日；De Thiende 1585 把小數介紹到歐洲 → Wikipedia Simon Stevin",
+        "1586 年 De Beghinselen der Weeghconst → Wikipedia Simon Stevin、MacTutor",
+        "三角柱上的球串，所需重量與斜面長度成正比；稱 Epitaph of Stevinus → Wikipedia Simon Stevin",
+        "以 triangle of forces 定理著名 → MacTutor Stevin",
+        "斜面上沿斜面的力 = W sin θ、機械利益為長/高 → Wikipedia Inclined plane"
+      ]
+    },
+    {
+      "id": "st-g11-hamilton",
+      "units": [
+        "unit-g11-space"
+      ],
+      "title": "漢密頓：刻在橋上的公式",
+      "q": "有人想通數學題，就把公式刻在橋上？",
+      "hook": "1843 年 10 月 16 日，漢密頓和妻子沿著都柏林的運河散步，忽然想通了困擾他多年的問題，當場把公式刻在橋上。",
+      "body": "愛爾蘭數學家威廉・漢密頓（William Rowan Hamilton）花了好幾年，想把複數推廣成三個數一組，卻只會加減、不會乘，孩子們每天早上都問他會乘了沒。1843 年 10 月 16 日，他和妻子沿都柏林的運河散步，忽然想到：要用四個數。他把式子\n$$i^2=j^2=k^2=ijk=-1$$\n刻在路過的布魯姆橋上，今天橋下有一塊紀念牌。\n\n這種新的數叫「四元數」。漢密頓也是第一個用「向量」（vector）這個詞表示今天意思的人。兩個「純向量」的四元數相乘，結果的向量部分正是今天的外積 $\\vec a\\times\\vec b$。\n\n後來吉布斯、亥維賽等人發展的向量分析，借用了四元數的想法，逐漸取代了它。",
+      "src": [
+        {
+          "t": "Wikipedia〈William Rowan Hamilton〉",
+          "u": "https://en.wikipedia.org/wiki/William_Rowan_Hamilton"
+        },
+        {
+          "t": "Wikipedia〈Quaternion〉",
+          "u": "https://en.wikipedia.org/wiki/Quaternion"
+        }
+      ],
+      "facts": [
+        "1843/10/16 與妻子沿皇家運河散步想到四元數，刻 i²=j²=k²=ijk=−1 於 Broom Bridge，刻痕不存、有紀念牌 → Wikipedia William Rowan Hamilton",
+        "第一個以現代意義使用 vector → 同上",
+        "兩個向量四元數乘積的向量部分是外積 → Wikipedia Quaternion",
+        "吉布斯、亥維賽等發展向量分析，借用想法術語，1880 年代中期起取代四元數 → Wikipedia Quaternion",
+        "多年想推廣到三元數只能加減、孩子每天問會不會乘、10/16 想到需要第四維 → MacTutor Hamilton"
+      ],
+      "from": "S019"
+    },
+    {
+      "id": "st-g11-matrix",
+      "units": [
+        "unit-g11-matrix"
+      ],
+      "title": "矩陣：兩千年後才有名字",
+      "q": "矩陣是誰發明的？答案跨了兩千年",
+      "hook": "《九章算術》就把聯立方程式的係數排成方陣來解；「矩陣」這個名字，卻直到 1850 年才出現。",
+      "body": "中國的《九章算術》部分內容可追溯到西元前二世紀，第八章「方程」把聯立方程式的係數排成長方形的陣列來求解，這是目前所知最早用陣列解聯立方程式的例子，做法就是高斯消去法。1683 年，日本的關孝和也用了同樣的方法。\n\n「矩陣」（matrix）這個名字，是英國數學家西爾維斯特（Sylvester）在 1850 年取的。1858 年，凱萊（Cayley）發表〈矩陣理論的研究報告〉，把矩陣當成可以相加、相乘的對象，並指出 $AB$ 不一定等於 $BA$。\n\n你寫的增廣矩陣和列運算，兩千年前就有人在用。",
+      "src": [
+        {
+          "t": "Wikipedia〈Matrix (mathematics)〉",
+          "u": "https://en.wikipedia.org/wiki/Matrix_(mathematics)"
+        }
+      ],
+      "facts": [
+        "《九章算術》（西元前 10 至前 2 世紀）最早以陣列法解聯立方程式 → Wikipedia Matrix (mathematics)",
+        "關孝和 1683 年用同樣的陣列方法 → 同上",
+        "Sylvester 1850 年命名 matrix → 同上",
+        "Cayley 1858 年 A memoir on the theory of matrices，指出乘法不可交換 → 同上",
+        "第八章 Rectangular Arrays（方程）、18 題 2–5 個方程式、即高斯消去法、最早文獻 179 AD 部分約 150 BC → Wikipedia Gaussian elimination"
+      ],
+      "from": "S043"
+    },
+    {
+      "id": "st-g11-bayes",
+      "units": [
+        "unit-g11-condprob"
+      ],
+      "title": "貝氏：死後才發表的定理",
+      "q": "一位牧師的遺稿，變成機率的重要定理？",
+      "hook": "英國牧師貝葉斯生前沒有發表他的機率研究。他過世後，朋友普萊斯整理遺稿，1763 年在英國皇家學會宣讀。",
+      "body": "湯瑪斯・貝葉斯（Thomas Bayes，約 1701 至 1761 年）是英國的長老會牧師。他寫了一篇討論機率的論文，生前卻沒有發表。\n\n他過世後，朋友理查・普萊斯（Richard Price）整理這份遺稿，1763 年在英國皇家學會宣讀並出版，題目是〈機率論中一個問題的解法〉。後來法國的拉普拉斯大力發展、推廣這種想法，今天叫做「貝氏機率」。\n\n貝氏定理回答的是「反過來的問題」：已經看到結果，原因是哪一個的機率多大？\n$$P(A\\mid B)=\\frac{P(B\\mid A)P(A)}{P(B)}$$\n從「生病的人檢驗多半陽性」，推到「檢驗陽性的人有多大機率真的生病」，用的就是這個公式。",
+      "src": [
+        {
+          "t": "Wikipedia〈Thomas Bayes〉",
+          "u": "https://en.wikipedia.org/wiki/Thomas_Bayes"
+        }
+      ],
+      "facts": [
+        "貝葉斯約 1701–1761，長老會牧師 → Wikipedia Thomas Bayes",
+        "死後 1763 年論文在皇家學會宣讀，普萊斯整理出版 → 同上",
+        "拉普拉斯開創並推廣貝氏解釋 → 同上",
+        "公式為標準形式"
+      ]
+    },
+    {
+      "id": "st-g12-zeno",
+      "units": [
+        "unit-g12-seqlim"
+      ],
+      "title": "芝諾悖論：追不上的烏龜",
+      "q": "跑得最快的人，永遠追不上烏龜？",
+      "hook": "兩千多年前的芝諾說：阿基里斯每次跑到烏龜剛才的位置，烏龜又往前爬了一點，所以永遠追不上。哪裡錯了？",
+      "body": "古希臘埃利亞的芝諾（Zeno，約西元前 490 至 430 年）的運動悖論，靠亞里斯多德《物理學》等轉述留下來。最有名的是「阿基里斯與烏龜」：阿基里斯每次追到烏龜剛才的位置，烏龜又往前爬了一點，這樣的步驟有無限多個。\n\n用數字看：阿基里斯每秒跑 10 公尺，烏龜每秒爬 1 公尺，烏龜先跑 100 公尺。每一段追趕花的時間是 10 秒、1 秒、0.1 秒……，是公比 $\\frac1{10}$ 的無窮等比級數：\n$$10+1+0.1+\\cdots=\\frac{10}{1-\\frac1{10}}=\\frac{100}{9}\\approx11.1\\text{ 秒}$$\n無限多段時間，加起來卻是有限的。要把這件事說清楚，數學家一直等到十九世紀，柯西和魏爾斯特拉斯把極限嚴格定義好才辦到。",
+      "src": [
+        {
+          "t": "Wikipedia〈Zeno's paradoxes〉",
+          "u": "https://en.wikipedia.org/wiki/Zeno%27s_paradoxes"
+        }
+      ],
+      "facts": [
+        "芝諾約 490–430 BCE，悖論經亞里斯多德《物理學》等二手記載流傳 → Wikipedia Zeno's paradoxes",
+        "阿基里斯與烏龜的論證內容 → 同上",
+        "十九世紀柯西、魏爾斯特拉斯嚴格處理極限，解決無窮過程的數學問題 → 同上",
+        "級數計算為自編示範，Wikipedia 提醒芝諾本人的論點在於「完成無限多步」而非求和，內文未宣稱芝諾主張和為無限"
+      ],
+      "from": "S020"
+    },
+    {
+      "id": "st-g12-berkeley",
+      "units": [
+        "unit-g12-funclim"
+      ],
+      "title": "貝克萊主教：消逝量的鬼魂",
+      "q": "一位主教，為什麼要罵微積分？",
+      "hook": "1734 年，貝克萊主教寫書挖苦微積分：一個量一下不是零、一下又是零，這不就是「消逝量的鬼魂」嗎？",
+      "body": "1734 年，愛爾蘭的貝克萊主教（George Berkeley）出版《分析學家》，批評牛頓和萊布尼茲的微積分。他不否認微積分算出來的答案正確，而是說它的推理說不通。\n\n他抓住的是這種算法：求 $y=x^2$ 的變化率，先讓 $x$ 增加一個很小的量 $h$，\n$$\\frac{(x+h)^2-x^2}{h}=\\frac{2xh+h^2}{h}=2x+h$$\n除以 $h$ 的時候，$h$ 必須不是 0；最後卻又讓 $h=0$，得到 $2x$。貝克萊問：$h$ 到底是不是 0？他把這些量諷刺為「消逝量的鬼魂」。\n\n這個質疑一直到大約 1830 年以後，柯西等人用「極限」重新定義導數才算回答：我們從不讓 $h$ 等於 0，而是看 $h$「靠近」0 時，算式靠近什麼值。這正是這個單元的重點：遇到 $\\frac00$ 先約分，再看極限，函數在那一點的值並不重要。",
+      "src": [
+        {
+          "t": "Wikipedia〈The Analyst〉",
+          "u": "https://en.wikipedia.org/wiki/The_Analyst"
+        }
+      ],
+      "facts": [
+        "1734 年貝克萊出版 The Analyst，批評牛頓流數與萊布尼茲無窮小 → Wikipedia The Analyst",
+        "不否認結果正確、質疑推理；批評先設增量非零、再當作零 → 同上",
+        "ghosts of departed quantities → 同上",
+        "約 1830 年起柯西、黎曼、魏爾斯特拉斯以極限奠定嚴格基礎 → 同上",
+        "x² 的例子為自編示範"
+      ],
+      "from": "S037"
+    },
+    {
+      "id": "st-g12-newton-leibniz",
+      "units": [
+        "unit-g12-deriv"
+      ],
+      "title": "牛頓對萊布尼茲：誰先發明微積分",
+      "q": "微積分的發明權，吵了幾十年？",
+      "hook": "牛頓先想到但沒發表，萊布尼茲後想到卻先發表。英國皇家學會出面裁決，報告卻是牛頓自己寫的。",
+      "body": "牛頓在 1666 年就發展出他叫做「流數」的方法，但一直沒有正式發表，相關著作到 1693 年、1704 年才陸續有記號印出來。萊布尼茲在 1674 年開始發展自己的微積分，1684 年發表論文〈求極大極小的新方法〉，用的記號就是今天的 $\\frac{dy}{dx}$。\n\n後來英國這邊指控萊布尼茲抄襲。1712 年，英國皇家學會組成委員會調查，1713 年初發表的報告判定牛頓優先。問題是，這份報告是牛頓自己寫的，委員會也從沒有請萊布尼茲說明。\n\n今天學界的共識是：兩人各自獨立發明了微積分。你寫的 $f'(x)$ 和 $\\frac{dy}{dx}$，說的都是同一件事：切線斜率，也是瞬間變化率。",
+      "src": [
+        {
+          "t": "Wikipedia〈Leibniz–Newton calculus controversy〉",
+          "u": "https://en.wikipedia.org/wiki/Leibniz%E2%80%93Newton_calculus_controversy"
+        }
+      ],
+      "facts": [
+        "牛頓 1666 年開始流數，延至 1693、1704 年記號付印、1737 年出版 → Wikipedia Leibniz–Newton calculus controversy",
+        "萊布尼茲 1674 年開始、1684 年 Nova Methodus pro Maximis et Minimis、dy/dx 記號 → 同上",
+        "1712 年皇家學會委員會、1713 年初報告 Commercium Epistolicum，牛頓自己寫、未詢問萊布尼茲 → 同上",
+        "今日共識獨立發明 → 同上"
+      ],
+      "from": "S036"
+    },
+    {
+      "id": "st-g12-kepler-barrel",
+      "units": [
+        "unit-g12-apply"
+      ],
+      "title": "克卜勒的酒桶：婚禮上的極值問題",
+      "q": "買一桶婚宴用的酒，竟催生了極值問題？",
+      "hook": "1613 年，克卜勒再婚，買了一桶酒。他不服氣酒商只用一根棍子量價錢，於是寫了一本書研究酒桶的體積。",
+      "body": "1613 年，天文學家克卜勒（Kepler）在奧地利再婚，為婚禮買了一桶酒。酒商把一根棍子從桶身的注酒孔斜插到桶底最遠的邊緣，看插進去多長來算價錢。克卜勒起初很不服氣：同樣插進去的長度，桶子形狀不同，裝的酒可以差很多。\n\n他把問題寫成 1615 年出版的《酒桶的新立體幾何》。把酒桶簡化成圓柱，半徑 $r$、高 $h$，棍子長 $d$ 固定時，$d^2=(2r)^2+\\left(\\frac h2\\right)^2$，體積是\n$$V=\\pi r^2h=\\frac{\\pi}{4}\\left(d^2h-\\frac{h^3}{4}\\right)$$\n令 $V'(h)=\\frac{\\pi}{4}\\left(d^2-\\frac{3h^2}{4}\\right)=0$，得 $h=\\frac{2d}{\\sqrt3}$，這時體積最大。\n\n克卜勒發現奧地利酒桶的形狀非常接近這個最佳比例，而且在最大值附近，形狀稍微改變，體積只變一點點。這正是導數為 0 的意思。幾年後，費馬也從類似的角度研究極大極小問題。",
+      "src": [
+        {
+          "t": "MAA Convergence〈Kepler: The Volume of a Wine Barrel〉",
+          "u": "https://old.maa.org/press/periodicals/convergence/kepler-the-volume-of-a-wine-barrel"
+        },
+        {
+          "t": "MAA Convergence〈Solving the Problem of Maxima: Wine Barrel Design〉",
+          "u": "https://old.maa.org/node/117627"
+        },
+        {
+          "t": "MacTutor〈Johannes Kepler〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Kepler/"
+        }
+      ],
+      "facts": [
+        "1613 年在奧地利（林茲）再婚、為婚禮買酒、質疑酒商量法 → MAA intro 頁、MacTutor Kepler",
+        "酒商把棍子插入注酒孔，插入長度決定價錢 → MAA The Wine Barrel Incident（old.maa.org/node/117624）",
+        "1615 年 Nova stereometria doliorum → MacTutor Kepler、MAA node/117625",
+        "固定對角線 d 時最大體積在 h=2d/√3（3h²=4d²）→ MAA node/117627",
+        "奧地利酒桶非常接近最佳形狀；最大值附近變化緩慢；費馬後來從類似角度研究 → MAA node/117627",
+        "圓柱模型的式子為自行推導，與 MAA 結果一致"
+      ]
+    },
+    {
+      "id": "st-g12-archimedes",
+      "units": [
+        "unit-g12-integral"
+      ],
+      "title": "阿基米德：用三角形填滿拋物線",
+      "q": "兩千年前，怎麼算拋物線下的面積？",
+      "hook": "阿基米德把拋物線切出來的區域，塞進一層又一層的三角形。面積加起來，剛好是第一個三角形的 4/3 倍。",
+      "body": "阿基米德（Archimedes，西元前 287 至 212 年）住在西西里島的敘拉古。他寫給亞歷山大城的多西修斯的《拋物線求積》，要算一條弦從拋物線切下來的那一塊面積。\n\n他的方法是「窮竭法」：先在這塊區域裡放一個最大的三角形，剩下的兩個空隙裡再各放一個三角形，一層一層放下去。他證明每一層新增的總面積，是前一層的 $\\frac14$：\n$$1+\\frac14+\\frac1{16}+\\cdots=\\frac{1}{1-\\frac14}=\\frac43$$\n所以拋物線弓形的面積，是第一個三角形的 $\\frac43$ 倍。\n\n用今天的積分驗算：$y=x^2$ 被直線 $y=1$ 切下的區域，面積是\n$$\\int_{-1}^{1}(1-x^2)\\,dx=\\frac43$$\n而頂點在原點、以弦為底的三角形面積是 $\\frac12\\times2\\times1=1$。兩千多年前的答案，和「上減下」的積分完全一樣。",
+      "src": [
+        {
+          "t": "Wikipedia〈The Quadrature of the Parabola〉",
+          "u": "https://en.wikipedia.org/wiki/The_Quadrature_of_the_Parabola"
+        },
+        {
+          "t": "MacTutor〈Archimedes of Syracuse〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes/"
+        }
+      ],
+      "facts": [
+        "阿基米德 287–212 BC，敘拉古 → MacTutor Archimedes",
+        "《拋物線求積》寫給 Dositheus，求弦切下的弓形面積 → Wikipedia Quadrature of the Parabola",
+        "窮竭法、每層三角形為前一層的 1/4、級數和得內接三角形的 4/3 倍 → 同上",
+        "窮竭法是積分的早期形式 → MacTutor",
+        "積分驗算為自編"
+      ],
+      "from": "S034"
+    },
+    {
+      "id": "st-g12-stpetersburg",
+      "units": [
+        "unit-g12-rv"
+      ],
+      "title": "聖彼得堡悖論：期望值無限大",
+      "q": "期望值無限大的遊戲，你願意付多少？",
+      "hook": "1713 年，尼古拉・伯努利提出一個擲硬幣遊戲：算期望值，你應該願意付任何價錢來玩。但沒有人會這樣做。",
+      "body": "1713 年，尼古拉・伯努利（Nicolas Bernoulli）在給蒙莫爾（Montmort）的信中提出一個遊戲：擲公正硬幣直到出現正面，獎金從 2 元起，每出現一次反面就加倍。\n\n算期望值：第 1 次就正面的機率 $\\frac12$，得 2 元；第 2 次才正面的機率 $\\frac14$，得 4 元……\n$$E=\\frac12\\times2+\\frac14\\times4+\\frac18\\times8+\\cdots=1+1+1+\\cdots$$\n每項都是 1，加起來無限大。照期望值，花多少錢玩都划算，但沒有人願意付太多。\n\n1738 年，他的堂弟丹尼爾・伯努利把分析發表在聖彼得堡帝國科學院的期刊上，悖論因此得名。丹尼爾認為錢越多越不稀罕，改用對數來衡量「效用」。",
+      "src": [
+        {
+          "t": "Wikipedia〈St. Petersburg paradox〉",
+          "u": "https://en.wikipedia.org/wiki/St._Petersburg_paradox"
+        }
+      ],
+      "facts": [
+        "1713 年 Nicolas Bernoulli 致 Montmort 信提出 → Wikipedia St. Petersburg paradox",
+        "遊戲規則：擲到第一次正面，獎金 2 元起每次反面加倍；期望值無限 → 同上",
+        "1738 年 Daniel Bernoulli（堂兄弟）在聖彼得堡帝國科學院期刊分析，因而得名 → 同上",
+        "邊際效用遞減、對數效用函數 → 同上"
+      ]
+    },
+    {
+      "id": "st-g12-bernoulli",
+      "units": [
+        "unit-g12-binom"
+      ],
+      "title": "伯努利：二十年的黃金定理",
+      "q": "丟硬幣丟夠多次，正面比例一定接近一半？",
+      "hook": "雅各・伯努利說，他為這個問題花了二十年。他的書在死後才出版，裡面有今天叫「伯努利試驗」的東西。",
+      "body": "瑞士數學家雅各・伯努利（Jacob Bernoulli）在 1684 到 1689 年間寫下《猜度術》（Ars Conjectandi），卻到過世後的 1713 年，才由姪子尼古拉整理出版。\n\n書裡討論一件事做很多次、每次只有成功或失敗時，至少成功幾次的機率，這就是「伯努利試驗」。\n\n最有名的是他稱為「黃金定理」的結果，也就是大數法則的早期版本：試驗次數越多，成功的比例越可能接近真正的機率。他說這是一個自己「投入了二十年」的問題。\n\n你在這個單元算的 $P(X=k)=C^n_k\\,p^k(1-p)^{n-k}$，就是 $n$ 次獨立的伯努利試驗：$C^n_k$ 選出哪幾次成功。",
+      "src": [
+        {
+          "t": "Wikipedia〈Ars Conjectandi〉",
+          "u": "https://en.wikipedia.org/wiki/Ars_Conjectandi"
+        }
+      ],
+      "facts": [
+        "1684–1689 年寫作，1713 年死後由姪子 Nicolaus I 出版 → Wikipedia Ars Conjectandi",
+        "討論重複二元事件至少成功若干次的機率（Bernoulli trials）；含排列組合、二項式展開 → 同上",
+        "golden theorem 即大數法則早期版本；engaged myself for twenty years → 同上"
+      ]
+    },
+    {
+      "id": "st-g12-wessel",
+      "units": [
+        "unit-g12-complex"
+      ],
+      "title": "韋塞爾：被遺忘一百年的複數平面",
+      "q": "畫出複數平面的人，被遺忘了一百年？",
+      "hook": "1797 年，一位丹麥的測量員最早寫出「複數乘法就是長度相乘、角度相加」。這篇論文將近一百年幾乎沒人讀到。",
+      "body": "卡斯帕・韋塞爾（Caspar Wessel，1745 至 1818 年）生於挪威，是丹麥的測量員，畫出第一份真正精確的丹麥地圖。\n\n1797 年，他向丹麥皇家科學院提交論文〈論方向的解析表示〉，1799 年刊出。他把複數畫成平面上的有向線段，說明相乘時長度相乘、角度相加。這比阿岡（Argand）1806 年的工作更早，複數平面卻常叫「阿岡圖」。\n\n論文幾乎沒人注意，直到 1895 年才被重新發現，1897 年出了法文譯本。\n\n這個單元的核心就是他的想法：$z=r(\\cos\\theta+i\\sin\\theta)$，乘以另一個複數，就是轉一個角度、再伸縮一個倍數。",
+      "src": [
+        {
+          "t": "MacTutor〈Caspar Wessel〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Wessel/"
+        }
+      ],
+      "facts": [
+        "韋塞爾 1745–1818，生於挪威 Dröbak 附近，丹麥測量員，三角測量與製圖，第一份真正精確的丹麥地圖 → MacTutor Wessel",
+        "1797 年論文 On the analytic representation of direction，1799 年刊出；乘法=角度相加長度相乘 → 同上",
+        "早於 Argand 1806，圖卻以 Argand 命名 → 同上",
+        "1895 年 Juel 重新注意，1897 年 Zeuthen 法譯本 → 同上",
+        "論文 1797 年提交、1799 年刊出，到 1895 年才被重新注意 → MacTutor Wessel（hook 的「將近一百年」指 1799 到 1895）"
+      ]
+    },
+    {
+      "id": "st-g12-kepler-ellipse",
+      "units": [
+        "unit-g12-conic"
+      ],
+      "title": "克卜勒：火星走的是橢圓",
+      "q": "行星繞太陽，走的是正圓嗎？",
+      "hook": "克卜勒和火星「作戰」了好幾年，最後發現：行星的軌道是橢圓，太陽在其中一個焦點上。",
+      "body": "約翰尼斯・克卜勒（Johannes Kepler，1571 至 1630 年）在 1601 年第谷過世後，接手了他的觀測資料，花好幾年研究火星的軌道，自稱「與火星的戰爭」。\n\n托勒密和哥白尼都用圓的組合描述行星運動。克卜勒先試圓、再試卵形，卵形仍和資料差約 8 角分，最後才發現橢圓完全吻合。1609 年，他在《新天文學》中發表了前兩條定律：行星的軌道是橢圓，太陽在橢圓的一個焦點上；行星和太陽的連線，在相同時間掃過相同面積。\n\n太陽不在橢圓的中心，而是在焦點上，所以行星離太陽時近時遠。焦點的定義，就這樣從幾何走進了天空。",
+      "src": [
+        {
+          "t": "MacTutor〈Johannes Kepler〉",
+          "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Kepler/"
+        },
+        {
+          "t": "Wikipedia〈Astronomia nova〉",
+          "u": "https://en.wikipedia.org/wiki/Astronomia_nova"
+        },
+        {
+          "t": "Wikipedia〈Ellipse〉",
+          "u": "https://en.wikipedia.org/wiki/Ellipse"
+        }
+      ],
+      "facts": [
+        "克卜勒 1571–1630；繼承第谷資料，第谷 1601 年過世後接任皇家數學家；war with Mars → MacTutor Kepler",
+        "1609 年 Astronomia nova 前兩定律：橢圓軌道太陽在焦點、等時間掃過等面積 → 同上",
+        "行星軌道為橢圓、太陽在一個焦點 → Wikipedia Ellipse",
+        "托勒密、哥白尼以圓建模；克卜勒的圓形假設與卵形失敗，卵形差約 8 角分；最後橢圓吻合 → Wikipedia Astronomia nova"
+      ]
+    },
+    {
+      "id": "st-g12-radian",
+      "units": [
+        "unit-g12-trigcalc"
+      ],
+      "title": "弧度：一百五十年前才有名字",
+      "q": "「弧度」這個詞，最早出現在考卷上？",
+      "hook": "用半徑去量角度的想法，三百年前就有了；「radian」這個字，卻是 1873 年才第一次印在一份考試題目上。",
+      "body": "一弧度，是弧長等於半徑時所對的圓心角，所以 $\\theta=\\frac{s}{r}$，一整圈是 $2\\pi$ 弧度。\n\n這個想法通常歸功於英國數學家羅傑・柯茨（Roger Cotes），他 1716 年過世後，表兄弟在 1722 年出版他的著作，裡面除了名字以外，已經完整描述了弧度。歐拉在 1765 年也採用了這種量法。至於「radian」這個字，最早是 1873 年 6 月 5 日，出現在貝爾法斯特女王學院的詹姆斯・湯姆森（James Thomson）所出的考試題目中。\n\n為什麼微積分一定要用弧度？因為用弧度時，\n$$\\lim_{x\\to0}\\frac{\\sin x}{x}=1$$\n所以 $(\\sin x)'=\\cos x$，乾乾淨淨。如果用「度」，就會多出一個 $\\frac{\\pi}{180}$：$\\frac{d}{dx}\\sin x^\\circ=\\frac{\\pi}{180}\\cos x^\\circ$。這個單元所有的公式，都是建立在弧度上的。",
+      "src": [
+        {
+          "t": "Wikipedia〈Radian〉",
+          "u": "https://en.wikipedia.org/wiki/Radian"
+        }
+      ],
+      "facts": [
+        "弧度定義 θ=s/r、整圈 2π → Wikipedia Radian",
+        "柯茨被認為提出概念，1716 年過世，1722 年表兄弟 Robert Smith 出版，in everything but name → 同上（Wikipedia 寫 cousin）",
+        "歐拉 1765 年隱含採用 → 同上",
+        "1873/6/5 James Thomson 在 Queen's College Belfast 的考題首次印出 radian → 同上",
+        "用弧度公式較簡潔、度數會帶 π/180 → 同上；導數式為數學推導"
+      ],
+      "from": "S013"
     }
   ]
 }
