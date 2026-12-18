@@ -1,0 +1,26 @@
+{
+  "_說明": "數學史故事小框：units 是 data/notes.json 單元卡的 id，卡片正面會出現這則故事的小框，連到 page 的全文。hook 一兩句，寫給學生看。全文在 content/stories/。",
+  "list": [
+    {
+      "id": "J015",
+      "title": "劉徽的割圓術：一刀一刀切出圓周率",
+      "page": "stories/liu-hui-pi/",
+      "hook": "你課本上的 3.14，一千七百多年前的劉徽就在用了。他靠的是一刀一刀，把多邊形切得越來越像圓。",
+      "units": ["unit-g6-s50"]
+    },
+    {
+      "id": "J017",
+      "title": "笛卡兒的蒼蠅：坐標是怎麼來的",
+      "page": "stories/descartes-coordinates/",
+      "hook": "看蒼蠅想出坐標？這個故事很有名，可惜是傳說。真的是：笛卡兒的學校准他每天躺到十一點。",
+      "units": ["unit-g7-e22-4"]
+    },
+    {
+      "id": "J020",
+      "title": "畢氏定理：美國總統也來湊一腳",
+      "page": "stories/garfield-pythagoras/",
+      "hook": "1876 年，一位後來當上美國總統的眾議員，只用一個梯形就證明了畢氏定理。",
+      "units": ["unit-g8-e12-2"]
+    }
+  ]
+}

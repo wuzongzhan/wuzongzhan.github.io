@@ -447,6 +447,11 @@ html.dark .zz-dj__badge.is-got { background: #422006; }
 .zz-note__h { margin: 0 0 0.3rem !important; font-weight: 800; color: var(--zz-primary); }
 .zz-note__pt ul, .zz-note__pt ol { margin: 0.2rem 0 0; padding-left: 1.25rem; }
 .zz-note__pt li, .zz-note__pt p { margin: 0.25rem 0; line-height: 1.8; }
+.zz-story { margin: 0.9rem 0 0.2rem; padding: 0.75rem 1rem; border: 1px dashed var(--zz-line); border-left: 4px solid var(--zz-highlight, var(--zz-primary)); border-radius: var(--zz-r-sm, 8px); background: var(--zz-soft, transparent); }
+.zz-story__kicker { margin: 0 !important; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; color: var(--zz-primary); }
+.zz-story__title { display: inline-block; margin: 0.15rem 0 0.2rem; font-weight: 800; color: var(--zz-ink); text-decoration: underline; text-underline-offset: 3px; }
+.zz-story__title::after { content: " →"; }
+.zz-story__hook { margin: 0 !important; color: var(--zz-muted); font-size: 0.88rem; line-height: 1.7; }
 .zz-note__more { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 0.4rem !important; }
 .zz-note__title, .zz-note__h, .zz-note__pt li { word-break: keep-all; overflow-wrap: anywhere; }
 
