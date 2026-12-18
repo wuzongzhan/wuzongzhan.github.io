@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" class="zf" role="img" aria-label="開口向上的拋物線頂點在x軸上方、與x軸不相交的示意圖">
-<line x1="40" y1="190" x2="420" y2="190" class="zf-ln zf-thin"/><line x1="150" y1="240" x2="150" y2="30" class="zf-ln zf-thin"/>
-<text x="425" y="195" class="zf-s">x</text><text x="140" y="26" class="zf-s">y</text>
-<path d="M 90 40 C 160 130, 200 140, 230 140 C 260 140, 300 130, 370 40" class="zf-ln" fill="none"/>
-<circle cx="230" cy="140" r="4" class="zf-ln"/>
-<text x="242" y="136" class="zf-s">頂點</text>
-<text x="230" y="24" text-anchor="middle" class="zf-l">y = x² − 4x + 5 的圖形（示意）</text>
-</svg>

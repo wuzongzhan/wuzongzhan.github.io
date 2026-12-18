@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 230" class="zf" role="img" aria-label="梯形，上底8公分、下底14公分、高6公分">
-<polygon points="140,50 260,50 330,170 80,170" class="zf-ln"/>
-<line x1="140" y1="50" x2="140" y2="170" class="zf-ln zf-thin" stroke-dasharray="5 4"/>
-<text x="200" y="38" text-anchor="middle" class="zf-l">8公分</text>
-<text x="205" y="198" text-anchor="middle" class="zf-l">14公分</text>
-<text x="112" y="115" text-anchor="middle" class="zf-l">6公分</text>
-</svg>

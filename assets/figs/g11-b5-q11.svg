@@ -1,3 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" class="zf" role="img" aria-label="向量 a 與 b、正射影與平行四邊形示意">
-<line x1="40" y1="220" x2="400" y2="220" class="zf-ln zf-thin"/><line x1="90" y1="240" x2="90" y2="30" class="zf-ln zf-thin"/><text x="405" y="225" class="zf-s">x</text><text x="80" y="25" class="zf-s">y</text><polygon points="90,220 130,140 250,60 210,140" class="zf-ln zf-thin"/><line x1="90" y1="220" x2="130" y2="140" class="zf-ln"/><line x1="90" y1="220" x2="210" y2="140" class="zf-ln"/><text x="115" y="165" class="zf-l">a</text><text x="170" y="165" class="zf-l">b</text><text x="255" y="60" class="zf-s">平行四邊形</text>
-</svg>
