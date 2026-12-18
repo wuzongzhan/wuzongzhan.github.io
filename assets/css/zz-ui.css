@@ -535,6 +535,9 @@ html.dark footer { border-top: 1px solid rgb(255 255 255 / 0.05); }
 .zz-wm__sb { font-weight: 500; fill: #5d6c82; }
 .zz-wm__isle { font-weight: 800; fill: #fff; letter-spacing: 0.08em; }
 .zz-wm__spot { cursor: pointer; text-decoration: none; }
+.zz-wm__game { cursor: pointer; }
+.zz-wm__game:hover rect, .zz-wm__game:focus-visible rect { filter: brightness(1.1); }
+.zz-wm__gm { font-weight: 700; fill: #fff; }
 .zz-wm__spot .zz-wm__pill { transition: transform 0.15s ease; transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 2px 2px rgb(30 42 74 / 0.18)); }
 .zz-wm__spot:hover .zz-wm__pill, .zz-wm__spot:focus-visible .zz-wm__pill { transform: scale(1.06); }
 .zz-wm__spot:focus-visible { outline: none; }

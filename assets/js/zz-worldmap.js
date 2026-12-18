@@ -136,12 +136,19 @@
         '<rect class="zz-wm__pill" x="' + f(lx - w / 2) + '" y="' + f(ly) + '" width="' + f(w) + '" height="' + f(fs + sub + 16) + '" rx="' + f((fs + sub + 16) / 2) + '" fill="' + (ch.state === 'done' ? '#fff6d6' : '#fffdf8') + '"' + (ch.state === 'done' ? ' stroke="#f2b630" stroke-width="2"' : '') + '/>' +
         '<text x="' + f(lx) + '" y="' + f(ly + fs + 4) + '" class="zz-wm__nm" font-size="' + fs + '">' + esc(ch.place) + '</text>' +
         '<text x="' + f(lx) + '" y="' + f(ly + fs + sub + 8) + '" class="zz-wm__sb" font-size="' + sub + '">' + esc(ch.grade) + (ch.state === 'done' ? ' ★ 已破關' : ch.state === 'go' ? ' · 進行中' : '') + '</text></a>';
+      /* 這一格有小遊戲：標籤下面再掛一個小膠囊（data/games.json） */
+      if (ch.game) {
+        var gt = '小遊戲：' + ch.game.name, gw = gt.length * sub + 24, gy = ly + fs + sub + 22, gh = sub + 14;
+        links += '<a class="zz-wm__game" href="' + esc(ch.game.url) + '" aria-label="' + esc(gt) + '"><title>' + esc(gt) + '</title>' +
+          '<rect x="' + f(lx - gw / 2) + '" y="' + f(gy) + '" width="' + f(gw) + '" height="' + f(gh) + '" rx="' + f(gh / 2) + '" fill="' + stage.flag + '"/>' +
+          '<text x="' + f(lx) + '" y="' + f(gy + gh / 2 + sub * 0.36) + '" class="zz-wm__gm" font-size="' + sub + '">' + esc(gt) + '</text></a>';
+      }
     });
     /* 島名 */
     var nm = stage.name + ' · ' + chapters.length + ' 章', tw = nm.length * (rows ? 18 : 15) + 30, ty = cy - (rad + 1) * SQ3 * R * K - (rows ? 70 : 62);
     var head = '<g class="zz-wm__isle-name"><rect x="' + f(cx - tw / 2) + '" y="' + f(ty) + '" width="' + f(tw) + '" height="' + (rows ? 36 : 32) + '" rx="' + (rows ? 18 : 16) + '" fill="' + stage.flag + '"/>' +
       '<text x="' + f(cx) + '" y="' + f(ty + (rows ? 24 : 21.5)) + '" class="zz-wm__isle" font-size="' + (rows ? 18 : 15) + '">' + esc(nm) + '</text></g>';
-    var bottom = Math.max.apply(null, pos.map(function (p) { return p[1]; }).concat([cy + (rad + 1) * SQ3 * R * K])) + fs + sub + 40;
+    var bottom = Math.max.apply(null, pos.map(function (p, j) { return p[1] + (chapters[j].game ? sub + 20 : 0); }).concat([cy + (rad + 1) * SQ3 * R * K])) + fs + sub + 40;
     return { svg: '<g opacity=".9">' + under + '</g>' + items.map(function (t) { return t[1]; }).join('') + trail + links + head, top: ty, bottom: bottom, center: [cx, cy] };
   }
 
@@ -154,7 +161,7 @@
     return s;
   }
 
-  /* 主程式：groups = [[國小章節…],[國中…],[高中…]]，每個章節 {id, place, grade, unit, url, state} */
+  /* 主程式：groups = [[國小章節…],[國中…],[高中…]]，每個章節 {id, place, grade, unit, url, state, game?} */
   function build(chs, rows) {
     var groups = STAGES.map(function (st) { return chs.filter(function (c) { return c.stage === st.key; }); });
     var R = rows ? 25 : 30, W = rows ? 640 : 1720, out = [], i, y = 0;

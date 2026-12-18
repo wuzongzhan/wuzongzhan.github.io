@@ -1,5 +1,6 @@
 {{/* 闖關世界地圖：國小島、國中島、高中島，一格六角形一個章節。
      自動找出用了 {{< chapter >}} 的頁面，依 data/grades.yaml 的年級順序排；新章節不用改這裡。
+     章節如果在 data/games.json 有小遊戲，地標下面會多一個小遊戲入口。
      破關狀態只看這台裝置的進度（localStorage），畫圖的程式在 assets/js/zz-worldmap.js。 */}}
 {{- $quests := slice -}}
 {{- range site.RegularPages }}{{ if .HasShortcode "chapter" }}{{ $quests = $quests | append . }}{{ end }}{{ end -}}
@@ -14,7 +15,9 @@
     {{- if $m -}}
       {{- $d := index site.Data.chapters (index (index $m 0) 1) -}}
       {{- if $d -}}
-        {{- $list = $list | append (dict "id" $d.id "place" $d.place "unit" $d.unit "grade" $g.short "stage" $g.stage "url" $p.RelPermalink) -}}
+        {{- $item := dict "id" $d.id "place" $d.place "unit" $d.unit "grade" $g.short "stage" $g.stage "url" $p.RelPermalink -}}
+        {{- range (index site.Data.games "list") }}{{ if in .chapters $d.id }}{{ $item = merge $item (dict "game" (dict "name" .name "url" (relURL .url))) }}{{ end }}{{ end -}}
+        {{- $list = $list | append $item -}}
       {{- end -}}
     {{- end -}}
   {{- end -}}

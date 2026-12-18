@@ -1,0 +1,13 @@
+{
+ "_說明": "小遊戲清單。chapters 是世界地圖上要掛入口的闖關章節 id（data/chapters/*.json 的 id）。單元重點卡的入口寫在 data/notes.json 那張卡的 practice。",
+ "list": [
+  {
+   "id": "yuefen",
+   "name": "約分碰碰",
+   "url": "/lab/yuefen/",
+   "chapters": [
+    "g5-factors"
+   ]
+  }
+ ]
+}
