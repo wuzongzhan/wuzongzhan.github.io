@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="約分碰碰：滑動盤面讓數字相撞，有公因數就一起約掉，互質的會卡住。五個小關卡學會拿高分，適合小五因數與公因數、國一質因數分解。">
-<title>約分碰碰：因數和質因數的滑塊遊戲｜數學腦開發中</title>
+<meta name="description" content="約分碰碰：滑動盤面讓數字相撞，有公因數就一起約掉。糰糰和點點穿過四座島，用公因數打倒身上帶著大數字的魔王。適合小五因數與公因數、國一質因數分解。">
+<title>約分碰碰：用公因數打倒數字魔王｜數學腦開發中</title>
 <meta name="claude:search" content="約分碰碰是一個數字滑塊益智遊戲，玩法像 2048 和 Threes：滑動整個 4×4 盤面，有公因數的方塊相撞會一起除以最大公因數，變成 1 就消失，互質的方塊會卡住盤面。方塊下的彩色點點是質因數，適合國小高年級到國中練因數與質因數分解。">
 <script>
 (function(){var t=null;try{t=localStorage.getItem('wc-color-theme');}catch(e){}
@@ -79,6 +79,24 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
 .mini4 i{font-style:normal;height:30px;border-radius:6px;background:var(--cell);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;font-variant-numeric:tabular-nums}
 .mini4 i.on{background:var(--tile);border:1px solid var(--line)}
 .mini4 i.hl{outline:2px solid var(--primary);outline-offset:-1px}
+.bossbar{position:relative;display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 10px;margin:0 0 10px}
+.bossbar[hidden]{display:none}
+.bossart{width:74px;flex:none}.bossart svg{display:block;width:100%;height:auto}
+.bossinfo{flex:1;min-width:0;font-size:.88rem}
+.bossinfo .pf{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.hp{height:12px;border-radius:6px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin:5px 0 3px}
+.hp i{display:block;height:100%;background:var(--p3);transition:width .25s ease}
+.hpt{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.bossfloat{left:40px;top:30px;background:var(--p3);color:#fff}
+.talk{display:flex;gap:8px;align-items:flex-start;margin:8px 0}
+.talk img{width:56px;height:56px;object-fit:contain;flex:none}
+.talk p{margin:0;background:var(--soft);border-radius:10px;padding:6px 9px}
+.talk p b{display:block;font-size:.8rem;color:var(--muted)}
+.isl{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.isl>div{flex:1}.isl small{color:var(--muted)}
+.isl.locked{opacity:.55}
+.isl .dot{width:14px;height:14px;border-radius:50%;flex:none}
+.dex{margin-top:8px;font-size:.82rem;color:var(--muted)}
 .legend{display:flex;gap:8px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-top:6px}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;vertical-align:middle}
 .note{font-size:.8rem;color:var(--muted);margin-top:14px;line-height:1.5}
@@ -100,16 +118,21 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
       <div class="slot hold" id="holdBtn" role="button" tabindex="0" title="把下一塊收起來，之後再換回來（每走一步能用一次）"><div class="mini" id="holdV">＋</div><span>暫存</span></div>
     </div>
   </div>
+  <div class="bossbar" id="bossbar" hidden>
+    <div class="bossart" id="bossArt"></div>
+    <div class="bossinfo"><div id="bossName"></div><div class="hp"><i id="hpFill"></i></div><div class="hpt" id="hpText"></div></div>
+  </div>
   <div class="board" id="board">
     <div class="cells" id="cells"></div>
     <div class="overlay" id="start">
       <div class="panel">
         <h2>約分碰碰</h2>
-        <div>整個盤面一起滑（手機用手指，電腦用方向鍵），讓方塊互相撞。怎麼撞會消掉、怎麼拿高分，玩五個小關卡就知道。</div>
+        <div>整個盤面一起滑（手機用手指，電腦用方向鍵），讓數字互相撞，有公因數就一起約掉。糰糰和點點要穿過四座島，每座島都有一隻身上帶著大數字的魔王，撞出跟它有公因數的數才打得到它。</div><div>第一次玩會先過五個小關卡，學會怎麼撞。</div>
         <div class="legend"><span><i style="background:var(--p2)"></i>2</span><span><i style="background:var(--p3)"></i>3</span><span><i style="background:var(--p5)"></i>5</span><span><i style="background:var(--p7)"></i>7</span><span><i style="background:var(--p11)"></i>11</span><span><i style="background:var(--p13)"></i>13</span></div>
-        <button class="big primary" id="goTut" type="button">從五個小關卡開始</button>
-        <button class="big alt" id="go" type="button">直接玩</button>
-      </div>
+        <button class="big primary" id="goAdv" type="button">開始島嶼冒險</button>
+        <button class="big alt" id="goTut" type="button">只玩五個小關卡</button>
+        <button class="big alt" id="go" type="button">自由玩（比分數）</button>
+        </div>
     </div>
     <div class="overlay" id="over" hidden>
       <div class="panel" id="overPanel"></div>
@@ -124,6 +147,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
   </div>
   <div class="row">
     <label><input type="checkbox" id="dotsChk" checked> 顯示質因數點點</label>
+    <button class="iconbtn" id="mapBtn" type="button">島嶼地圖</button>
     <button class="iconbtn" id="tutBtn" type="button">小關卡</button>
     <button class="iconbtn" id="restart" type="button">重來</button>
   </div>
@@ -256,7 +280,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
   function say(html) { $('toast').innerHTML = html; }
   function hud() {
     $('score').textContent = S.score; $('best').textContent = Math.max(best, S.score);
-    $('level').textContent = S.tut != null ? '教學' : YF.levelOf(S.moves) + 1; $('nextV').textContent = S.tut != null ? '–' : S.next;
+    $('level').textContent = S.tut != null ? '教學' : S.boss ? '島' + (S.isl + 1) : YF.levelOf(S.moves) + 1; $('nextV').textContent = S.tut != null ? '–' : S.next;
     $('holdV').textContent = S.hold || '＋'; $('holdBtn').classList.toggle('used', S.holdUsed);
   }
   function floatAt(pos, text) {
@@ -265,9 +289,117 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
     d.style.top = (g.gap + Math.floor(pos / N) * g.step + g.cell / 2) + 'px';
     board.appendChild(d); setTimeout(function () { d.remove(); }, 820);
   }
+  /* 島嶼冒險：每座島一隻魔王，身上一個大數字。撞出來的「÷幾」跟魔王的數字有公因數就打得到，
+     傷害 = 公因數，同一滑撞幾組就乘幾倍。血量用電腦模擬定：照竅門滑的電腦玩家約七成打得贏，亂滑約一成以下。 */
+  var IMG = 'https://wuzongzhan.github.io/media/characters/';
+  var ISL = [
+    { place: '因數森林', boss: '樹根怪', n: 36, hp: 480, L: 0, color: '#5aa874', news: [2, 3, 4, 6, 8, 9, 12] },
+    { place: '五倍河谷', boss: '漩渦龜', n: 60, hp: 750, L: 1, color: '#3f8fd6', news: [5, 10, 15, 18, 20] },
+    { place: '七彩洞窟', boss: '石像巨人', n: 210, hp: 1250, L: 2, color: '#9a6fd1', news: [7, 14, 21, 25, 30] },
+    { place: '火山口', boss: '火山龍', n: 360, hp: 600, L: 3, color: '#e0603f', news: [11, 22, 33, 35, 36, 42] }
+  ];
+  var beaten = 0;
+  try { beaten = +localStorage.getItem('zz-lab-yuefen-isl') || 0; } catch (e) {}
+  function bLv() { return Math.min(YF.POOLS.length - 1, S.boss.L + Math.floor(S.moves / 15)); }
+  function nextPick() {
+    if (S.boss) { var p = YF.POOLS[bLv()]; return p[Math.floor(rnd() * p.length)]; }
+    return YF.pick(S.moves, rnd);
+  }
+  function bossDmg(events) {
+    var hits = events.filter(function (e) { return e.t === 'hit'; }), s = 0;
+    hits.forEach(function (h) { var g = YF.gcd(h.d, S.boss.n); if (g > 1) s += g; });
+    return s * Math.max(1, hits.length);
+  }
+  function pf(n) {
+    var f = YF.factors(n), out = [], i = 0;
+    while (i < f.length) { var p = f[i], k = 0; while (f[i] === p) { k++; i++; } out.push(p + (k > 1 ? '<sup>' + k + '</sup>' : '')); }
+    return out.join(' × ');
+  }
+  function bossSVG(B) {
+    var c = B.color;
+    return '<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M22 34 L14 8 L38 26Z M98 34 L106 8 L82 26Z" fill="' + c + '" opacity=".8"/>' +
+      '<ellipse cx="60" cy="58" rx="48" ry="38" fill="' + c + '"/><ellipse cx="60" cy="66" rx="34" ry="22" fill="#fff" opacity=".9"/>' +
+      '<circle cx="42" cy="36" r="7" fill="#fff"/><circle cx="78" cy="36" r="7" fill="#fff"/><circle cx="44" cy="37" r="3.5" fill="#1e2a4a"/><circle cx="76" cy="37" r="3.5" fill="#1e2a4a"/>' +
+      '<text x="60" y="76" text-anchor="middle" font-size="' + (B.n > 99 ? 24 : 28) + '" font-weight="800" fill="#1e2a4a">' + B.n + '</text></svg>';
+  }
+  function bossHud() {
+    var B = S && S.boss, el = $('bossbar');
+    if (!B) { el.hidden = true; return; }
+    el.hidden = false;
+    $('bossArt').innerHTML = bossSVG(B);
+    $('bossName').innerHTML = B.place + '・' + B.boss + '　<span class="pf">' + B.n + ' = ' + pf(B.n) + '</span>';
+    var left = Math.max(0, S.hp);
+    $('hpFill').style.width = (100 * left / B.hp) + '%';
+    $('hpText').textContent = '血量 ' + left + ' / ' + B.hp;
+  }
+  function bossFloat(t) {
+    var d = document.createElement('div'); d.className = 'float bossfloat'; d.textContent = t;
+    $('bossbar').appendChild(d); setTimeout(function () { d.remove(); }, 820);
+  }
+  function talk(who, pose, text) {
+    return '<div class="talk"><img src="' + IMG + (who === 'tuan' ? 'tuantuan-' : 'diandian-') + pose + '.webp" alt="" width="64" height="64" onerror="this.remove()">' +
+      '<p><b>' + (who === 'tuan' ? '糰糰' : '點點') + '</b>' + text + '</p></div>';
+  }
+  function collected() {
+    var t = [];
+    for (var i = 0; i <= Math.min(beaten, ISL.length - 1); i++) t = t.concat(ISL[i].news);
+    return t;
+  }
+  function islandMap() {
+    S = S || {}; S.over = true; bossHudOff();
+    var rows = ISL.map(function (B, i) {
+      var st = i < beaten ? '已打倒' : i === beaten ? '可以挑戰' : '還沒解鎖';
+      return '<div class="isl' + (i > beaten ? ' locked' : '') + '"><span class="dot" style="background:' + B.color + '"></span><div><b>' + B.place + '</b>　' + B.boss + '（' + B.n + '）<br><small>' + st + '</small></div>' +
+        (i <= beaten ? '<button class="iconbtn" type="button" data-isl="' + i + '">' + (i < beaten ? '再打一次' : '挑戰') + '</button>' : '') + '</div>';
+    }).join('');
+    $('overPanel').innerHTML = '<h2>島嶼冒險</h2>' +
+      talk('tuan', 'wave', '每座島都有一隻魔王，身上有一個大數字。撞出跟它有公因數的數，就能打到它！') +
+      rows + '<div class="dex">數字圖鑑（' + collected().length + ' 種）：' + collected().join('、') + '</div>' +
+      '<button class="iconbtn" id="toFree" type="button" style="margin-top:8px;width:100%">自由玩（不打魔王，比分數）</button>';
+    $('over').hidden = false;
+    $('overPanel').querySelectorAll('[data-isl]').forEach(function (b) { b.onclick = function () { bossStart(+b.getAttribute('data-isl')); }; });
+    $('toFree').onclick = newGame;
+  }
+  function bossHudOff() { $('bossbar').hidden = true; }
+  function bossStart(i) {
+    clearTiles();
+    var B = ISL[i];
+    bossHudOff();
+    S = { boss: null, tut: null, hist: [], grid: Array(N * N).fill(0), ids: Array(N * N).fill(0), tiles: {}, moves: 0, score: 0, next: 0, hold: 0, holdUsed: false,
+      over: true, divs: {}, cleared: 0, maxCombo: 0, boss: B, isl: i, hp: B.hp, dealt: 0 };
+    for (var k = 0; k < 5; k++) { var c = YF.spawnCell(S.grid, N, null, rnd); addTile(c, nextPick()); }
+    S.next = nextPick(); hud(); bossHud();
+    $('overPanel').innerHTML = '<h2>' + B.place + '：' + B.boss + '</h2>' +
+      talk('tuan', 'jump', B.boss + '身上是 ' + B.n + ' = ' + pf(B.n) + '。撞出來的「÷幾」跟 ' + B.n + ' 有公因數，就能打到它。') +
+      talk('dian', 'calc', '公因數越大打得越痛，同一滑撞兩組就加倍。' + (B.n === 360 ? '小心：7、11 跟 360 互質，打不到它。' : '盤面塞滿就輸了。')) +
+      '<button class="big" id="again" type="button">開打</button>';
+    $('over').hidden = false;
+    $('again').onclick = function () { $('over').hidden = true; S.over = false; say(B.boss + '血量 ' + B.hp + '。滑動盤面，撞出公因數打它！'); };
+    $('again').focus();
+  }
+  function bossEnd(win) {
+    S.over = true;
+    var B = S.boss, i = S.isl, html;
+    if (win) {
+      var first = i === beaten;
+      if (first) { beaten = i + 1; try { localStorage.setItem('zz-lab-yuefen-isl', beaten); } catch (e) {} }
+      var nx = ISL[i + 1];
+      html = '<h2>打倒' + B.boss + '了！</h2>' + talk('tuan', 'cheer', '用了 ' + S.moves + ' 步。' + (nx ? (first ? '通往' + nx.place + '的路打開了！新的數字方塊 ' + nx.news.join('、') + ' 收進圖鑑。' : '') : '四座島的魔王都打倒了，你是因數大師！')) +
+        (nx && i + 1 <= beaten ? '<button class="big" id="again" type="button">前往' + nx.place + '</button>' : '') +
+        '<button class="iconbtn" id="toMap" type="button" style="margin-top:8px;width:100%">回地圖</button>';
+    } else {
+      html = '<h2>盤面塞滿了</h2>' + talk('dian', 'cheer', B.boss + '還剩 ' + S.hp + ' 點血。再試一次，先排好再一次滑，公因數越大越痛。') +
+        replayHTML() + '<button class="big" id="again" type="button">再挑戰一次</button>' +
+        '<button class="iconbtn" id="toMap" type="button" style="margin-top:8px;width:100%">回地圖</button>';
+    }
+    $('overPanel').innerHTML = html; $('over').hidden = false;
+    var a = $('again'); if (a) { a.onclick = function () { bossStart(win ? i + 1 : i); }; a.focus(); }
+    $('toMap').onclick = islandMap;
+  }
   function newGame() {
     clearTiles();
-    S = { tut: null, hist: [], grid: Array(N * N).fill(0), ids: Array(N * N).fill(0), tiles: {}, moves: 0, score: 0, next: 0, hold: 0, holdUsed: false,
+    bossHudOff();
+    S = { boss: null, tut: null, hist: [], grid: Array(N * N).fill(0), ids: Array(N * N).fill(0), tiles: {}, moves: 0, score: 0, next: 0, hold: 0, holdUsed: false,
       over: false, divs: {}, cleared: 0, maxCombo: 0, primesSeen: {} };
     for (var k = 0; k < 4; k++) { var c = YF.spawnCell(S.grid, N, null, rnd); addTile(c, YF.pick(0, rnd)); }
     S.next = YF.pick(0, rnd); $('over').hidden = true; hud();
@@ -292,13 +424,15 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
       hint: '一次滑動撞越多組，分數就乘越多倍。能不能先把兩對排到同一排，再一次滑？',
       learn: '先排好，再一次滑出好幾組碰撞：同時撞 2 組 ×2、撞 3 組 ×3。這是拿高分最快的方法。' }
   ];
-  var DN = ['左', '右', '上', '下'];
+  var DN = ['左', '右', '上', '下'], afterTut = 'map';
+  function tutDone() { try { return !!localStorage.getItem('zz-lab-yuefen-tut'); } catch (e) { return false; } }
   function clearTiles() { board.querySelectorAll('.tile,.float').forEach(function (e) { e.remove(); }); }
   function tutStart(i) {
     clearTiles();
     var T = TUT[i];
     S = { grid: Array(N * N).fill(0), ids: Array(N * N).fill(0), tiles: {}, moves: 0, score: 0, next: 0, hold: 0, holdUsed: true,
-      over: false, divs: {}, cleared: 0, maxCombo: 0, tut: i, hist: [] };
+      over: false, divs: {}, cleared: 0, maxCombo: 0, tut: i, hist: [], boss: null };
+    bossHudOff();
     T.g.forEach(function (v, p) { if (v) addTile(p, v); });
     $('over').hidden = true; hud(); tutSay();
   }
@@ -315,10 +449,10 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
       var last = S.tut === TUT.length - 1;
       if (last) { try { localStorage.setItem('zz-lab-yuefen-tut', '1'); } catch (e) {} seen.hit = seen.same = seen.block = seen.combo = 1; }
       $('overPanel').innerHTML = '<h2>過關！' + (T.target ? S.score + ' 分' : '') + '</h2><div>你發現了：' + T.learn + '</div>' +
-        (last ? '<div style="margin-top:6px">五個竅門都學會了。正式玩的時候，每滑一次會進來新方塊，盤面塞滿就結束。</div>' : '') +
-        '<button class="big" id="again" type="button">' + (last ? '開始正式玩' : '下一關') + '</button>';
+        (last ? '<div style="margin-top:6px">五個竅門都學會了。接下來去打魔王：正式玩的時候，每滑一次會進來新方塊，盤面塞滿就輸。</div>' : '') +
+        '<button class="big" id="again" type="button">' + (last ? '去島嶼冒險' : '下一關') + '</button>';
       $('over').hidden = false;
-      $('again').onclick = function () { if (last) newGame(); else tutStart(S.tut + 1); };
+      $('again').onclick = function () { if (last) islandMap(); else tutStart(S.tut + 1); };
       $('again').focus();
       return;
     }
@@ -330,7 +464,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
         '<button class="iconbtn" id="skipT" type="button" style="margin-top:8px;width:100%">跳過這一關</button>';
       $('over').hidden = false;
       $('again').onclick = function () { tutStart(S.tut); };
-      $('skipT').onclick = function () { if (S.tut === TUT.length - 1) newGame(); else tutStart(S.tut + 1); };
+      $('skipT').onclick = function () { if (S.tut === TUT.length - 1) islandMap(); else tutStart(S.tut + 1); };
       $('again').focus();
       return;
     }
@@ -341,7 +475,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
     var r = YF.slide(S.grid, N, dir, S.ids);
     if (!r.changed) return;
     busy = true;
-    if (S.tut == null) S.hist.push({ grid: S.grid.slice(), dir: dir, pts: YF.scoreEvents(r.events).points, move: S.moves + 1 });
+    if (S.tut == null) S.hist.push({ grid: S.grid.slice(), dir: dir, pts: S.boss ? bossDmg(r.events) : YF.scoreEvents(r.events).points, move: S.moves + 1 });
     var alive = {}; r.ids.forEach(function (id, pos) { if (id) alive[id] = pos; });
     var lastPos = {};
     r.events.forEach(function (e) { if (e.t === 'hit') { lastPos[e.ida] = e.a; lastPos[e.idb] = e.b; } });
@@ -364,6 +498,13 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
     });
     if (sc.combo >= 2) { S.maxCombo = Math.max(S.maxCombo, sc.combo); if (!seen.combo && S.tut == null) { seen.combo = 1; msg = '一次滑出 ' + sc.combo + ' 組碰撞，分數 ×' + sc.combo + '。先排好再一口氣滑，分數最高。'; } }
     S.score += sc.points; S.cleared += sc.cleared;
+    if (S.boss) {
+      var dmg = bossDmg(r.events);
+      if (dmg) { S.hp -= dmg; bossFloat('−' + dmg); bossHud(); }
+      if (!seen.bdmg && dmg) { seen.bdmg = 1; var h0 = r.events.filter(function (e) { return e.t === 'hit' && YF.gcd(e.d, S.boss.n) > 1; })[0];
+        msg = '約掉 ' + h0.d + '，' + h0.d + ' 和 ' + S.boss.n + ' 的最大公因數是 ' + YF.gcd(h0.d, S.boss.n) + '，打中 ' + YF.gcd(h0.d, S.boss.n) + ' 點' + (sc.combo > 1 ? '，撞了 ' + sc.combo + ' 組再 ×' + sc.combo : '') + '。'; }
+      else if (!seen.bmiss) r.events.forEach(function (e) { if (e.t === 'hit' && YF.gcd(e.d, S.boss.n) === 1 && !seen.bmiss) { seen.bmiss = 1; msg = '÷' + e.d + ' 跟 ' + S.boss.n + ' 互質，打不到' + S.boss.boss + '。'; } });
+    }
     var oldL = YF.levelOf(S.moves);
     setTimeout(function () {
       Object.keys(S.tiles).forEach(function (id) {
@@ -376,14 +517,15 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
         if (sc.combo >= 2) floatAt(r.events.filter(function (e) { return e.t === 'hit'; })[0].b, '連鎖 ×' + sc.combo);
         hud(); busy = false; tutCheck(); return;
       }
-      var n = YF.spawnCount(S.moves);
-      for (var k = 0; k < n; k++) { var c = YF.spawnCell(S.grid, N, dir, rnd); if (c < 0) break; addTile(c, S.next); S.next = YF.pick(S.moves, rnd); }
+      var n = S.boss ? YF.spawnCount(bLv() * 20 + S.moves % 20) : YF.spawnCount(S.moves);
+      for (var k = 0; k < n; k++) { var c = YF.spawnCell(S.grid, N, dir, rnd); if (c < 0) break; addTile(c, S.next); S.next = nextPick(); }
       S.holdUsed = false;
       var L = YF.levelOf(S.moves);
-      if (L > oldL && NEWP[L]) msg = '第 ' + (L + 1) + ' 層：' + NEWP[L];
+      if (!S.boss && L > oldL && NEWP[L]) msg = '第 ' + (L + 1) + ' 層：' + NEWP[L];
       if (sc.combo >= 3) floatAt(r.events.filter(function (e) { return e.t === 'hit'; })[0].b, '連鎖 ×' + sc.combo);
       if (msg) say(msg);
       hud(); busy = false;
+      if (S.boss) { if (S.hp <= 0) bossEnd(true); else if (!YF.canMove(S.grid, N)) bossEnd(false); return; }
       if (!YF.canMove(S.grid, N)) gameOver();
     }, 130);
   }
@@ -405,8 +547,8 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
       var ids = h.grid.map(function (v, i) { return v ? i + 1 : 0; });
       for (var d = 0; d < 4; d++) {
         var r = YF.slide(h.grid, N, d, ids); if (!r.changed) continue;
-        var sc = YF.scoreEvents(r.events), gap = sc.points - h.pts;
-        if (gap > 0 && (!pick || gap > pick.gap || (gap === pick.gap && h.move > pick.h.move))) pick = { h: h, d: d, pts: sc.points, sc: sc, ev: r.events, gap: gap };
+        var sc = YF.scoreEvents(r.events), val = S.boss ? bossDmg(r.events) : sc.points, gap = val - h.pts;
+        if (gap > 0 && (!pick || gap > pick.gap || (gap === pick.gap && h.move > pick.h.move))) pick = { h: h, d: d, pts: val, sc: sc, ev: r.events, gap: gap };
       }
     });
     return pick;
@@ -418,16 +560,16 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
   }
   function replayHTML() {
     var m = bestMiss();
-    if (!m) return '<div class="replay">這一局你每一步都拿到了當下能拿的最高分。下一局試試先排好兩對，再一次滑出連鎖。</div>';
+    if (!m) return '<div class="replay">這一局你每一步都拿到了當下能拿的最多' + (S.boss ? '傷害' : '分數') + '。下一局試試先排好兩對，再一次滑出連鎖。</div>';
     var hl = {};
     m.ev.forEach(function (e) { if (e.t === 'hit') { hl[e.ida - 1] = 1; hl[e.idb - 1] = 1; } });
     var hits = m.ev.filter(function (e) { return e.t === 'hit'; });
     var pairs = hits.map(function (e) { return e.vb + ' 撞 ' + e.va; }).join('、');
-    var why = m.sc.combo >= 2 ? '同時撞 ' + m.sc.combo + ' 組，分數 ×' + m.sc.combo + '。'
+    var why = m.sc.combo >= 2 ? '同時撞 ' + m.sc.combo + ' 組，' + (S.boss ? '傷害' : '分數') + ' ×' + m.sc.combo + '。'
       : hits.some(function (e) { return e.va === e.vb; }) ? '一樣大的一撞就消失，還多加分。'
       : '÷' + hits[0].d + ' 比較大，分數比較多。';
     return '<div class="replay"><div class="rt">最可惜的一步：第 ' + m.h.move + ' 步</div>' + miniBoard(m.h.grid, hl) +
-      '<div>你往' + DN[m.h.dir] + '滑，拿 ' + m.h.pts + ' 分。如果往<b>' + DN[m.d] + '</b>滑，' + pairs + '，可以拿 <b>' + m.pts + '</b> 分。' + why + '</div></div>';
+      '<div>你往' + DN[m.h.dir] + '滑，' + (S.boss ? '打中 ' + m.h.pts + ' 點' : '拿 ' + m.h.pts + ' 分') + '。如果往<b>' + DN[m.d] + '</b>滑，' + pairs + '，可以' + (S.boss ? '打中 <b>' + m.pts + '</b> 點' : '拿 <b>' + m.pts + '</b> 分') + '。' + why + '</div></div>';
   }
   function gameOver() {
     S.over = true;
@@ -449,7 +591,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
   }
   function hold() {
     if (!S || S.over || S.holdUsed || S.tut != null) return;
-    if (!S.hold) { S.hold = S.next; S.next = YF.pick(S.moves, rnd); } else { var t = S.hold; S.hold = S.next; S.next = t; }
+    if (!S.hold) { S.hold = S.next; S.next = nextPick(); } else { var t = S.hold; S.hold = S.next; S.next = t; }
     S.holdUsed = true; hud();
     if (!seen.hold) { seen.hold = 1; say('收起來了。之後再按一次暫存，就能把它換回來（每走一步能換一次）。'); }
   }
@@ -470,11 +612,13 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;tra
   document.querySelectorAll('.pad button').forEach(function (b) { b.onclick = function () { move(+b.getAttribute('data-d')); }; });
   $('holdBtn').onclick = hold;
   $('holdBtn').onkeydown = function (e) { if (e.key === 'Enter') hold(); };
-  $('restart').onclick = function () { $('start').hidden = true; newGame(); };
+  $('restart').onclick = function () { $('start').hidden = true; if (S && S.boss) bossStart(S.isl); else if (S && S.tut != null) tutStart(S.tut); else newGame(); };
   $('go').onclick = function () { $('start').hidden = true; newGame(); };
+  $('goAdv').onclick = function () { $('start').hidden = true; if (tutDone()) islandMap(); else { afterTut = 'map'; tutStart(0); } };
+  $('mapBtn').onclick = function () { $('start').hidden = true; islandMap(); };
   $('goTut').onclick = function () { $('start').hidden = true; tutStart(0); };
   $('tutBtn').onclick = function () { $('start').hidden = true; tutStart(0); };
-  try { if (localStorage.getItem('zz-lab-yuefen-tut')) { seen.hit = seen.same = seen.block = seen.combo = 1; $('go').classList.replace('alt', 'primary'); $('goTut').classList.replace('primary', 'alt'); } } catch (e) {}
+  if (tutDone()) seen.hit = seen.same = seen.block = seen.combo = 1;
   $('dotsChk').onchange = function () { board.classList.toggle('nodots', !this.checked); };
   $('themeBtn').onclick = function () {
     var d = !document.documentElement.classList.contains('dark');
