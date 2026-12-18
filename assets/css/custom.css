@@ -472,6 +472,9 @@ a.zz-side__in:hover .zz-side__cta, a.zz-side__in:focus-visible .zz-side__cta { t
 .zz-side__more > summary::after { content: " ▾"; }
 .zz-side__more[open] > summary::after { content: " ▴"; }
 .zz-side__body { margin-top: 0.5rem; font-size: 0.95rem; }
+.zz-side__body p { margin: 0 0 0.6rem; }
+.zz-side__src { margin-top: 0.4rem !important; font-size: 0.78rem; line-height: 1.6; color: var(--zz-muted); }
+.zz-side__src a { color: var(--zz-muted); text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 30rem) { .zz-side__in { gap: 0.7rem; padding-right: 0.8rem; } .zz-side__pic { flex-basis: 76px; width: 76px; } .zz-side__q { font-size: 1.05rem; } }
 .zz-note__more { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 0.4rem !important; }
 .zz-note__title, .zz-note__h, .zz-note__pt li { word-break: keep-all; overflow-wrap: anywhere; }
