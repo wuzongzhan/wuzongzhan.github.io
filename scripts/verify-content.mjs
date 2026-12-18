@@ -217,6 +217,19 @@ for (const x of shortUnits) warn(`題庫單元 ${x} 不到 10 題，版本單元
 
 // 重點整理卡與首頁、頁面裡用到的附圖
 for (const c of json('data/notes.json')) if (c.pic) needPic(c.pic, `notes.json ${c.id}`);
+
+// 數學史故事小框：對應的單元卡要存在，全文頁要存在
+{
+  const noteIds = new Set(json('data/notes.json').map((c) => c.id));
+  for (const s of json('data/stories.json').list) {
+    for (const u of s.units) if (!noteIds.has(u)) err(`stories.json ${s.id} 對應的單元卡 ${u} 不在 notes.json`);
+    const md = path.join('content', s.page.replace(/\/$/, '') + '.md');
+    if (!fs.existsSync(path.join(ROOT, md))) err(`stories.json ${s.id} 的全文頁 ${md} 不存在`);
+    if (!s.hook || s.hook.length > 80) err(`stories.json ${s.id} 的 hook 要有，而且不超過 80 字`);
+    if (!s.q || s.q.length > 24) err(`stories.json ${s.id} 的 q（大字問題）要有，而且不超過 24 字，手機才放得下`);
+    if (s.pic) needPic(s.pic, `stories.json ${s.id}`);
+  }
+}
 (function walk(d) {
   for (const f of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) {
     const p = path.join(d, f.name);

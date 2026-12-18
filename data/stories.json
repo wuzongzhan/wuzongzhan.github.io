@@ -1,0 +1,32 @@
+{
+  "_說明": "數學史故事小框：units 是 data/notes.json 單元卡的 id，卡片底部會出現這則故事的小框（收合時也看得到），點了到 page 的全文。q 是一句大字問題（吸引注意），hook 一兩句寫給學生看，pic 是 assets/figs 的小插圖（只放有助理解的圖）。外觀由共用的側欄小框元件決定，見 docs/side-box.md。全文在 content/stories/。",
+  "list": [
+    {
+      "id": "J015",
+      "title": "劉徽的割圓術：一刀一刀切出圓周率",
+      "page": "stories/liu-hui-pi/",
+      "q": "圓是彎的，要怎麼用直尺算出 π？",
+      "hook": "你課本上的 3.14，一千七百多年前的劉徽就在用了。他靠的是一刀一刀，把多邊形切得越來越像圓。",
+      "pic": "story-liuhui",
+      "units": ["unit-g6-s50"]
+    },
+    {
+      "id": "J017",
+      "title": "笛卡兒的蒼蠅：坐標是怎麼來的",
+      "page": "stories/descartes-coordinates/",
+      "q": "一隻蒼蠅，真的讓笛卡兒發明了坐標？",
+      "hook": "這個故事很有名，可惜是傳說。真的是：笛卡兒的學校准他每天躺到十一點，很多想法是躺著想出來的。",
+      "pic": "story-descartes",
+      "units": ["unit-g7-e22-4"]
+    },
+    {
+      "id": "J020",
+      "title": "畢氏定理：美國總統也來湊一腳",
+      "page": "stories/garfield-pythagoras/",
+      "q": "美國總統也證明過畢氏定理？",
+      "hook": "1876 年，還是眾議員的加菲爾德，只用一個梯形就證出來了。",
+      "pic": "story-garfield",
+      "units": ["unit-g8-e12-2"]
+    }
+  ]
+}
