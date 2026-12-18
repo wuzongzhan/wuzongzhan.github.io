@@ -1,3 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" class="zf" role="img" aria-label="平面 E1、E2 交線 L 的示意">
-<polygon points="70,200 250,200 330,90 150,90" class="zf-ln zf-thin"/><polygon points="70,90 250,90 330,200 150,200" class="zf-ln zf-thin"/><line x1="150" y1="145" x2="290" y2="145" class="zf-ln"/><text x="80" y="80" class="zf-l">E2</text><text x="80" y="225" class="zf-l">E1</text><text x="295" y="140" class="zf-l">L</text>
-</svg>

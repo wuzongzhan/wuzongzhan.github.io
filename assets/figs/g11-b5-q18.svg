@@ -1,3 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" class="zf" role="img" aria-label="點 P 逆時針旋轉六十度到 P 撇的示意">
-<line x1="40" y1="220" x2="400" y2="220" class="zf-ln zf-thin"/><line x1="90" y1="240" x2="90" y2="30" class="zf-ln zf-thin"/><text x="405" y="225" class="zf-s">x</text><text x="80" y="25" class="zf-s">y</text><line x1="90" y1="220" x2="270" y2="220" class="zf-ln"/><line x1="90" y1="220" x2="180" y2="64" class="zf-ln"/><text x="275" y="215" class="zf-l">P(2,0)</text><text x="185" y="60" class="zf-l">P′</text><text x="150" y="205" class="zf-s">60°</text>
-</svg>
