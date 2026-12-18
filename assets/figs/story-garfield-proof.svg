@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" class="zf" role="img" aria-label="加菲爾德的梯形：上底 a、下底 b、高 a 加 b，拆成兩個直角三角形和一個斜邊組成的直角三角形，面積算兩次得到 a 平方加 b 平方等於 c 平方">
+<polygon points="70.0,205.0 174.0,205.0 70.0,127.0" class="zf-ln zf-fill"/>
+<polygon points="70.0,127.0 148.0,23.0 70.0,23.0" class="zf-ln zf-fill"/>
+<polygon points="174.0,205.0 148.0,23.0 70.0,127.0" class="zf-ln zf-fill2"/>
+<polygon points="70.0,205.0 174.0,205.0 148.0,23.0 70.0,23.0" class="zf-ln zf-thick"/>
+<polyline points="80.4,205.0 80.4,194.6 70.0,194.6" class="zf-ln zf-thin"/>
+<polyline points="80.4,23.0 80.4,33.4 70.0,33.4" class="zf-ln zf-thin"/>
+<polyline points="78.3,133.2 84.6,124.9 76.2,118.7" class="zf-ln zf-thin"/>
+<text x="122.0" y="225" text-anchor="middle" class="zf-i">b</text>
+<text x="60" y="172.0" text-anchor="end" class="zf-i">a</text>
+<text x="60" y="81.0" text-anchor="end" class="zf-i">b</text>
+<text x="109.0" y="15" text-anchor="middle" class="zf-i">a</text>
+<text x="132.0" y="168.0" class="zf-i zf-tr">c</text>
+<text x="113.0" y="93.0" class="zf-i zf-tr">c</text>
+<text x="245" y="58" class="zf-b">同一個梯形，面積算兩次：</text>
+<text x="245" y="92">整塊梯形 ＝ (a+b)(a+b) ÷ 2</text>
+<text x="245" y="124">兩個藍三角形 ＝ ab ÷ 2 × 2</text>
+<text x="245" y="156">橘三角形 ＝ c × c ÷ 2</text>
+<text x="245" y="196" class="zf-a zf-b zf-l">算完整理：a² + b² = c²</text>
+</svg>

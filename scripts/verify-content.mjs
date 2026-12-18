@@ -226,6 +226,8 @@ for (const c of json('data/notes.json')) if (c.pic) needPic(c.pic, `notes.json $
     const md = path.join('content', s.page.replace(/\/$/, '') + '.md');
     if (!fs.existsSync(path.join(ROOT, md))) err(`stories.json ${s.id} 的全文頁 ${md} 不存在`);
     if (!s.hook || s.hook.length > 80) err(`stories.json ${s.id} 的 hook 要有，而且不超過 80 字`);
+    if (!s.q || s.q.length > 24) err(`stories.json ${s.id} 的 q（大字問題）要有，而且不超過 24 字，手機才放得下`);
+    if (s.pic) needPic(s.pic, `stories.json ${s.id}`);
   }
 }
 (function walk(d) {

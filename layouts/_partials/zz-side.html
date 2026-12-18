@@ -1,0 +1,23 @@
+{{/* 側欄小框（共用元件）：單元卡底下的「數學史小故事」「這個數學用在哪」，以後的影片、延伸閱讀也用這一個，外觀才會一致。
+     規則寫在 docs/side-box.md。用法：
+     {{ partial "zz-side.html" (dict "kind" "story" "q" "大字問題" "hook" "一句引子" "pic" "assets/figs 名稱" "href" "stories/xxx/" "cta" "讀故事") }}
+     kind：story（數學史小故事）、use（這個數學用在哪）、video（影片）。只差標籤文字、小圖示和重點色。
+     有 href：整個框是一個連結，底部一顆「cta →」。有 body（已經轉好的 HTML）：底部一顆「cta」，點了在框裡展開。 */}}
+{{ $kinds := dict
+  "story" (dict "label" "數學史小故事" "icon" `<path d="M3 5.5c2.5-1 5-1 9 1 4-2 6.5-2 9-1v13c-2.5-1-5-1-9 1-4-2-6.5-2-9-1z"/><path d="M12 6.5v13"/>`)
+  "use" (dict "label" "這個數學用在哪" "icon" `<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.6 5.2 3.6 8.5s-1 6.1-3.6 8.5c-2.6-2.4-3.6-5.2-3.6-8.5s1-6.1 3.6-8.5z"/>`)
+  "video" (dict "label" "看影片" "icon" `<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>`) }}
+{{ $k := .kind | default "story" }}{{ $def := index $kinds $k }}
+{{ $label := .label | default $def.label }}
+<aside class="zz-side zz-side--{{ $k }}">
+  {{ with .href }}<a class="zz-side__in" href="{{ . | relURL }}">{{ else }}<div class="zz-side__in">{{ end }}
+    {{ with .pic }}<div class="zz-side__pic" aria-hidden="true">{{ with resources.Get (printf "figs/%s.svg" .) }}{{ .Content | safeHTML }}{{ else }}{{ warnf "找不到附圖 assets/figs/%s.svg" . }}{{ end }}</div>{{ end }}
+    <div class="zz-side__text">
+      <p class="zz-side__badge"><svg viewBox="0 0 24 24" aria-hidden="true">{{ $def.icon | safeHTML }}</svg>{{ $label }}</p>
+      <p class="zz-side__q">{{ .q }}</p>
+      {{ with .hook }}<p class="zz-side__hook">{{ . }}</p>{{ end }}
+      {{ with .href }}<span class="zz-side__cta">{{ $.cta | default "看下去" }} →</span>{{ end }}
+    </div>
+  {{ if .href }}</a>{{ else }}</div>{{ end }}
+  {{ with .body }}<details class="zz-side__more"><summary class="zz-side__cta">{{ $.cta | default "看怎麼算" }}</summary><div class="zz-side__body">{{ . | safeHTML }}</div></details>{{ end }}
+</aside>

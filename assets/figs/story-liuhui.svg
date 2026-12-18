@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" class="zf" role="img" aria-label="圓裡畫著正六邊形，虛線是下一刀切出的正十二邊形，邊越多越貼近圓">
+<circle cx="70" cy="70" r="60" class="zf-fill2 zf-nostroke"/>
+<polygon points="70.0,10.0 122.0,40.0 122.0,100.0 70.0,130.0 18.0,100.0 18.0,40.0" class="zf-bg zf-nostroke"/>
+<polygon points="70.0,10.0 122.0,40.0 122.0,100.0 70.0,130.0 18.0,100.0 18.0,40.0" class="zf-ln zf-fill"/>
+<polygon points="70.0,10.0 100.0,18.0 122.0,40.0 130.0,70.0 122.0,100.0 100.0,122.0 70.0,130.0 40.0,122.0 18.0,100.0 10.0,70.0 18.0,40.0 40.0,18.0" class="zf-ln zf-acc zf-dash"/>
+<circle cx="70" cy="70" r="60" class="zf-ln"/>
+</svg>

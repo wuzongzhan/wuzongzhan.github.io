@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 250" class="zf" role="img" aria-label="方格天花板上的蒼蠅離左牆 3 格、離下牆 5 格，位置寫成 (3, 5)">
+<line x1="60" y1="220" x2="60" y2="40" class="zf-ln zf-thin"/>
+<line x1="90" y1="220" x2="90" y2="40" class="zf-ln zf-thin"/>
+<line x1="120" y1="220" x2="120" y2="40" class="zf-ln zf-thin"/>
+<line x1="150" y1="220" x2="150" y2="40" class="zf-ln zf-thin"/>
+<line x1="180" y1="220" x2="180" y2="40" class="zf-ln zf-thin"/>
+<line x1="210" y1="220" x2="210" y2="40" class="zf-ln zf-thin"/>
+<line x1="240" y1="220" x2="240" y2="40" class="zf-ln zf-thin"/>
+<line x1="60" y1="220" x2="240" y2="220" class="zf-ln zf-thin"/>
+<line x1="60" y1="190" x2="240" y2="190" class="zf-ln zf-thin"/>
+<line x1="60" y1="160" x2="240" y2="160" class="zf-ln zf-thin"/>
+<line x1="60" y1="130" x2="240" y2="130" class="zf-ln zf-thin"/>
+<line x1="60" y1="100" x2="240" y2="100" class="zf-ln zf-thin"/>
+<line x1="60" y1="70" x2="240" y2="70" class="zf-ln zf-thin"/>
+<line x1="60" y1="40" x2="240" y2="40" class="zf-ln zf-thin"/>
+<line x1="150" y1="70" x2="150" y2="220" class="zf-ln zf-acc zf-dash"/>
+<line x1="150" y1="70" x2="60" y2="70" class="zf-ln zf-acc zf-dash"/>
+<line x1="60" y1="220" x2="240" y2="220" class="zf-thick"/>
+<line x1="60" y1="220" x2="60" y2="40" class="zf-thick"/>
+<ellipse cx="139.5" cy="65.0" rx="12.0" ry="6.8" transform="rotate(-30 139.5 65.0)" class="zf-ln zf-thin zf-fill"/><ellipse cx="160.5" cy="65.0" rx="12.0" ry="6.8" transform="rotate(30 160.5 65.0)" class="zf-ln zf-thin zf-fill"/><ellipse cx="150" cy="74" rx="6.8" ry="10.5" class="zf-solid"/><circle cx="150" cy="61.2" r="4.8" class="zf-solid"/>
+<text x="105.0" y="240" text-anchor="middle" class="zf-a zf-b">3 格</text>
+<text x="52" y="150.0" text-anchor="end" class="zf-a zf-b">5 格</text>
+<text x="168" y="56" class="zf-b">(3, 5)</text>
+<text x="52" y="240" text-anchor="end" class="zf-m zf-s">左牆</text>
+<text x="248" y="225" class="zf-m zf-s">下牆</text>
+<text x="340" y="70" class="zf-b">只要兩個數字，</text>
+<text x="340" y="94" class="zf-b">就說得出蒼蠅在哪。</text>
+<text x="340" y="130" class="zf-m zf-s">（蒼蠅是傳說，</text>
+<text x="340" y="148" class="zf-m zf-s">這個想法是真的）</text>
+</svg>

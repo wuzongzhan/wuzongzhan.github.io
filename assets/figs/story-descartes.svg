@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" class="zf" role="img" aria-label="方格天花板上停著一隻蒼蠅，虛線連到兩面牆，用兩個數字就說得出牠的位置">
+<line x1="10" y1="130" x2="10" y2="10" class="zf-ln zf-thin"/>
+<line x1="30" y1="130" x2="30" y2="10" class="zf-ln zf-thin"/>
+<line x1="50" y1="130" x2="50" y2="10" class="zf-ln zf-thin"/>
+<line x1="70" y1="130" x2="70" y2="10" class="zf-ln zf-thin"/>
+<line x1="90" y1="130" x2="90" y2="10" class="zf-ln zf-thin"/>
+<line x1="110" y1="130" x2="110" y2="10" class="zf-ln zf-thin"/>
+<line x1="130" y1="130" x2="130" y2="10" class="zf-ln zf-thin"/>
+<line x1="10" y1="130" x2="130" y2="130" class="zf-ln zf-thin"/>
+<line x1="10" y1="110" x2="130" y2="110" class="zf-ln zf-thin"/>
+<line x1="10" y1="90" x2="130" y2="90" class="zf-ln zf-thin"/>
+<line x1="10" y1="70" x2="130" y2="70" class="zf-ln zf-thin"/>
+<line x1="10" y1="50" x2="130" y2="50" class="zf-ln zf-thin"/>
+<line x1="10" y1="30" x2="130" y2="30" class="zf-ln zf-thin"/>
+<line x1="10" y1="10" x2="130" y2="10" class="zf-ln zf-thin"/>
+<line x1="70" y1="30" x2="70" y2="130" class="zf-ln zf-acc zf-dash"/>
+<line x1="70" y1="30" x2="10" y2="30" class="zf-ln zf-acc zf-dash"/>
+<line x1="10" y1="130" x2="130" y2="130" class="zf-thick"/>
+<line x1="10" y1="130" x2="10" y2="10" class="zf-thick"/>
+<ellipse cx="62.3" cy="27.4" rx="8.8" ry="5.0" transform="rotate(-30 62.3 27.4)" class="zf-ln zf-thin zf-fill"/><ellipse cx="77.7" cy="27.4" rx="8.8" ry="5.0" transform="rotate(30 77.7 27.4)" class="zf-ln zf-thin zf-fill"/><ellipse cx="70" cy="34" rx="5.0" ry="7.7" class="zf-solid"/><circle cx="70" cy="24.6" r="3.5" class="zf-solid"/>
+</svg>

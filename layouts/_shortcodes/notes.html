@@ -2,7 +2,7 @@
      {{< notes grade="g9" >}}：每日重點整理（沒有 order 的卡），最新的排最前面；不給 grade 就列出全部年級。
      {{< notes grade="g3" kind="unit" >}}：單元重點整理（有 order 的卡），依 order 排，卡片底下連到題庫那個單元。
      沒有卡片時什麼都不輸出。年級名稱讀 data/grades.yaml。
-     單元卡如果在 data/stories.json 有對應的故事，卡片正面會多一個「數學史故事」小框，連到故事全文。 */}}
+     單元卡如果在 data/stories.json 有對應的故事，卡片最底下會多一個「數學史小故事」側欄小框（收合時也看得到），連到故事全文。小框用共用元件 _partials/zz-side.html，規則見 docs/side-box.md。 */}}
 {{ $p := .Page }}
 {{ $g := .Get "grade" }}
 {{ $kind := .Get "kind" | default "daily" }}
@@ -30,10 +30,10 @@
   {{ range .points }}<section class="zz-note__pt"><p class="zz-note__h">{{ $p.RenderString .h }}</p><div>{{ $p.RenderString (dict "display" "block") .b }}</div></section>{{ end }}
   {{ with .example }}<div class="zz-callout zz-callout--note"><p class="zz-callout__title">小例子</p><div>{{ $p.RenderString (dict "display" "block") . }}</div></div>{{ end }}
   {{ with .trap }}<div class="zz-callout zz-callout--trap"><p class="zz-callout__title">常見陷阱</p><div>{{ $p.RenderString (dict "display" "block") . }}</div></div>{{ end }}{{ end }}
-  {{ $cid := .id }}{{ range (index site.Data.stories "list") }}{{ if in .units $cid }}<aside class="zz-story"><p class="zz-story__kicker">數學史故事</p><a class="zz-story__title" href="{{ .page | relURL }}">{{ .title }}</a><p class="zz-story__hook">{{ .hook }}</p></aside>{{ end }}{{ end }}
   {{ $more := .practice | default slice }}
   {{ if .bankunit }}{{ $n := partial "zz-unitcount.html" (dict "g" .grade "u" .bankunit) }}{{ if gt $n 0 }}{{ $more = $more | append (dict "t" (printf "到題庫練這個單元（%d 題）" $n) "u" (printf "problems/#%s" (printf "%s-%s" .grade .bankunit | anchorize))) }}{{ end }}{{ end }}
   {{ with $more }}<p class="zz-note__more">{{ range . }}<a class="zz-btn zz-btn--sm" href="{{ .u | relURL }}">{{ .t }}</a>{{ end }}</p>{{ end }}
+  {{ $cid := .id }}{{ range (index site.Data.stories "list") }}{{ if in .units $cid }}{{ partial "zz-side.html" (dict "kind" "story" "q" .q "hook" .hook "pic" .pic "href" .page "cta" (printf "讀故事：%s" (index (split .title "：") 0))) }}{{ end }}{{ end }}
 </article>
 {{ end }}
 </div>

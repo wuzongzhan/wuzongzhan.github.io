@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 235" class="zf" role="img" aria-label="正六邊形、正十二邊形、正二十四邊形依序畫在圓裡，多邊形和圓之間的縫越來越小">
+<circle cx="90" cy="95" r="70" class="zf-fill2 zf-nostroke"/>
+<polygon points="90.0,25.0 150.6,60.0 150.6,130.0 90.0,165.0 29.4,130.0 29.4,60.0" class="zf-bg zf-nostroke"/>
+<polygon points="90.0,25.0 150.6,60.0 150.6,130.0 90.0,165.0 29.4,130.0 29.4,60.0" class="zf-ln zf-acc zf-fill"/>
+<circle cx="90" cy="95" r="70" class="zf-ln"/>
+<text x="90" y="192" text-anchor="middle" class="zf-b">正 6 邊形</text>
+<text x="175" y="100" text-anchor="middle" class="zf-l zf-a zf-b">→</text>
+<circle cx="260" cy="95" r="70" class="zf-fill2 zf-nostroke"/>
+<polygon points="260.0,25.0 295.0,34.4 320.6,60.0 330.0,95.0 320.6,130.0 295.0,155.6 260.0,165.0 225.0,155.6 199.4,130.0 190.0,95.0 199.4,60.0 225.0,34.4" class="zf-bg zf-nostroke"/>
+<polygon points="260.0,25.0 295.0,34.4 320.6,60.0 330.0,95.0 320.6,130.0 295.0,155.6 260.0,165.0 225.0,155.6 199.4,130.0 190.0,95.0 199.4,60.0 225.0,34.4" class="zf-ln zf-acc zf-fill"/>
+<circle cx="260" cy="95" r="70" class="zf-ln"/>
+<text x="260" y="192" text-anchor="middle" class="zf-b">正 12 邊形</text>
+<text x="345" y="100" text-anchor="middle" class="zf-l zf-a zf-b">→</text>
+<circle cx="430" cy="95" r="70" class="zf-fill2 zf-nostroke"/>
+<polygon points="430.0,25.0 448.1,27.4 465.0,34.4 479.5,45.5 490.6,60.0 497.6,76.9 500.0,95.0 497.6,113.1 490.6,130.0 479.5,144.5 465.0,155.6 448.1,162.6 430.0,165.0 411.9,162.6 395.0,155.6 380.5,144.5 369.4,130.0 362.4,113.1 360.0,95.0 362.4,76.9 369.4,60.0 380.5,45.5 395.0,34.4 411.9,27.4" class="zf-bg zf-nostroke"/>
+<polygon points="430.0,25.0 448.1,27.4 465.0,34.4 479.5,45.5 490.6,60.0 497.6,76.9 500.0,95.0 497.6,113.1 490.6,130.0 479.5,144.5 465.0,155.6 448.1,162.6 430.0,165.0 411.9,162.6 395.0,155.6 380.5,144.5 369.4,130.0 362.4,113.1 360.0,95.0 362.4,76.9 369.4,60.0 380.5,45.5 395.0,34.4 411.9,27.4" class="zf-ln zf-acc zf-fill"/>
+<circle cx="430" cy="95" r="70" class="zf-ln"/>
+<text x="430" y="192" text-anchor="middle" class="zf-b">正 24 邊形</text>
+<text x="260" y="222" text-anchor="middle" class="zf-m">橘色的縫，每割一次就變小一點</text>
+</svg>
