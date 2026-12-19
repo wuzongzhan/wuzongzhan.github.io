@@ -8,6 +8,14 @@
    "chapters": [
     "g5-factors"
    ]
+  },
+  {
+   "id": "mizhidao",
+   "name": "謎之島",
+   "url": "/lab/mizhidao/",
+   "chapters": [
+    "g7-integers"
+   ]
   }
  ]
 }
