@@ -2,10 +2,10 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="謎之島第一章「燈塔密室」：糰糰和點點被關在海邊燈塔，六關國一整數與數線題目，讀數線、找中點、找距離、距離和、魔王電梯，湊齊三位數密碼逃出燈塔。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="謎之島第一章「燈塔密室」：糰糰和點點被關在海邊的老燈塔，燈塔的樓層就是一條直立的數線。六關國一整數與數線：讀數線、整數加減、中點、距離、距離和、魔王電梯，湊齊三位數密碼逃出燈塔。">
 <title>謎之島第一章：燈塔密室（國一整數與數線）｜數學腦開發中</title>
-<meta name="claude:search" content="謎之島是數學密室逃脫。第一章燈塔密室把燈塔的樓層當成一條直立的數線，大廳在海平面是 0 樓，地下室是負數。六關依序練讀數線、整數加減、中點、距離、距離和（絕對值）和一題電梯最少按幾次的魔王題，答對的數字湊成門鎖密碼。適合國一整數與數線。">
+<meta name="claude:search" content="謎之島是數學密室逃脫遊戲。第一章燈塔密室是夜晚海邊燈塔的剖面圖，樓層就是一條直立的數線，大廳在海平面是 0 樓，地下室是負數。糰糰和點點在燈塔裡上上下下，六關依序練讀數線、整數加減、中點、距離、距離和和一題電梯最少按幾次的魔王題，答對的數字湊成門鎖密碼 886。像視覺小說加解謎，適合國一整數與數線。">
 <script>
 (function(){var t=null;try{t=localStorage.getItem('wc-color-theme');}catch(e){}
 var dark=t?t==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
@@ -13,202 +13,312 @@ if(dark)document.documentElement.classList.add('dark');
 var R=document.documentElement;function sync(){var v=R.getAttribute('data-theme');if(v==='dark')R.classList.add('dark');else if(v==='light')R.classList.remove('dark');}sync();new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['data-theme']});})();
 </script>
 <style>
-:root{--bg:#fbf8f0;--grid:rgba(30,64,175,.07);--card:#fff;--soft:#f3eee2;--line:#e2dac8;--ink:#1e2a4a;--muted:#56607a;
---primary:#1d4ed8;--on-primary:#fff;--hl:#fde68a;--good:#15803d;--bad:#b91c1c;
---sky:#e8f0ff;--sea:#cfe3f5;--sea2:#a9cbe9;--wall:#fffdf8;--wall2:#f1e9d8;--stripe:#e45b4f;--lamp:#f6c445;--tick:#8d97ad}
-html.dark{--bg:#0e1322;--grid:rgba(148,170,230,.05);--card:#161d30;--soft:#1c2439;--line:#2b3550;--ink:#e9edf6;--muted:#a3aec6;
---primary:#9db4ff;--on-primary:#0b1020;--hl:#ffd66b;--good:#5bd38a;--bad:#ff8a8a;
---sky:#141b2e;--sea:#16304d;--sea2:#1d4166;--wall:#232c45;--wall2:#1b2338;--stripe:#c2483e;--lamp:#ffd66b;--tick:#6f7a95}
+:root{--paper:#fbf8f0;--grid:rgba(30,64,175,.07);--card:#fff;--soft:#f3eee2;--line:#e2dac8;--ink:#1e2a4a;--muted:#56607a;
+--primary:#1d4ed8;--on-primary:#fff;--hl:#fde68a;--good:#15803d;--bad:#b91c1c;--tick:#8d97ad;--stripe:#d9473b;--sea2:#8fbbe3}
+html.dark{--paper:#0e1322;--grid:rgba(148,170,230,.05);--card:#161d30;--soft:#1c2439;--line:#2b3550;--ink:#e9edf6;--muted:#a3aec6;
+--primary:#9db4ff;--on-primary:#0b1020;--hl:#ffd66b;--good:#5bd38a;--bad:#ff8a8a;--tick:#6f7a95;--stripe:#ff7b6e;--sea2:#2a5c8c}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
-body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;min-height:100vh}
-.wrap{max-width:720px;margin:0 auto;padding:12px 12px 40px}
-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.45rem;margin:4px 0}
-h1 small{font-size:.75rem;color:var(--muted);font-weight:400;margin-left:6px}
-.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:.85rem;cursor:pointer}
+html,body{margin:0;height:100%;overflow:hidden;background:#070c1f;color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-tap-highlight-color:transparent}
 a{color:var(--primary)}
-.bag{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 10px}
-.code{display:flex;gap:4px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px 10px;font-size:.8rem;color:var(--muted)}
-.code i{font-style:normal;width:26px;height:30px;border-radius:7px;background:var(--soft);border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;color:var(--ink);font-variant-numeric:tabular-nums}
-.code i.on{background:var(--hl);border:1px solid var(--lamp);color:#1e2a4a}
-.item{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:.8rem;color:var(--muted)}
-.item.on{color:var(--ink);border-color:var(--lamp);background:color-mix(in srgb,var(--hl) 35%,var(--card))}
-.dots{display:flex;gap:5px;margin-left:auto}
-.dots b{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:.72rem;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600}
-.dots b.done{background:var(--good);border-color:var(--good);color:#fff}
-.dots b.cur{border:2px solid var(--primary);color:var(--primary)}
-.main{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:start}
-.tower{position:sticky;top:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px}
-.tower svg{display:block;width:100%;height:auto}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.95rem;line-height:1.6;min-width:0}
-.card h2{margin:0 0 4px;font-size:1.12rem;font-family:"Noto Serif TC",serif}
-.card h2 small{font-size:.75rem;color:var(--muted);font-weight:400;margin-left:6px;font-family:system-ui,sans-serif}
-.talk{display:flex;gap:8px;align-items:flex-start;margin:8px 0}
-.talk img{width:52px;height:52px;object-fit:contain;flex:none}
-.talk p{margin:0;background:var(--soft);border-radius:10px;padding:6px 9px}
-.talk p b{display:block;font-size:.75rem;color:var(--muted)}
-.narr{margin:8px 0;color:var(--muted)}
-.q{margin:10px 0 6px;padding:8px 10px;border-left:4px solid var(--primary);background:color-mix(in srgb,var(--primary) 7%,var(--card));border-radius:0 10px 10px 0;font-weight:600}
-.ans{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0}
-.ans input{width:7.5em;font-size:1.15rem;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
-.ans .unit{color:var(--muted);font-size:.9rem}
-.btn{border:0;border-radius:10px;padding:9px 14px;font-size:.95rem;font-weight:700;cursor:pointer;background:var(--primary);color:var(--on-primary)}
-.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:600}
-.btn.sm{padding:7px 10px;font-size:.9rem}
-.fb{margin:8px 0;padding:8px 10px;border-radius:10px;font-size:.92rem}
-.fb.no{background:color-mix(in srgb,var(--bad) 10%,var(--card));border:1px solid color-mix(in srgb,var(--bad) 35%,var(--line))}
-.fb.ok{background:color-mix(in srgb,var(--good) 12%,var(--card));border:1px solid color-mix(in srgb,var(--good) 40%,var(--line))}
-.fb b.hl{background:var(--hl);color:#1e2a4a;padding:0 4px;border-radius:4px}
-.sol{margin:10px 0 4px;padding:10px 12px;background:var(--soft);border-radius:12px}
-.sol h3{margin:0 0 4px;font-size:.95rem}
-.sol p{margin:4px 0}
+.game{position:fixed;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.scene{position:relative;overflow:hidden;background:#0a1230;min-height:0}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* 對話框：亮色是方格筆記本，暗色是夜讀 */
+.dlg{height:clamp(250px,42vh,340px);height:clamp(250px,42dvh,340px);overflow:auto;background:var(--paper);
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;
+border-top:3px solid #1b2440;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.dlg .in{max-width:620px;margin:0 auto}
+@media (min-width:880px) and (min-aspect-ratio:5/4){
+.game{grid-template-columns:minmax(0,1fr) 420px;grid-template-rows:minmax(0,1fr)}
+.dlg{height:auto;border-top:0;border-left:3px solid #1b2440;display:flex;flex-direction:column;justify-content:center;padding:24px 22px}
+.dlg .in{width:100%}}
+.ln{display:flex;gap:10px;align-items:flex-start}
+.ln img{width:64px;height:64px;object-fit:contain;flex:none}
+.ln .nm{display:inline-block;font-size:.78rem;font-weight:700;color:#fff;background:#2563eb;border-radius:999px;padding:1px 10px;margin-bottom:4px}
+.ln.dian .nm{background:#d9667c}
+.tx{font-size:1.04rem;line-height:1.7}
+.ln.narr .tx{color:var(--muted)}
+.sign{flex:1;padding:10px 14px;border:2px solid #b08a4a;border-radius:6px;background:#f6ecd6;color:#4a3820;font-family:"Noto Serif TC","Songti TC",serif;box-shadow:inset 0 0 0 3px #f6ecd6,inset 0 0 0 4px #c9a86a}
+html.dark .sign{background:#2b2416;color:#f1e3c2;border-color:#8a6b34;box-shadow:inset 0 0 0 3px #2b2416,inset 0 0 0 4px #6e552a}
+.nx{text-align:right;color:var(--muted);font-size:.8rem;margin-top:6px}
+.tap{cursor:pointer;user-select:none;-webkit-user-select:none}
+.qq{font-weight:700;font-size:1.02rem;line-height:1.55;margin:0 0 8px;padding:8px 11px;border-left:4px solid var(--primary);background:color-mix(in srgb,var(--primary) 8%,var(--card));border-radius:0 10px 10px 0}
+.hint{display:flex;gap:8px;align-items:flex-start;font-size:.93rem;line-height:1.55;margin:0 0 8px}
+.hint[hidden]{display:none}
+.hint img{width:40px;height:40px;object-fit:contain;flex:none}
+.hint p{margin:0;background:var(--card);border-radius:10px;padding:6px 10px;border:1px solid color-mix(in srgb,var(--bad) 35%,var(--line))}
+.disp{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.dv{flex:1;min-width:0;height:48px;display:flex;align-items:center;justify-content:flex-end;padding:0 14px;font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;background:var(--card);border:2px solid var(--line);border-radius:12px}
+.dv .ph{font-size:.95rem;font-weight:400;color:var(--muted)}
+.dv.lock{justify-content:center;gap:8px;background:#2a1d10;border-color:#7a5a2c}
+.dv.lock i{font-style:normal;width:38px;height:38px;border-radius:8px;background:#120c04;color:#ffcf6b;display:flex;align-items:center;justify-content:center;border:1px solid #000}
+.dv.ok{border-color:var(--good);color:var(--good)}
+.dv.no{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.du{color:var(--muted);min-width:1.4em}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.keys button{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.2rem;font-weight:700;cursor:pointer;box-shadow:0 2px 0 var(--line);font-family:inherit}
+.keys button:active{transform:translateY(2px);box-shadow:none}
+.keys button:disabled{opacity:.35}
+.keys .go{grid-row:span 2;height:auto;background:var(--primary);color:var(--on-primary);border:0;font-size:1rem;box-shadow:0 2px 0 color-mix(in srgb,var(--primary) 55%,#000)}
+.keys .z{grid-column:span 3}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{flex:1 1 140px;min-height:46px;border-radius:12px;border:0;background:var(--primary);color:var(--on-primary);font-weight:700;font-size:1rem;cursor:pointer;padding:0 14px;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{flex:none;min-height:40px;font-size:.88rem;padding:0 10px}
+button:focus-visible,a:focus-visible{outline:3px solid #f2b630;outline-offset:2px}
+/* 場景上的小抬頭 */
+.hud{position:absolute;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));display:flex;gap:6px;align-items:center;pointer-events:none;z-index:3}
+.hud>*{pointer-events:auto}
+.chip{background:rgba(8,14,36,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);color:#e9edf6;border-radius:999px;padding:5px 11px;font-size:.82rem;white-space:nowrap}
+.bag{margin-left:auto;display:flex;gap:4px;align-items:center;padding:4px 8px}
+.lock{display:flex;gap:3px;margin-right:4px}
+.lock i{width:21px;height:25px;border-radius:5px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;color:#8792ad}
+.lock i.on{background:#ffd66b;color:#2a1f05;border-color:#ffd66b;box-shadow:0 0 10px rgba(255,214,107,.6)}
+.it{width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:#4f5a78}
+.it.on{color:#ffd66b}
+.it svg{width:19px;height:19px}
+.menu{width:34px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.menu svg{width:18px;height:18px}
+.got{animation:got .7s ease-out}
+@keyframes got{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
+/* 電梯面板：上下按鈕排成一直行 */
+.liftp{position:absolute;right:10px;top:50%;transform:translateY(-46%);width:112px;padding:10px 8px;border-radius:16px;background:linear-gradient(#3a4256,#252b3b);border:2px solid #59627a;box-shadow:0 8px 24px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;gap:8px;color:#e9edf6;z-index:3}
+.liftp[hidden]{display:none}
+.lp-scr{width:100%;background:#120c04;border-radius:8px;padding:5px 4px;text-align:center;color:#ffb648;font-variant-numeric:tabular-nums;border:1px solid #000}
+.lp-scr b{display:block;font-size:1.6rem;line-height:1.15;text-shadow:0 0 8px rgba(255,170,60,.7)}
+.lp-scr span{font-size:.7rem;color:#d79a45}
+.lp-b{width:58px;height:58px;border-radius:50%;border:3px solid #b8913f;background:radial-gradient(circle at 40% 35%,#fff3cf,#d9b25c 60%,#a5802f);color:#3a2a08;font-weight:800;line-height:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 0 #6b5220;font-family:inherit;padding:0}
+.lp-b b{font-size:1.05rem}
+.lp-b small{font-size:.66rem;font-weight:700;margin-top:2px}
+.lp-b:active{transform:translateY(2px);box-shadow:0 1px 0 #6b5220}
+.lp-r{background:none;border:1px solid #59627a;color:#c9d1e6;border-radius:8px;font-size:.74rem;padding:4px 8px;cursor:pointer;font-family:inherit}
+.lp-t{font-size:.68rem;color:#a3aec6;text-align:center;word-break:break-all;line-height:1.35;font-variant-numeric:tabular-nums}
+.lp-m{font-size:.74rem;text-align:center;min-height:1em;line-height:1.3}
+.lp-m .ok{color:#7cf0a8;font-weight:700}.lp-m .bad{color:#ff9a8a}
+.liftp.no{animation:shake .35s}
+/* 開場 */
+.title{position:fixed;inset:0;z-index:15;display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(rgba(4,8,24,0) 25%,rgba(4,8,24,.9) 75%)}
+.title[hidden]{display:none}
+.tcard{max-width:420px;width:100%;text-align:center;color:#e9edf6}
+.tcard .kick{margin:0;color:#ffd66b;font-size:.9rem;letter-spacing:.06em}
+.tcard h1{margin:4px 0 2px;font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(2.2rem,9vw,3.2rem);line-height:1.1}
+.tcard .sub{margin:0 0 16px;color:#a3aec6}
+.tcard .btn{width:100%;min-height:52px;font-size:1.1rem;background:#ffd66b;color:#2a1f05}
+.tcard .tip{font-size:.78rem;color:#7d88a6;margin:10px 0 0}
+/* 解法筆記、選單 */
+.sheet,.menuov{position:fixed;inset:0;z-index:20;background:rgba(4,8,24,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden],.menuov[hidden]{display:none}
+.sheet-in,.menu-in{width:100%;max-width:640px;max-height:86vh;max-height:86dvh;overflow:auto;background:var(--paper);
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;
+border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));color:var(--ink);line-height:1.7;box-shadow:0 -8px 30px rgba(0,0,0,.35)}
+.sheet h3,.menu-in h3{margin:0 0 6px;font-family:"Noto Serif TC",serif;font-size:1.15rem}
+.sheet p{margin:6px 0}
 .fig{margin:8px 0;overflow-x:auto}
-.fig svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
-.lift{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0;padding:8px;border:1px dashed var(--line);border-radius:12px}
-.lift .now{font-weight:800;font-size:1.05rem;min-width:9em}
-.lift .trail{flex-basis:100%;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.note{font-size:.8rem;color:var(--muted);margin-top:18px;line-height:1.6}
-.overlay{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 82%,transparent);display:flex;align-items:center;justify-content:center;z-index:10;padding:14px;overflow:auto}
-.overlay[hidden]{display:none}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;max-width:400px;max-height:calc(100vh - 28px);overflow:auto;margin:auto;box-shadow:0 6px 24px rgba(0,0,0,.12);font-size:.95rem;line-height:1.6}
-.panel h2{margin:0 0 6px;font-size:1.2rem;font-family:"Noto Serif TC",serif}
-.big{display:block;width:100%;margin-top:10px;padding:10px;border:0;border-radius:12px;background:var(--primary);color:var(--on-primary);font-size:1rem;font-weight:700;cursor:pointer}
-.big.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-@media (max-width:420px){.main{grid-template-columns:76px 1fr;gap:8px}.card{padding:10px 11px}.talk img{width:44px;height:44px}}
-@media (prefers-reduced-motion:no-preference){.pulse{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}}
+.fig svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.menu-in .btn{width:100%;margin-top:8px}
+.menu-in .note{font-size:.8rem;color:var(--muted);margin:12px 0 0}
+/* 場景裡的動畫 */
+.room{fill:#1d2540;transition:fill .9s}.room.b{fill:#161d33}
+.lit .room{fill:#f4e8cf}.lit .room.b{fill:#d8dee4}
+.slab{fill:#4a3627;transition:fill .9s}.lit .slab{fill:#8a5d3b}
+.win{fill:#28324f;transition:fill .9s}.lit .win{fill:#ffd66b}
+.shaft{fill:#141a2c;transition:fill .9s}.lit .shaft{fill:#cdc4b1}
+.sd{fill:none;stroke:#323b58}.lit .sd{stroke:#9a8f78}
+.ladder{stroke:#343e5c}.lit .ladder{stroke:#9b7a52}
+#dark{transition:opacity 1.2s}
+#dawn,#lampGlow,#beam{transition:opacity 2s}
+#ruler,#here{transition:opacity .6s}
+.waves{animation:wave 7s linear infinite}
+@keyframes wave{to{transform:translateX(-120px)}}
+.tw{animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.12}}
+.sweep{animation:sweep 6s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+.bub{animation:bub 6s linear infinite;opacity:0}
+@keyframes bub{0%{transform:translateY(0);opacity:0}20%{opacity:.7}100%{transform:translateY(-230px);opacity:0}}
+.walk image{animation:bob .3s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-4px)}}
+.glow{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+.fx{font-weight:900;paint-order:stroke;stroke:#0a1230;stroke-linejoin:round;animation:fxup 1.9s ease-out forwards}
+@keyframes fxup{0%{opacity:0;transform:translateY(8px)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.waves,.tw,.sweep,.bub,.walk image,.glow,.got,.dv.no,.liftp.no{animation:none}.fx{animation-duration:2.2s}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>燈塔密室<small>謎之島 · 第一章 · 國一整數與數線</small></h1>
-    <div class="row" style="margin:0">
-      <button class="iconbtn" id="restart" type="button">重新開始</button>
-      <button class="iconbtn" id="themeBtn" type="button">切換深淺</button>
+<div class="game">
+  <div class="scene" id="scene">
+    <svg id="world" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="夜晚海邊燈塔的剖面圖，樓層像一條直立的數線，大廳是 0 樓，地下室是負數"></svg>
+    <div class="hud">
+      <div class="chip" id="lvl">燈塔密室</div>
+      <div class="chip bag" aria-label="門鎖密碼和道具">
+        <span class="lock" id="lock"><i>?</i><i>?</i><i>?</i></span>
+        <span class="it" id="it0" title="手電筒"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="9" width="10" height="6" rx="1.5"/><path d="M12 8l7-3v14l-7-3z"/><circle cx="21.5" cy="12" r="1.5"/></svg></span>
+        <span class="it" id="it1" title="鑰匙"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="7" cy="12" r="4"/><path d="M11 12h11M18 12v4M21 12v3"/></svg></span>
+        <span class="it" id="it2" title="電梯卡"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="6" y="9" width="6" height="4" rx="1" fill="#0a1230"/></svg></span>
+      </div>
+      <button class="chip menu" id="menuBtn" type="button" aria-label="選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
-  </header>
-
-  <div class="bag">
-    <div class="code" aria-label="門鎖密碼">門鎖 <i id="c0">?</i><i id="c1">?</i><i id="c2">?</i></div>
-    <span class="item" id="it-light">手電筒</span>
-    <span class="item" id="it-key">鑰匙</span>
-    <span class="item" id="it-card">電梯卡</span>
-    <div class="dots" id="dots" aria-label="關卡進度"></div>
+    <div class="liftp" id="liftp" hidden aria-label="電梯面板">
+      <div class="lp-scr"><b id="lpF">0</b><span id="lpN">按了 0 次</span></div>
+      <button class="lp-b" id="lpU" type="button" aria-label="上 3 層"><b>▲</b><small>上 3 層</small></button>
+      <button class="lp-b" id="lpD" type="button" aria-label="下 5 層"><b>▼</b><small>下 5 層</small></button>
+      <button class="lp-r" id="lpR" type="button">回 0 樓重按</button>
+      <div class="lp-t" id="lpT">0</div>
+      <div class="lp-m" id="lpM"></div>
+    </div>
   </div>
-
-  <div class="main">
-    <div class="tower" aria-label="燈塔樓層圖"><svg id="tower" viewBox="0 0 100 470" role="img" aria-label="燈塔像一條直立的數線，大廳是 0 樓"></svg></div>
-    <div class="card" id="card" aria-live="polite"></div>
-  </div>
-
-  <p class="note">進度只存在這台裝置的瀏覽器，不會傳到任何地方。<br>
-  <a href="https://wuzongzhan.github.io/courses/g7-math/integers/">國一整數與數線闖關</a>・<a href="https://wuzongzhan.github.io/courses/adventure/">闖關冒險地圖</a>・<a href="https://wuzongzhan.github.io/">數學腦開發中首頁</a></p>
+  <div class="dlg" id="dlg" aria-live="polite"></div>
 </div>
 
-<div class="overlay" id="ov" hidden><div class="panel" id="panel"></div></div>
+<div class="title" id="title">
+  <div class="tcard">
+    <p class="kick">謎之島 · 第一章</p>
+    <h1>燈塔密室</h1>
+    <p class="sub">國一整數與數線 · 六關和一道門</p>
+    <button class="btn" id="startBtn" type="button">開始</button>
+    <p class="tip">進度只存在這台裝置的瀏覽器，不會傳到任何地方。</p>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" hidden><div class="sheet-in"><div id="sheetBody"></div><div class="acts"><button class="btn" id="sheetClose" type="button">收起筆記</button></div></div></div>
+
+<div class="menuov" id="menu" hidden><div class="menu-in">
+  <h3>選單</h3>
+  <button class="btn alt" id="themeBtn" type="button">切換深淺色</button>
+  <button class="btn alt" id="restart" type="button">從第 1 關重新開始</button>
+  <a class="btn alt" href="/courses/g7-math/integers/">國一整數與數線闖關</a>
+  <a class="btn alt" href="/courses/adventure/">回闖關冒險地圖</a>
+  <button class="btn" id="menuClose" type="button">回到燈塔</button>
+  <p class="note">進度只存在這台裝置的瀏覽器，不會傳到任何地方。</p>
+</div></div>
 
 <script>
 (function () {
   'use strict';
-  var IMG = 'https://wuzongzhan.github.io/media/characters/';
+  var IMG = '/media/characters/';
+  function pic(n) { return IMG + n + '.webp'; }
   var KEY = 'zz-lab-mizhidao-c1';
-  var LO = -6, HI = 10;           /* 燈塔的樓層：地下 6 樓到 10 樓 */
-
-  function fmt(n) { return n < 0 ? '−' + (-n) : String(n); }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function talk(who, pose, text) {
-    return '<div class="talk"><img src="' + IMG + (who === 'tuan' ? 'tuantuan-' : 'diandian-') + pose + '.webp" alt="" width="52" height="52" onerror="this.remove()">' +
-      '<p><b>' + (who === 'tuan' ? '糰糰' : '點點') + '</b>' + text + '</p></div>';
+  var NS = 'http://www.w3.org/2000/svg';
+  /* 燈塔：地下 6 樓到 11 樓，一層 48 單位高 */
+  var LO = -6, HI = 11, FH = 48, Y0 = 230;
+  function top(f) { return Y0 + (HI - f) * FH; }
+  function bot(f) { return top(f) + FH; }
+  function mid(f) { return top(f) + FH / 2; }
+  var SEA = bot(0), WATER = SEA + 10, BOT = bot(LO) + 56, RUL = 452;
+  var NORMX = 330, LADX = 356, CARX = 229, DOORX = 374, OUTX = 444;
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) { n = Math.round(n); return n < 0 ? '−' + (-n) : String(n); }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, RM ? Math.min(ms, 60) : ms); }); }
+  function tween(ms, fn) {
+    return new Promise(function (res) {
+      if (RM || ms <= 0) { fn(1); res(); return; }
+      var t0 = performance.now();
+      function step(t) {
+        var p = Math.min(1, (t - t0) / ms), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        fn(e);
+        if (p < 1) requestAnimationFrame(step); else res();
+      }
+      requestAnimationFrame(step);
+    });
   }
-  function narr(t) { return '<p class="narr">' + t + '</p>'; }
-  /* 學生可以打 -4、−4、－4、負4 */
-  function parse(s) {
-    s = String(s).trim().replace(/\s+/g, '').replace(/[−－–—]/g, '-').replace(/^負/, '-').replace(/[樓層個次]$/, '');
-    s = s.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); });
-    if (!/^[-+]?\d+$/.test(s)) return null;
-    return parseInt(s, 10);
-  }
+  function rnd(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
 
-  /* ---------- 橫的數線小圖（解法用） ---------- */
+  /* ---------- 存檔 ---------- */
+  function fresh() { return { lv: 0, step: 0, done: [], helped: [], tries: 0, escaped: false, lift: [0], seen: false }; }
+  var S = (function () { try { var o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o.lv === 'number') return Object.assign(fresh(), o); } catch (e) {} return fresh(); })();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+  /* ---------- 解法裡的橫數線 ---------- */
   function line(o) {
     var W = 520, P = 22, min = o.min, max = o.max, u = (W - 2 * P) / (max - min), Y = o.y || 70, H = o.h || 110;
     function X(v) { return P + (v - min) * u; }
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.label || '數線') + '">';
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (o.label || '數線') + '">';
     s += '<line x1="' + (P - 8) + '" y1="' + Y + '" x2="' + (W - P + 8) + '" y2="' + Y + '" stroke="var(--ink)" stroke-width="1.6"/>';
     s += '<path d="M' + (W - P + 8) + ' ' + Y + ' l-7 -4 v8 z" fill="var(--ink)"/>';
-    (o.bands || []).forEach(function (b) {
-      s += '<rect x="' + X(b[0]) + '" y="' + (Y - 7) + '" width="' + (X(b[1]) - X(b[0])) + '" height="14" rx="5" fill="' + b[2] + '" opacity=".35"/>';
-    });
+    (o.bands || []).forEach(function (b) { s += '<rect x="' + X(b[0]) + '" y="' + (Y - 7) + '" width="' + (X(b[1]) - X(b[0])) + '" height="14" rx="5" fill="' + b[2] + '" opacity=".35"/>'; });
     var step = o.every || 1;
     for (var v = min; v <= max; v++) {
       var big = v % step === 0 || (o.show || []).indexOf(v) >= 0;
       s += '<line x1="' + X(v) + '" y1="' + (Y - (big ? 6 : 4)) + '" x2="' + X(v) + '" y2="' + (Y + (big ? 6 : 4)) + '" stroke="var(--tick)" stroke-width="1.2"/>';
       if (big) s += '<text x="' + X(v) + '" y="' + (Y + 22) + '" text-anchor="middle" font-size="13" fill="var(--muted)">' + fmt(v) + '</text>';
     }
-    (o.arcs || []).forEach(function (a, i) {
-      var x1 = X(a[0]), x2 = X(a[1]), up = a[3] !== 'down', hgt = Math.min(48, 14 + Math.abs(x2 - x1) * 0.18), my = up ? Y - hgt : Y + hgt + 6;
-      var col = a[4] || 'var(--primary)';
+    (o.arcs || []).forEach(function (a) {
+      var x1 = X(a[0]), x2 = X(a[1]), up = a[3] !== 'down', hgt = Math.min(48, 14 + Math.abs(x2 - x1) * 0.18), my = up ? Y - hgt : Y + hgt + 6, col = a[4] || 'var(--primary)';
       s += '<path d="M' + x1 + ' ' + Y + ' Q' + ((x1 + x2) / 2) + ' ' + (up ? Y - 2 * hgt : Y + 2 * hgt) + ' ' + x2 + ' ' + Y + '" fill="none" stroke="' + col + '" stroke-width="2"/>';
       var dir = x2 > x1 ? -1 : 1;
-      s += '<path d="M' + x2 + ' ' + Y + ' l' + (dir * 7) + ' ' + (up ? -5 : 5) + ' l' + (dir * 1) + ' ' + (up ? 8 : -8) + ' z" fill="' + col + '"/>';
+      s += '<path d="M' + x2 + ' ' + Y + ' l' + (dir * 7) + ' ' + (up ? -5 : 5) + ' l' + dir + ' ' + (up ? 8 : -8) + ' z" fill="' + col + '"/>';
       if (a[2]) s += '<text x="' + ((x1 + x2) / 2) + '" y="' + (my + (up ? -4 : 12)) + '" text-anchor="middle" font-size="13" font-weight="700" fill="' + col + '">' + a[2] + '</text>';
     });
     (o.dots || []).forEach(function (d) {
-      s += '<circle cx="' + X(d[0]) + '" cy="' + Y + '" r="' + (d[3] || 6) + '" fill="' + (d[1] || 'var(--primary)') + '" stroke="var(--card)" stroke-width="2"/>';
+      s += '<circle cx="' + X(d[0]) + '" cy="' + Y + '" r="' + (d[3] || 6) + '" fill="' + (d[1] || 'var(--primary)') + '" stroke="var(--paper)" stroke-width="2"/>';
       if (d[2]) s += '<text x="' + X(d[0]) + '" y="' + (Y + 40) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="' + (d[1] || 'var(--primary)') + '">' + d[2] + '</text>';
     });
-    (o.cross || []).forEach(function (v) {
-      s += '<path d="M' + (X(v) - 8) + ' ' + (Y - 8) + ' l16 16 M' + (X(v) + 8) + ' ' + (Y - 8) + ' l-16 16" stroke="var(--bad)" stroke-width="2.4"/>';
-    });
+    (o.cross || []).forEach(function (v) { s += '<path d="M' + (X(v) - 8) + ' ' + (Y - 8) + ' l16 16 M' + (X(v) + 8) + ' ' + (Y - 8) + ' l-16 16" stroke="var(--bad)" stroke-width="2.4"/>'; });
     if (o.sea != null) s += '<text x="' + X(o.sea) + '" y="' + (Y - 14) + '" text-anchor="middle" font-size="11" fill="var(--muted)">海平面</text>';
     return '<div class="fig">' + s + '</svg></div>';
   }
 
-  /* ---------- 關卡 ---------- */
+  /* ---------- 六關 ---------- */
+  var INTRO = [
+    { w: 'narr', t: '糰糰和點點划著小船，在霧裡找到了謎之島。島邊立著一座不會亮的老燈塔。' },
+    { w: 'tuan', p: 'wave', t: '你看，燈塔外牆上刻著樓層刻度！大廳在海平面，是 0 樓；往上是正的，地下室是負的。' },
+    { w: 'dian', p: 'cheer', t: '那這座燈塔就是一條直立的數線嘛。門開著，進去看看！' }
+  ];
   var LEVELS = [
     {
-      name: '讀數線', at: 0,
-      story: function () {
-        return narr('大廳一片漆黑。牆上掛著燈塔的樓層圖（就是左邊那張），被海水泡糊了，只看得清楚 <b>0</b> 和 <b>3</b> 兩個號碼。') +
-          talk('dian', 'ruler', '圖上畫了一支發亮的手電筒。樓層每格都一樣高，先算一格是幾層。');
-      },
+      name: '讀數線', at: 0, cam: [0, 11], coach: 'dian',
+      story: [
+        { w: 'narr', t: '兩個人一踏進大廳，背後的大門「砰」一聲關上，燈塔裡一片漆黑。門上亮起一個<b>三位數密碼鎖</b>。' },
+        { w: 'narr', t: '外牆的刻度被海水泡糊了，只看得清楚 <b>0</b> 和 <b>3</b>。' },
+        { w: 'tuan', p: 'think', t: '地下室那邊有東西在發光，好像是手電筒！' },
+        { w: 'dian', p: 'ruler', t: '刻度每格一樣長。先看 0 到 3 有幾格，就知道一格是幾層。' }
+      ],
       steps: [{
-        q: '手電筒在第幾樓？', unit: '樓', ans: -4,
-        hints: { '4': '手電筒畫在 0 樓的<b>下面</b>。海平面以下的地下室要記成負數。', '-3': '從 0 往下一格一格數到手電筒，再數一次。', '-5': '從 0 往下一格一格數到手電筒，再數一次。' },
-        hint: '0 到 3 之間有 3 格，所以一格就是 1 層。從 0 往下數到手電筒有幾格？'
+        q: '發光的手電筒在第幾樓？', unit: '樓', ans: -4,
+        hints: { '4': '發光的地方在 0 的<b>下面</b>，海平面以下的地下室要記成負數。', '3': '3 是看得清楚的那個刻度。手電筒在 0 的下面，往下數。', '-3': '從 0 往下一格一格數到發光的地方，再數一次。', '-5': '從 0 往下一格一格數到發光的地方，再數一次。' },
+        hint: '0 到 3 之間有 3 格，所以一格是 1 層。從 0 往下數到發光的地方有幾格？'
       }],
       sol: function () {
-        return '<p>0 到 3 中間隔了 3 格，所以一格代表 1 層。手電筒在 0 的下面第 4 格，海平面以下記成負數，所以是 <b>−4 樓</b>。</p>';
+        return '<p>0 到 3 中間隔了 3 格，所以一格代表 1 層。手電筒在 0 的下面第 4 格，海平面以下記成負數，所以是 <b>−4 樓</b>。</p>' +
+          line({ min: -5, max: 4, every: 1, bands: [], dots: [[0, 'var(--muted)', '大廳 0'], [3, 'var(--muted)', '3'], [-4, 'var(--good)', '手電筒']], arcs: [[0, -4, '往下 4 格', 'up', 'var(--stripe)']], h: 120, label: '從 0 往下 4 格是 −4' });
       },
-      reward: '拿到<b class="hl">手電筒</b>。手電筒一照，樓層圖上的號碼全部亮了起來。'
+      after: async function () {
+        await walk([0, -4]);
+        drawProps(); gotItem(0);
+        lightsOn();
+        await sleep(700);
+      },
+      reward: [{ w: 'tuan', p: 'cheer', t: '拿到手電筒了！' }, { w: 'narr', t: '手電筒一照，牆上的開關「喀」一聲，燈塔裡的燈全亮了，刻度上的號碼也清清楚楚。' }]
     },
     {
-      name: '爬樓梯', at: -4,
-      story: function () {
-        return narr('你們摸黑走到 −4 樓，撿起手電筒。地板上刻著一行字：') +
-          '<p class="narr" style="color:var(--ink)">「從這裡往上爬 <b>15</b> 層，再往下走 <b>3</b> 層，第一位密碼就在那裡。」</p>' +
-          talk('tuan', 'think', '往上是加、往下是減。我們會停在幾樓？');
-      },
+      name: '爬樓梯', at: -4, cam: [3.5, 18], coach: 'tuan',
+      story: [
+        { w: 'narr', t: '−4 樓的地板上，刻著一行字：' },
+        { w: 'sign', t: '從這裡往上爬 15 層，再往下走 3 層，第一位密碼就在那裡。' },
+        { w: 'tuan', p: 'think', t: '往上是加、往下是減。我們會停在幾樓？' }
+      ],
       steps: [{
         q: '從 −4 樓往上 15 層、再往下 3 層，會到幾樓？', unit: '樓', ans: 8,
-        hints: { '11': '−4 往上 15 層是 11 樓沒錯，可是還要<b>再往下走 3 層</b>。', '14': '往下走是<b>減</b> 3，不是加 3。', '16': '起點是 <b>−4</b> 樓，不是 4 樓。', '-8': '往上是加：(−4) + 15 是正的。', '18': '起點是 <b>−4</b> 樓，不是 4 樓；往下走是減 3。' },
+        hints: { '11': '−4 往上 15 層是 11 樓沒錯，可是還要<b>再往下走 3 層</b>。', '14': '往下走是<b>減</b> 3，不是加 3。', '16': '起點是 <b>−4</b> 樓，不是 4 樓。', '18': '起點是 <b>−4</b> 樓，不是 4 樓；往下走是減 3。', '-8': '往上是加：(−4) + 15 是正的。' },
         hint: '列成一個算式：(−4) + 15 − 3。先算 (−4) + 15。'
       }],
       sol: function () {
         return '<p>(−4) + 15 − 3 = 11 − 3 = <b>8</b>。先從 −4 爬到 0 要 4 層，剩下 11 層到 11 樓，再往下 3 層到 8 樓。</p>' +
-          line({ min: -5, max: 12, every: 1, show: [], arcs: [[-4, 11, '+15'], [11, 8, '−3', 'down', 'var(--stripe)']], dots: [[-4, 'var(--muted)'], [8, 'var(--good)']], sea: 0, h: 120, label: '從 −4 往上 15 到 11，再往下 3 到 8' });
+          line({ min: -5, max: 12, every: 1, arcs: [[-4, 11, '+15'], [11, 8, '−3', 'down', 'var(--stripe)']], dots: [[-4, 'var(--muted)'], [8, 'var(--good)']], sea: 0, h: 120, label: '從 −4 往上 15 到 11，再往下 3 到 8' });
       },
-      reward: '8 樓的牆上寫著一個大大的 <b class="hl">8</b>，這是<b>第一位密碼</b>。'
+      after: async function () { await walk([-4, 11, 8], ['+15', '−3']); drawProps(); gotDigit(0); await sleep(500); },
+      reward: [{ w: 'narr', t: '8 樓的牆上，用紅色粉筆寫著一個大大的 8。' }, { w: 'tuan', p: 'cheer', t: '第一位密碼是 <b>8</b>！' }]
     },
     {
-      name: '找中點', at: 8,
-      story: function () {
-        return narr('8 樓的窗台上放著一張泛黃的紙條：') +
-          '<p class="narr" style="color:var(--ink)">「寶箱鑰匙藏在<b>最深的 −6 樓</b>和<b>最高的 10 樓</b>正中間的那一層。」</p>' +
-          talk('dian', 'calc', '正中間，就是離兩邊一樣遠的那一層。');
-      },
+      name: '找中點', at: 8, cam: [2.5, 19], coach: 'dian',
+      story: [
+        { w: 'narr', t: '8 樓的窗台上夾著一張泛黃的紙條：' },
+        { w: 'sign', t: '鑰匙藏在 −6 樓倉庫和 10 樓瞭望台正中間的那一層。' },
+        { w: 'dian', p: 'calc', t: '正中間，就是離兩邊一樣遠的那一層。' }
+      ],
       steps: [{
         q: '−6 樓和 10 樓正中間是幾樓？', unit: '樓', ans: 2,
         hints: { '8': '8 是「距離的一半」。正中間是從 −6 往上走 8 層之後的那一層。', '16': '16 是兩層之間的距離。正中間要走一半。', '-2': '再檢查一次正負號：(−6) + 10 是正的。', '4': '兩數相加再除以 2：(−6) + 10 = 4，還要再除以 2。' },
@@ -217,22 +327,28 @@ a{color:var(--primary)}
       sol: function () {
         return '<p>方法一：中點 = (兩數相加) ÷ 2 = ((−6) + 10) ÷ 2 = 4 ÷ 2 = <b>2</b>。</p>' +
           '<p>方法二：−6 到 10 的距離是 10 − (−6) = 16，一半是 8。從 −6 往上 8 層是 2，從 10 往下 8 層也是 2。</p>' +
-          line({ min: -7, max: 11, every: 1, show: [], arcs: [[-6, 2, '8 層'], [10, 2, '8 層', 'up', 'var(--stripe)']], dots: [[-6, 'var(--muted)', '−6'], [10, 'var(--muted)', '10'], [2, 'var(--good)', '中點 2']], sea: 0, h: 120, label: '−6 和 10 的中點是 2，兩邊各 8 層' });
+          line({ min: -7, max: 11, every: 1, arcs: [[-6, 2, '8 層'], [10, 2, '8 層', 'up', 'var(--stripe)']], dots: [[-6, 'var(--muted)', '−6'], [10, 'var(--muted)', '10'], [2, 'var(--good)', '中點 2']], sea: 0, h: 120, label: '−6 和 10 的中點是 2，兩邊各 8 層' });
       },
-      reward: '2 樓的花盆底下有一把<b class="hl">鑰匙</b>。'
+      after: async function () {
+        fx('8 層', 300, mid(-2), '#7cc4ff'); fx('8 層', 300, mid(6), '#ff9a8a');
+        await sleep(500);
+        await walk([8, 2]); drawProps(); gotItem(1); await sleep(500);
+      },
+      reward: [{ w: 'narr', t: '2 樓的花盆底下，壓著一把亮晶晶的鑰匙。' }, { w: 'dian', p: 'cheer', t: '鑰匙到手！旁邊那個寶箱應該打得開了。' }]
     },
     {
-      name: '找距離', at: 2,
-      story: function () {
-        return narr('鑰匙打開了 2 樓的寶箱，裡面是一張藏寶圖：') +
-          '<p class="narr" style="color:var(--ink)">「第二位密碼在 Q 樓。Q 樓離 −3 樓剛好 <b>11</b> 層，而且 Q 樓在<b>海平面以上</b>。」</p>' +
-          talk('tuan', 'say-slow', '先別急著算！離 −3 樓 11 層的樓層，可能不只一個喔。');
-      },
+      name: '找距離', at: 2, cam: [1.5, 18], coach: 'tuan',
+      story: [
+        { w: 'narr', t: '鑰匙打開了 2 樓的寶箱，裡面是一張藏寶圖：' },
+        { w: 'sign', t: '第二位密碼在 Q 樓。Q 樓離 −3 樓剛好 11 層，而且 Q 樓在海平面以上。' },
+        { w: 'tuan', p: 'say-slow', t: '先別急著算！離 −3 樓 11 層的樓層，可能不只一個喔。' }
+      ],
       steps: [
         {
           q: '先想想：離 −3 剛好 11 層的數，數線上一共有幾個？', unit: '個', ans: 2,
           hints: { '1': '往上數 11 層是一個，<b>往下數 11 層</b>也是一個。距離不管方向。' },
-          hint: '距離是「離多遠」，不管上面還是下面。從 −3 往上數 11、往下數 11 各會到哪裡？'
+          hint: '距離是「離多遠」，不管上面還是下面。從 −3 往上數 11、往下數 11 各會到哪裡？',
+          ok: { w: 'tuan', p: 'jump', t: '對，兩個！往上一個、往下一個。那 Q 是哪一個呢？' }
         },
         {
           q: '那 Q 是幾樓？', unit: '樓', ans: 8,
@@ -243,246 +359,559 @@ a{color:var(--primary)}
       sol: function () {
         return '<p>離 −3 剛好 11 層的數有兩個：(−3) + 11 = <b>8</b>，(−3) − 11 = <b>−14</b>。寫成式子是 |Q − (−3)| = 11。</p>' +
           '<p>−14 在海平面以下，不合題意，所以 Q = <b>8</b>。這題的陷阱就是只想到往上那一個；如果題目沒說「海平面以上」，兩個都要寫。</p>' +
-          line({ min: -15, max: 10, every: 100, show: [-14, -3, 8, 10], arcs: [[-3, 8, '+11'], [-3, -14, '−11', 'up', 'var(--stripe)']], dots: [[-3, 'var(--muted)'], [8, 'var(--good)', 'Q = 8'], [-14, 'var(--bad)', '在海裡']], cross: [-14], bands: [[-15, 0, 'var(--sea2)']], sea: 0, h: 130, label: '離 −3 有 11 的數是 8 和 −14，−14 在海平面以下' });
+          line({ min: -15, max: 10, every: 100, show: [-14, -3, 0, 8], arcs: [[-3, 8, '+11'], [-3, -14, '−11', 'up', 'var(--stripe)']], dots: [[-3, 'var(--muted)'], [8, 'var(--good)', 'Q = 8'], [-14, 'var(--bad)', '在海底']], cross: [-14], bands: [[-15, 0, 'var(--sea2)']], sea: 0, h: 130, label: '離 −3 有 11 的數是 8 和 −14，−14 在海平面以下' });
       },
-      reward: 'Q 就是 8 樓！牆角藏著另一個 <b class="hl">8</b>，這是<b>第二位密碼</b>。'
+      after: async function () {
+        fx('−14？在海底，不算', 300, BOT - 14, '#ff9a8a');
+        await sleep(900);
+        await walk([2, 8]); drawProps(); gotDigit(1); await sleep(500);
+      },
+      reward: [{ w: 'narr', t: 'Q 就是 8 樓！牆角還藏著另一個藍色的 8。' }, { w: 'tuan', p: 'cheer', t: '第二位密碼也是 <b>8</b>！' }]
     },
     {
-      name: '距離和', at: 8,
-      story: function () {
-        return narr('8 樓角落有一台生鏽的電梯卡販賣機，螢幕上寫：') +
-          '<p class="narr" style="color:var(--ink)">「輸入一個樓層 x。如果 <b>x 樓到 1 樓的層數</b>加上 <b>x 樓到 −3 樓的層數</b>剛好是 <b>4</b>，就吐出一張卡。」</p>' +
-          talk('dian', 'write', '寫成式子就是 |x − 1| + |x + 3| = 4。每一個對的 x 都能拿一張，總共有幾個呢？');
-      },
+      name: '距離和', at: 8, cam: [3, 17], coach: 'dian',
+      story: [
+        { w: 'narr', t: '8 樓角落有一台生鏽的電梯卡販賣機，螢幕上寫著：' },
+        { w: 'sign', t: '輸入一個樓層 x。如果 x 樓到 1 樓的層數，加上 x 樓到 −3 樓的層數，剛好是 4，就吐出一張卡。' },
+        { w: 'dian', p: 'write', t: '寫成式子就是 |x − 1| + |x + 3| = 4。每一個對的 x 都能換一張卡，總共有幾個呢？' }
+      ],
       steps: [{
         q: '滿足 |x − 1| + |x + 3| = 4 的整數 x 有幾個？', unit: '個', ans: 5,
         hints: { '2': '−3 和 1 都對，可是站在它們<b>中間</b>的樓層呢？試試 x = 0：到 1 樓 1 層，到 −3 樓 3 層，加起來也是 4。', '3': '−3 和 1 這兩端自己也算：|−3 − 1| + 0 = 4。', '4': '4 是 −3 到 1 的距離，不是整數的個數。一個一個數：−3、−2、…', '0': '試試 x = 0：到 1 樓 1 層，到 −3 樓 3 層，加起來是多少？', '1': '試試 x = 0 和 x = 1，是不是都可以？' },
-        hint: '在數線上標出 1 和 −3，它們相距 4。站在兩點之間（含兩端），兩段距離加起來剛好是 4；站到外面就會超過 4。'
+        hint: '在刻度上找出 1 和 −3，它們相距 4。站在兩點之間（含兩端），兩段距離加起來剛好是 4；站到外面就會超過 4。'
       }],
       sol: function () {
         return '<p>|x − 1| 是 x 到 1 的距離，|x + 3| = |x − (−3)| 是 x 到 −3 的距離。1 和 −3 本來就相距 4。</p>' +
           '<p>x 只要站在 −3 和 1 之間（包含兩端），兩段加起來就剛好是 4；站到外面，例如 x = 2，就是 1 + 5 = 6，太多了。</p>' +
           '<p>所以 x = −3、−2、−1、0、1，一共 <b>5</b> 個。</p>' +
-          line({ min: -5, max: 3, every: 1, show: [], bands: [[-3, 1, 'var(--good)']], dots: [[-3, 'var(--good)'], [-2, 'var(--good)'], [-1, 'var(--good)'], [0, 'var(--good)'], [1, 'var(--good)'], [2, 'var(--bad)', 'x=2 時 1+5=6', 5]], arcs: [[-3, 1, '相距 4']], h: 120, label: '−3 到 1 之間（含兩端）的 5 個整數都滿足' });
+          line({ min: -5, max: 3, every: 1, bands: [[-3, 1, 'var(--good)']], dots: [[-3, 'var(--good)'], [-2, 'var(--good)'], [-1, 'var(--good)'], [0, 'var(--good)'], [1, 'var(--good)'], [2, 'var(--bad)', 'x=2 時 1+5=6', 5]], arcs: [[-3, 1, '相距 4']], h: 120, label: '−3 到 1 之間（含兩端）的 5 個整數都滿足' });
       },
-      reward: '販賣機「喀啦」吐出一張<b class="hl">電梯卡</b>。'
+      after: async function () {
+        await camTo(-1, 10, 0, 800);
+        var band = svgEl('rect', { x: RUL - 9, y: mid(1), width: 18, height: mid(-3) - mid(1), rx: 9, fill: '#5bd38a', opacity: '.55' });
+        $('fx').appendChild(band);
+        for (var k = 0; k < 5; k++) { fx(String(k + 1), RUL - 26, mid(-3 + k) + 6, '#7cf0a8'); await sleep(260); }
+        await sleep(900); band.remove();
+        await camTo(3, 17, 0, 700);
+        drawProps(); gotItem(2); await sleep(500);
+      },
+      reward: [{ w: 'narr', t: '販賣機「喀啦」一聲，吐出一張電梯卡。' }, { w: 'dian', p: 'cheer', t: '有電梯卡了！回大廳搭電梯吧。' }]
     },
     {
-      name: '魔王電梯', at: 0, boss: true,
-      story: function () {
-        return narr('你們拿著電梯卡回到大廳。這台老電梯只有兩顆按鈕：<b>「上」一次走 3 層</b>、<b>「下」一次走 5 層</b>，而且只能停在 <b>−5 樓到 5 樓</b>之間。') +
-          '<p class="narr" style="color:var(--ink)">電梯門上貼著：「從 0 樓到 2 樓的控制室，最少要按幾次？這個次數就是最後一位密碼。」</p>' +
-          talk('tuan', 'jump', '先自己按按看！找到一種按法之後，再想想能不能更少。');
-      },
-      sim: true,
+      name: '魔王電梯', at: 0, cam: [0, 13], coach: 'tuan', boss: true,
+      story: [
+        { w: 'narr', t: '這台老電梯只有兩顆按鈕：<b>上</b>一次走 3 層，<b>下</b>一次走 5 層，而且只能停在 <b>−5 樓到 5 樓</b>之間。' },
+        { w: 'sign', t: '從 0 樓到 2 樓的控制室，最少要按幾次？這個次數就是最後一位密碼。' },
+        { w: 'tuan', p: 'jump', t: '右邊就是電梯面板，先自己按按看！找到一種按法之後，再想想能不能更少。' }
+      ],
       steps: [{
         q: '從 0 樓到 2 樓，最少要按幾次按鈕？', unit: '次', ans: 6,
-        hints: { '8': '8 次可以到，但還能更少。想想：上按 a 次、下按 b 次，要 3a − 5b = 2。', '10': '還能更少。想想：上按 a 次、下按 b 次，要 3a − 5b = 2。', '2': '0 → 3 → −2，只按 2 次會停在 −2 樓。', '3': '按 3 次能到的樓層有 9、1、−7、…，都不是 2。', '4': '按 4 次到不了 2 樓。上按 a 次、下按 b 次要 3a − 5b = 2，a 最少要幾次？', '5': '按 5 次到不了 2 樓。上按 a 次、下按 b 次要 3a − 5b = 2，a 最少要幾次？' },
+        hints: { '8': '8 次可以到，但還能更少。想想：上按 a 次、下按 b 次，要 3a − 5b = 2。', '10': '還能更少。想想：上按 a 次、下按 b 次，要 3a − 5b = 2。', '2': '0 → 3 → −2，只按 2 次會停在 −2 樓。', '3': '按 3 次能到的樓層有 9、1、−7……都不是 2。', '4': '按 4 次到不了 2 樓。上按 a 次、下按 b 次要 3a − 5b = 2，a 最少要幾次？', '5': '按 5 次到不了 2 樓。上按 a 次、下按 b 次要 3a − 5b = 2，a 最少要幾次？' },
         hint: '上按 a 次、下按 b 次，最後的樓層是 3a − 5b。要 3a − 5b = 2，a 和 b 最少各是多少？別忘了電梯不能跑出 −5 到 5 樓。'
       }],
       sol: function () {
         return '<p>上按 a 次、下按 b 次，會到 3a − 5b 樓。要 3a − 5b = 2：</p>' +
           '<p>a = 1、2、3 時，3a − 2 = 1、4、7 都不是 5 的倍數；a = 4 時 12 − 2 = 10，b = 2。所以最少 4 + 2 = <b>6</b> 次。</p>' +
           '<p>還要確定一路不會跑出 −5 到 5 樓：0 → 3 → −2 → 1 → 4 → −1 → 2，可以。</p>' +
-          line({ min: -5, max: 5, every: 1, show: [], h: 150, y: 80, label: '電梯 0→3→−2→1→4→−1→2，共 6 次',
+          line({ min: -5, max: 5, every: 1, h: 150, y: 80, label: '電梯 0→3→−2→1→4→−1→2，共 6 次',
             arcs: [[0, 3, '上', 'up'], [3, -2, '下', 'down', 'var(--stripe)'], [-2, 1, '上', 'up'], [1, 4, '上', 'up'], [4, -1, '下', 'down', 'var(--stripe)'], [-1, 2, '上', 'up']],
             dots: [[0, 'var(--muted)'], [2, 'var(--good)', '', 7]] });
       },
-      reward: '控制室的螢幕亮起一個 <b class="hl">6</b>，這是<b>最後一位密碼</b>。'
+      after: async function () {
+        liftPanel(false);
+        if (carF !== 0) { await carTo(0); await sleep(250); }
+        var route = [0, 3, -2, 1, 4, -1, 2];
+        for (var i = 1; i < route.length; i++) {
+          fx((route[i] > route[i - 1] ? '上 +3' : '下 −5') + '（' + i + '）', 300, mid(route[i]) + 6, route[i] > route[i - 1] ? '#7cc4ff' : '#ff9a8a');
+          await carTo(route[i]); await sleep(150);
+        }
+        S.lift = route.slice(); save();
+        await leaveCar(); drawProps(); gotDigit(2); await sleep(500);
+      },
+      reward: [{ w: 'narr', t: '控制室的螢幕亮起一個綠色的 6。' }, { w: 'tuan', p: 'cheer', t: '最後一位密碼是 <b>6</b>！快回大廳開門！' }]
     }
   ];
 
-  /* ---------- 進度 ---------- */
-  var S;
-  function fresh() { return { lv: 0, step: 0, done: [], helped: [], tries: 0, escaped: false, lift: [0] }; }
-  function load() { try { var o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o.lv === 'number') return Object.assign(fresh(), o); } catch (e) {} return fresh(); }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-  S = load();
-
-  /* ---------- 燈塔（直立的數線） ---------- */
-  var FH = 24, TOP = 58, TX = 22, TW = 50;
-  function fy(f) { return TOP + (HI - f) * FH; }    /* 樓層 f 的中線 y */
-  function drawTower() {
-    var lv = S.escaped ? 6 : S.lv, labelsAll = lv >= 1, pos = where();
-    var s = '';
-    var seaY = fy(0) + FH / 2;
-    s += '<rect x="0" y="0" width="100" height="' + seaY + '" fill="var(--sky)"/>';
-    s += '<rect x="0" y="' + seaY + '" width="100" height="' + (470 - seaY) + '" fill="var(--sea)"/>';
-    /* 燈室 */
-    s += '<path d="M' + (TX + 6) + ' ' + (TOP - FH / 2) + ' L' + (TX + 10) + ' 22 H' + (TX + TW - 10) + ' L' + (TX + TW - 6) + ' ' + (TOP - FH / 2) + ' z" fill="var(--wall2)" stroke="var(--line)"/>';
-    s += '<circle cx="' + (TX + TW / 2) + '" cy="' + (TOP - 22) + '" r="8" fill="var(--lamp)"' + (S.escaped ? '' : ' opacity=".35"') + '/>';
-    s += '<path d="M' + (TX + 8) + ' 22 L' + (TX + TW / 2) + ' 6 L' + (TX + TW - 8) + ' 22 z" fill="var(--stripe)"/>';
-    /* 每一層 */
-    for (var f = HI; f >= LO; f--) {
-      var y = fy(f) - FH / 2;
-      s += '<rect x="' + TX + '" y="' + y + '" width="' + TW + '" height="' + FH + '" fill="' + (f % 2 ? 'var(--wall)' : 'var(--wall2)') + '" stroke="var(--line)" stroke-width=".6"/>';
-      if (f === 0) s += '<rect x="' + TX + '" y="' + y + '" width="' + TW + '" height="' + FH + '" fill="none" stroke="var(--primary)" stroke-width="1.4"/>';
-      s += '<line x1="' + (TX + TW) + '" y1="' + fy(f) + '" x2="' + (TX + TW + 5) + '" y2="' + fy(f) + '" stroke="var(--tick)"/>';
-      var show = labelsAll || f === 0 || f === 3;
-      if (show) s += '<text x="' + (TX + TW + 7) + '" y="' + (fy(f) + 4) + '" font-size="' + (f === 0 ? 11 : 10) + '" fill="' + (f === 0 ? 'var(--primary)' : 'var(--muted)') + '" font-weight="' + (f === 0 ? 700 : 400) + '">' + fmt(f) + '</text>';
+  /* ---------- 畫燈塔 ---------- */
+  function svgEl(tag, at) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); return e; }
+  function buildWorld() {
+    var T = top(HI), s = '', i, f, r = rnd(11);
+    s += '<defs>' +
+      '<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030716"/><stop offset=".72" stop-color="#101a44"/><stop offset="1" stop-color="#2b2f66"/></linearGradient>' +
+      '<linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22407e"/><stop offset=".8" stop-color="#7c78b8"/><stop offset=".93" stop-color="#ef9a86"/><stop offset="1" stop-color="#ffd89a"/></linearGradient>' +
+      '<linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16467a"/><stop offset=".35" stop-color="#0a2347"/><stop offset="1" stop-color="#030b1d"/></linearGradient>' +
+      '<radialGradient id="gGlow"><stop offset="0" stop-color="#fff0b8" stop-opacity=".95"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="gHole"><stop offset=".5" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>' +
+      '<linearGradient id="gBeamR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3b8" stop-opacity=".7"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="gBeamL" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff3b8" stop-opacity=".7"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></linearGradient>' +
+      '<mask id="mDark" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="7000" height="7000"><rect x="-3000" y="-3000" width="7000" height="7000" fill="#fff"/><circle id="mh1" r="72" fill="url(#gHole)"/><circle id="mh2" r="44" fill="url(#gHole)"/></mask>' +
+      '</defs><g id="W">';
+    /* 天空、星星、月亮 */
+    s += '<rect x="-3000" y="-3000" width="7000" height="' + (WATER + 3000) + '" fill="url(#gSky)"/>';
+    s += '<rect id="dawn" x="-3000" y="-3000" width="7000" height="' + (WATER + 3000) + '" fill="url(#gDawn)" opacity="0"/>';
+    for (i = 0; i < 120; i++) {
+      var x = -800 + r() * 2200, y = T - 1000 + r() * (SEA - 80 - (T - 1000)), rr = 0.6 + r() * 1.5, op = 0.3 + r() * 0.65;
+      s += '<circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + rr.toFixed(1) + '" fill="#fff" opacity="' + op.toFixed(2) + '"' + (i % 4 ? '' : ' class="tw" style="animation-delay:' + (r() * 3).toFixed(1) + 's"') + '/>';
     }
-    s += '<path d="M0 ' + seaY + ' q6 -4 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" fill="none" stroke="var(--sea2)" stroke-width="1.6"/>';
-    s += '<text x="3" y="' + (seaY - 4) + '" font-size="8" fill="var(--muted)">海平面</text>';
-    /* 電梯範圍（最後一關） */
-    if (lv >= 5) s += '<rect x="' + (TX - 6) + '" y="' + (fy(5) - FH / 2) + '" width="4" height="' + (FH * 11) + '" rx="2" fill="var(--primary)" opacity=".55"><title>電梯只到 −5 到 5 樓</title></rect>';
-    /* 東西 */
-    function tag(f, t, col) { s += '<text x="' + (TX + TW / 2) + '" y="' + (fy(f) + 4) + '" text-anchor="middle" font-size="9" font-weight="700" fill="' + (col || 'var(--ink)') + '">' + t + '</text>'; }
-    if (lv === 0) { s += '<circle cx="' + (TX + TW / 2) + '" cy="' + fy(-4) + '" r="10" fill="var(--lamp)" class="pulse"/>'; tag(-4, '手電筒', '#1e2a4a'); }
-    if (lv >= 5) tag(8, '8 · 卡', 'var(--good)'); else if (lv >= 2) tag(8, '密碼 8', 'var(--good)');
-    if (lv >= 6) tag(2, '控制室', 'var(--good)'); else if (lv >= 4) tag(2, '寶箱', 'var(--muted)'); else if (lv === 3) tag(2, '鑰匙', 'var(--good)');
-    /* 糰糰和點點的位置 */
-    var py = fy(pos);
-    s += '<g><circle cx="' + (TX - 9) + '" cy="' + py + '" r="7" fill="#3b82f6" stroke="var(--card)" stroke-width="1.5"/><circle cx="' + (TX - 9) + '" cy="' + (py - 10) + '" r="5.5" fill="#f4a3a8" stroke="var(--card)" stroke-width="1.5"/><title>糰糰和點點在 ' + fmt(pos) + ' 樓</title></g>';
-    document.getElementById('tower').innerHTML = s;
-  }
-  function where() {
-    if (S.escaped) return 0;
-    if (S.lv === 5) return S.lift[S.lift.length - 1];
-    if (S.lv >= LEVELS.length) return 0;
-    return LEVELS[S.lv].at;
-  }
-
-  function drawBag() {
-    var lv = S.escaped ? 6 : S.lv, digits = ['8', '8', '6'], got = [lv >= 2, lv >= 4, lv >= 6];
-    for (var i = 0; i < 3; i++) { var el = document.getElementById('c' + i); el.textContent = got[i] ? digits[i] : '?'; el.className = got[i] ? 'on' : ''; }
-    document.getElementById('it-light').className = 'item' + (lv >= 1 ? ' on' : '');
-    document.getElementById('it-key').className = 'item' + (lv >= 3 ? ' on' : '');
-    document.getElementById('it-card').className = 'item' + (lv >= 5 ? ' on' : '');
-    var d = '';
-    for (var k = 0; k < 6; k++) d += '<b class="' + (k < lv ? 'done' : k === lv ? 'cur' : '') + '" title="第 ' + (k + 1) + ' 關">' + (k + 1) + '</b>';
-    d += '<b class="' + (S.escaped ? 'done' : lv === 6 ? 'cur' : '') + '" title="大門">門</b>';
-    document.getElementById('dots').innerHTML = d;
-  }
-
-  /* ---------- 卡片 ---------- */
-  var card = document.getElementById('card');
-  function render() {
-    drawTower(); drawBag();
-    if (S.escaped) return renderEnd();
-    if (S.lv >= LEVELS.length) return renderDoor();
-    var L = LEVELS[S.lv], st = L.steps[S.step];
-    var h = '<h2>第 ' + (S.lv + 1) + ' 關 · ' + L.name + (L.boss ? '<small>魔王關</small>' : '') + '</h2>' + L.story();
-    if (L.sim) h += liftHTML();
-    for (var i = 0; i < S.step; i++) h += '<div class="fb ok">' + L.steps[i].q + ' 答案：<b>' + fmt(L.steps[i].ans) + '</b> ✔</div>';
-    h += '<div class="q">' + st.q + '</div>' +
-      '<form class="ans" id="f" autocomplete="off"><input id="in" inputmode="text" enterkeyhint="done" aria-label="你的答案" placeholder="答案">' +
-      '<span class="unit">' + st.unit + '</span><button class="btn alt sm" type="button" id="neg" title="切換正負號">±</button><button class="btn" type="submit">確定</button></form>' +
-      '<div id="fb"></div>';
-    card.innerHTML = h;
-    var inp = document.getElementById('in');
-    document.getElementById('f').onsubmit = function (e) { e.preventDefault(); check(inp.value); };
-    document.getElementById('neg').onclick = function () { var v = inp.value.trim(); inp.value = /^[-−－]/.test(v) ? v.replace(/^[-−－]/, '') : '−' + v; inp.focus(); };
-    if (L.sim) bindLift();
-    if (S.tries >= 3) showGiveUp();
-  }
-
-  function check(raw) {
-    var L = LEVELS[S.lv], st = L.steps[S.step], v = parse(raw), fb = document.getElementById('fb');
-    if (v === null) { fb.innerHTML = '<div class="fb no">請打一個整數，例如 5 或 −2。</div>'; return; }
-    if (v === st.ans) {
-      S.tries = 0;
-      if (S.step + 1 < L.steps.length) { S.step++; save(); render(); return; }
-      solved(false); return;
+    s += '<circle cx="640" cy="' + (T - 170) + '" r="90" fill="url(#gGlow)" opacity=".25"/><circle cx="640" cy="' + (T - 170) + '" r="28" fill="#f4eccd"/><circle cx="650" cy="' + (T - 176) + '" r="5" fill="#e2d8b3"/><circle cx="632" cy="' + (T - 160) + '" r="3.5" fill="#e2d8b3"/>';
+    /* 燈光（逃出時才亮） */
+    s += '<g id="beam" transform="translate(300 ' + (T - 40) + ')" opacity="0"><g class="sweep"><path d="M0 -9 L1500 -190 L1500 190 L0 9 z" fill="url(#gBeamR)"/><path d="M0 -9 L-1500 -190 L-1500 190 L0 9 z" fill="url(#gBeamL)"/></g></g>';
+    /* 遠方的島 */
+    s += '<path d="M-780 ' + WATER + ' L-650 ' + (WATER - 52) + ' L-570 ' + (WATER - 26) + ' L-470 ' + (WATER - 74) + ' L-320 ' + WATER + ' z M790 ' + WATER + ' L880 ' + (WATER - 40) + ' L960 ' + (WATER - 20) + ' L1070 ' + (WATER - 58) + ' L1200 ' + WATER + ' z" fill="#0a1434"/>';
+    /* 海 */
+    s += '<rect x="-3000" y="' + WATER + '" width="7000" height="1400" fill="url(#gSea)"/>';
+    for (i = 0; i < 7; i++) { var w = 44 - i * 5; s += '<rect x="' + (640 - w / 2) + '" y="' + (WATER + 10 + i * 14) + '" width="' + w + '" height="3" rx="1.5" fill="#f4eccd" opacity="' + (0.3 - i * 0.035).toFixed(2) + '"/>'; }
+    var wv = 'M-3000 ' + WATER; for (i = 0; i < 60; i++) wv += ' q30 -7 60 0 t60 0';
+    s += '<g class="waves"><path d="' + wv + ' V' + (WATER + 14) + ' H-3000 z" fill="#1d5a96" opacity=".75"/></g>';
+    [[92, 0], [150, 1.8], [468, 0.9], [524, 3], [112, 3.8], [506, 4.6]].forEach(function (b, j) {
+      s += '<circle class="bub" cx="' + b[0] + '" cy="' + (BOT - 10 - j * 16) + '" r="' + (2 + j % 3) + '" fill="none" stroke="#9fd0ff" stroke-width="1.2" style="animation-delay:' + b[1] + 's"/>';
+    });
+    /* 礁石地基 */
+    s += '<path d="M108 ' + (WATER + 16) + ' L150 ' + SEA + ' L452 ' + SEA + ' L500 ' + (WATER + 14) + ' L490 ' + BOT + ' L118 ' + BOT + ' z" fill="#262a39" stroke="#151823" stroke-width="2"/>';
+    [[140, SEA + 80, 22, 10], [460, SEA + 140, 18, 9], [150, SEA + 230, 26, 11], [470, SEA + 280, 20, 8]].forEach(function (e) { s += '<ellipse cx="' + e[0] + '" cy="' + e[1] + '" rx="' + e[2] + '" ry="' + e[3] + '" fill="#1d2130"/>'; });
+    /* 牆和房間 */
+    for (f = LO; f <= HI; f++) {
+      var yy = top(f), under = f < 0, col = under ? '#3a4052' : (((f >> 1) & 1) ? '#c9473c' : '#eceef3');
+      s += '<rect x="184" y="' + yy + '" width="16" height="' + FH + '" fill="' + col + '"/><rect x="400" y="' + yy + '" width="16" height="' + FH + '" fill="' + col + '"/>';
+      s += '<rect class="room' + (under ? ' b' : '') + '" x="200" y="' + yy + '" width="200" height="' + FH + '"/>';
+      if (f >= 1) s += '<rect class="win" x="188" y="' + (mid(f) - 10) + '" width="8" height="18" rx="4"/><rect class="win" x="404" y="' + (mid(f) - 10) + '" width="8" height="18" rx="4"/>';
     }
-    S.tries++; save();
-    var msg = st.hints[String(v)] || st.hint;
-    fb.innerHTML = '<div class="fb no"><b>' + fmt(v) + '</b> 不對喔。' + msg + '</div>';
-    if (S.tries >= 3) showGiveUp();
-  }
-  function showGiveUp() {
-    var fb = document.getElementById('fb');
-    if (!fb || document.getElementById('giveup')) return;
-    fb.insertAdjacentHTML('beforeend', '<div class="row"><button class="btn alt sm" type="button" id="giveup">看解法再往下走</button></div>');
-    document.getElementById('giveup').onclick = function () { solved(true); };
-  }
-  function solved(help) {
-    var L = LEVELS[S.lv], k = S.lv;
-    S.done[k] = true; if (help) S.helped[k] = true;
-    var h = '<h2>第 ' + (k + 1) + ' 關 · ' + L.name + ' ✔</h2>' +
-      '<div class="fb ok">' + (help ? '沒關係，看懂解法一樣算過關。' : '答對了！') + L.reward + '</div>' +
-      '<div class="sol"><h3>解法</h3>' + L.sol() + '</div>' +
-      '<div class="row"><button class="btn" type="button" id="next">' + (k + 1 < LEVELS.length ? '前往第 ' + (k + 2) + ' 關' : '回到大廳開門') + '</button></div>';
-    S.lv = k + 1; S.step = 0; S.tries = 0; if (S.lv === 5) S.lift = [0];
-    save();
-    drawTower(); drawBag();
-    card.innerHTML = h;
-    document.getElementById('next').onclick = function () { render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    s += '<rect x="199" y="' + T + '" width="2" height="' + (bot(LO) - T) + '" fill="#000" opacity=".25"/><rect x="399" y="' + T + '" width="2" height="' + (bot(LO) - T) + '" fill="#000" opacity=".25"/>';
+    for (f = LO; f <= HI; f++) s += '<rect class="slab" x="200" y="' + (bot(f) - 5) + '" width="200" height="5"/>';
+    /* 電梯井：只有 −5 到 5 樓 */
+    s += '<rect class="shaft" x="206" y="' + top(5) + '" width="46" height="' + (bot(-5) - top(5)) + '"/>';
+    s += '<g stroke="#8a826f" stroke-width="1.5" opacity=".7"><line x1="209" y1="' + top(5) + '" x2="209" y2="' + bot(-5) + '"/><line x1="249" y1="' + top(5) + '" x2="249" y2="' + bot(-5) + '"/></g>';
+    for (f = -5; f <= 5; f++) s += '<rect class="sd" x="210" y="' + (top(f) + 5) + '" width="38" height="' + (FH - 10) + '" stroke-width="1.5"/>';
+    s += '<line id="cable" x1="229" y1="' + top(5) + '" x2="229" y2="' + top(0) + '" stroke="#6b6352" stroke-width="1.5"/>';
+    s += '<g id="car"><rect x="209" y="0" width="40" height="' + (FH - 9) + '" rx="3" fill="#e2b546" stroke="#7a5c18" stroke-width="2"/><rect x="213" y="4" width="32" height="' + (FH - 19) + '" rx="2" fill="#fff4d0" opacity=".6"/></g>';
+    /* 梯子 */
+    var lt = T + 4, lb = bot(LO) - 5;
+    s += '<g class="ladder" stroke-width="2"><line x1="386" y1="' + lt + '" x2="386" y2="' + lb + '"/><line x1="396" y1="' + lt + '" x2="396" y2="' + lb + '"/>';
+    for (var yy2 = lt + 8; yy2 < lb; yy2 += 10) s += '<line x1="386" y1="' + yy2 + '" x2="396" y2="' + yy2 + '"/>';
+    s += '</g>';
+    s += '<g id="props"></g>';
+    /* 燈室、陽台、屋頂 */
+    s += '<rect x="174" y="' + (T - 6) + '" width="252" height="6" fill="#262b39"/>';
+    for (i = 0; i < 9; i++) s += '<rect x="' + (178 + i * 30) + '" y="' + (T - 22) + '" width="3" height="16" fill="#262b39"/>';
+    s += '<rect x="174" y="' + (T - 24) + '" width="252" height="3" fill="#262b39"/>';
+    s += '<rect x="228" y="' + (T - 78) + '" width="144" height="72" fill="#14204a" stroke="#4b5878" stroke-width="3"/>';
+    s += '<path d="M264 ' + (T - 78) + ' V' + (T - 6) + ' M300 ' + (T - 78) + ' V' + (T - 6) + ' M336 ' + (T - 78) + ' V' + (T - 6) + '" stroke="#4b5878" stroke-width="2"/>';
+    s += '<circle id="lampGlow" cx="300" cy="' + (T - 40) + '" r="120" fill="url(#gGlow)" opacity="0"/>';
+    s += '<circle id="lamp" cx="300" cy="' + (T - 40) + '" r="16" fill="#4d4630"/>';
+    s += '<path d="M214 ' + (T - 78) + ' L300 ' + (T - 142) + ' L386 ' + (T - 78) + ' z" fill="#b8352a" stroke="#7a1f18" stroke-width="2"/><circle cx="300" cy="' + (T - 147) + '" r="7" fill="#262b39"/>';
+    /* 刻度、黑暗、角色 */
+    s += '<g id="ruler"></g>';
+    s += '<rect id="dark" x="168" y="' + (T - 160) + '" width="264" height="' + (bot(LO) - T + 166) + '" fill="#01030b" opacity=".94" mask="url(#mDark)"/>';
+    s += '<path id="here" d="M-12 -7 L0 0 L-12 7 z" fill="#5eead4"/>';
+    s += '<g id="chars"><image id="cT" width="40" height="40"/><image id="cD" width="40" height="40"/></g>';
+    s += '<g id="fx"></g></g>';
+    return s;
   }
 
-  /* ---------- 魔王電梯：可以自己按 ---------- */
-  function liftHTML() {
-    var f = S.lift[S.lift.length - 1], n = S.lift.length - 1;
-    return '<div class="lift"><span class="now" id="lnow">電梯在 ' + fmt(f) + ' 樓 · 按了 ' + n + ' 次</span>' +
-      '<button class="btn sm" type="button" id="lup">上 +3</button><button class="btn sm" type="button" id="ldn" style="background:var(--stripe);color:#fff">下 −5</button>' +
-      '<button class="btn alt sm" type="button" id="lre">回 0 樓重按</button>' +
-      '<span class="trail" id="ltrail">' + S.lift.map(fmt).join(' → ') + '</span><span class="trail" id="lmsg"></span></div>';
-  }
-  function bindLift() {
-    function press(d) {
-      var f = S.lift[S.lift.length - 1], t = f + d, msg = document.getElementById('lmsg');
-      if (t < -5 || t > 5) { msg.innerHTML = '<span style="color:var(--bad)">電梯只到 −5 到 5 樓，到不了 ' + fmt(t) + ' 樓。</span>'; return; }
-      S.lift.push(t); save();
-      document.getElementById('lnow').textContent = '電梯在 ' + fmt(t) + ' 樓 · 按了 ' + (S.lift.length - 1) + ' 次';
-      document.getElementById('ltrail').textContent = S.lift.map(fmt).join(' → ');
-      msg.innerHTML = t === 2 ? '<b style="color:var(--good)">到 2 樓了！按了 ' + (S.lift.length - 1) + ' 次。還能更少嗎？</b>' : '';
-      drawTower();
+  function box(x, b, w, h) { return '<rect x="' + x + '" y="' + (b - h) + '" width="' + w + '" height="' + h + '" fill="#9b6a3c" stroke="#5e3d1e"/><path d="M' + x + ' ' + (b - h) + ' L' + (x + w) + ' ' + b + '" stroke="#5e3d1e"/>'; }
+  var doorOpen = false;
+  function drawProps() {
+    var lv = S.escaped ? 7 : S.lv, s = '', b, i;
+    var dig = [lv >= 2, lv >= 4, lv >= 6];
+    b = bot(-6) - 5; s += box(262, b, 26, 20) + box(290, b, 20, 14) + box(266, b - 20, 18, 14); /* 倉庫 */
+    b = bot(10) - 5; s += '<g stroke="#4a3a28" stroke-width="2.5" stroke-linecap="round"><line x1="274" y1="' + b + '" x2="284" y2="' + (b - 16) + '"/><line x1="294" y1="' + b + '" x2="284" y2="' + (b - 16) + '"/></g><rect x="268" y="' + (b - 27) + '" width="34" height="8" rx="3" transform="rotate(-18 284 ' + (b - 23) + ')" fill="#6b7a99"/>'; /* 瞭望台 */
+    b = top(0); s += '<rect x="262" y="' + (b + 7) + '" width="30" height="26" rx="2" fill="#efe4c4" stroke="#b9a77c"/><path d="M272 ' + (b + 30) + ' L274 ' + (b + 12) + ' H280 L282 ' + (b + 30) + '" fill="none" stroke="#9aa6bf" stroke-width="1.5"/>';
+    if (lv === 0) { /* 手電筒 */
+      b = bot(-4) - 5;
+      s += '<circle cx="284" cy="' + (b - 8) + '" r="30" fill="url(#gGlow)" class="glow"/><g transform="translate(272 ' + (b - 12) + ')"><rect width="16" height="8" rx="2" fill="#3b4462"/><path d="M16 -2 L24 -5 V13 L16 10 z" fill="#c9cfdd"/><circle cx="25" cy="4" r="3" fill="#fff6c8"/></g>';
     }
-    document.getElementById('lup').onclick = function () { press(3); };
-    document.getElementById('ldn').onclick = function () { press(-5); };
-    document.getElementById('lre').onclick = function () { S.lift = [0]; save(); document.getElementById('lnow').textContent = '電梯在 0 樓 · 按了 0 次'; document.getElementById('ltrail').textContent = '0'; document.getElementById('lmsg').textContent = ''; drawTower(); };
+    b = bot(8) - 5; /* 8 樓：販賣機、粉筆字、紙條 */
+    if (lv === 4) s += '<circle cx="224" cy="' + (b - 20) + '" r="34" fill="url(#gGlow)" class="glow"/>';
+    s += '<rect x="208" y="' + (b - 40) + '" width="32" height="40" rx="3" fill="#2f7d74" stroke="#1d4f49"/><rect x="212" y="' + (b - 36) + '" width="24" height="12" fill="' + (lv >= 5 ? '#7cf0c2' : '#0d2422') + '"/><rect x="214" y="' + (b - 18) + '" width="20" height="4" rx="1" fill="#0d2422"/>';
+    if (lv >= 2) s += '<text x="296" y="' + (b - 9) + '" text-anchor="middle" font-size="32" font-weight="900" fill="#c2412d" font-family="Georgia,serif" opacity=".85">8</text>';
+    if (lv === 2) s += '<g class="glow"><circle cx="368" cy="' + (top(8) + 16) + '" r="18" fill="url(#gGlow)"/></g><rect x="360" y="' + (top(8) + 10) + '" width="16" height="12" transform="rotate(-8 368 ' + (top(8) + 16) + ')" fill="#fff8dc" stroke="#c9b27a"/>';
+    if (lv >= 4) s += '<circle cx="368" cy="' + (top(8) + 15) + '" r="9" fill="none" stroke="#1d4ed8" stroke-width="1.5"/><text x="368" y="' + (top(8) + 20) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#1d4ed8">8</text>';
+    b = bot(2) - 5; /* 2 樓：控制室螢幕、寶箱、花盆 */
+    s += '<rect x="262" y="' + (top(2) + 6) + '" width="40" height="15" rx="2" fill="#0c1220" stroke="#3a4462"/>' + (lv >= 6 ? '<text x="282" y="' + (top(2) + 18) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#7cf0a8">6</text>' : '');
+    if (lv >= 3) {
+      s += '<rect x="266" y="' + (b - 16) + '" width="30" height="16" rx="2" fill="#8a5a2b" stroke="#5a3a18"/><path d="M266 ' + (b - 16) + ' L262 ' + (b - 31) + ' L292 ' + (b - 35) + ' L296 ' + (b - 16) + ' z" fill="#a06a35" stroke="#5a3a18"/>';
+      if (lv === 3) s += '<rect x="272" y="' + (b - 22) + '" width="18" height="9" fill="#f4e6c0" stroke="#b9a77c"/>';
+    } else {
+      s += '<rect x="266" y="' + (b - 16) + '" width="30" height="16" rx="2" fill="#8a5a2b" stroke="#5a3a18"/><path d="M266 ' + (b - 16) + ' q15 -11 30 0" fill="#a06a35" stroke="#5a3a18"/><rect x="278" y="' + (b - 12) + '" width="6" height="6" fill="#f2c14e"/>';
+    }
+    s += '<path d="M364 ' + b + ' L360 ' + (b - 14) + ' H380 L376 ' + b + ' z" fill="#c0643a"/><path d="M370 ' + (b - 14) + ' q-6 -14 -2 -22 M370 ' + (b - 14) + ' q6 -12 4 -20 M370 ' + (b - 14) + ' q0 -10 -8 -12" stroke="#3f8f4a" stroke-width="2.5" fill="none"/>';
+    if (lv === 2) s += '<circle class="glow" cx="356" cy="' + (b - 3) + '" r="12" fill="url(#gGlow)"/><g transform="translate(350 ' + (b - 3) + ')"><circle r="2.6" fill="none" stroke="#f2c14e" stroke-width="1.6"/><path d="M2.6 0 h7 M8 0 v2.5" stroke="#f2c14e" stroke-width="1.6"/></g>';
+    b = bot(0) - 5; /* 0 樓：大門 */
+    if (doorOpen || S.escaped) s += '<rect x="400" y="' + (b - 40) + '" width="16" height="40" fill="#0a0f22"/><rect x="414" y="' + (b - 40) + '" width="6" height="40" fill="#7a4b28"/>';
+    else {
+      s += '<rect x="398" y="' + (b - 40) + '" width="20" height="40" rx="2" fill="#7a4b28" stroke="#4a2c14"/><rect x="400" y="' + (b - 31) + '" width="16" height="8" rx="1.5" fill="#1b2440"/>';
+      for (i = 0; i < 3; i++) s += '<rect x="' + (401.5 + i * 4.6) + '" y="' + (b - 29.5) + '" width="3.6" height="5" fill="' + (dig[i] ? '#ffd66b' : '#56607a') + '"/>';
+    }
+    $('props').innerHTML = s;
   }
 
-  /* ---------- 大門 ---------- */
-  function renderDoor() {
-    card.innerHTML = '<h2>最後一步 · 大門</h2>' +
-      narr('你們回到大廳，站在鎖住的大門前。門鎖有三格，要照順序輸入一路收集到的三位數密碼。') +
-      talk('dian', 'say-with', '第一位、第二位、最後一位……照拿到的順序排！') +
-      '<form class="ans" id="f" autocomplete="off"><input id="in" inputmode="numeric" maxlength="3" aria-label="三位數密碼" placeholder="三位數"><button class="btn" type="submit">開門</button></form><div id="fb"></div>';
-    document.getElementById('f').onsubmit = function (e) {
-      e.preventDefault();
-      var v = document.getElementById('in').value.replace(/\D/g, '');
-      if (v === '886') { S.escaped = true; save(); render(); return; }
-      document.getElementById('fb').innerHTML = '<div class="fb no">門沒動。看看上面門鎖旁邊收集到的三個數字，照順序輸入。</div>';
-    };
-  }
-  function renderEnd() {
-    var clean = 0; for (var i = 0; i < 6; i++) if (S.done[i] && !S.helped[i]) clean++;
-    card.innerHTML = '<h2>逃出燈塔了！</h2>' +
-      narr('「喀」一聲，大門打開，外面是早晨的海。燈塔頂上的燈也亮了起來。') +
-      talk('tuan', 'cheer', '8、8、6……唸快一點就是「<b>拜拜囉</b>」！') +
-      talk('dian', 'wave', '燈塔，886～') +
-      '<div class="fb ok">六關裡有 <b>' + clean + '</b> 關是你自己解出來的。' + (clean === 6 ? '全部靠自己，太強了！' : '想再挑戰的話，可以按上面的「重新開始」，這次不看解法。') + '</div>' +
-      '<div class="sol"><h3>這一章練到了</h3><p>讀數線、整數加減、中點、距離（兩個答案別漏）、距離和 |x − a| + |x − b|，以及一題「最少要按幾次」的整數組合題。</p></div>' +
-      '<div class="row"><a class="btn" style="text-decoration:none" href="https://wuzongzhan.github.io/courses/g7-math/integers/">再去負數地下城闖關</a><a class="btn alt" style="text-decoration:none" href="https://wuzongzhan.github.io/courses/adventure/">回闖關地圖</a></div>';
+  /* 外牆刻度＝直立的數線 */
+  function drawRuler() {
+    var all = S.escaped || S.lv >= 1, s = '';
+    s += '<line x1="' + RUL + '" y1="' + (bot(LO) + 8) + '" x2="' + RUL + '" y2="' + (top(HI) - 20) + '" stroke="#e9edf6" stroke-width="2.5"/>';
+    s += '<path d="M' + RUL + ' ' + (top(HI) - 34) + ' l-7 14 h14 z" fill="#e9edf6"/>';
+    s += '<text x="' + RUL + '" y="' + (top(HI) - 42) + '" text-anchor="middle" fill="#a3aec6" font-size="1em">樓</text>';
+    for (var f = LO; f <= HI; f++) {
+      s += '<line x1="' + (RUL - 6) + '" y1="' + mid(f) + '" x2="' + (RUL + 6) + '" y2="' + mid(f) + '" stroke="#e9edf6" stroke-width="2"/>';
+      if (all || f === 0 || f === 3) s += '<text x="' + (RUL + 12) + '" y="' + mid(f) + '" dy=".36em" fill="' + (f === 0 ? '#ffd66b' : '#e9edf6') + '" font-weight="' + (f === 0 ? 800 : 600) + '">' + fmt(f) + '</text>';
+      else s += '<ellipse cx="' + (RUL + 20) + '" cy="' + mid(f) + '" rx="10" ry="5" fill="#8a93ad" opacity=".25"/>';
+    }
+    s += '<text x="104" y="' + (WATER - 8) + '" text-anchor="end" fill="#8fbbe3" font-size=".8em">海平面</text>';
+    $('ruler').innerHTML = s;
   }
 
-  /* ---------- 開場 ---------- */
-  function intro() {
-    var ov = document.getElementById('ov');
-    document.getElementById('panel').innerHTML = '<h2>謎之島 · 第一章：燈塔密室</h2>' +
-      narr('糰糰和點點划船到謎之島，走進海邊的老燈塔。大門「砰」一聲關上，門上出現一個三位數的密碼鎖。') +
-      talk('tuan', 'wave', '這座燈塔的樓層就像一條直立的數線：大廳在海平面，是 0 樓；往上是 1、2、3 樓，地下室記成 −1、−2、−3 樓。') +
-      talk('dian', 'cheer', '一共六關，越後面越難。把三位數密碼找齊，就能逃出去！') +
-      '<button class="big" id="go" type="button">' + (S.lv > 0 && !S.escaped ? '繼續第 ' + (S.lv + 1) + ' 關' : '開始') + '</button>';
-    ov.hidden = false;
-    document.getElementById('go').onclick = function () { ov.hidden = true; };
+  /* ---------- 鏡頭 ---------- */
+  var svg = $('world'), cam = { c: 3, v: 26, s: 0 }, ppu = 1;
+  function setView() {
+    var r = svg.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var asp = r.width / r.height, minW = 340 + 180 * cam.s, v = Math.max(cam.v, minW / asp / FH), H = v * FH, Wd = H * asp;
+    var cx = 330 * (1 - cam.s) + (RUL - 0.08 * Wd) * cam.s;
+    svg.setAttribute('viewBox', (cx - Wd / 2).toFixed(1) + ' ' + (mid(cam.c) - H / 2).toFixed(1) + ' ' + Wd.toFixed(1) + ' ' + H.toFixed(1));
+    ppu = r.height / H;
+    $('ruler').setAttribute('font-size', Math.max(13, 13.5 / ppu).toFixed(1));
   }
+  function camTo(c, v, s, ms) {
+    var c0 = cam.c, v0 = cam.v, s0 = cam.s;
+    return tween(ms == null ? 700 : ms, function (e) { cam.c = c0 + (c - c0) * e; cam.v = v0 + (v - v0) * e; cam.s = s0 + (s - s0) * e; setView(); });
+  }
+  window.addEventListener('resize', setView);
 
-  /* 重新開始：按兩次才算，免得手滑把進度清掉 */
-  var rb = document.getElementById('restart'), armed = null;
-  rb.onclick = function () {
-    if (!armed) { rb.textContent = '再按一次清除進度'; armed = setTimeout(function () { armed = null; rb.textContent = '重新開始'; }, 3000); return; }
-    clearTimeout(armed); armed = null; rb.textContent = '重新開始';
-    S = fresh(); save(); render(); intro();
-  };
-  document.getElementById('themeBtn').onclick = function () {
+  /* ---------- 角色、電梯 ---------- */
+  var pos = { f: 0, x: NORMX, inCar: false }, carF = 0, outside = false;
+  function setSprite(t, d) { $('cT').setAttribute('href', pic('tuantuan-' + t)); $('cD').setAttribute('href', pic('diandian-' + d)); }
+  function place() {
+    var sz = pos.inCar ? 30 : 40, gap = pos.inCar ? 8 : 16, y = pos.inCar ? bot(pos.f) - 10 : bot(pos.f) - 5;
+    if (outside) y = SEA;
+    var T = $('cT'), D = $('cD');
+    T.setAttribute('width', sz); T.setAttribute('height', sz); D.setAttribute('width', sz); D.setAttribute('height', sz);
+    T.setAttribute('x', (pos.x - gap - sz / 2).toFixed(1)); T.setAttribute('y', (y - sz).toFixed(1));
+    D.setAttribute('x', (pos.x + gap - sz / 2).toFixed(1)); D.setAttribute('y', (y - sz).toFixed(1));
+    $('mh1').setAttribute('cx', pos.x); $('mh1').setAttribute('cy', y - 22);
+    $('mh2').setAttribute('cx', 284); $('mh2').setAttribute('cy', S.lv === 0 ? bot(-4) - 14 : -3000);
+    $('here').setAttribute('transform', 'translate(' + (RUL - 8) + ' ' + mid(pos.f).toFixed(1) + ')');
+    $('here').style.opacity = outside ? 0 : 1;
+  }
+  function placeCar() {
+    $('car').setAttribute('transform', 'translate(0 ' + (top(carF) + 5).toFixed(1) + ')');
+    $('cable').setAttribute('y2', (top(carF) + 5).toFixed(1));
+  }
+  async function walk(path, labels) {
+    path = path.filter(function (f, i) { return i === 0 || f !== path[i - 1]; });
+    if (path.length < 2) return;
+    var lo = Math.min.apply(null, path), hi = Math.max.apply(null, path);
+    await camTo((lo + hi) / 2, Math.max(cam.v, hi - lo + 6), cam.s, 600);
+    $('chars').classList.add('walk');
+    var x0 = pos.x;
+    await tween(260, function (e) { pos.x = x0 + (LADX - x0) * e; place(); });
+    for (var i = 1; i < path.length; i++) {
+      var a = path[i - 1], b = path[i];
+      if (labels && labels[i - 1]) fx(labels[i - 1], 292, mid((a + b) / 2) + 6, b > a ? '#7cc4ff' : '#ff9a8a');
+      await tween(170 * Math.abs(b - a) + 260, function (e) { pos.f = a + (b - a) * e; place(); });
+      await sleep(180);
+    }
+    pos.f = path[path.length - 1];
+    await tween(260, function (e) { pos.x = LADX + (NORMX - LADX) * e; place(); });
+    $('chars').classList.remove('walk');
+  }
+  async function carTo(f) {
+    var a = carF;
+    await tween(220 + 70 * Math.abs(f - a), function (e) { carF = a + (f - a) * e; if (pos.inCar) pos.f = carF; placeCar(); place(); });
+    carF = f; if (pos.inCar) pos.f = f; placeCar(); place();
+  }
+  async function enterLift() {
+    if (pos.inCar) return;
+    if (pos.f !== 0) await walk([pos.f, 0]);
+    if (carF !== 0) { S.lift = [0]; save(); await carTo(0); }
+    $('chars').classList.add('walk');
+    var x0 = pos.x;
+    await tween(500, function (e) { pos.x = x0 + (CARX - x0) * e; place(); });
+    $('chars').classList.remove('walk');
+    pos.inCar = true; place();
+  }
+  async function leaveCar() {
+    if (!pos.inCar) return;
+    pos.inCar = false; pos.f = Math.round(carF);
+    $('chars').classList.add('walk');
+    await tween(450, function (e) { pos.x = CARX + (NORMX - CARX) * e; place(); });
+    $('chars').classList.remove('walk');
+  }
+  function fx(text, x, y, col) {
+    if (!text) return;
+    var fs = Math.max(15, 17 / ppu);
+    var t = svgEl('text', { x: x, y: y, 'text-anchor': 'middle', 'class': 'fx', fill: col || '#ffd66b', 'font-size': fs.toFixed(1), 'stroke-width': (fs * 0.22).toFixed(1) });
+    t.textContent = text; $('fx').appendChild(t);
+    setTimeout(function () { t.remove(); }, 2300);
+  }
+  function lightsOn() { $('W').classList.add('lit'); $('dark').style.opacity = 0; drawRuler(); }
+
+  /* ---------- 抬頭 ---------- */
+  function hud() {
+    var lv = S.escaped ? 7 : S.lv;
+    $('lvl').innerHTML = S.escaped ? '<b>逃出燈塔</b>' : lv >= 6 ? '<b>大門</b> · 密碼鎖' : '<b>第 ' + (lv + 1) + ' 關</b> · ' + LEVELS[lv].name;
+    var got = [lv >= 2, lv >= 4, lv >= 6], d = '886';
+    var is = $('lock').children;
+    for (var i = 0; i < 3; i++) { is[i].textContent = got[i] ? d[i] : '?'; is[i].className = got[i] ? 'on' : ''; }
+    $('it0').className = 'it' + (lv >= 1 ? ' on' : ''); $('it1').className = 'it' + (lv >= 3 ? ' on' : ''); $('it2').className = 'it' + (lv >= 5 ? ' on' : '');
+  }
+  function bump(el) { hud(); el.classList.remove('got'); void el.getBoundingClientRect(); el.classList.add('got'); }
+  function gotItem(i) { bump($('it' + i)); }
+  function gotDigit(i) { bump($('lock').children[i]); drawProps(); }
+
+  /* ---------- 對話框 ---------- */
+  var dlg = $('dlg'), keyFn = null, typing = null;
+  function face(w, p) { return pic((w === 'tuan' ? 'tuantuan-' : 'diandian-') + p); }
+  function lineHTML(L) {
+    if (L.w === 'narr') return '<div class="ln narr"><div class="tx">' + L.t + '</div></div>';
+    if (L.w === 'sign') return '<div class="ln"><div class="sign"><div class="tx">' + L.t + '</div></div></div>';
+    return '<div class="ln ' + L.w + '"><img src="' + face(L.w, L.p || 'wave') + '" alt="" width="64" height="64"><div><span class="nm">' + (L.w === 'tuan' ? '糰糰' : '點點') + '</span><div class="tx">' + L.t + '</div></div></div>';
+  }
+  function typeIn(el) {
+    if (!el || RM) { typing = null; return; }
+    var nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) nodes.push([w.currentNode, w.currentNode.nodeValue]);
+    nodes.forEach(function (n) { n[0].nodeValue = ''; });
+    var ni = 0, ci = 0, timer;
+    function stop() { clearInterval(timer); typing = null; }
+    typing = function () { nodes.forEach(function (n) { n[0].nodeValue = n[1]; }); stop(); };
+    timer = setInterval(function () {
+      if (ni >= nodes.length) { stop(); return; }
+      var n = nodes[ni]; ci++; n[0].nodeValue = n[1].slice(0, ci);
+      if (ci >= n[1].length) { ni++; ci = 0; }
+    }, 24);
+  }
+  function say(lines) {
+    return new Promise(function (res) {
+      if (!lines.length) { res(); return; }
+      var i = 0;
+      function show() { dlg.innerHTML = '<div class="in">' + lineHTML(lines[i]) + '<div class="nx">點一下繼續 ▼</div></div>'; typeIn(dlg.querySelector('.tx')); }
+      function adv() { if (typing) { typing(); return; } i++; if (i >= lines.length) { dlg.onclick = null; dlg.classList.remove('tap'); keyFn = null; res(); } else show(); }
+      dlg.classList.add('tap'); dlg.onclick = adv;
+      keyFn = function (k) { if (k === 'Enter' || k === ' ') adv(); };
+      show();
+    });
+  }
+  async function sayEnd(lines, acts) {
+    if (lines.length > 1) await say(lines.slice(0, -1));
+    return new Promise(function (res) {
+      dlg.onclick = null; dlg.classList.remove('tap');
+      dlg.innerHTML = '<div class="in">' + lineHTML(lines[lines.length - 1]) + '<div class="acts">' + acts.map(function (a) { return '<button class="btn' + (a.alt ? ' alt' : '') + '" type="button" data-a="' + a.id + '">' + a.t + '</button>'; }).join('') + '</div></div>';
+      typeIn(dlg.querySelector('.tx'));
+      [].forEach.call(dlg.querySelectorAll('[data-a]'), function (b) {
+        b.onclick = function () {
+          if (typing) typing();
+          var a = acts.filter(function (x) { return x.id === b.getAttribute('data-a'); })[0];
+          if (a.fn) { a.fn(); return; }
+          keyFn = null; res(a.id);
+        };
+      });
+      keyFn = function (k) { var n = acts[acts.length - 1]; if (k === 'Enter' && !n.fn) { keyFn = null; res(n.id); } };
+    });
+  }
+  function ask(st, coach, lock) {
+    return new Promise(function (res) {
+      var val = '';
+      dlg.onclick = null; dlg.classList.remove('tap');
+      var keys = ['1', '2', '3', 'del', '4', '5', '6', 'neg', '7', '8', '9', 'go', '0'];
+      dlg.innerHTML = '<div class="in"><div class="qq">' + st.q + '</div><div class="hint" id="hint" hidden></div>' +
+        '<div class="disp"><div class="dv' + (lock ? ' lock' : '') + '" id="dv"></div>' + (lock ? '' : '<span class="du">' + st.unit + '</span>') +
+        '<button class="btn alt sm" id="give" type="button"' + (!lock && S.tries >= 3 ? '' : ' hidden') + '>看解法</button></div>' +
+        '<div class="keys">' + keys.map(function (k) {
+          var t = k === 'del' ? '⌫' : k === 'neg' ? '±' : k === 'go' ? (lock ? '開門' : '確定') : k;
+          return '<button type="button" data-k="' + k + '" class="' + (k === 'go' ? 'go' : k === '0' ? 'z' : '') + '"' + (lock && k === 'neg' ? ' disabled' : '') + ' aria-label="' + (k === 'del' ? '刪除' : k === 'neg' ? '正負號' : t) + '">' + t + '</button>';
+        }).join('') + '</div></div>';
+      var dv = $('dv');
+      function show() {
+        if (lock) dv.innerHTML = [0, 1, 2].map(function (i) { return '<i>' + (val[i] || '') + '</i>'; }).join('');
+        else dv.innerHTML = val === '' ? '<span class="ph">用下面的鍵盤輸入</span>' : val.replace('-', '−');
+      }
+      function shake() { dv.classList.remove('no'); void dv.getBoundingClientRect(); dv.classList.add('no'); }
+      function press(k) {
+        if (k === 'go') return check();
+        if (k === 'del') val = val.slice(0, -1);
+        else if (k === 'neg') { if (!lock) val = val[0] === '-' ? val.slice(1) : '-' + val; }
+        else if (/^\d$/.test(k) && val.replace('-', '').length < 3) val += k;
+        show();
+      }
+      function check() {
+        if (lock ? val.length < 3 : !/\d/.test(val)) { shake(); return; }
+        var v = lock ? val : parseInt(val, 10);
+        if (v === st.ans) {
+          dv.classList.add('ok'); keyFn = null; S.tries = 0; save();
+          setTimeout(function () { res({ help: false }); }, 450);
+          return;
+        }
+        S.tries++; save(); shake();
+        var h = lock ? st.hint : (st.hints[String(v)] || st.hint);
+        var hint = $('hint'); hint.hidden = false;
+        hint.innerHTML = '<img src="' + face(coach, 'say-again') + '" alt="" width="40" height="40"><p><b>' + (lock ? val : fmt(v)) + '</b> 不對喔。' + h + '</p>';
+        val = ''; show();
+        if (!lock && S.tries >= 3) $('give').hidden = false;
+      }
+      [].forEach.call(dlg.querySelectorAll('[data-k]'), function (b) { b.onclick = function () { press(b.getAttribute('data-k')); }; });
+      $('give').onclick = function () { keyFn = null; S.tries = 0; save(); res({ help: true }); };
+      keyFn = function (k) {
+        if (/^\d$/.test(k)) press(k);
+        else if (k === 'Backspace') press('del');
+        else if (k === '-' || k === '−') press('neg');
+        else if (k === 'Enter') press('go');
+      };
+      show();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!$('sheet').hidden || !$('menu').hidden) { if (e.key === 'Escape') { $('sheet').hidden = true; $('menu').hidden = true; } return; }
+    var a = document.activeElement;
+    if (a && (a.tagName === 'BUTTON' || a.tagName === 'A') && (e.key === 'Enter' || e.key === ' ')) return;
+    if (keyFn) { keyFn(e.key); if (e.key === ' ' || e.key === 'Backspace' || e.key === 'Enter') e.preventDefault(); }
+  });
+
+  /* ---------- 電梯面板 ---------- */
+  var liftOn = false, liftBusy = false;
+  function lpShow(msg) {
+    var f = S.lift[S.lift.length - 1];
+    $('lpF').textContent = fmt(f) + ' 樓'; $('lpN').textContent = '按了 ' + (S.lift.length - 1) + ' 次';
+    $('lpT').textContent = S.lift.map(fmt).join('→'); $('lpM').innerHTML = msg || '';
+  }
+  function liftPanel(on) { liftOn = on; $('liftp').hidden = !on; if (on) lpShow(''); }
+  async function lpPress(d) {
+    if (!liftOn || liftBusy) return;
+    var f = S.lift[S.lift.length - 1], t = f + d;
+    if (t < -5 || t > 5) {
+      var p = $('liftp'); p.classList.remove('no'); void p.getBoundingClientRect(); p.classList.add('no');
+      lpShow('<span class="bad">電梯到不了 ' + fmt(t) + ' 樓</span>'); return;
+    }
+    liftBusy = true; S.lift.push(t); save(); lpShow('');
+    await carTo(t); liftBusy = false;
+    if (t === 2) lpShow('<span class="ok">到 2 樓了！這次按了 ' + (S.lift.length - 1) + ' 次</span>');
+  }
+  $('lpU').onclick = function () { lpPress(3); };
+  $('lpD').onclick = function () { lpPress(-5); };
+  $('lpR').onclick = async function () { if (!liftOn || liftBusy) return; liftBusy = true; S.lift = [0]; save(); lpShow(''); await carTo(0); liftBusy = false; };
+
+  /* ---------- 解法筆記、選單 ---------- */
+  function openSheet(k) { $('sheetBody').innerHTML = '<h3>解法筆記 · 第 ' + (k + 1) + ' 關 ' + LEVELS[k].name + '</h3>' + LEVELS[k].sol(); $('sheet').hidden = false; $('sheetClose').focus(); }
+  $('sheetClose').onclick = function () { $('sheet').hidden = true; };
+  $('sheet').onclick = function (e) { if (e.target === this) this.hidden = true; };
+  $('menuBtn').onclick = function () { $('menu').hidden = false; };
+  $('menuClose').onclick = function () { $('menu').hidden = true; };
+  $('menu').onclick = function (e) { if (e.target === this) this.hidden = true; };
+  $('themeBtn').onclick = function () {
     var d = !document.documentElement.classList.contains('dark');
     document.documentElement.classList.toggle('dark', d);
     try { localStorage.setItem('wc-color-theme', d ? 'dark' : 'light'); } catch (e) {}
   };
+  var armed = null;
+  $('restart').onclick = function () {
+    var b = $('restart');
+    if (!armed) { b.textContent = '再按一次，清除進度重來'; armed = setTimeout(function () { armed = null; b.textContent = '從第 1 關重新開始'; }, 3000); return; }
+    S = fresh(); save(); location.reload();
+  };
 
-  render();
-  if (!S.escaped) intro();
+  /* ---------- 流程 ---------- */
+  async function level(k) {
+    var L = LEVELS[k], help = false;
+    hud(); drawProps();
+    if (k === 5) await enterLift();
+    else { await leaveCar(); if (pos.f !== L.at) await walk([pos.f, L.at]); }
+    await camTo(L.cam[0], L.cam[1], k === 5 ? 1 : 0, 700);
+    if (k === 5) { setSprite('think', 'calc'); lpShow(''); }
+    await say(L.story);
+    while (S.step < L.steps.length) {
+      if (k === 5) liftPanel(true);
+      var r = await ask(L.steps[S.step], L.coach);
+      if (r.help) { help = true; break; }
+      S.step++; save();
+      if (S.step < L.steps.length && L.steps[S.step - 1].ok) await say([L.steps[S.step - 1].ok]);
+    }
+    S.done[k] = true; if (help) S.helped[k] = true;
+    S.lv = k + 1; S.step = 0; S.tries = 0; if (S.lv === 5) S.lift = [0];
+    save();
+    dlg.innerHTML = '<div class="in"><p class="nx" style="text-align:center">……</p></div>';
+    setSprite('jump', 'wave');
+    await L.after();
+    setSprite('cheer', 'cheer');
+    hud(); drawRuler();
+    var lines = (help ? [{ w: 'narr', t: '沒關係，看懂解法一樣算過關。' }] : []).concat(L.reward);
+    await sayEnd(lines, [
+      { id: 'sol', t: '翻開解法筆記', alt: true, fn: function () { openSheet(k); } },
+      { id: 'next', t: k < 5 ? '前往第 ' + (k + 2) + ' 關' : '回大廳開門' }
+    ]);
+    setSprite('wave', 'wave');
+  }
+  async function door() {
+    hud(); drawProps();
+    await leaveCar();
+    if (pos.f !== 0) await walk([pos.f, 0]);
+    $('chars').classList.add('walk');
+    var x0 = pos.x; await tween(450, function (e) { pos.x = x0 + (DOORX - x0) * e; place(); });
+    $('chars').classList.remove('walk');
+    await camTo(0.4, 9, 0, 700);
+    await say([{ w: 'narr', t: '你們回到大廳，站在鎖住的大門前。門鎖上有三格。' }, { w: 'dian', p: 'say-with', t: '第一位、第二位、最後一位……照拿到的順序輸入！' }]);
+    await ask({ q: '輸入門鎖的三位數密碼', ans: '886', hint: '門沒動。看看右上角收集到的三個數字，照順序輸入。' }, 'dian', true);
+    S.escaped = true; save();
+  }
+  function setEnd() {
+    $('dawn').setAttribute('opacity', 1); $('lampGlow').setAttribute('opacity', 0.9); $('lamp').setAttribute('fill', '#ffe58a'); $('beam').setAttribute('opacity', 1);
+    $('ruler').style.opacity = 0;
+  }
+  async function ending(play) {
+    hud(); liftPanel(false);
+    if (play) {
+      doorOpen = true; drawProps();
+      await sleep(400);
+      $('chars').classList.add('walk');
+      var x0 = pos.x; await tween(1000, function (e) { pos.x = x0 + (OUTX - x0) * e; if (pos.x > 410) outside = true; place(); });
+      $('chars').classList.remove('walk');
+      setSprite('cheer', 'wave');
+      setEnd();
+      await camTo(4, 24, 0, 1800);
+      await say([
+        { w: 'narr', t: '「喀」一聲，大門開了。外面的海開始亮起來，燈塔頂上的燈也重新點亮。' },
+        { w: 'tuan', p: 'cheer', t: '8、8、6……唸快一點就是「<b>拜拜囉</b>」！' },
+        { w: 'dian', p: 'wave', t: '燈塔，886～下一座島見！' }
+      ]);
+    }
+    var clean = 0; for (var i = 0; i < 6; i++) if (S.done[i] && !S.helped[i]) clean++;
+    dlg.onclick = null; dlg.classList.remove('tap');
+    dlg.innerHTML = '<div class="in">' + lineHTML({ w: 'tuan', p: 'cheer', t: '逃出燈塔了！六關裡有 <b>' + clean + '</b> 關是你自己解出來的。' + (clean === 6 ? '全部靠自己，太強了！' : '想再挑戰，可以從選單重新開始，這次不看解法。') }) +
+      '<p class="nx" style="text-align:left">這一章練到：讀數線、整數加減、中點、距離（兩個答案別漏）、距離和 |x − a| + |x − b|，還有一題「最少按幾次」的魔王題。</p>' +
+      '<div class="acts"><a class="btn" href="/courses/g7-math/integers/">去負數地下城闖關</a><a class="btn alt" href="/courses/adventure/">回闖關冒險地圖</a></div></div>';
+  }
+  async function start() {
+    $('title').hidden = true;
+    if (S.escaped) { await camTo(4, 24, 0, 900); return ending(false); }
+    if (S.lv === 0 && S.step === 0 && !S.seen) {
+      await camTo(1, 14, 0, 1400);
+      await say(INTRO);
+      $('chars').classList.add('walk');
+      await tween(900, function (e) { pos.x = OUTX + (NORMX - OUTX) * e; outside = pos.x > 410; place(); });
+      $('chars').classList.remove('walk');
+      doorOpen = false; drawProps(); fx('砰！', 408, bot(0) - 50, '#ff9a8a');
+      S.seen = true; save();
+      await sleep(500);
+    }
+    while (!S.escaped) { if (S.lv >= 6) await door(); else await level(S.lv); }
+    await ending(true);
+  }
+
+  /* ---------- 開機 ---------- */
+  svg.innerHTML = buildWorld();
+  var fresh0 = S.lv === 0 && S.step === 0 && !S.seen && !S.escaped;
+  carF = S.lv === 5 ? S.lift[S.lift.length - 1] : S.lv > 5 ? 2 : 0;
+  if (S.escaped) { pos = { f: 0, x: OUTX, inCar: false }; outside = true; }
+  else if (S.lv === 5) pos = { f: carF, x: CARX, inCar: true };
+  else if (S.lv >= 6) pos = { f: 0, x: NORMX, inCar: false };
+  else pos = { f: LEVELS[S.lv].at, x: fresh0 ? OUTX : NORMX, inCar: false };
+  if (fresh0) { doorOpen = true; outside = true; }
+  if (S.lv >= 1 || S.escaped) { $('W').classList.add('lit'); $('dark').style.opacity = 0; }
+  if (S.escaped) setEnd();
+  setSprite('wave', 'wave');
+  drawProps(); drawRuler(); placeCar(); place(); hud(); setView();
+  requestAnimationFrame(setView);
+  $('startBtn').textContent = S.escaped ? '再看一次結局' : S.lv >= 6 ? '回到大門' : (S.lv > 0 || S.step > 0) ? '繼續第 ' + (S.lv + 1) + ' 關' : '開始';
+  $('startBtn').onclick = start;
+  dlg.innerHTML = '<div class="in">' + lineHTML({ w: 'narr', t: '海浪拍著礁石。燈塔像一條直立的數線，從海底一路伸到天上。' }) + '</div>';
 })();
 </script>
 </body>
