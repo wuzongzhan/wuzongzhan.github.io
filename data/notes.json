@@ -15622,7 +15622,13 @@
    1
   ],
   "pic": "unit-g7-e11-1",
-  "bankunit": "整數與數線"
+  "bankunit": "整數與數線",
+  "practice": [
+   {
+    "t": "玩密室：謎之島・燈塔密室",
+    "u": "lab/mizhidao/"
+   }
+  ]
  },
  {
   "id": "sub-g7-e11-1-1",
@@ -15814,7 +15820,13 @@
    1
   ],
   "pic": "unit-g7-e11-2",
-  "bankunit": "整數與數線"
+  "bankunit": "整數與數線",
+  "practice": [
+   {
+    "t": "玩密室：謎之島・燈塔密室",
+    "u": "lab/mizhidao/"
+   }
+  ]
  },
  {
   "id": "sub-g7-e11-2-1",
