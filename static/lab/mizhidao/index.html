@@ -160,6 +160,7 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
         <span class="it" id="it1" title="鑰匙"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="7" cy="12" r="4"/><path d="M11 12h11M18 12v4M21 12v3"/></svg></span>
         <span class="it" id="it2" title="電梯卡"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="6" y="9" width="6" height="4" rx="1" fill="#fffdf8"/></svg></span>
       </div>
+      <button class="chip menu" id="sndBtn" type="button" aria-label="打開音效"></button>
       <button class="chip menu" id="menuBtn" type="button" aria-label="選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
     <div class="liftp" id="liftp" hidden aria-label="電梯面板">
@@ -668,6 +669,7 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
   }
   async function carTo(f) {
     var a = carF;
+    if (f !== a) sfx.motor((220 + 70 * Math.abs(f - a)) / 1000);
     await tween(220 + 70 * Math.abs(f - a), function (e) { carF = a + (f - a) * e; if (pos.inCar) pos.f = carF; placeCar(); place(); });
     carF = f; if (pos.inCar) pos.f = f; placeCar(); place();
   }
@@ -697,6 +699,75 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
   }
   function lightsOn() { $('W').classList.add('lit'); $('dark').style.opacity = 0; drawRuler(); }
 
+  /* ---------- 音效：用瀏覽器現場合成，不載入檔案；預設關著，喇叭鈕打開 ---------- */
+  var SKEY = 'zz-lab-mizhidao-sound', AC = null, seaNode = null, sndOn = false;
+  try { sndOn = localStorage.getItem(SKEY) === '1'; } catch (e) {}
+  function ac() {
+    if (!sndOn) return null;
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    if (!AC) { try { AC = new C(); } catch (e) { return null; } }
+    if (AC.state === 'suspended') AC.resume();
+    return AC;
+  }
+  function tone(freq, at, dur, type, vol) {
+    var c = ac(); if (!c) return;
+    var t = c.currentTime + (at || 0), o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.15, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function noiseBuf(c, sec) {
+    var b = c.createBuffer(1, c.sampleRate * sec, c.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  var sfx = {
+    ok: function () { tone(784, 0, 0.18, 'triangle', 0.16); tone(1175, 0.11, 0.32, 'triangle', 0.14); },
+    no: function () { tone(233, 0, 0.16, 'triangle', 0.12); tone(196, 0.13, 0.24, 'triangle', 0.12); },
+    item: function () { [659, 880, 1109, 1319].forEach(function (f, i) { tone(f, i * 0.07, 0.25, 'sine', 0.12); }); },
+    tap: function () { tone(520, 0, 0.05, 'sine', 0.05); },
+    thud: function () {
+      var c = ac(); if (!c) return;
+      var s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime;
+      s.buffer = noiseBuf(c, 0.4); f.type = 'lowpass'; f.frequency.value = 220;
+      g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+      s.connect(f); f.connect(g); g.connect(c.destination); s.start(t);
+      tone(70, 0, 0.3, 'sine', 0.3);
+    },
+    motor: function (sec) {
+      var c = ac(); if (!c) return;
+      var t = c.currentTime, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(62, t); f.type = 'lowpass'; f.frequency.value = 260;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.06, t + 0.08); g.gain.setValueAtTime(0.06, t + Math.max(0.1, sec - 0.1)); g.gain.exponentialRampToValueAtTime(0.0001, t + sec);
+      o.connect(f); f.connect(g); g.connect(c.destination); o.start(t); o.stop(t + sec + 0.05);
+      tone(1047, sec, 0.35, 'sine', 0.1);
+    },
+    door: function () { sfx.thud(); [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.25 + i * 0.12, 0.5, 'triangle', 0.12); }); }
+  };
+  function seaStart() {
+    var c = ac(); if (!c || seaNode) return;
+    var s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain();
+    s.buffer = noiseBuf(c, 3); s.loop = true; f.type = 'lowpass'; f.frequency.value = 420;
+    g.gain.value = 0.05; l.frequency.value = 0.12; lg.gain.value = 0.035;
+    l.connect(lg); lg.connect(g.gain); s.connect(f); f.connect(g); g.connect(c.destination);
+    s.start(); l.start(); seaNode = { s: s, l: l, g: g };
+  }
+  function seaStop() { if (seaNode) { try { seaNode.s.stop(); seaNode.l.stop(); } catch (e) {} seaNode = null; } }
+  function sndIcon() {
+    $('sndBtn').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>' +
+      (sndOn ? '<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>' : '<path d="M17 9l5 6M22 9l-5 6"/>') + '</svg>';
+    $('sndBtn').setAttribute('aria-label', sndOn ? '關掉音效' : '打開音效');
+    $('sndBtn').setAttribute('aria-pressed', sndOn ? 'true' : 'false');
+  }
+  $('sndBtn').onclick = function () {
+    sndOn = !sndOn;
+    try { localStorage.setItem(SKEY, sndOn ? '1' : '0'); } catch (e) {}
+    sndIcon();
+    if (sndOn) { seaStart(); sfx.tap(); } else seaStop();
+  };
+  sndIcon();
+
   /* ---------- 抬頭 ---------- */
   function hud() {
     var lv = S.escaped ? 7 : S.lv;
@@ -707,8 +778,8 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
     $('it0').className = 'it' + (lv >= 1 ? ' on' : ''); $('it1').className = 'it' + (lv >= 3 ? ' on' : ''); $('it2').className = 'it' + (lv >= 5 ? ' on' : '');
   }
   function bump(el) { hud(); el.classList.remove('got'); void el.getBoundingClientRect(); el.classList.add('got'); }
-  function gotItem(i) { bump($('it' + i)); }
-  function gotDigit(i) { bump($('lock').children[i]); drawProps(); }
+  function gotItem(i) { bump($('it' + i)); sfx.item(); }
+  function gotDigit(i) { bump($('lock').children[i]); drawProps(); sfx.item(); }
 
   /* ---------- 對話框 ---------- */
   var dlg = $('dlg'), keyFn = null, typing = null;
@@ -790,18 +861,18 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
         if (lock ? val.length < 3 : !/\d/.test(val)) { shake(); return; }
         var v = lock ? val : parseInt(val, 10);
         if (v === st.ans) {
-          dv.classList.add('ok'); keyFn = null; S.tries = 0; save();
+          dv.classList.add('ok'); keyFn = null; S.tries = 0; save(); sfx.ok();
           setTimeout(function () { res({ help: false }); }, 450);
           return;
         }
-        S.tries++; save(); shake();
+        S.tries++; save(); shake(); sfx.no();
         var h = lock ? st.hint : (st.hints[String(v)] || st.hint);
         var hint = $('hint'); hint.hidden = false;
         hint.innerHTML = '<img src="' + face(coach, 'say-again') + '" alt="" width="40" height="40"><p><b>' + (lock ? val : fmt(v)) + '</b> 不對喔。' + h + '</p>';
         val = ''; show();
         if (!lock && S.tries >= 3) $('give').hidden = false;
       }
-      [].forEach.call(dlg.querySelectorAll('[data-k]'), function (b) { b.onclick = function () { press(b.getAttribute('data-k')); }; });
+      [].forEach.call(dlg.querySelectorAll('[data-k]'), function (b) { b.onclick = function () { sfx.tap(); press(b.getAttribute('data-k')); }; });
       $('give').onclick = function () { keyFn = null; S.tries = 0; save(); res({ help: true }); };
       keyFn = function (k) {
         if (/^\d$/.test(k)) press(k);
@@ -915,7 +986,7 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
   async function ending(play) {
     hud(); liftPanel(false);
     if (play) {
-      doorOpen = true; drawProps();
+      doorOpen = true; drawProps(); sfx.door();
       await sleep(400);
       $('chars').classList.add('walk');
       var x0 = pos.x; await tween(1000, function (e) { pos.x = x0 + (OUTX - x0) * e; if (pos.x > 410) outside = true; place(); });
@@ -936,6 +1007,7 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
       '<div class="acts"><a class="btn" href="/courses/g7-math/integers/">去負數地下城闖關</a><a class="btn alt" href="/courses/adventure/">回闖關冒險地圖</a></div></div>';
   }
   async function start() {
+    if (sndOn) seaStart();
     $('title').hidden = true;
     if (S.escaped) { await camTo(4, 24, 0, 900); return ending(false); }
     if (S.lv === 0 && S.step === 0 && !S.seen) {
@@ -944,7 +1016,7 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
       $('chars').classList.add('walk');
       await tween(900, function (e) { pos.x = OUTX + (NORMX - OUTX) * e; outside = pos.x > 410; place(); });
       $('chars').classList.remove('walk');
-      doorOpen = false; drawProps(); fx('砰！', 408, bot(0) - 50, '#e0503f');
+      doorOpen = false; drawProps(); fx('砰！', 408, bot(0) - 50, '#e0503f'); sfx.thud();
       S.seen = true; save();
       await sleep(500);
     }
