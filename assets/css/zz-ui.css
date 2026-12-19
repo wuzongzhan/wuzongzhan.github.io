@@ -555,3 +555,45 @@ html.dark .zz-wm { background: #2b5b70; }
   .zz-wm__wave, .zz-wm__flag, .zz-wm__glow, .zz-wm__bob { animation: none; }
   .zz-wm__spot .zz-wm__pill { transition: none; }
 }
+
+/* ===== 2026-12-20 體驗檢修 ===== */
+/* 手機首屏：年級改成一排橫向滑動，今日一題才看得到 */
+@media (max-width: 899px) {
+  .zz-today__left .zz-gradepick {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    margin-inline: -1rem; padding: 0.15rem 1rem 0.35rem; scroll-snap-type: x proximity;
+    mask-image: linear-gradient(to right, #000 88%, transparent);
+  }
+  .zz-today__left .zz-gradepick::-webkit-scrollbar { display: none; }
+  .zz-today__left .zz-gradepick__stage { flex: 0 0 auto; flex-basis: auto; margin: 0 0 0 0.35rem; font-size: 0.72rem; }
+  .zz-today__left .zz-gradepick__stage:first-child { margin-left: 0; }
+  .zz-today__left .zz-gradepick__b { flex: 0 0 auto; scroll-snap-align: start; padding: 0.4rem 0.85rem; }
+  .zz-today__grid { gap: 0.9rem; }
+  .zz-today__lead { font-size: 0.95rem; }
+}
+
+/* 作答格式說明：收起來，要看再點 */
+.zz-ans__fmt { margin: 0.3rem 0 0.15rem; font-size: 0.82rem; color: var(--zz-muted); }
+.zz-ans__fmt summary { cursor: pointer; width: fit-content; font-weight: 700; list-style: none; }
+.zz-ans__fmt summary::-webkit-details-marker { display: none; }
+.zz-ans__fmt summary::after { content: " ▾"; font-size: 0.75em; }
+.zz-ans__fmt[open] summary::after { content: " ▴"; }
+.zz-ans__fmt p { margin: 0.25rem 0 0 !important; }
+
+/* 題目頁分享 */
+.zz-share { margin: 1.25rem 0 0; padding: 0.9rem 1rem; border: 1.5px dashed var(--zz-line); border-radius: 1rem; background: var(--zz-card); }
+.zz-share__lead { margin: 0 0 0.6rem !important; font-weight: 700; color: var(--zz-ink); }
+.zz-share__row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.zz-share__line { background: #06c755; border-color: #06c755; color: #fff; }
+.zz-share__line:hover { color: #fff; filter: brightness(0.95); }
+.zz-share__msg { margin: 0.45rem 0 0 !important; font-size: 0.85rem; color: var(--zz-primary); min-height: 1em; }
+
+/* 練功房玩法說明收起來 */
+.zz-rules { margin: 1.25rem 0; padding: 0.75rem 1rem; border: 1px solid var(--zz-line); border-radius: 0.9rem; background: var(--zz-card); }
+.zz-rules summary { cursor: pointer; font-weight: 700; color: var(--zz-ink); }
+
+/* 題庫篩選：手機上標籤不要被擠成直排兩字 */
+.zz-pfilter__sel > span { white-space: nowrap; }
+@media (max-width: 640px) {
+  .zz-pfilter__sel { flex-direction: column; align-items: stretch; gap: 0.15rem; font-size: 0.78rem; }
+}

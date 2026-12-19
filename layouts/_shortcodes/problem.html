@@ -9,7 +9,7 @@
 {{ if not ($p.Store.Get "zzans") }}{{ $p.Store.Set "zzans" true }}{{ with resources.Get "js/zz-answer.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}{{ end }}
 {{ define "_zztag" }}{{ with site.GetPage (printf "/tags/%s" .t) }}<a class="zz-tagchip{{ with $.k }} zz-tagchip--{{ . }}{{ end }}" href="{{ .RelPermalink }}">{{ $.t }}</a>{{ else }}<span class="zz-tagchip">{{ .t }}</span>{{ end }}{{ end }}
 <div class="zz-probpage">
-  <p class="zz-probpage__src">{{ $found.set.title }}・第 {{ $found.p.no }} 題{{ with $found.set.range }}<span>{{ $p.RenderString . }}</span>{{ end }}</p>
+  <p class="zz-probpage__src">{{ $found.set.title }}・第 {{ $found.p.no }} 題{{ with $found.set.range }}・<span>{{ $p.RenderString . }}</span>{{ end }}</p>
   <p class="zz-tagrow" aria-label="標籤">
     {{ template "_zztag" (dict "t" $g.label "k" "grade") }}
     {{ template "_zztag" (dict "t" $p.Params.unit "k" "unit") }}
@@ -22,6 +22,14 @@
   </p>
   <p class="zz-yiti__hint">先自己算，寫下答案對一對，再點開解法看別的想法。</p>
   {{ partial "zz-prob.html" (dict "set" $found.set "p" $found.p "page" $p "data" $data "solo" true) }}
+  <div class="zz-share" data-title="{{ $g.label }}・{{ $p.Params.unit }}：{{ $p.Params.short | default $p.Title }}" data-url="{{ $p.Permalink }}">
+    <p class="zz-share__lead">這題你的同學會嗎？傳給他試試。</p>
+    <div class="zz-share__row">
+      <button type="button" class="zz-btn zz-btn--sm zz-btn--primary zz-share__btn">分享這題</button>
+      <a class="zz-btn zz-btn--sm zz-share__line" href="https://social-plugins.line.me/lineit/share?url={{ $p.Permalink | urlquery }}" target="_blank" rel="noopener">傳到 LINE</a>
+    </div>
+    <p class="zz-share__msg" aria-live="polite"></p>
+  </div>
   {{ $same := where (where $p.CurrentSection.RegularPages "Params.grade" $p.Params.grade) "Params.unit" $p.Params.unit }}
   {{ $same = where $same "Params.key" "!=" $key }}
   {{ $lv := strings.TrimSuffix "題" ($p.Params.level | default "") }}
