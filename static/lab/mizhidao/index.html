@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="謎之島第一章「燈塔密室」：糰糰和點點被關在海邊的老燈塔，燈塔的樓層就是一條直立的數線。六關國一整數與數線：讀數線、整數加減、中點、距離、距離和、魔王電梯，湊齊三位數密碼逃出燈塔。">
 <title>謎之島第一章：燈塔密室（國一整數與數線）｜數學腦開發中</title>
-<meta name="claude:search" content="謎之島是數學密室逃脫遊戲。第一章燈塔密室是夜晚海邊燈塔的剖面圖，樓層就是一條直立的數線，大廳在海平面是 0 樓，地下室是負數。糰糰和點點在燈塔裡上上下下，六關依序練讀數線、整數加減、中點、距離、距離和和一題電梯最少按幾次的魔王題，答對的數字湊成門鎖密碼 886。像視覺小說加解謎，適合國一整數與數線。">
+<meta name="claude:search" content="謎之島是數學密室逃脫遊戲。第一章燈塔密室是白天海上小島燈塔的剖面圖，畫風是低多邊形的六角島嶼，樓層就是一條直立的數線，大廳在海平面是 0 樓，地下室是負數。糰糰和點點在燈塔裡上上下下，六關依序練讀數線、整數加減、中點、距離、距離和和一題電梯最少按幾次的魔王題，答對的數字湊成門鎖密碼 886。像視覺小說加解謎，適合國一整數與數線。">
 <script>
 (function(){var t=null;try{t=localStorage.getItem('wc-color-theme');}catch(e){}
 var dark=t?t==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
@@ -13,151 +13,152 @@ if(dark)document.documentElement.classList.add('dark');
 var R=document.documentElement;function sync(){var v=R.getAttribute('data-theme');if(v==='dark')R.classList.add('dark');else if(v==='light')R.classList.remove('dark');}sync();new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['data-theme']});})();
 </script>
 <style>
-:root{--paper:#fbf8f0;--grid:rgba(30,64,175,.07);--card:#fff;--soft:#f3eee2;--line:#e2dac8;--ink:#1e2a4a;--muted:#56607a;
---primary:#1d4ed8;--on-primary:#fff;--hl:#fde68a;--good:#15803d;--bad:#b91c1c;--tick:#8d97ad;--stripe:#d9473b;--sea2:#8fbbe3}
-html.dark{--paper:#0e1322;--grid:rgba(148,170,230,.05);--card:#161d30;--soft:#1c2439;--line:#2b3550;--ink:#e9edf6;--muted:#a3aec6;
---primary:#9db4ff;--on-primary:#0b1020;--hl:#ffd66b;--good:#5bd38a;--bad:#ff8a8a;--tick:#6f7a95;--stripe:#ff7b6e;--sea2:#2a5c8c}
+/* 畫風跟闖關冒險的六角島嶼地圖一致：淺藍海、低多邊形、白色膠囊標籤 */
+:root{--paper:#fffdf8;--card:#fff;--soft:#f1f6f9;--line:#dbe6ee;--ink:#24344d;--muted:#5d6c82;
+--primary:#4f7fd6;--on-primary:#fff;--hl:#ffd66b;--good:#2f9e5a;--bad:#e0503f;--tick:#8d9bb0;--stripe:#f06b5b;--sea2:#9fd6e8;--key:#d6e2ea}
+html.dark{--paper:#183244;--card:#20405a;--soft:#1d3a50;--line:#2e5470;--ink:#eef5fa;--muted:#a9c0d0;
+--primary:#8fb2f0;--on-primary:#0f2233;--hl:#ffd66b;--good:#6fd69a;--bad:#ff8f80;--tick:#7d97ac;--stripe:#ff8a7a;--sea2:#2b5b70;--key:#10283a}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0;height:100%;overflow:hidden;background:#070c1f;color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#b9e4f0;color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-tap-highlight-color:transparent}
 a{color:var(--primary)}
 .game{position:fixed;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
-.scene{position:relative;overflow:hidden;background:#0a1230;min-height:0}
+.scene{position:relative;overflow:hidden;background:#b9e4f0;min-height:0}
+html.dark .scene{background:#2b5b70}
 #world{position:absolute;inset:0;width:100%;height:100%;display:block}
-/* 對話框：亮色是方格筆記本，暗色是夜讀 */
-.dlg{min-height:150px;max-height:52vh;max-height:52dvh;overflow:auto;background:var(--paper);
-background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;
-border-top:3px solid #1b2440;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.dlg{position:relative;z-index:4;margin-top:-16px;min-height:160px;max-height:54vh;max-height:54dvh;overflow:auto;background:var(--paper);
+border-radius:20px 20px 0 0;box-shadow:0 -6px 18px rgba(29,74,99,.18);padding:16px 16px calc(14px + env(safe-area-inset-bottom))}
 .dlg .in{max-width:620px;margin:0 auto}
 @media (min-width:880px) and (min-aspect-ratio:5/4){
 .game{grid-template-columns:minmax(0,1fr) 420px;grid-template-rows:minmax(0,1fr)}
-.dlg{max-height:none;border-top:0;border-left:3px solid #1b2440;display:flex;flex-direction:column;justify-content:center;padding:24px 22px}
+.dlg{max-height:none;margin:0 0 0 -16px;border-radius:20px 0 0 20px;box-shadow:-6px 0 18px rgba(29,74,99,.18);display:flex;flex-direction:column;justify-content:center;padding:24px 22px}
 .dlg .in{width:100%}}
 .ln{display:flex;gap:10px;align-items:flex-start}
 .ln img{width:64px;height:64px;object-fit:contain;flex:none}
-.ln .nm{display:inline-block;font-size:.78rem;font-weight:700;color:#fff;background:#2563eb;border-radius:999px;padding:1px 10px;margin-bottom:4px}
-.ln.dian .nm{background:#d9667c}
+.ln .nm{display:inline-block;font-size:.78rem;font-weight:800;color:#fff;background:#4f7fd6;border-radius:999px;padding:2px 11px;margin-bottom:4px}
+.ln.dian .nm{background:#e8836b}
 .tx{font-size:1.04rem;line-height:1.7}
 .ln.narr .tx{color:var(--muted)}
-.sign{flex:1;padding:10px 14px;border:2px solid #b08a4a;border-radius:6px;background:#f6ecd6;color:#4a3820;font-family:"Noto Serif TC","Songti TC",serif;box-shadow:inset 0 0 0 3px #f6ecd6,inset 0 0 0 4px #c9a86a}
-html.dark .sign{background:#2b2416;color:#f1e3c2;border-color:#8a6b34;box-shadow:inset 0 0 0 3px #2b2416,inset 0 0 0 4px #6e552a}
+.sign{flex:1;padding:10px 14px;border-radius:14px;background:#fff4e4;color:#5a4128;font-family:"Noto Serif TC","Songti TC",serif;box-shadow:0 3px 0 #e8d3ad}
+html.dark .sign{background:#2a3b44;color:#f4e6c8;box-shadow:0 3px 0 #10283a}
 .nx{text-align:right;color:var(--muted);font-size:.8rem;margin-top:6px}
 .tap{cursor:pointer;user-select:none;-webkit-user-select:none}
-.qq{font-weight:700;font-size:1.02rem;line-height:1.55;margin:0 0 8px;padding:8px 11px;border-left:4px solid var(--primary);background:color-mix(in srgb,var(--primary) 8%,var(--card));border-radius:0 10px 10px 0}
+.qq{font-weight:800;font-size:1.02rem;line-height:1.55;margin:0 0 8px;padding:9px 13px;background:color-mix(in srgb,var(--primary) 12%,var(--card));border-radius:14px}
 .hint{display:flex;gap:8px;align-items:flex-start;font-size:.93rem;line-height:1.55;margin:0 0 8px}
-.hint[hidden]{display:none}
 .hint img{width:40px;height:40px;object-fit:contain;flex:none}
-.hint p{margin:0;background:var(--card);border-radius:10px;padding:6px 10px;border:1px solid color-mix(in srgb,var(--bad) 35%,var(--line))}
-.disp{display:flex;align-items:center;gap:8px;margin:0 0 8px}
-.dv{flex:1;min-width:0;height:48px;display:flex;align-items:center;justify-content:flex-end;padding:0 14px;font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;background:var(--card);border:2px solid var(--line);border-radius:12px}
+.hint p{margin:0;background:color-mix(in srgb,var(--bad) 9%,var(--card));border-radius:14px;padding:7px 11px}
+.disp{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.dv{flex:1;min-width:0;height:50px;display:flex;align-items:center;justify-content:flex-end;padding:0 16px;font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;background:var(--card);border-radius:999px;box-shadow:inset 0 0 0 2px var(--line)}
 .dv .ph{font-size:.95rem;font-weight:400;color:var(--muted)}
-.dv.lock{justify-content:center;gap:8px;background:#2a1d10;border-color:#7a5a2c}
-.dv.lock i{font-style:normal;width:38px;height:38px;border-radius:8px;background:#120c04;color:#ffcf6b;display:flex;align-items:center;justify-content:center;border:1px solid #000}
-.dv.ok{border-color:var(--good);color:var(--good)}
+.dv.lock{justify-content:center;gap:8px;background:#24344d;box-shadow:none}
+.dv.lock i{font-style:normal;width:38px;height:38px;border-radius:10px;background:#16233a;color:#ffd66b;display:flex;align-items:center;justify-content:center}
+.dv.ok{box-shadow:inset 0 0 0 3px var(--good);color:var(--good)}
 .dv.no{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .du{color:var(--muted);min-width:1.4em}
-.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.keys button{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.2rem;font-weight:700;cursor:pointer;box-shadow:0 2px 0 var(--line);font-family:inherit}
-.keys button:active{transform:translateY(2px);box-shadow:none}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.keys button{height:44px;border-radius:14px;border:0;background:var(--card);color:var(--ink);font-size:1.2rem;font-weight:800;cursor:pointer;box-shadow:0 3px 0 var(--key);font-family:inherit}
+.keys button:active{transform:translateY(3px);box-shadow:none}
 .keys button:disabled{opacity:.35}
-.keys .go{grid-row:span 2;height:auto;background:var(--primary);color:var(--on-primary);border:0;font-size:1rem;box-shadow:0 2px 0 color-mix(in srgb,var(--primary) 55%,#000)}
+.keys .go{grid-row:span 2;height:auto;background:#4f7fd6;color:#fff;font-size:1rem;box-shadow:0 3px 0 #3a5fa8}
 .keys .z{grid-column:span 3}
 .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.btn{flex:1 1 140px;min-height:46px;border-radius:12px;border:0;background:var(--primary);color:var(--on-primary);font-weight:700;font-size:1rem;cursor:pointer;padding:0 14px;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.btn.sm{flex:none;min-height:40px;font-size:.88rem;padding:0 10px}
+.btn{flex:1 1 140px;min-height:46px;border-radius:999px;border:0;background:#4f7fd6;color:#fff;font-weight:800;font-size:1rem;cursor:pointer;padding:0 16px;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #3a5fa8}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--key)}
+.btn.sm{flex:none;min-height:40px;font-size:.88rem;padding:0 12px}
 button:focus-visible,a:focus-visible{outline:3px solid #f2b630;outline-offset:2px}
-/* 場景上的小抬頭 */
 .hud{position:absolute;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));display:flex;gap:6px;align-items:center;pointer-events:none;z-index:3}
 .hud>*{pointer-events:auto}
-.chip{background:rgba(8,14,36,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);color:#e9edf6;border-radius:999px;padding:5px 11px;font-size:.82rem;white-space:nowrap}
+.chip{background:#fffdf8;color:#24344d;border:0;border-radius:999px;padding:6px 12px;font-size:.82rem;white-space:nowrap;box-shadow:0 3px 0 rgba(29,74,99,.18)}
 .bag{margin-left:auto;display:flex;gap:4px;align-items:center;padding:4px 8px}
 .lock{display:flex;gap:3px;margin-right:4px}
-.lock i{width:21px;height:25px;border-radius:5px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;color:#8792ad}
-.lock i.on{background:#ffd66b;color:#2a1f05;border-color:#ffd66b;box-shadow:0 0 10px rgba(255,214,107,.6)}
-.it{width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:#4f5a78}
-.it.on{color:#ffd66b}
+.lock i{width:21px;height:25px;border-radius:7px;background:#e9eff4;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;color:#8d9bb0}
+.lock i.on{background:#ffd66b;color:#5a3f00}
+.it{width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:#c3cdd8}
+.it.on{color:#e8836b}
 .it svg{width:19px;height:19px}
 .menu{width:34px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .menu svg{width:18px;height:18px}
 .got{animation:got .7s ease-out}
 @keyframes got{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
 /* 電梯面板：上下按鈕排成一直行 */
-.liftp{position:absolute;right:10px;top:50%;transform:translateY(-46%);width:112px;padding:10px 8px;border-radius:16px;background:linear-gradient(#3a4256,#252b3b);border:2px solid #59627a;box-shadow:0 8px 24px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;gap:8px;color:#e9edf6;z-index:3}
-.liftp[hidden]{display:none}
-.lp-scr{width:100%;background:#120c04;border-radius:8px;padding:5px 4px;text-align:center;color:#ffb648;font-variant-numeric:tabular-nums;border:1px solid #000}
-.lp-scr b{display:block;font-size:1.6rem;line-height:1.15;text-shadow:0 0 8px rgba(255,170,60,.7)}
-.lp-scr span{font-size:.7rem;color:#d79a45}
-.lp-b{width:58px;height:58px;border-radius:50%;border:3px solid #b8913f;background:radial-gradient(circle at 40% 35%,#fff3cf,#d9b25c 60%,#a5802f);color:#3a2a08;font-weight:800;line-height:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 0 #6b5220;font-family:inherit;padding:0}
+.liftp{position:absolute;right:10px;top:50%;transform:translateY(-46%);width:112px;padding:10px 8px;border-radius:22px;background:#fffdf8;box-shadow:0 4px 0 rgba(29,74,99,.2),0 10px 24px rgba(29,74,99,.18);display:flex;flex-direction:column;align-items:center;gap:8px;color:#24344d;z-index:3}
+.lp-scr{width:100%;background:#24344d;border-radius:14px;padding:5px 4px;text-align:center;color:#ffd66b;font-variant-numeric:tabular-nums}
+.lp-scr b{display:block;font-size:1.55rem;line-height:1.15}
+.lp-scr span{font-size:.7rem;color:#c9d6e6}
+.lp-b{width:58px;height:58px;border-radius:50%;border:0;color:#fff;font-weight:800;line-height:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;padding:0}
+#lpU{background:#4f7fd6;box-shadow:0 4px 0 #3a5fa8}
+#lpD{background:#f06b5b;box-shadow:0 4px 0 #c24e40}
 .lp-b b{font-size:1.05rem}
 .lp-b small{font-size:.66rem;font-weight:700;margin-top:2px}
-.lp-b:active{transform:translateY(2px);box-shadow:0 1px 0 #6b5220}
-.lp-r{background:none;border:1px solid #59627a;color:#c9d1e6;border-radius:8px;font-size:.74rem;padding:4px 8px;cursor:pointer;font-family:inherit}
-.lp-t{font-size:.68rem;color:#a3aec6;text-align:center;word-break:break-all;line-height:1.35;font-variant-numeric:tabular-nums}
+.lp-b:active{transform:translateY(4px);box-shadow:none!important}
+.lp-r{background:#eef3f7;border:0;color:#24344d;border-radius:999px;font-size:.74rem;padding:5px 10px;cursor:pointer;font-family:inherit}
+.lp-t{font-size:.68rem;color:#5d6c82;text-align:center;word-break:break-all;line-height:1.35;font-variant-numeric:tabular-nums}
 .lp-m{font-size:.74rem;text-align:center;min-height:1em;line-height:1.3}
-.lp-m .ok{color:#7cf0a8;font-weight:700}.lp-m .bad{color:#ff9a8a}
+.lp-m .ok{color:#2f9e5a;font-weight:800}.lp-m .bad{color:#e0503f}
 .liftp.no{animation:shake .35s}
-/* 開場 */
-.title{position:fixed;inset:0;z-index:15;display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(rgba(4,8,24,0) 25%,rgba(4,8,24,.9) 75%)}
-.title[hidden]{display:none}
-.tcard{max-width:420px;width:100%;text-align:center;color:#e9edf6}
-.tcard .kick{margin:0;color:#ffd66b;font-size:.9rem;letter-spacing:.06em}
-.tcard h1{margin:4px 0 2px;font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(2.2rem,9vw,3.2rem);line-height:1.1}
-.tcard .sub{margin:0 0 16px;color:#a3aec6}
-.tcard .btn{width:100%;min-height:52px;font-size:1.1rem;background:#ffd66b;color:#2a1f05}
-.tcard .tip{font-size:.78rem;color:#7d88a6;margin:10px 0 0}
-/* 解法筆記、選單 */
-.sheet,.menuov{position:fixed;inset:0;z-index:20;background:rgba(4,8,24,.55);display:flex;align-items:flex-end;justify-content:center}
-.sheet[hidden],.menuov[hidden]{display:none}
+.title{position:fixed;inset:0;z-index:15;display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(rgba(29,74,99,0) 35%,rgba(29,74,99,.82) 80%)}
+.tcard{max-width:420px;width:100%;text-align:center;color:#fff}
+.tcard .kick{margin:0;color:#ffd66b;font-size:.9rem;letter-spacing:.06em;font-weight:700}
+.tcard h1{margin:4px 0 2px;font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(2.2rem,9vw,3.2rem);line-height:1.1;text-shadow:0 3px 0 rgba(29,74,99,.4)}
+.tcard .sub{margin:0 0 16px;color:#dceef6}
+.tcard .btn{width:100%;min-height:52px;font-size:1.1rem;background:#ffd66b;color:#5a3f00;box-shadow:0 4px 0 #d9a92e}
+.tcard .tip{font-size:.78rem;color:#cfe5ef;margin:10px 0 0}
+.sheet,.menuov{position:fixed;inset:0;z-index:20;background:rgba(29,74,99,.45);display:flex;align-items:flex-end;justify-content:center}
 .sheet-in,.menu-in{width:100%;max-width:640px;max-height:86vh;max-height:86dvh;overflow:auto;background:var(--paper);
-background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;
-border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));color:var(--ink);line-height:1.7;box-shadow:0 -8px 30px rgba(0,0,0,.35)}
+border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));color:var(--ink);line-height:1.7;box-shadow:0 -8px 30px rgba(29,74,99,.3)}
 .sheet h3,.menu-in h3{margin:0 0 6px;font-family:"Noto Serif TC",serif;font-size:1.15rem}
 .sheet p{margin:6px 0}
 .fig{margin:8px 0;overflow-x:auto}
 .fig svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
 .menu-in .btn{width:100%;margin-top:8px}
 .menu-in .note{font-size:.8rem;color:var(--muted);margin:12px 0 0}
-/* 場景裡的動畫 */
-.room{fill:#1d2540;transition:fill .9s}.room.b{fill:#161d33}
-.lit .room{fill:#f4e8cf}.lit .room.b{fill:#d8dee4}
-.slab{fill:#4a3627;transition:fill .9s}.lit .slab{fill:#8a5d3b}
-.win{fill:#28324f;transition:fill .9s}.lit .win{fill:#ffd66b}
-.shaft{fill:#141a2c;transition:fill .9s}.lit .shaft{fill:#cdc4b1}
-.sd{fill:none;stroke:#323b58}.lit .sd{stroke:#9a8f78}
-.ladder{stroke:#343e5c}.lit .ladder{stroke:#9b7a52}
+/* 場景 */
+.sky{fill:url(#gSky)}html.dark .sky{fill:url(#gSkyD)}
+.sea{fill:url(#gSea)}html.dark .sea{fill:url(#gSeaD)}
+.room{fill:#2d3d55;transition:fill .9s}.room.b{fill:#26354b}
+.lit .room{fill:#fff8ec}.lit .room.b{fill:#eaf3f6}
+.slab{fill:#5a4a40;transition:fill .9s}.lit .slab{fill:#c08a63}
+.win{fill:#c9d3e0;transition:fill .9s}.lit .win{fill:#ffd97a}
+.shaft{fill:#22304a;transition:fill .9s}.lit .shaft{fill:#e9e0cf}
+.sd{fill:none;stroke:#3a4a64}.lit .sd{stroke:#c4b394}
+.ladder{stroke:#45566f}.lit .ladder{stroke:#a8764f}
 #dark{transition:opacity 1.2s}
-#dawn,#lampGlow,#beam{transition:opacity 2s}
+#lampGlow,#beam{transition:opacity 2s}
 #ruler,#here{transition:opacity .6s}
+#ruler text{font-weight:800;paint-order:stroke;stroke:#fffdf8;stroke-width:.32em;stroke-linejoin:round}
 .waves{animation:wave 7s linear infinite}
 @keyframes wave{to{transform:translateX(-120px)}}
-.tw{animation:tw 3s ease-in-out infinite alternate}
-@keyframes tw{to{opacity:.12}}
+.chev{animation:chev 5s ease-in-out infinite}
+@keyframes chev{0%,100%{opacity:.15}50%{opacity:.65}}
+.cloud{animation:cloud 60s linear infinite alternate}
+@keyframes cloud{to{transform:translateX(80px)}}
+.bob{animation:bobb 3.5s ease-in-out infinite}
+@keyframes bobb{50%{transform:translateY(-4px)}}
 .sweep{animation:sweep 6s ease-in-out infinite alternate}
 @keyframes sweep{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
 .bub{animation:bub 6s linear infinite;opacity:0}
-@keyframes bub{0%{transform:translateY(0);opacity:0}20%{opacity:.7}100%{transform:translateY(-230px);opacity:0}}
+@keyframes bub{0%{transform:translateY(0);opacity:0}20%{opacity:.8}100%{transform:translateY(-230px);opacity:0}}
 .walk image{animation:bob .3s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translateY(-4px)}}
 .glow{animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.4}}
-.fx{font-weight:900;paint-order:stroke;stroke:#0a1230;stroke-linejoin:round;animation:fxup 1.9s ease-out forwards}
+.fx{font-weight:900;paint-order:stroke;stroke:#fffdf8;stroke-linejoin:round;animation:fxup 1.9s ease-out forwards}
 @keyframes fxup{0%{opacity:0;transform:translateY(8px)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
-@media (prefers-reduced-motion:reduce){.waves,.tw,.sweep,.bub,.walk image,.glow,.got,.dv.no,.liftp.no{animation:none}.fx{animation-duration:2.2s}}
+@media (prefers-reduced-motion:reduce){.waves,.chev,.cloud,.bob,.sweep,.bub,.walk image,.glow,.got,.dv.no,.liftp.no{animation:none}.bub{opacity:.5}.fx{animation-duration:2.2s}}
 </style>
 </head>
 <body>
 <div class="game">
   <div class="scene" id="scene">
-    <svg id="world" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="夜晚海邊燈塔的剖面圖，樓層像一條直立的數線，大廳是 0 樓，地下室是負數"></svg>
+    <svg id="world" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="白天海邊燈塔的剖面圖，樓層像一條直立的數線，大廳是 0 樓，地下室是負數"></svg>
     <div class="hud">
       <div class="chip" id="lvl">燈塔密室</div>
       <div class="chip bag" aria-label="門鎖密碼和道具">
         <span class="lock" id="lock"><i>?</i><i>?</i><i>?</i></span>
         <span class="it" id="it0" title="手電筒"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="9" width="10" height="6" rx="1.5"/><path d="M12 8l7-3v14l-7-3z"/><circle cx="21.5" cy="12" r="1.5"/></svg></span>
         <span class="it" id="it1" title="鑰匙"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="7" cy="12" r="4"/><path d="M11 12h11M18 12v4M21 12v3"/></svg></span>
-        <span class="it" id="it2" title="電梯卡"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="6" y="9" width="6" height="4" rx="1" fill="#0a1230"/></svg></span>
+        <span class="it" id="it2" title="電梯卡"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="6" y="9" width="6" height="4" rx="1" fill="#fffdf8"/></svg></span>
       </div>
       <button class="chip menu" id="menuBtn" type="button" aria-label="選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
@@ -264,7 +265,7 @@ border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bo
 
   /* ---------- 六關 ---------- */
   var INTRO = [
-    { w: 'narr', t: '糰糰和點點划著小船，在霧裡找到了謎之島。島邊立著一座不會亮的老燈塔。' },
+    { w: 'narr', t: '糰糰和點點划著小船，來到了謎之島。島上立著一座不會亮的老燈塔。' },
     { w: 'tuan', p: 'wave', t: '你看，燈塔外牆上刻著樓層刻度！大廳在海平面，是 0 樓；往上是正的，地下室是負的。' },
     { w: 'dian', p: 'cheer', t: '那這座燈塔就是一條直立的數線嘛。門開著，進去看看！' }
   ];
@@ -331,7 +332,7 @@ border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bo
           line({ min: -7, max: 11, every: 1, arcs: [[-6, 2, '8 層'], [10, 2, '8 層', 'up', 'var(--stripe)']], dots: [[-6, 'var(--muted)', '−6'], [10, 'var(--muted)', '10'], [2, 'var(--good)', '中點 2']], sea: 0, h: 120, label: '−6 和 10 的中點是 2，兩邊各 8 層' });
       },
       after: async function () {
-        fx('8 層', 300, mid(-2), '#7cc4ff'); fx('8 層', 300, mid(6), '#ff9a8a');
+        fx('8 層', 300, mid(-2), '#2f6fd0'); fx('8 層', 300, mid(6), '#e0503f');
         await sleep(500);
         await walk([8, 2]); drawProps(); gotItem(1); await sleep(500);
       },
@@ -364,8 +365,8 @@ border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bo
       },
       after: async function () {
         await camTo(0, 19, 0, 600);
-        fx('−14 在更深的海底，不算', 300, bot(LO) + 34, '#ff9a8a');
-        fx('−3 往上 11 → 8', 300, mid(8) + 6, '#7cc4ff');
+        fx('−14 在更深的海底，不算', 300, bot(LO) + 34, '#e0503f');
+        fx('−3 往上 11 → 8', 300, mid(8) + 6, '#2f6fd0');
         await sleep(1400);
         await walk([2, 8]); drawProps(); gotDigit(1); await sleep(500);
       },
@@ -393,7 +394,7 @@ border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bo
         await camTo(-1, 10, 0, 800);
         var band = svgEl('rect', { x: RUL - 9, y: mid(1), width: 18, height: mid(-3) - mid(1), rx: 9, fill: '#5bd38a', opacity: '.55' });
         $('fx').appendChild(band);
-        for (var k = 0; k < 5; k++) { fx(String(k + 1), RUL - 26, mid(-3 + k) + 6, '#7cf0a8'); await sleep(260); }
+        for (var k = 0; k < 5; k++) { fx(String(k + 1), RUL - 26, mid(-3 + k) + 6, '#2f9e5a'); await sleep(260); }
         await sleep(900); band.remove();
         await camTo(3, 17, 0, 700);
         drawProps(); gotItem(2); await sleep(500);
@@ -425,7 +426,7 @@ border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bo
         if (carF !== 0) { await carTo(0); await sleep(250); }
         var route = [0, 3, -2, 1, 4, -1, 2];
         for (var i = 1; i < route.length; i++) {
-          fx((route[i] > route[i - 1] ? '上 +3' : '下 −5') + '（' + i + '）', 300, mid(route[i]) + 6, route[i] > route[i - 1] ? '#7cc4ff' : '#ff9a8a');
+          fx((route[i] > route[i - 1] ? '上 +3' : '下 −5') + '（' + i + '）', 300, mid(route[i]) + 6, route[i] > route[i - 1] ? '#2f6fd0' : '#e0503f');
           await carTo(route[i]); await sleep(150);
         }
         S.lift = route.slice(); save();
@@ -437,81 +438,127 @@ border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bo
 
   /* ---------- 畫燈塔 ---------- */
   function svgEl(tag, at) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); return e; }
+  function shade(hex, k) {
+    var n = parseInt(hex.slice(1), 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255];
+    c = c.map(function (v) { return Math.round(k >= 0 ? v + (255 - v) * k : v * (1 + k)); });
+    return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('');
+  }
+  function poly(pts, fill, extra) { return '<polygon points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '" fill="' + fill + '"' + (extra ? ' ' + extra : '') + '/>'; }
+  /* 樹和小船沿用闖關地圖的畫法 */
+  function coneTree(x, y, s, c) {
+    return '<ellipse cx="' + (x + 4) + '" cy="' + (y + 2) + '" rx="' + 9 * s + '" ry="' + 3.5 * s + '" fill="#1d3b4a" opacity=".2"/><rect x="' + (x - 1.5 * s) + '" y="' + (y - 6 * s) + '" width="' + 3 * s + '" height="' + 7 * s + '" fill="#8a5a44"/>' +
+      poly([[x - 9 * s, y - 5 * s], [x, y - 30 * s], [x, y - 5 * s]], shade(c, 0.12)) + poly([[x, y - 30 * s], [x + 9 * s, y - 5 * s], [x, y - 5 * s]], shade(c, -0.2));
+  }
+  function roundTree(x, y, s, c) {
+    var cy = y - 17 * s, r = 10 * s, p = [];
+    for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4 + Math.PI / 8; p.push([x + r * Math.cos(a), cy + r * Math.sin(a)]); }
+    return '<ellipse cx="' + (x + 4) + '" cy="' + (y + 2) + '" rx="' + 10 * s + '" ry="' + 4 * s + '" fill="#1d3b4a" opacity=".2"/><rect x="' + (x - 1.5 * s) + '" y="' + (y - 8 * s) + '" width="' + 3 * s + '" height="' + 9 * s + '" fill="#8a5a44"/>' +
+      poly(p, c) + poly([p[3], p[4], p[5], p[6], [x, cy]], shade(c, 0.18)) + poly([p[0], p[1], p[2], [x, cy]], shade(c, -0.2));
+  }
+  function cloud(x, y, s) {
+    var s2 = '', puffs = [[0, 0, 22], [24, -8, 26], [50, 2, 20], [-22, 6, 16]];
+    puffs.forEach(function (q) {
+      var p = [], cx = x + q[0] * s, cy = y + q[1] * s, r = q[2] * s;
+      for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4 + Math.PI / 8; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a) * 0.75]); }
+      s2 += poly(p, '#ffffff') + poly([p[0], p[1], p[2], p[3], [cx, cy]], '#dcecf3');
+    });
+    return '<g class="cloud">' + s2 + '</g>';
+  }
+  function miniIsland(x, w) {
+    var y = WATER, h = 16, s = '';
+    s += poly([[x, y], [x + 14, y - h], [x + w - 14, y - h], [x + w, y]], '#f7e4b5') + poly([[x + 10, y - h + 2], [x + 22, y - h - 8], [x + w - 22, y - h - 8], [x + w - 10, y - h + 2]], '#9ad27e');
+    s += coneTree(x + w * 0.35, y - h - 6, 0.9, '#3f8f63') + roundTree(x + w * 0.62, y - h - 6, 0.85, '#7cc07a');
+    return s;
+  }
   function buildWorld() {
     var T = top(HI), s = '', i, f, r = rnd(11);
     s += '<defs>' +
-      '<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030716"/><stop offset=".72" stop-color="#101a44"/><stop offset="1" stop-color="#2b2f66"/></linearGradient>' +
-      '<linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22407e"/><stop offset=".8" stop-color="#7c78b8"/><stop offset=".93" stop-color="#ef9a86"/><stop offset="1" stop-color="#ffd89a"/></linearGradient>' +
-      '<linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16467a"/><stop offset=".35" stop-color="#0a2347"/><stop offset="1" stop-color="#030b1d"/></linearGradient>' +
+      '<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9f1f8"/><stop offset=".8" stop-color="#e9f7fb"/><stop offset="1" stop-color="#c6e9f3"/></linearGradient>' +
+      '<linearGradient id="gSkyD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173246"/><stop offset="1" stop-color="#2b5b70"/></linearGradient>' +
+      '<linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0e4"/><stop offset=".25" stop-color="#5aaecf"/><stop offset="1" stop-color="#2a6f98"/></linearGradient>' +
+      '<linearGradient id="gSeaD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b5b70"/><stop offset=".3" stop-color="#1d4558"/><stop offset="1" stop-color="#10283a"/></linearGradient>' +
       '<radialGradient id="gGlow"><stop offset="0" stop-color="#fff0b8" stop-opacity=".95"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="gHole"><stop offset=".5" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>' +
-      '<linearGradient id="gBeamR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3b8" stop-opacity=".7"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></linearGradient>' +
-      '<linearGradient id="gBeamL" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff3b8" stop-opacity=".7"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="gBeamR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3b8" stop-opacity=".8"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="gBeamL" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff3b8" stop-opacity=".8"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></linearGradient>' +
       '<mask id="mDark" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="7000" height="7000"><rect x="-3000" y="-3000" width="7000" height="7000" fill="#fff"/><circle id="mh1" r="72" fill="url(#gHole)"/><circle id="mh2" r="44" fill="url(#gHole)"/></mask>' +
       '</defs><g id="W">';
-    /* 天空、星星、月亮 */
-    s += '<rect x="-3000" y="-3000" width="7000" height="' + (WATER + 3000) + '" fill="url(#gSky)"/>';
-    s += '<rect id="dawn" x="-3000" y="-3000" width="7000" height="' + (WATER + 3000) + '" fill="url(#gDawn)" opacity="0"/>';
-    for (i = 0; i < 120; i++) {
-      var x = -800 + r() * 2200, y = T - 1000 + r() * (SEA - 80 - (T - 1000)), rr = 0.6 + r() * 1.5, op = 0.3 + r() * 0.65;
-      s += '<circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + rr.toFixed(1) + '" fill="#fff" opacity="' + op.toFixed(2) + '"' + (i % 4 ? '' : ' class="tw" style="animation-delay:' + (r() * 3).toFixed(1) + 's"') + '/>';
-    }
-    s += '<circle cx="640" cy="' + (T - 170) + '" r="90" fill="url(#gGlow)" opacity=".25"/><circle cx="640" cy="' + (T - 170) + '" r="28" fill="#f4eccd"/><circle cx="650" cy="' + (T - 176) + '" r="5" fill="#e2d8b3"/><circle cx="632" cy="' + (T - 160) + '" r="3.5" fill="#e2d8b3"/>';
-    /* 燈光（逃出時才亮） */
+    /* 天空、太陽、雲 */
+    s += '<rect class="sky" x="-3000" y="-3000" width="7000" height="' + (WATER + 3000) + '"/>';
+    s += '<circle cx="650" cy="' + (T - 160) + '" r="90" fill="url(#gGlow)" opacity=".5"/><circle cx="650" cy="' + (T - 160) + '" r="30" fill="#fff3c4"/>';
+    s += cloud(-120, T - 60, 1.1) + cloud(520, T + 140, 0.9) + cloud(40, T + 330, 0.75) + cloud(720, T + 430, 1);
     s += '<g id="beam" transform="translate(300 ' + (T - 40) + ')" opacity="0"><g class="sweep"><path d="M0 -9 L1500 -190 L1500 190 L0 9 z" fill="url(#gBeamR)"/><path d="M0 -9 L-1500 -190 L-1500 190 L0 9 z" fill="url(#gBeamL)"/></g></g>';
-    /* 遠方的島 */
-    s += '<path d="M-780 ' + WATER + ' L-650 ' + (WATER - 52) + ' L-570 ' + (WATER - 26) + ' L-470 ' + (WATER - 74) + ' L-320 ' + WATER + ' z M790 ' + WATER + ' L880 ' + (WATER - 40) + ' L960 ' + (WATER - 20) + ' L1070 ' + (WATER - 58) + ' L1200 ' + WATER + ' z" fill="#0a1434"/>';
-    /* 海 */
-    s += '<rect x="-3000" y="' + WATER + '" width="7000" height="1400" fill="url(#gSea)"/>';
-    for (i = 0; i < 7; i++) { var w = 44 - i * 5; s += '<rect x="' + (640 - w / 2) + '" y="' + (WATER + 10 + i * 14) + '" width="' + w + '" height="3" rx="1.5" fill="#f4eccd" opacity="' + (0.3 - i * 0.035).toFixed(2) + '"/>'; }
-    var wv = 'M-3000 ' + WATER; for (i = 0; i < 60; i++) wv += ' q30 -7 60 0 t60 0';
-    s += '<g class="waves"><path d="' + wv + ' V' + (WATER + 14) + ' H-3000 z" fill="#1d5a96" opacity=".75"/></g>';
+    s += miniIsland(-560, 170) + miniIsland(840, 130);
+    /* 海、白色小浪、泡泡 */
+    s += '<rect class="sea" x="-3000" y="' + WATER + '" width="7000" height="1400"/>';
+    for (i = 0; i < 70; i++) {
+      var cx = -700 + r() * 2000, cy = WATER + 18 + r() * 150;
+      if (cx > 100 && cx < 500) continue;
+      s += '<path class="chev" style="animation-delay:-' + (r() * 5).toFixed(1) + 's" d="M' + cx.toFixed(0) + ' ' + cy.toFixed(0) + ' l8 -4 l8 4" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/>';
+    }
+    var wv = 'M-3000 ' + WATER; for (i = 0; i < 60; i++) wv += ' q30 -6 60 0 t60 0';
+    s += '<g class="waves"><path d="' + wv + ' V' + (WATER + 8) + ' H-3000 z" fill="#d6f1f8" opacity=".85"/></g>';
     [[92, 0], [150, 1.8], [468, 0.9], [524, 3], [112, 3.8], [506, 4.6]].forEach(function (b, j) {
-      s += '<circle class="bub" cx="' + b[0] + '" cy="' + (BOT - 10 - j * 16) + '" r="' + (2 + j % 3) + '" fill="none" stroke="#9fd0ff" stroke-width="1.2" style="animation-delay:' + b[1] + 's"/>';
+      s += '<circle class="bub" cx="' + b[0] + '" cy="' + (BOT - 10 - j * 16) + '" r="' + (2 + j % 3) + '" fill="none" stroke="#fff" stroke-width="1.4" style="animation-delay:' + b[1] + 's"/>';
     });
-    /* 礁石地基 */
-    s += '<path d="M108 ' + (WATER + 16) + ' L150 ' + SEA + ' L452 ' + SEA + ' L500 ' + (WATER + 14) + ' L490 ' + BOT + ' L118 ' + BOT + ' z" fill="#262a39" stroke="#151823" stroke-width="2"/>';
-    [[140, SEA + 80, 22, 10], [460, SEA + 140, 18, 9], [150, SEA + 230, 26, 11], [470, SEA + 280, 20, 8]].forEach(function (e) { s += '<ellipse cx="' + e[0] + '" cy="' + e[1] + '" rx="' + e[2] + '" ry="' + e[3] + '" fill="#1d2130"/>'; });
-    /* 牆和房間 */
+    /* 海底沙地、海草 */
+    s += poly([[-3000, BOT + 30], [-200, BOT + 8], [100, BOT - 6], [520, BOT - 4], [900, BOT + 10], [4000, BOT + 30], [4000, BOT + 600], [-3000, BOT + 600]], '#cdbb8d');
+    [[70, 0], [96, 1], [520, 0], [548, 1], [-40, 1]].forEach(function (g) {
+      s += '<path d="M' + g[0] + ' ' + (BOT - 4) + ' q' + (g[1] ? 8 : -8) + ' -14 0 -28 q' + (g[1] ? -8 : 8) + ' -14 0 -28" stroke="#3f8f63" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    });
+    /* 水下的低多邊形礁石地基 */
+    var RK = '#7f98a8', A = [112, WATER + 8], B = [490, WATER + 8], C = [504, SEA + 150], D = [478, BOT], E = [124, BOT], F = [98, SEA + 170];
+    s += poly([A, B, C, D, E, F], RK);
+    s += poly([A, [300, WATER + 8], [300, SEA + 120], F], shade(RK, 0.14)) + poly([[300, WATER + 8], B, C, [300, SEA + 120]], shade(RK, -0.12));
+    s += poly([F, [300, SEA + 120], E], shade(RK, 0.04)) + poly([[300, SEA + 120], C, D, E], shade(RK, -0.2));
+    /* 水面上的小島：沙地、草地、樹 */
+    s += poly([[110, WATER + 8], [128, SEA - 8], [474, SEA - 8], [492, WATER + 8]], shade('#f7e4b5', -0.1));
+    s += poly([[128, SEA - 8], [140, SEA - 14], [462, SEA - 14], [474, SEA - 8]], '#f7e4b5');
+    s += poly([[136, SEA - 12], [146, SEA - 18], [180, SEA - 18], [186, SEA - 12]], '#9ad27e');
+    s += coneTree(150, SEA - 14, 1, '#3f8f63') + roundTree(172, SEA - 14, 0.9, '#7cc07a') + roundTree(472, SEA - 12, 0.8, '#68b56e');
+    /* 小船（糰糰和點點划來的） */
+    var bx = 560, by = WATER + 4;
+    s += '<g class="bob"><ellipse cx="' + (bx + 4) + '" cy="' + (by + 5) + '" rx="26" ry="5" fill="#1d3b4a" opacity=".2"/>' + poly([[bx - 24, by - 4], [bx + 22, by - 10], [bx + 16, by + 2], [bx - 18, by + 6]], '#e8836b') +
+      '<rect x="' + (bx - 1) + '" y="' + (by - 46) + '" width="2.4" height="40" fill="#6b4a3a"/>' + poly([[bx + 1.5, by - 44], [bx + 22, by - 12], [bx + 1.5, by - 12]], '#fff') + poly([[bx - 1, by - 38], [bx - 18, by - 12], [bx - 1, by - 12]], '#e9eef5') + '</g>';
+    /* 燈塔的影子、牆和房間 */
+    s += '<rect x="196" y="' + T + '" width="232" height="' + (SEA - T) + '" fill="#1d4a63" opacity=".12" transform="translate(10 6)"/>';
     for (f = LO; f <= HI; f++) {
-      var yy = top(f), under = f < 0, col = under ? '#3a4052' : (((f >> 1) & 1) ? '#c9473c' : '#eceef3');
-      s += '<rect x="184" y="' + yy + '" width="16" height="' + FH + '" fill="' + col + '"/><rect x="400" y="' + yy + '" width="16" height="' + FH + '" fill="' + col + '"/>';
+      var yy = top(f), under = f < 0, col = under ? '#c7d2d8' : (((f >> 1) & 1) ? '#f06b5b' : '#fff4e4');
+      s += '<rect x="184" y="' + yy + '" width="16" height="' + FH + '" fill="' + col + '"/><rect x="400" y="' + yy + '" width="16" height="' + FH + '" fill="' + shade(col, -0.22) + '"/>';
       s += '<rect class="room' + (under ? ' b' : '') + '" x="200" y="' + yy + '" width="200" height="' + FH + '"/>';
       if (f >= 1) s += '<rect class="win" x="188" y="' + (mid(f) - 10) + '" width="8" height="18" rx="4"/><rect class="win" x="404" y="' + (mid(f) - 10) + '" width="8" height="18" rx="4"/>';
     }
-    s += '<rect x="199" y="' + T + '" width="2" height="' + (bot(LO) - T) + '" fill="#000" opacity=".25"/><rect x="399" y="' + T + '" width="2" height="' + (bot(LO) - T) + '" fill="#000" opacity=".25"/>';
+    s += '<rect x="200" y="' + T + '" width="5" height="' + (bot(LO) - T) + '" fill="#1d4a63" opacity=".1"/>';
     for (f = LO; f <= HI; f++) s += '<rect class="slab" x="200" y="' + (bot(f) - 5) + '" width="200" height="5"/>';
     /* 電梯井：只有 −5 到 5 樓 */
     s += '<rect class="shaft" x="206" y="' + top(5) + '" width="46" height="' + (bot(-5) - top(5)) + '"/>';
-    s += '<g stroke="#8a826f" stroke-width="1.5" opacity=".7"><line x1="209" y1="' + top(5) + '" x2="209" y2="' + bot(-5) + '"/><line x1="249" y1="' + top(5) + '" x2="249" y2="' + bot(-5) + '"/></g>';
-    for (f = -5; f <= 5; f++) s += '<rect class="sd" x="210" y="' + (top(f) + 5) + '" width="38" height="' + (FH - 10) + '" stroke-width="1.5"/>';
-    s += '<line id="cable" x1="229" y1="' + top(5) + '" x2="229" y2="' + top(0) + '" stroke="#6b6352" stroke-width="1.5"/>';
-    s += '<g id="car"><rect x="209" y="0" width="40" height="' + (FH - 9) + '" rx="3" fill="#e2b546" stroke="#7a5c18" stroke-width="2"/><rect x="213" y="4" width="32" height="' + (FH - 19) + '" rx="2" fill="#fff4d0" opacity=".6"/></g>';
-    /* 梯子 */
+    s += '<g stroke="#b9a98d" stroke-width="1.5" opacity=".8"><line x1="209" y1="' + top(5) + '" x2="209" y2="' + bot(-5) + '"/><line x1="249" y1="' + top(5) + '" x2="249" y2="' + bot(-5) + '"/></g>';
+    for (f = -5; f <= 5; f++) s += '<rect class="sd" x="210" y="' + (top(f) + 5) + '" width="38" height="' + (FH - 10) + '" rx="3" stroke-width="1.5"/>';
+    s += '<line id="cable" x1="229" y1="' + top(5) + '" x2="229" y2="' + top(0) + '" stroke="#8a7a66" stroke-width="1.5"/>';
+    s += '<g id="car"><rect x="209" y="0" width="40" height="' + (FH - 9) + '" rx="4" fill="#ffd66b" stroke="#d9a92e" stroke-width="2"/><rect x="213" y="4" width="32" height="' + (FH - 19) + '" rx="3" fill="#fff6d6"/></g>';
     var lt = T + 4, lb = bot(LO) - 5;
     s += '<g class="ladder" stroke-width="2"><line x1="386" y1="' + lt + '" x2="386" y2="' + lb + '"/><line x1="396" y1="' + lt + '" x2="396" y2="' + lb + '"/>';
     for (var yy2 = lt + 8; yy2 < lb; yy2 += 10) s += '<line x1="386" y1="' + yy2 + '" x2="396" y2="' + yy2 + '"/>';
-    s += '</g>';
-    s += '<g id="props"></g>';
+    s += '</g><g id="props"></g>';
     /* 燈室、陽台、屋頂 */
-    s += '<rect x="174" y="' + (T - 6) + '" width="252" height="6" fill="#262b39"/>';
-    for (i = 0; i < 9; i++) s += '<rect x="' + (178 + i * 30) + '" y="' + (T - 22) + '" width="3" height="16" fill="#262b39"/>';
-    s += '<rect x="174" y="' + (T - 24) + '" width="252" height="3" fill="#262b39"/>';
-    s += '<rect x="228" y="' + (T - 78) + '" width="144" height="72" fill="#14204a" stroke="#4b5878" stroke-width="3"/>';
-    s += '<path d="M264 ' + (T - 78) + ' V' + (T - 6) + ' M300 ' + (T - 78) + ' V' + (T - 6) + ' M336 ' + (T - 78) + ' V' + (T - 6) + '" stroke="#4b5878" stroke-width="2"/>';
+    s += '<rect x="174" y="' + (T - 6) + '" width="252" height="6" fill="#5c5470"/>';
+    for (i = 0; i < 9; i++) s += '<rect x="' + (178 + i * 30) + '" y="' + (T - 22) + '" width="3" height="16" fill="#5c5470"/>';
+    s += '<rect x="174" y="' + (T - 24) + '" width="252" height="3" fill="#5c5470"/>';
+    s += '<rect x="228" y="' + (T - 78) + '" width="144" height="72" fill="#d8f1f8" stroke="#5c5470" stroke-width="3"/>';
+    s += poly([[300, T - 78], [372, T - 78], [372, T - 6], [300, T - 6]], '#b9e1ee');
+    s += '<path d="M264 ' + (T - 78) + ' V' + (T - 6) + ' M300 ' + (T - 78) + ' V' + (T - 6) + ' M336 ' + (T - 78) + ' V' + (T - 6) + '" stroke="#5c5470" stroke-width="2"/>';
     s += '<circle id="lampGlow" cx="300" cy="' + (T - 40) + '" r="120" fill="url(#gGlow)" opacity="0"/>';
-    s += '<circle id="lamp" cx="300" cy="' + (T - 40) + '" r="16" fill="#4d4630"/>';
-    s += '<path d="M214 ' + (T - 78) + ' L300 ' + (T - 142) + ' L386 ' + (T - 78) + ' z" fill="#b8352a" stroke="#7a1f18" stroke-width="2"/><circle cx="300" cy="' + (T - 147) + '" r="7" fill="#262b39"/>';
-    /* 刻度、黑暗、角色 */
+    s += '<circle id="lamp" cx="300" cy="' + (T - 40) + '" r="16" fill="#c9d3e0"/>';
+    s += poly([[214, T - 78], [300, T - 142], [300, T - 78]], shade('#f06b5b', 0.1)) + poly([[300, T - 142], [386, T - 78], [300, T - 78]], shade('#f06b5b', -0.15)) + '<circle cx="300" cy="' + (T - 147) + '" r="7" fill="#5c5470"/>';
     s += '<g id="ruler"></g>';
-    s += '<path id="dark" d="M200 ' + T + ' H400 V' + bot(LO) + ' H200 z M230 ' + (T - 76) + ' H370 V' + (T - 8) + ' H230 z" fill="#01030b" opacity=".93" mask="url(#mDark)"/>';
-    s += '<path id="here" d="M-12 -7 L0 0 L-12 7 z" fill="#5eead4"/>';
+    s += '<path id="dark" d="M200 ' + T + ' H400 V' + bot(LO) + ' H200 z M230 ' + (T - 76) + ' H370 V' + (T - 8) + ' H230 z" fill="#16233a" opacity=".93" mask="url(#mDark)"/>';
+    s += '<path id="here" d="M-12 -7 L0 0 L-12 7 z" fill="#4f7fd6" stroke="#fffdf8" stroke-width="2" stroke-linejoin="round"/>';
     s += '<g id="chars"><image id="cT" width="40" height="40"/><image id="cD" width="40" height="40"/></g>';
     s += '<g id="fx"></g></g>';
     return s;
   }
 
-  function box(x, b, w, h) { return '<rect x="' + x + '" y="' + (b - h) + '" width="' + w + '" height="' + h + '" fill="#9b6a3c" stroke="#5e3d1e"/><path d="M' + x + ' ' + (b - h) + ' L' + (x + w) + ' ' + b + '" stroke="#5e3d1e"/>'; }
+  function box(x, b, w, h) { return '<rect x="' + x + '" y="' + (b - h) + '" width="' + w + '" height="' + h + '" fill="#d9a877" stroke="#8a5a44"/><path d="M' + x + ' ' + (b - h) + ' L' + (x + w) + ' ' + b + '" stroke="#8a5a44"/>'; }
   var doorOpen = false;
   function drawProps() {
     var lv = S.escaped ? 7 : S.lv, s = '', b, i;
@@ -551,15 +598,16 @@ border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bo
   /* 外牆刻度＝直立的數線 */
   function drawRuler() {
     var all = S.escaped || S.lv >= 1, s = '';
-    s += '<line x1="' + RUL + '" y1="' + (bot(LO) + 8) + '" x2="' + RUL + '" y2="' + (top(HI) - 20) + '" stroke="#e9edf6" stroke-width="2.5"/>';
-    s += '<path d="M' + RUL + ' ' + (top(HI) - 34) + ' l-7 14 h14 z" fill="#e9edf6"/>';
-    s += '<text x="' + RUL + '" y="' + (top(HI) - 42) + '" text-anchor="middle" fill="#a3aec6" font-size="1em">樓</text>';
+    s += '<line x1="' + RUL + '" y1="' + (bot(LO) + 8) + '" x2="' + RUL + '" y2="' + (top(HI) - 20) + '" stroke="#fffdf8" stroke-width="7" stroke-linecap="round"/>';
+    s += '<line x1="' + RUL + '" y1="' + (bot(LO) + 8) + '" x2="' + RUL + '" y2="' + (top(HI) - 20) + '" stroke="#24344d" stroke-width="2.5"/>';
+    s += '<path d="M' + RUL + ' ' + (top(HI) - 36) + ' l-8 15 h16 z" fill="#24344d" stroke="#fffdf8" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<text x="' + RUL + '" y="' + (top(HI) - 44) + '" text-anchor="middle" fill="#24344d">樓</text>';
     for (var f = LO; f <= HI; f++) {
-      s += '<line x1="' + (RUL - 6) + '" y1="' + mid(f) + '" x2="' + (RUL + 6) + '" y2="' + mid(f) + '" stroke="#e9edf6" stroke-width="2"/>';
-      if (all || f === 0 || f === 3) s += '<text x="' + (RUL + 12) + '" y="' + mid(f) + '" dy=".36em" fill="' + (f === 0 ? '#ffd66b' : '#e9edf6') + '" font-weight="' + (f === 0 ? 800 : 600) + '">' + fmt(f) + '</text>';
-      else s += '<ellipse cx="' + (RUL + 20) + '" cy="' + mid(f) + '" rx="10" ry="5" fill="#8a93ad" opacity=".25"/>';
+      s += '<line x1="' + (RUL - 7) + '" y1="' + mid(f) + '" x2="' + (RUL + 7) + '" y2="' + mid(f) + '" stroke="#24344d" stroke-width="2.5" stroke-linecap="round"/>';
+      if (all || f === 0 || f === 3) s += '<text x="' + (RUL + 13) + '" y="' + mid(f) + '" dy=".36em" fill="' + (f === 0 ? '#e0503f' : '#24344d') + '">' + fmt(f) + '</text>';
+      else s += '<ellipse cx="' + (RUL + 22) + '" cy="' + mid(f) + '" rx="11" ry="6" fill="#c3cdd8" opacity=".8"/>';
     }
-    s += '<text x="104" y="' + (WATER - 8) + '" text-anchor="end" fill="#8fbbe3" font-size=".8em">海平面</text>';
+    s += '<text x="104" y="' + (WATER - 10) + '" text-anchor="end" fill="#2a6f98" font-size=".85em">海平面</text>';
     $('ruler').innerHTML = s;
   }
 
@@ -610,7 +658,7 @@ border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bo
     await tween(260, function (e) { pos.x = x0 + (LADX - x0) * e; place(); });
     for (var i = 1; i < path.length; i++) {
       var a = path[i - 1], b = path[i];
-      if (labels && labels[i - 1]) fx(labels[i - 1], 292, mid((a + b) / 2) + 6, b > a ? '#7cc4ff' : '#ff9a8a');
+      if (labels && labels[i - 1]) fx(labels[i - 1], 292, mid((a + b) / 2) + 6, b > a ? '#2f6fd0' : '#e0503f');
       await tween(170 * Math.abs(b - a) + 260, function (e) { pos.f = a + (b - a) * e; place(); });
       await sleep(180);
     }
@@ -643,7 +691,7 @@ border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bo
   function fx(text, x, y, col) {
     if (!text) return;
     var fs = Math.max(15, 17 / ppu);
-    var t = svgEl('text', { x: x, y: y, 'text-anchor': 'middle', 'class': 'fx', fill: col || '#ffd66b', 'font-size': fs.toFixed(1), 'stroke-width': (fs * 0.22).toFixed(1) });
+    var t = svgEl('text', { x: x, y: y, 'text-anchor': 'middle', 'class': 'fx', fill: col || '#d98a00', 'font-size': fs.toFixed(1), 'stroke-width': (fs * 0.22).toFixed(1) });
     t.textContent = text; $('fx').appendChild(t);
     setTimeout(function () { t.remove(); }, 2300);
   }
@@ -861,7 +909,7 @@ border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bo
     S.escaped = true; save();
   }
   function setEnd() {
-    $('dawn').setAttribute('opacity', 1); $('lampGlow').setAttribute('opacity', 0.9); $('lamp').setAttribute('fill', '#ffe58a'); $('beam').setAttribute('opacity', 1);
+    $('lampGlow').setAttribute('opacity', 0.9); $('lamp').setAttribute('fill', '#ffd97a'); $('beam').setAttribute('opacity', 1);
     $('ruler').style.opacity = 0;
   }
   async function ending(play) {
@@ -876,7 +924,7 @@ border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bo
       setEnd();
       await camTo(4, 24, 0, 1800);
       await say([
-        { w: 'narr', t: '「喀」一聲，大門開了。外面的海開始亮起來，燈塔頂上的燈也重新點亮。' },
+        { w: 'narr', t: '「喀」一聲，大門開了，海風吹進來。燈塔頂上的燈重新亮起，照向下一座島。' },
         { w: 'tuan', p: 'cheer', t: '8、8、6……唸快一點就是「<b>拜拜囉</b>」！' },
         { w: 'dian', p: 'wave', t: '燈塔，886～下一座島見！' }
       ]);
@@ -896,7 +944,7 @@ border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bo
       $('chars').classList.add('walk');
       await tween(900, function (e) { pos.x = OUTX + (NORMX - OUTX) * e; outside = pos.x > 410; place(); });
       $('chars').classList.remove('walk');
-      doorOpen = false; drawProps(); fx('砰！', 408, bot(0) - 50, '#ff9a8a');
+      doorOpen = false; drawProps(); fx('砰！', 408, bot(0) - 50, '#e0503f');
       S.seen = true; save();
       await sleep(500);
     }
@@ -920,7 +968,7 @@ border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bo
   requestAnimationFrame(setView);
   $('startBtn').textContent = S.escaped ? '再看一次結局' : S.lv >= 6 ? '回到大門' : (S.lv > 0 || S.step > 0) ? '繼續第 ' + (S.lv + 1) + ' 關' : '開始';
   $('startBtn').onclick = start;
-  dlg.innerHTML = '<div class="in">' + lineHTML({ w: 'narr', t: '海浪拍著礁石。燈塔像一條直立的數線，從海底一路伸到天上。' }) + '</div>';
+  dlg.innerHTML = '<div class="in">' + lineHTML({ w: 'narr', t: '海浪拍著小島。燈塔像一條直立的數線，從海底一路伸到天上。' }) + '</div>';
 })();
 </script>
 </body>
