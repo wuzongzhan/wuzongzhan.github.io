@@ -968,7 +968,7 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
   requestAnimationFrame(setView);
   $('startBtn').textContent = S.escaped ? '再看一次結局' : S.lv >= 6 ? '回到大門' : (S.lv > 0 || S.step > 0) ? '繼續第 ' + (S.lv + 1) + ' 關' : '開始';
   $('startBtn').onclick = start;
-  dlg.innerHTML = '<div class="in">' + lineHTML({ w: 'narr', t: '海浪拍著小島。燈塔像一條直立的數線，從海底一路伸到天上。' }) + '</div>';
+  idle();
 })();
 </script>
 </body>
