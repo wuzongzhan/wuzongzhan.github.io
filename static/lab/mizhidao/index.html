@@ -45,6 +45,7 @@ html.dark .sign{background:#2a3b44;color:#f4e6c8;box-shadow:0 3px 0 #10283a}
 .tap{cursor:pointer;user-select:none;-webkit-user-select:none}
 .qq{font-weight:800;font-size:1.02rem;line-height:1.55;margin:0 0 8px;padding:9px 13px;background:color-mix(in srgb,var(--primary) 12%,var(--card));border-radius:14px}
 .hint{display:flex;gap:8px;align-items:flex-start;font-size:.93rem;line-height:1.55;margin:0 0 8px}
+.rung{display:inline-block;margin-right:6px;padding:0 8px;border-radius:999px;background:#fff4d6;color:#a06a00;font-weight:800;font-size:.75rem;vertical-align:1px}
 .hint img{width:40px;height:40px;object-fit:contain;flex:none}
 .hint p{margin:0;background:color-mix(in srgb,var(--bad) 9%,var(--card));border-radius:14px;padding:7px 11px}
 .disp{display:flex;align-items:center;gap:8px;margin:0 0 10px}
@@ -294,7 +295,8 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
       steps: [{
         q: '發光的手電筒在第幾樓？', unit: '樓', ans: -4,
         hints: { '4': '發光的地方在 0 的<b>下面</b>，海平面以下的地下室要記成負數。', '3': '3 是看得清楚的那個刻度。手電筒在 0 的下面，往下數。', '-3': '從 0 往下一格一格數到發光的地方，再數一次。', '-5': '從 0 往下一格一格數到發光的地方，再數一次。' },
-        hint: '0 到 3 之間有 3 格，所以一格是 1 層。從 0 往下數到發光的地方有幾格？'
+        hint: '0 到 3 之間有 3 格，所以一格是 1 層。從 0 往下數到發光的地方有幾格？',
+        trap: '海平面以下的地下室要記成負數，手電筒在 0 的<b>下面</b>。'
       }],
       sol: function () {
         return '<p>0 到 3 中間隔了 3 格，所以一格代表 1 層。手電筒在 0 的下面第 4 格，海平面以下記成負數，所以是 <b>−4 樓</b>。</p>' +
@@ -318,7 +320,8 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
       steps: [{
         q: '從 −4 樓往上 15 層、再往下 3 層，會到幾樓？', unit: '樓', ans: 8,
         hints: { '11': '−4 往上 15 層是 11 樓沒錯，可是還要<b>再往下走 3 層</b>。', '14': '往下走是<b>減</b> 3，不是加 3。', '16': '起點是 <b>−4</b> 樓，不是 4 樓。', '18': '起點是 <b>−4</b> 樓，不是 4 樓；往下走是減 3。', '-8': '往上是加：(−4) + 15 是正的。' },
-        hint: '列成一個算式：(−4) + 15 − 3。先算 (−4) + 15。'
+        hint: '列成一個算式：(−4) + 15 − 3。先算 (−4) + 15。',
+        trap: '往下走是<b>減</b>：(−4) + 15 − 3，最後那個 −3 別漏了。'
       }],
       sol: function () {
         return '<p>(−4) + 15 − 3 = 11 − 3 = <b>8</b>。先從 −4 爬到 0 要 4 層，剩下 11 層到 11 樓，再往下 3 層到 8 樓。</p>' +
@@ -337,7 +340,8 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
       steps: [{
         q: '−6 樓和 10 樓正中間是幾樓？', unit: '樓', ans: 2,
         hints: { '8': '8 是「距離的一半」。正中間是從 −6 往上走 8 層之後的那一層。', '16': '16 是兩層之間的距離。正中間要走一半。', '-2': '再檢查一次正負號：(−6) + 10 是正的。', '4': '兩數相加再除以 2：(−6) + 10 = 4，還要再除以 2。' },
-        hint: '−6 到 10 隔了 16 層，一半是 8 層。從 −6 往上走 8 層是幾樓？'
+        hint: '−6 到 10 隔了 16 層，一半是 8 層。從 −6 往上走 8 層是幾樓？',
+        trap: '正中間是「兩數相加再除以 2」，不是兩層之間的距離 16。'
       }],
       sol: function () {
         return '<p>方法一：中點 = (兩數相加) ÷ 2 = ((−6) + 10) ÷ 2 = 4 ÷ 2 = <b>2</b>。</p>' +
@@ -363,12 +367,14 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
           q: '先想想：離 −3 剛好 11 層的數，數線上一共有幾個？', unit: '個', ans: 2,
           hints: { '1': '往上數 11 層是一個，<b>往下數 11 層</b>也是一個。距離不管方向。' },
           hint: '距離是「離多遠」，不管上面還是下面。從 −3 往上數 11、往下數 11 各會到哪裡？',
+          trap: '距離不管方向：往上一個、往下一個，一共兩個。',
           ok: { w: 'tuan', p: 'jump', t: '對，兩個！往上一個、往下一個。那 Q 是哪一個呢？' }
         },
         {
           q: '那 Q 是幾樓？', unit: '樓', ans: 8,
           hints: { '-14': '−14 離 −3 確實是 11 層，可是它在<b>海平面以下</b>，而且燈塔根本沒有那麼深。題目說 Q 在海平面以上。', '14': '從 −3 往上數 11 層：(−3) + 11 是多少？', '-8': '(−3) + 11 是正的。' },
-          hint: '往上：(−3) + 11；往下：(−3) − 11。哪一個在海平面以上？'
+          hint: '往上：(−3) + 11；往下：(−3) − 11。哪一個在海平面以上？',
+          trap: '−14 也離 −3 剛好 11 層，可是它在<b>海平面以下</b>，不合題意。'
         }
       ],
       sol: function () {
@@ -395,7 +401,8 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
       steps: [{
         q: '滿足 |x − 1| + |x + 3| = 4 的整數 x 有幾個？', unit: '個', ans: 5,
         hints: { '2': '−3 和 1 都對，可是站在它們<b>中間</b>的樓層呢？試試 x = 0：到 1 樓 1 層，到 −3 樓 3 層，加起來也是 4。', '3': '−3 和 1 這兩端自己也算：|−3 − 1| + 0 = 4。', '4': '4 是 −3 到 1 的距離，不是整數的個數。一個一個數：−3、−2、…', '0': '試試 x = 0：到 1 樓 1 層，到 −3 樓 3 層，加起來是多少？', '1': '試試 x = 0 和 x = 1，是不是都可以？' },
-        hint: '在刻度上找出 1 和 −3，它們相距 4。站在兩點之間（含兩端），兩段距離加起來剛好是 4；站到外面就會超過 4。'
+        hint: '在刻度上找出 1 和 −3，它們相距 4。站在兩點之間（含兩端），兩段距離加起來剛好是 4；站到外面就會超過 4。',
+        trap: '站在 −3 和 1 之間（含兩端）的每個整數都算，別只算兩端。'
       }],
       sol: function () {
         return '<p>|x − 1| 是 x 到 1 的距離，|x + 3| = |x − (−3)| 是 x 到 −3 的距離。1 和 −3 本來就相距 4。</p>' +
@@ -424,7 +431,8 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
       steps: [{
         q: '從 0 樓到 2 樓，最少要按幾次按鈕？', unit: '次', ans: 6,
         hints: { '8': '8 次可以到，但還能更少。想想：上按 a 次、下按 b 次，要 3a − 5b = 2。', '10': '還能更少。想想：上按 a 次、下按 b 次，要 3a − 5b = 2。', '2': '0 → 3 → −2，只按 2 次會停在 −2 樓。', '3': '按 3 次能到的樓層有 9、1、−7……都不是 2。', '4': '按 4 次到不了 2 樓。上按 a 次、下按 b 次要 3a − 5b = 2，a 最少要幾次？', '5': '按 5 次到不了 2 樓。上按 a 次、下按 b 次要 3a − 5b = 2，a 最少要幾次？' },
-        hint: '上按 a 次、下按 b 次，最後的樓層是 3a − 5b。要 3a − 5b = 2，a 和 b 最少各是多少？別忘了電梯不能跑出 −5 到 5 樓。'
+        hint: '上按 a 次、下按 b 次，最後的樓層是 3a − 5b。要 3a − 5b = 2，a 和 b 最少各是多少？別忘了電梯不能跑出 −5 到 5 樓。',
+        trap: '要 3a − 5b = 2，a 試到 4 才成立；還要確認電梯一路沒跑出 −5 到 5 樓。'
       }],
       sol: function () {
         return '<p>上按 a 次、下按 b 次，會到 3a − 5b 樓。要 3a − 5b = 2：</p>' +
@@ -878,9 +886,14 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
           return;
         }
         S.tries++; if (!lock) S.miss = (S.miss || 0) + 1; save(); shake(); sfx.no();
-        var h = lock ? st.hint : (st.hints[String(v)] || st.hint);
+        /* 提示階梯：第一次只說不對，第二次給方向，第三次起點出陷阱，之後可以看解法 */
+        var n = S.tries, h, tag = '';
+        if (lock) h = '不對喔。' + st.hint;
+        else if (n === 1) { h = '不對喔，先自己再想一次。'; tag = '提示 1/3'; }
+        else if (n === 2) { h = '還不對。給你一個方向：' + st.hint; tag = '提示 2/3'; }
+        else { h = '還不對。陷阱在這裡：' + (st.hints[String(v)] || st.trap || st.hint); tag = '提示 3/3'; }
         var hint = $('hint'); hint.hidden = false;
-        hint.innerHTML = '<img src="' + face(coach, 'say-again') + '" alt="" width="40" height="40"><p><b>' + (lock ? val : fmt(v)) + '</b> 不對喔。' + h + '</p>';
+        hint.innerHTML = '<img src="' + face(coach, 'say-again') + '" alt="" width="40" height="40"><p>' + (tag ? '<span class="rung">' + tag + '</span>' : '') + '<b>' + (lock ? val : fmt(v)) + '</b> ' + h + '</p>';
         val = ''; show();
         if (!lock && S.tries >= 3) $('give').hidden = false;
       }
