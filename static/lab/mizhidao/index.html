@@ -24,13 +24,13 @@ a{color:var(--primary)}
 .scene{position:relative;overflow:hidden;background:#0a1230;min-height:0}
 #world{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* 對話框：亮色是方格筆記本，暗色是夜讀 */
-.dlg{height:clamp(250px,42vh,340px);height:clamp(250px,42dvh,340px);overflow:auto;background:var(--paper);
+.dlg{min-height:150px;max-height:52vh;max-height:52dvh;overflow:auto;background:var(--paper);
 background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;
 border-top:3px solid #1b2440;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
 .dlg .in{max-width:620px;margin:0 auto}
 @media (min-width:880px) and (min-aspect-ratio:5/4){
 .game{grid-template-columns:minmax(0,1fr) 420px;grid-template-rows:minmax(0,1fr)}
-.dlg{height:auto;border-top:0;border-left:3px solid #1b2440;display:flex;flex-direction:column;justify-content:center;padding:24px 22px}
+.dlg{max-height:none;border-top:0;border-left:3px solid #1b2440;display:flex;flex-direction:column;justify-content:center;padding:24px 22px}
 .dlg .in{width:100%}}
 .ln{display:flex;gap:10px;align-items:flex-start}
 .ln img{width:64px;height:64px;object-fit:contain;flex:none}
@@ -501,7 +501,7 @@ border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bo
     s += '<path d="M214 ' + (T - 78) + ' L300 ' + (T - 142) + ' L386 ' + (T - 78) + ' z" fill="#b8352a" stroke="#7a1f18" stroke-width="2"/><circle cx="300" cy="' + (T - 147) + '" r="7" fill="#262b39"/>';
     /* 刻度、黑暗、角色 */
     s += '<g id="ruler"></g>';
-    s += '<rect id="dark" x="168" y="' + (T - 160) + '" width="264" height="' + (bot(LO) - T + 166) + '" fill="#01030b" opacity=".94" mask="url(#mDark)"/>';
+    s += '<path id="dark" d="M200 ' + T + ' H400 V' + bot(LO) + ' H200 z M230 ' + (T - 76) + ' H370 V' + (T - 8) + ' H230 z" fill="#01030b" opacity=".93" mask="url(#mDark)"/>';
     s += '<path id="here" d="M-12 -7 L0 0 L-12 7 z" fill="#5eead4"/>';
     s += '<g id="chars"><image id="cT" width="40" height="40"/><image id="cD" width="40" height="40"/></g>';
     s += '<g id="fx"></g></g>';
@@ -576,6 +576,7 @@ border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bo
     return tween(ms == null ? 700 : ms, function (e) { cam.c = c0 + (c - c0) * e; cam.v = v0 + (v - v0) * e; cam.s = s0 + (s - s0) * e; setView(); });
   }
   window.addEventListener('resize', setView);
+  if (window.ResizeObserver) new ResizeObserver(function () { setView(); }).observe($('scene'));
 
   /* ---------- 角色、電梯 ---------- */
   var pos = { f: 0, x: NORMX, inCar: false }, carF = 0, outside = false;
