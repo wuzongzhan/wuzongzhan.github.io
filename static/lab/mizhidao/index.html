@@ -89,6 +89,9 @@ html.dark .stars .st{color:#2e5470}
 .score{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:.88rem}
 .score li{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:4px 10px}
 .score .stars{margin:0}.score .st{font-size:1rem}
+.badge{margin:10px 0 0;padding:8px 12px;border-radius:14px;background:#fff4d6;color:#8a5a00;font-weight:800;font-size:.92rem}
+.badge.dim{background:var(--soft);color:var(--muted);font-weight:600}
+html.dark .badge{background:#3a3220;color:#ffd66b}
 /* 電梯面板：上下按鈕排成一直行 */
 .liftp{position:absolute;right:10px;top:50%;transform:translateY(-46%);width:112px;padding:10px 8px;border-radius:22px;background:#fffdf8;box-shadow:0 4px 0 rgba(29,74,99,.2),0 10px 24px rgba(29,74,99,.18);display:flex;flex-direction:column;align-items:center;gap:8px;color:#24344d;z-index:3}
 .lp-scr{width:100%;background:#24344d;border-radius:14px;padding:5px 4px;text-align:center;color:#ffd66b;font-variant-numeric:tabular-nums}
@@ -238,7 +241,7 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
   function rnd(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
 
   /* ---------- 存檔 ---------- */
-  function fresh() { return { lv: 0, step: 0, done: [], helped: [], tries: 0, escaped: false, lift: [0], seen: false, miss: 0, stars: [] }; }
+  function fresh() { return { lv: 0, step: 0, done: [], helped: [], tries: 0, escaped: false, lift: [0], seen: false, miss: 0, stars: [], bonus: false, bstep: 0 }; }
   /* 星星：一次答對 3 顆、答錯過 2 顆、看解法 1 顆。最高總星數另外存，世界地圖的入口會顯示 */
   var BKEY = 'zz-game-mizhidao-stars';
   function total() { var t = 0; for (var i = 0; i < 6; i++) t += S.stars[i] || 0; return t; }
@@ -943,7 +946,7 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
   $('lpR').onclick = async function () { if (!liftOn || liftBusy) return; liftBusy = true; S.lift = [0]; save(); lpShow(''); await carTo(0); liftBusy = false; };
 
   /* ---------- 解法筆記、選單 ---------- */
-  function openSheet(k) { $('sheetBody').innerHTML = '<h3>解法筆記 · 第 ' + (k + 1) + ' 關 ' + LEVELS[k].name + '</h3>' + LEVELS[k].sol(); $('sheet').hidden = false; $('sheetClose').focus(); }
+  function openSheet(k) { var L = typeof k === 'number' ? LEVELS[k] : k; $('sheetBody').innerHTML = '<h3>解法筆記 · ' + (typeof k === 'number' ? '第 ' + (k + 1) + ' 關 ' : '隱藏加碼題 ') + L.name + '</h3>' + L.sol(); $('sheet').hidden = false; $('sheetClose').focus(); }
   $('sheetClose').onclick = function () { $('sheet').hidden = true; };
   $('sheet').onclick = function (e) { if (e.target === this) this.hidden = true; };
   $('menuBtn').onclick = function () { $('menu').hidden = false; };
@@ -1032,8 +1035,68 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
     dlg.innerHTML = '<div class="in">' + lineHTML({ w: 'tuan', p: 'cheer', t: '逃出燈塔了！這次拿到 <b>' + t + '</b> 顆星（滿分 18）。' + (t === 18 ? '全部一次答對，太強了！' : '想拿滿 18 顆，可以從選單重新開始再挑戰。') + (best > t ? '你的最高紀錄是 ' + best + ' 顆。' : '') }) +
       '<ul class="score">' + rows + '</ul>' +
       '<p class="nx" style="text-align:left">這一章練到：讀數線、整數加減、中點、距離（兩個答案別漏）、距離和 |x − a| + |x − b|，還有一題「最少按幾次」的魔王題。</p>' +
-      '<div class="acts"><a class="btn" href="/courses/g7-math/integers/">去負數地下城闖關</a><a class="btn alt" href="/courses/adventure/">回闖關冒險地圖</a></div></div>';
+      (t === 18 ? (S.bonus === 'clean' ? '<p class="badge">✦ 守燈人徽章：隱藏加碼題一次答對</p>' : S.bonus ? '<p class="badge dim">隱藏加碼題已過關，再挑戰一次答對就能拿守燈人徽章。</p>' : '<p class="badge">✦ 拿滿 18 顆星，解鎖了隱藏加碼題！</p>')
+        : '<p class="badge dim">拿滿 18 顆星可以解鎖隱藏加碼題，現在 ' + t + ' 顆。</p>') +
+      '<div class="acts">' + (t === 18 && S.bonus !== 'clean' ? '<button class="btn" id="bonusBtn" type="button" style="background:#f2b630;color:#5a3f00;box-shadow:0 3px 0 #d9a92e">挑戰隱藏加碼題</button>' : '') +
+      '<a class="btn' + (t === 18 && S.bonus !== 'clean' ? ' alt' : '') + '" href="/courses/g7-math/integers/">去負數地下城闖關</a><a class="btn alt" href="/courses/adventure/">回闖關冒險地圖</a></div></div>';
+    if ($('bonusBtn')) $('bonusBtn').onclick = function () { bonusRun(); };
   }
+  /* ---------- 隱藏加碼題：拿滿 18 顆星才解鎖 ---------- */
+  var BONUS = {
+    name: '守燈人的補給箱', coach: 'dian',
+    story: [
+      { w: 'narr', t: '燈塔頂的燈一亮，照出牆上一張發黃的守燈人值班表：' },
+      { w: 'sign', t: '−5、−1、2、7 樓各住一位守燈人。補給箱放在 x 樓，四人各自走到 x 樓，走的層數加起來越少越好。' },
+      { w: 'dian', p: 'think', t: '寫成式子是 |x + 5| + |x + 1| + |x − 2| + |x − 7|。這是距離和的魔王版！' }
+    ],
+    steps: [
+      {
+        q: '四人走的層數加起來，最少是幾層？', unit: '層', ans: 15,
+        hints: { '12': '12 只是最外面兩人 −5 和 7 之間的距離，還要加上中間兩人 −1 和 2 之間的距離。', '3': '3 只是中間兩人 −1 和 2 的距離，最外面兩人 −5 和 7 也要走。', '17': '箱子放在 3 樓或 −2 樓是 17 層，再往中間挪一點。', '16': '再試試把箱子放在 0 樓，四人各走幾層？' },
+        hint: '把四個人兩兩配對：最外面的 −5 和 7 一組，中間的 −1 和 2 一組。每一組，箱子放在兩人之間時走的層數最少。',
+        trap: '箱子放在中間兩人 −1 和 2 之間時，兩組都在範圍內：總和是 (7 − (−5)) + (2 − (−1))。',
+        ok: { w: 'dian', p: 'cheer', t: '15 層！那補給箱可以放在幾個不同的樓層，都只要走 15 層？' }
+      },
+      {
+        q: '有幾個整數樓層 x，可以讓總和剛好是最少的 15 層？', unit: '個', ans: 4,
+        hints: { '1': '不只中間那一層。−1 到 2 之間每一層，總和都一樣是 15。', '2': '−1 和 2 兩端之間的 0 和 1 也算。', '3': '兩端 −1 和 2 自己也算，數數看 −1、0、1、2。' },
+        hint: '試試 x = −1、0、1、2，各算一次總和。',
+        trap: '人數是偶數時，中間兩人之間（含兩端）的每一層都一樣好，不是只有一個點。'
+      }
+    ],
+    sol: function () {
+      return '<p>兩兩配對：−5 和 7 一組、−1 和 2 一組。箱子放在一組兩人之間時，這組走的層數就是兩人的距離，放到外面只會更多。</p>' +
+        '<p>所以箱子放在 −1 和 2 之間（含兩端）時最少：(7 − (−5)) + (2 − (−1)) = 12 + 3 = <b>15</b> 層。</p>' +
+        '<p>x 可以是 −1、0、1、2，一共 <b>4</b> 個。這就是「中位數」的想法：人數是偶數時，中間兩人之間都一樣好。</p>' +
+        line({ min: -6, max: 8, every: 1, bands: [[-1, 2, 'var(--good)']], arcs: [[-5, 7, '12'], [-1, 2, '3', 'down', 'var(--stripe)']], dots: [[-5, 'var(--muted)'], [-1, 'var(--muted)'], [2, 'var(--muted)'], [7, 'var(--muted)']], h: 150, y: 80, label: '−5 和 7 相距 12，−1 和 2 相距 3，箱子放在 −1 到 2 之間總和最少 15' });
+    }
+  };
+  async function bonusRun() {
+    var L = BONUS, help = false;
+    $('ruler').style.opacity = 1;
+    $('lvl').innerHTML = '<b>隱藏加碼題</b> · ' + L.name + ' <span class="tot">★ ' + total() + '</span>';
+    await camTo(1, 17, 0, 900);
+    [-5, -1, 2, 7].forEach(function (f) { fx('守燈人', 300, mid(f) + 6, '#2f6fd0'); });
+    await say(L.story);
+    S.bstep = S.bstep || 0; if (!S.bstep) S.miss = 0;
+    while (S.bstep < L.steps.length) {
+      var r = await ask(L.steps[S.bstep], L.coach);
+      if (r.help) { help = true; break; }
+      S.bstep++; save();
+      if (S.bstep < L.steps.length && L.steps[S.bstep - 1].ok) await say([L.steps[S.bstep - 1].ok]);
+    }
+    var clean = !help && !S.miss;
+    S.bonus = clean ? 'clean' : (S.bonus === 'clean' ? 'clean' : 'done'); S.bstep = 0; S.tries = 0; S.miss = 0; save();
+    sfx.item(); fx(clean ? '隱藏徽章到手！' : '加碼題過關', 300, mid(2) + 6, '#d98a00');
+    await sayEnd([{ w: 'tuan', p: 'cheer', t: clean ? '連加碼題都一次答對，你拿到<b>守燈人徽章</b>！' : '加碼題過關！下次試試一次答對，就能拿到守燈人徽章。' }], [
+      { id: 'sol', t: '翻開解法筆記', alt: true, fn: function () { openSheet(BONUS); } },
+      { id: 'back', t: '回到結算' }
+    ]);
+    $('ruler').style.opacity = 0;
+    await camTo(4, 24, 0, 900);
+    ending(false);
+  }
+
   async function start() {
     if (sndOn) seaStart();
     $('title').hidden = true;
