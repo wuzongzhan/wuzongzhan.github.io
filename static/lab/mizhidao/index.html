@@ -81,6 +81,13 @@ button:focus-visible,a:focus-visible{outline:3px solid #f2b630;outline-offset:2p
 .menu svg{width:18px;height:18px}
 .got{animation:got .7s ease-out}
 @keyframes got{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
+.stars{display:inline-flex;gap:2px;margin-right:8px;vertical-align:-2px}
+.stars .st{font-size:1.25rem;line-height:1;color:#d6dee6}.stars .st.on{color:#f2b630;text-shadow:0 2px 0 #d9a92e}
+html.dark .stars .st{color:#2e5470}
+.tot{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:#fff4d6;color:#a06a00;font-weight:800;font-size:.78rem}
+.score{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:.88rem}
+.score li{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:4px 10px}
+.score .stars{margin:0}.score .st{font-size:1rem}
 /* 電梯面板：上下按鈕排成一直行 */
 .liftp{position:absolute;right:10px;top:50%;transform:translateY(-46%);width:112px;padding:10px 8px;border-radius:22px;background:#fffdf8;box-shadow:0 4px 0 rgba(29,74,99,.2),0 10px 24px rgba(29,74,99,.18);display:flex;flex-direction:column;align-items:center;gap:8px;color:#24344d;z-index:3}
 .lp-scr{width:100%;background:#24344d;border-radius:14px;padding:5px 4px;text-align:center;color:#ffd66b;font-variant-numeric:tabular-nums}
@@ -230,7 +237,12 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
   function rnd(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
 
   /* ---------- 存檔 ---------- */
-  function fresh() { return { lv: 0, step: 0, done: [], helped: [], tries: 0, escaped: false, lift: [0], seen: false }; }
+  function fresh() { return { lv: 0, step: 0, done: [], helped: [], tries: 0, escaped: false, lift: [0], seen: false, miss: 0, stars: [] }; }
+  /* 星星：一次答對 3 顆、答錯過 2 顆、看解法 1 顆。最高總星數另外存，世界地圖的入口會顯示 */
+  var BKEY = 'zz-game-mizhidao-stars';
+  function total() { var t = 0; for (var i = 0; i < 6; i++) t += S.stars[i] || 0; return t; }
+  function starRow(n, max) { var h = ''; for (var i = 0; i < (max || 3); i++) h += '<span class="st' + (i < n ? ' on' : '') + '">★</span>'; return '<span class="stars">' + h + '</span>'; }
+  function saveBest() { try { var b = parseInt(localStorage.getItem(BKEY) || '0', 10); if (total() > b) localStorage.setItem(BKEY, String(total())); } catch (e) {} }
   var S = (function () { try { var o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o.lv === 'number') return Object.assign(fresh(), o); } catch (e) {} return fresh(); })();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
@@ -771,7 +783,7 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
   /* ---------- 抬頭 ---------- */
   function hud() {
     var lv = S.escaped ? 7 : S.lv;
-    $('lvl').innerHTML = S.escaped ? '<b>逃出燈塔</b>' : lv >= 6 ? '<b>大門</b> · 密碼鎖' : '<b>第 ' + (lv + 1) + ' 關</b> · ' + LEVELS[lv].name;
+    $('lvl').innerHTML = (S.escaped ? '<b>逃出燈塔</b>' : lv >= 6 ? '<b>大門</b> · 密碼鎖' : '<b>第 ' + (lv + 1) + ' 關</b> · ' + LEVELS[lv].name) + ' <span class="tot">★ ' + total() + '</span>';
     var got = [lv >= 2, lv >= 4, lv >= 6], d = '886';
     var is = $('lock').children;
     for (var i = 0; i < 3; i++) { is[i].textContent = got[i] ? d[i] : '?'; is[i].className = got[i] ? 'on' : ''; }
@@ -865,7 +877,7 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
           setTimeout(function () { res({ help: false }); }, 450);
           return;
         }
-        S.tries++; save(); shake(); sfx.no();
+        S.tries++; if (!lock) S.miss = (S.miss || 0) + 1; save(); shake(); sfx.no();
         var h = lock ? st.hint : (st.hints[String(v)] || st.hint);
         var hint = $('hint'); hint.hidden = false;
         hint.innerHTML = '<img src="' + face(coach, 'say-again') + '" alt="" width="40" height="40"><p><b>' + (lock ? val : fmt(v)) + '</b> 不對喔。' + h + '</p>';
@@ -953,6 +965,7 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
       if (S.step < L.steps.length && L.steps[S.step - 1].ok) await say([L.steps[S.step - 1].ok]);
     }
     S.done[k] = true; if (help) S.helped[k] = true;
+    var got = help ? 1 : (S.miss ? 2 : 3); S.stars[k] = got; S.miss = 0; saveBest();
     S.lv = k + 1; S.step = 0; S.tries = 0; if (S.lv === 5) S.lift = [0];
     save();
     idle();
@@ -960,7 +973,7 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
     await L.after();
     setSprite('cheer', 'cheer');
     hud(); drawRuler();
-    var lines = (help ? [{ w: 'narr', t: '沒關係，看懂解法一樣算過關。' }] : []).concat(L.reward);
+    var lines = [{ w: 'narr', t: starRow(got) + (got === 3 ? '一次就答對，拿到 3 顆星！' : got === 2 ? '答錯過再改對，拿到 2 顆星。' : '沒關係，看懂解法一樣算過關，拿到 1 顆星。') }].concat(L.reward);
     await sayEnd(lines, [
       { id: 'sol', t: '翻開解法筆記', alt: true, fn: function () { openSheet(k); } },
       { id: 'next', t: k < 5 ? '前往第 ' + (k + 2) + ' 關' : '回大廳開門' }
@@ -1000,9 +1013,11 @@ border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bo
         { w: 'dian', p: 'wave', t: '燈塔，886～下一座島見！' }
       ]);
     }
-    var clean = 0; for (var i = 0; i < 6; i++) if (S.done[i] && !S.helped[i]) clean++;
+    var t = total(), best = t; try { best = Math.max(t, parseInt(localStorage.getItem(BKEY) || '0', 10)); } catch (e) {}
+    var rows = LEVELS.map(function (L, i) { return '<li><span>' + (i + 1) + '. ' + L.name + '</span>' + starRow(S.stars[i] || 0) + '</li>'; }).join('');
     dlg.onclick = null; dlg.classList.remove('tap');
-    dlg.innerHTML = '<div class="in">' + lineHTML({ w: 'tuan', p: 'cheer', t: '逃出燈塔了！六關裡有 <b>' + clean + '</b> 關是你自己解出來的。' + (clean === 6 ? '全部靠自己，太強了！' : '想再挑戰，可以從選單重新開始，這次不看解法。') }) +
+    dlg.innerHTML = '<div class="in">' + lineHTML({ w: 'tuan', p: 'cheer', t: '逃出燈塔了！這次拿到 <b>' + t + '</b> 顆星（滿分 18）。' + (t === 18 ? '全部一次答對，太強了！' : '想拿滿 18 顆，可以從選單重新開始再挑戰。') + (best > t ? '你的最高紀錄是 ' + best + ' 顆。' : '') }) +
+      '<ul class="score">' + rows + '</ul>' +
       '<p class="nx" style="text-align:left">這一章練到：讀數線、整數加減、中點、距離（兩個答案別漏）、距離和 |x − a| + |x − b|，還有一題「最少按幾次」的魔王題。</p>' +
       '<div class="acts"><a class="btn" href="/courses/g7-math/integers/">去負數地下城闖關</a><a class="btn alt" href="/courses/adventure/">回闖關冒險地圖</a></div></div>';
   }

@@ -138,7 +138,9 @@
         '<text x="' + f(lx) + '" y="' + f(ly + fs + sub + 8) + '" class="zz-wm__sb" font-size="' + sub + '">' + esc(ch.grade) + (ch.state === 'done' ? ' ★ 已破關' : ch.state === 'go' ? ' · 進行中' : '') + '</text></a>';
       /* 這一格有小遊戲：標籤下面再掛一個小膠囊（data/games.json） */
       if (ch.game) {
-        var gt = '小遊戲：' + ch.game.name, gw = gt.length * sub + 24, gy = ly + fs + sub + 22, gh = sub + 14;
+        /* 有星星的小遊戲（例如謎之島）在入口顯示這台裝置的最高總星數 */
+        var gs = null; try { gs = ch.game.id ? localStorage.getItem('zz-game-' + ch.game.id + '-stars') : null; } catch (e) {}
+        var gt = '小遊戲：' + ch.game.name + (gs ? ' ★' + gs : ''), gw = gt.length * sub + 24, gy = ly + fs + sub + 22, gh = sub + 14;
         links += '<a class="zz-wm__game" href="' + esc(ch.game.url) + '" aria-label="' + esc(gt) + '"><title>' + esc(gt) + '</title>' +
           '<rect x="' + f(lx - gw / 2) + '" y="' + f(gy) + '" width="' + f(gw) + '" height="' + f(gh) + '" rx="' + f(gh / 2) + '" fill="' + stage.flag + '"/>' +
           '<text x="' + f(lx) + '" y="' + f(gy + gh / 2 + sub * 0.36) + '" class="zz-wm__gm" font-size="' + sub + '">' + esc(gt) + '</text></a>';

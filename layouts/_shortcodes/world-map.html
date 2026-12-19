@@ -16,7 +16,7 @@
       {{- $d := index site.Data.chapters (index (index $m 0) 1) -}}
       {{- if $d -}}
         {{- $item := dict "id" $d.id "place" $d.place "unit" $d.unit "grade" $g.short "stage" $g.stage "url" $p.RelPermalink -}}
-        {{- range (index site.Data.games "list") }}{{ if in .chapters $d.id }}{{ $item = merge $item (dict "game" (dict "name" .name "url" (relURL .url))) }}{{ end }}{{ end -}}
+        {{- range (index site.Data.games "list") }}{{ if in .chapters $d.id }}{{ $item = merge $item (dict "game" (dict "id" .id "name" .name "url" (relURL .url))) }}{{ end }}{{ end -}}
         {{- $list = $list | append $item -}}
       {{- end -}}
     {{- end -}}
