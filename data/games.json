@@ -16,6 +16,14 @@
    "chapters": [
     "g7-integers"
    ]
+  },
+  {
+   "id": "memory",
+   "name": "翻牌記憶",
+   "url": "/lab/memory/",
+   "chapters": [
+    "g7-ratio"
+   ]
   }
  ]
 }
