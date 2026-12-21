@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="翻牌記憶配對：聖誕、數學等值、幾何圖形三種主題，12 到 36 張牌任選。翻兩張找配對，記步數和時間，挑戰自己的最佳紀錄。數學主題配的不是相同圖案，是等值的數：1/2 配 2/4、3² 配 9。">
+<meta name="description" content="翻牌記憶配對：聖誕、數學等值、幾何圖形三種主題，12 到 36 張牌任選。翻兩張找配對，可 1 人挑戰紀錄、對戰 AI，或 2 到 4 人同裝置輪流玩，聖誕主題有音樂。數學主題配的不是相同圖案，是等值的數：1/2 配 2/4、3² 配 9。">
 <title>翻牌記憶配對：聖誕・數學等值・幾何｜數學腦開發中</title>
 <meta name="claude:search" content="翻牌記憶配對遊戲：選主題（聖誕、數學等值、幾何圖形）和牌數（12/16/24/36張），翻兩張牌找配對，配對成功保持正面，失敗蓋回，有步數、計時和最佳紀錄。數學主題是等值配對，例如 1/2 配 2/4、0.5 配 50%、根號16 配 4，適合國中練分數、小數、百分率、指數與根號的等值關係。">
 <script>
@@ -15,38 +15,54 @@ var R=document.documentElement;function sync(){var v=R.getAttribute('data-theme'
 <style>
 :root{--bg:#fbf8f0;--grid:rgba(30,64,175,.07);--card:#fff;--soft:#f3eee2;--line:#e2dac8;--ink:#1e2a4a;--muted:#56607a;
 --primary:#1d4ed8;--on-primary:#fff;--hl:#fde68a;--face:#fffdf6;--back1:#166534;--back2:#14532d;--backink:#fde68a;
---shadow:0 2px 0 rgba(30,42,74,.18);--good:#16a34a}
+--shadow:0 2px 0 rgba(30,42,74,.18);--good:#16a34a;--panel:rgba(255,255,255,.88)}
 html.dark{--bg:#0e1322;--grid:rgba(148,170,230,.05);--card:#161d30;--soft:#1c2439;--line:#2b3550;--ink:#e9edf6;--muted:#a3aec6;
 --primary:#9db4ff;--on-primary:#0b1020;--hl:#ffd66b;--face:#1e2740;--back1:#14532d;--back2:#0b3d20;--backink:#ffd66b;
---shadow:0 2px 0 rgba(0,0,0,.45);--good:#5bd38a}
+--shadow:0 2px 0 rgba(0,0,0,.45);--good:#5bd38a;--panel:rgba(22,29,48,.9)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
 body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;min-height:100vh}
-.wrap{max-width:640px;margin:0 auto;padding:12px 14px 44px}
+.wrap{max-width:680px;margin:0 auto;padding:12px 14px 44px}
 header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.45rem;margin:4px 0}
 h1 small{font-size:.75rem;color:var(--muted);font-weight:400;margin-left:6px}
 .iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:.85rem;cursor:pointer;text-decoration:none}
 a{color:var(--primary)}
 .lead{color:var(--muted);font-size:.92rem;margin:2px 0 12px;line-height:1.55}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;box-shadow:var(--shadow)}
-.panel h2{font-size:.95rem;margin:0 0 8px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{border:2px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:9px 14px;font-size:1rem;cursor:pointer;font-weight:600}
-.opt small{display:block;font-weight:400;font-size:.72rem;color:var(--muted);margin-top:2px}
-.opt[aria-pressed="true"]{border-color:var(--primary);background:var(--hl);color:#1e2a4a}
-.opt[aria-pressed="true"] small{color:#475069}
-.startbtn{display:block;width:100%;border:0;border-radius:14px;background:var(--primary);color:var(--on-primary);font-size:1.15rem;font-weight:800;padding:14px;cursor:pointer;margin:14px 0 4px}
+/* 主選單：半透明面板覆蓋牌盤預覽 */
+.stage{position:relative;border-radius:16px;overflow:hidden}
+#preview{display:grid;gap:8px;padding:10px;filter:saturate(.92)}
+.pv{aspect-ratio:3/4;border-radius:12px;background:var(--face);border:3px solid var(--line);display:flex;align-items:center;justify-content:center;padding:8%}
+.pv svg{width:100%;height:100%}
+.menuPanel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(251,248,240,.28)}
+html.dark .menuPanel{background:rgba(14,19,34,.35)}
+.menuCard{background:var(--panel);backdrop-filter:blur(3px);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 34px rgba(20,30,60,.22);padding:16px 18px;width:min(480px,100%)}
+.row{display:flex;align-items:center;gap:6px;margin:9px 0;flex-wrap:wrap}
+.row .lab{font-weight:700;min-width:3.2em;color:var(--muted);font-size:.92rem}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:transparent;color:var(--ink);padding:8px 13px;font-size:.98rem;cursor:pointer;font-weight:600}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
+.startbtn{display:block;width:100%;border:0;border-radius:12px;background:var(--primary);color:var(--on-primary);font-size:1.12rem;font-weight:800;padding:13px;cursor:pointer;margin-top:12px}
+.menuFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:.85rem;color:var(--muted)}
+/* HUD */
 .hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
 .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 4px;text-align:center}
 .box b{display:block;font-size:1.15rem;line-height:1.2}
 .box span{font-size:.72rem;color:var(--muted)}
+#scores{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{flex:1;min-width:96px;display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:7px 10px;opacity:.75}
+.chip .dot{width:24px;height:24px;border-radius:50%;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex:none}
+.chip b{font-size:1.25rem;margin-left:auto}
+.chip.turn{opacity:1;border-color:var(--pc);box-shadow:0 0 0 2px var(--pc) inset}
+.chip .who{font-size:.85rem;font-weight:700;line-height:1.15}
+.chip .who small{display:block;color:var(--muted);font-weight:400;font-size:.7rem}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .toolbar .iconbtn{flex:1;padding:9px 6px;font-weight:600}
-#board{display:grid;gap:8px;margin:12px auto;max-width:600px}
-.card{position:relative;border:0;padding:0;background:transparent;cursor:pointer;aspect-ratio:3/4;perspective:600px;-webkit-tap-highlight-color:transparent}
+#board{display:grid;gap:8px;margin:12px auto;max-width:620px}
+.card{position:relative;border:0;padding:0;background:transparent;cursor:pointer;aspect-ratio:3/4;perspective:600px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .card:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:12px}
-.inner{position:absolute;inset:0;transition:transform .38s;transform-style:preserve-3d}
+.inner{position:absolute;inset:0;transition:transform .2s cubic-bezier(.3,.7,.4,1);transform-style:preserve-3d;will-change:transform}
 .card.up .inner{transform:rotateY(180deg)}
 .side{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 .back{background:repeating-linear-gradient(45deg,var(--back1) 0 10px,var(--back2) 10px 20px);border:2px solid rgba(253,230,138,.55);color:var(--backink);font-size:1.5rem;font-weight:800;box-shadow:var(--shadow)}
@@ -54,8 +70,9 @@ a{color:var(--primary)}
 .face svg{width:100%;height:100%;max-height:100%}
 .card.matched{cursor:default}
 .card.matched .face{border-color:var(--good);box-shadow:0 0 0 2px var(--good) inset}
-.card.pop .inner{animation:pop .35s}
-@keyframes pop{40%{scale:1.07}}
+.card.owned .face{border-color:var(--pc);box-shadow:0 0 0 3px var(--pc) inset}
+.card.pop .inner{animation:pop .24s ease-out}
+@keyframes pop{40%{scale:1.06}}
 .math{font-family:"Noto Serif TC","Songti TC",serif;font-weight:700;font-size:clamp(1rem,5.2vw,1.7rem);line-height:1.15;text-align:center;white-space:nowrap}
 .math sup{font-size:.62em}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .06em}
@@ -66,13 +83,17 @@ a{color:var(--primary)}
 #modal.show{display:flex}
 .sheet{background:var(--card);color:var(--ink);border-radius:18px;padding:22px;max-width:380px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35)}
 .sheet h2{margin:0 0 6px;font-size:1.5rem}
-.sheet .score{font-size:1.1rem;line-height:1.7;margin:10px 0}
+.sheet .score{font-size:1.08rem;line-height:1.75;margin:10px 0}
 .sheet .newrec{color:var(--good);font-weight:800}
+.rank{display:flex;align-items:center;gap:8px;justify-content:center;margin:3px 0}
+.rank .dot{width:22px;height:22px;border-radius:50%;color:#fff;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem}
 .sheet button{display:block;width:100%;border:0;border-radius:12px;padding:13px;font-size:1.05rem;font-weight:800;cursor:pointer;margin-top:10px}
 .sheet .again{background:var(--primary);color:var(--on-primary)}
 .sheet .change{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
 .foot{color:var(--muted);font-size:.85rem;line-height:1.6;margin-top:16px}
 [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.inner{transition-duration:.01s}.card.pop .inner{animation:none}}
+
 </style>
 </head>
 <body>
@@ -81,17 +102,25 @@ a{color:var(--primary)}
 <h1>翻牌記憶配對<small>翻兩張，找配對</small></h1>
 <a class="iconbtn" href="/courses/adventure/">回闖關地圖</a>
 </header>
-<p class="lead">選主題和牌數，翻兩張牌：配對成功就保持正面，沒配到會蓋回去。用最少步數、最短時間全部配完，紀錄會存在這台裝置上。</p>
+<p class="lead">1 人挑戰最少步數、對戰 AI，或 2–4 人同裝置輪流翻：配對成功得分並再翻一次，沒配到換下一位。聖誕主題有音樂。</p>
 
 <section id="menu">
-<div class="panel"><h2>1. 選主題</h2><div class="opts" id="themes"></div></div>
-<div class="panel"><h2>2. 選牌數</h2><div class="opts" id="counts"></div></div>
-<button class="startbtn" id="start">開始翻牌</button>
-<p class="foot" id="menuBest"></p>
+<div class="stage">
+<div id="preview" aria-hidden="true"></div>
+<div class="menuPanel"><div class="menuCard">
+<div class="row"><span class="lab">玩家</span><span class="seg" id="modes"></span></div>
+<div class="row" id="subRow"><span class="lab" id="subLab"></span><span class="seg" id="subOpts"></span></div>
+<div class="row"><span class="lab">牌數</span><span class="seg" id="counts"></span></div>
+<div class="row"><span class="lab">主題</span><span class="seg" id="themes"></span></div>
+<button class="startbtn" id="start">開始</button>
+<div class="menuFoot"><span id="menuBest"></span><button class="iconbtn" id="musicMenu" aria-pressed="true">🎵 音樂：開</button></div>
+</div></div>
+</div>
 </section>
 
 <section id="game" hidden>
-<div class="hud">
+<div id="scores" hidden></div>
+<div class="hud" id="hud">
 <div class="box"><b id="moves">0</b><span>步數</span></div>
 <div class="box"><b id="time">0:00</b><span>時間</span></div>
 <div class="box"><b id="pairs">0/6</b><span>配對</span></div>
@@ -99,8 +128,9 @@ a{color:var(--primary)}
 </div>
 <div class="toolbar">
 <button class="iconbtn" id="restart">重新洗牌</button>
+<button class="iconbtn" id="music" aria-pressed="true">🎵 音樂：開</button>
 <button class="iconbtn" id="sound" aria-pressed="false">音效：關</button>
-<button class="iconbtn" id="tomenu">換主題／牌數</button>
+<button class="iconbtn" id="tomenu">主選單</button>
 </div>
 <div id="board" role="grid" aria-label="翻牌盤面"></div>
 <p class="foot" id="hint"></p>
@@ -114,13 +144,12 @@ a{color:var(--primary)}
 <h2 id="modalTitle">全部配對完成！</h2>
 <div class="score" id="modalScore"></div>
 <button class="again" id="again">再玩一次</button>
-<button class="change" id="changeTheme">換主題／牌數</button>
+<button class="change" id="changeTheme">回主選單</button>
 </div>
 </div>
 
 <script>
 "use strict";
-/* ---------- 自繪 SVG 圖示（viewBox 0 0 64 64） ---------- */
 function svg(inner){return '<svg viewBox="0 0 64 64" aria-hidden="true">'+inner+'</svg>';}
 var XMAS = [
  ["聖誕樹", svg('<path d="M32 4 L44 24 H37 L48 40 H16 L27 24 H20 Z" fill="#16a34a"/><rect x="28" y="40" width="8" height="9" fill="#92400e"/><circle cx="32" cy="18" r="3" fill="#fbbf24"/><circle cx="26" cy="31" r="3" fill="#dc2626"/><circle cx="39" cy="34" r="3" fill="#2563eb"/><path d="M32 0 l2 4 h-4 Z" fill="#f59e0b"/>')],
@@ -186,160 +215,347 @@ var GEO = [
  ["球", shape('<circle cx="32" cy="32" r="23" fill="#60a5fa"/><path d="M12 26 q20 10 40 0 M14 44 q18-9 36 0" stroke="#dbeafe" stroke-width="3" fill="none"/>')],
  ["等腰三角形", shape('<path d="M32 8 L52 52 H12Z" fill="#a16207"/><path d="M20 34 l5 3 M44 34 l-5 3" stroke="#fff" stroke-width="3"/>')]
 ];
+
 var THEMES = [
- {id:"xmas", name:"🎄 聖誕", desc:"圖案配圖案", hint:"聖誕主題：翻出兩張一樣的圖案就配對成功。"},
- {id:"math", name:"數學等值", desc:"1/2 配 2/4", hint:"數學主題：配的是等值的數，不是長得一樣。1/2 要配 2/4，3² 要配 9。"},
- {id:"geo", name:"幾何圖形", desc:"圖形配名稱", hint:"幾何主題：一張是圖形、一張是它的名稱，翻到一組就配對成功。"}
+ {id:"xmas", name:"🎄 聖誕", hint:"聖誕主題：翻出兩張一樣的圖案就配對成功。音樂是 Jingle Bells。"},
+ {id:"math", name:"數學等值", hint:"數學主題：配的是等值的數，不是長得一樣。1/2 要配 2/4，3² 要配 9。"},
+ {id:"geo", name:"幾何圖形", hint:"幾何主題：一張是圖形、一張是它的名稱，翻到一組就配對成功。"}
 ];
-var COUNTS = [12,16,24,36];
-var theme = "xmas", count = 16;
-var deck=[], first=null, lock=false, moves=0, matched=0, seconds=0, timer=null, started=false, soundOn=false, audio=null;
+var COUNTS=[12,16,24,36];
+var PCOLORS=["#2563eb","#ea580c","#16a34a","#9333ea"];
+var theme="xmas", count=16, mode="solo", humans=3, aiLevel="normal";
+var deck=[], first=null, lock=false, moves=0, matched=0, seconds=0, timer=null, started=false;
+var soundOn=false, musicOn=true, audio=null, players=[], current=0, aiMem=new Map(), aiBusy=false, gameSeq=0;
+var AI_CAP={easy:4,normal:8,hard:999};
+var AI_NAME={easy:"AI 簡單",normal:"AI 普通",hard:"AI 困難"};
 
 function $(id){return document.getElementById(id);}
 function bestKey(){return "zz-memory-best-"+theme+"-"+count;}
 function getBest(){try{var v=localStorage.getItem(bestKey());return v?JSON.parse(v):null;}catch(e){return null;}}
 function fmt(s){return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function themeObj(){return THEMES.filter(function(x){return x.id===theme;})[0];}
 
+function seg(el,items,val,cb){
+  el.innerHTML="";
+  items.forEach(function(it){
+    var b=document.createElement("button"); b.textContent=it[1];
+    b.setAttribute("aria-pressed", String(it[0])===String(val));
+    b.onclick=function(){cb(it[0]);};
+    el.appendChild(b);
+  });
+}
 function buildMenu(){
-  var t=$("themes"); t.innerHTML="";
-  THEMES.forEach(function(th){
-    var b=document.createElement("button"); b.className="opt"; b.setAttribute("aria-pressed", th.id===theme);
-    b.innerHTML=th.name+"<small>"+th.desc+"</small>";
-    b.onclick=function(){theme=th.id; buildMenu();};
-    t.appendChild(b);
+  seg($("modes"),[["solo","1 人"],["ai","對戰 AI"],["multi","2–4 人"]],mode,function(v){mode=v;buildMenu();});
+  var sub=$("subRow");
+  if(mode==="multi"){sub.hidden=false;$("subLab").textContent="人數";
+    seg($("subOpts"),[[2,"2 人"],[3,"3 人"],[4,"4 人"]],humans,function(v){humans=v;buildMenu();});
+  }else if(mode==="ai"){sub.hidden=false;$("subLab").textContent="AI 難度";
+    seg($("subOpts"),[["easy","簡單"],["normal","普通"],["hard","困難"]],aiLevel,function(v){aiLevel=v;buildMenu();});
+  }else{sub.hidden=true;}
+  seg($("counts"),COUNTS.map(function(n){return [n,String(n)];}),count,function(v){count=v;buildMenu();});
+  seg($("themes"),THEMES.map(function(t){return [t.id,t.name];}),theme,function(v){theme=v;buildMenu();if(musicOn&&musicPlaying)startMusic();});
+  var best=getBest();
+  $("menuBest").textContent = mode==="solo" ? (best?("最佳紀錄 "+best.moves+" 步・"+fmt(best.seconds)):"還沒有紀錄") :
+    (mode==="ai"?"配對成功再翻一次":"同裝置輪流，配對成功再翻一次");
+  syncMusicBtns();
+  renderPreview();
+}
+function previewCards(){
+  var pairs=Math.min(count/2,18), out=[];
+  if(theme==="xmas")shuffle(XMAS.slice()).slice(0,pairs).forEach(function(it){out.push(it[1],it[1]);});
+  else if(theme==="math")shuffle(MATH.slice()).slice(0,pairs).forEach(function(it){out.push(it[0],it[1]);});
+  else shuffle(GEO.slice()).slice(0,pairs).forEach(function(it){out.push(it[1],'<span class="gname">'+it[0]+'</span>');});
+  return shuffle(out);
+}
+function renderPreview(){
+  var p=$("preview"); p.innerHTML="";
+  p.style.gridTemplateColumns="repeat("+cols()+",1fr)";
+  previewCards().forEach(function(html,i){
+    var d=document.createElement("div"); d.className="pv";
+    d.style.borderColor=PCOLORS[i%4]+"66"; d.innerHTML=html; p.appendChild(d);
   });
-  var c=$("counts"); c.innerHTML="";
-  COUNTS.forEach(function(n){
-    var b=document.createElement("button"); b.className="opt"; b.setAttribute("aria-pressed", n===count);
-    b.innerHTML=n+" 張<small>"+(n/2)+" 對</small>";
-    b.onclick=function(){count=n; buildMenu();};
-    c.appendChild(b);
-  });
-  var best=getBest(), thName=THEMES.filter(function(x){return x.id===theme;})[0].name;
-  $("menuBest").textContent = best ? ("目前選擇："+thName+"・"+count+" 張，你的最佳紀錄是 "+best.moves+" 步、"+fmt(best.seconds)+"。") : ("目前選擇："+thName+"・"+count+" 張，還沒有紀錄，來創第一筆。");
 }
 function makeDeck(){
   var pairs=count/2, cards=[];
-  if(theme==="xmas"){
-    shuffle(XMAS.slice()).slice(0,pairs).forEach(function(it,i){
-      cards.push({pair:i, html:it[1], label:it[0]},{pair:i, html:it[1], label:it[0]});
-    });
-  }else if(theme==="math"){
-    shuffle(MATH.slice()).slice(0,pairs).forEach(function(it,i){
-      cards.push({pair:i, html:it[0], label:"數學牌"},{pair:i, html:it[1], label:"數學牌"});
-    });
-  }else{
-    shuffle(GEO.slice()).slice(0,pairs).forEach(function(it,i){
-      cards.push({pair:i, html:it[1], label:it[0]},{pair:i, html:'<span class="gname">'+it[0]+'</span>', label:it[0]});
-    });
-  }
+  if(theme==="xmas")shuffle(XMAS.slice()).slice(0,pairs).forEach(function(it,i){
+    cards.push({pair:i,html:it[1],label:it[0]},{pair:i,html:it[1],label:it[0]});});
+  else if(theme==="math")shuffle(MATH.slice()).slice(0,pairs).forEach(function(it,i){
+    cards.push({pair:i,html:it[0],label:"數學牌"},{pair:i,html:it[1],label:"數學牌"});});
+  else shuffle(GEO.slice()).slice(0,pairs).forEach(function(it,i){
+    cards.push({pair:i,html:it[1],label:it[0]},{pair:i,html:'<span class="gname">'+it[0]+'</span>',label:it[0]});});
   return shuffle(cards);
 }
 function cols(){
-  var w=Math.min(window.innerWidth,640);
-  if(count===12) return w<520?3:4;
-  if(count===16) return 4;
-  if(count===24) return w<520?4:6;
+  var w=Math.min(window.innerWidth,680);
+  if(count===12)return w<520?3:4;
+  if(count===16)return 4;
+  if(count===24)return w<520?4:6;
   return 6;
+}
+function setupPlayers(){
+  players=[]; current=0;
+  if(mode==="solo")return;
+  if(mode==="ai"){
+    players=[{name:"你",color:PCOLORS[0],score:0,isAI:false},
+             {name:AI_NAME[aiLevel],color:PCOLORS[1],score:0,isAI:true}];
+  }else{
+    for(var i=0;i<humans;i++)players.push({name:"玩家 "+(i+1),color:PCOLORS[i],score:0,isAI:false});
+  }
+}
+function renderScores(){
+  var el=$("scores");
+  if(mode==="solo"){el.hidden=true;$("hud").hidden=false;return;}
+  el.hidden=false;$("hud").hidden=true; el.innerHTML="";
+  players.forEach(function(p,i){
+    var d=document.createElement("div");
+    d.className="chip"+(i===current?" turn":"");
+    d.style.setProperty("--pc",p.color);
+    d.innerHTML='<span class="dot" style="background:'+p.color+'">'+(i+1)+'</span>'+
+      '<span class="who">'+p.name+'<small>'+(i===current?(p.isAI?"AI 翻牌中…":"輪到你"):"等待")+'</small></span><b>'+p.score+'</b>';
+    el.appendChild(d);
+  });
 }
 function render(){
   var board=$("board"); board.innerHTML="";
   board.style.gridTemplateColumns="repeat("+cols()+",1fr)";
+  var frag=document.createDocumentFragment();
   deck.forEach(function(card,idx){
+    card.idx=idx; card.done=false;
     var b=document.createElement("button");
     b.className="card"; b.type="button"; b.dataset.idx=idx;
     b.setAttribute("aria-label","第 "+(idx+1)+" 張牌，未翻開");
     b.innerHTML='<span class="inner"><span class="side back">?</span><span class="side face">'+card.html+'</span></span>';
-    b.onclick=function(){flip(b,card);};
+    b.onclick=function(){humanFlip(idx);};
     b.onkeydown=function(e){keyNav(e,idx);};
-    board.appendChild(b);
+    card.btn=b; frag.appendChild(b);
   });
-  updateHud();
+  board.appendChild(frag);
+  updateHud(); renderScores();
 }
 function keyNav(e,idx){
-  var c=cols(), n=deck.length, t=null;
-  if(e.key==="ArrowRight")t=idx+1; else if(e.key==="ArrowLeft")t=idx-1;
-  else if(e.key==="ArrowDown")t=idx+c; else if(e.key==="ArrowUp")t=idx-c;
+  var c=cols(),n=deck.length,t=null;
+  if(e.key==="ArrowRight")t=idx+1;else if(e.key==="ArrowLeft")t=idx-1;
+  else if(e.key==="ArrowDown")t=idx+c;else if(e.key==="ArrowUp")t=idx-c;
   if(t!==null&&t>=0&&t<n){e.preventDefault();$("board").children[t].focus();}
 }
 function updateHud(){
-  $("moves").textContent=moves;
-  $("time").textContent=fmt(seconds);
+  $("moves").textContent=moves; $("time").textContent=fmt(seconds);
   $("pairs").textContent=matched+"/"+(count/2);
-  var best=getBest();
-  $("best").textContent=best?best.moves:"—";
+  var best=getBest(); $("best").textContent=best?best.moves:"—";
+}
+/* ---------- 音效與音樂（WebAudio 合成） ---------- */
+function ensureAudio(){
+  if(!audio){try{audio=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+  if(audio&&audio.state==="suspended")audio.resume();
+  return audio;
 }
 function beep(freq,dur){
-  if(!soundOn)return;
+  if(!soundOn||!ensureAudio())return;
   try{
-    audio=audio||new (window.AudioContext||window.webkitAudioContext)();
     var o=audio.createOscillator(),g=audio.createGain();
-    o.frequency.value=freq; o.type="sine";
+    o.frequency.value=freq;o.type="sine";
     g.gain.setValueAtTime(.08,audio.currentTime);
     g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);
-    o.connect(g); g.connect(audio.destination); o.start(); o.stop(audio.currentTime+dur);
+    o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+dur);
   }catch(e){}
 }
+var musicTimer=null, musicPlaying=false, musicStep=0, nextNoteAt=0;
+/* Jingle Bells 副歌（公版旋律）：[midi, 拍數]，0=休止 */
+var JINGLE=[[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],
+[65,1],[65,1],[65,1.5],[65,.5],[65,1],[64,1],[64,.5],[64,.5],[64,1],[62,1],[62,1],[64,1],[62,2],[67,2],
+[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],
+[65,1],[65,1],[65,1.5],[65,.5],[65,1],[64,1],[64,.5],[64,.5],[67,1],[67,1],[65,1],[62,1],[60,4],[0,2]];
+/* 其他主題：原創輕柔五聲音階循環 */
+var CALM=[[72,1],[76,1],[79,1],[76,1],[74,1],[72,1],[69,2],[72,1],[74,1],[76,2],[74,1],[72,1],[69,1],[67,3],[0,1]];
+function noteAt(midi,when,dur,vol,type){
+  var o=audio.createOscillator(),g=audio.createGain();
+  o.type=type||"triangle"; o.frequency.value=440*Math.pow(2,(midi-69)/12);
+  g.gain.setValueAtTime(0,when);
+  g.gain.linearRampToValueAtTime(vol,when+.02);
+  g.gain.exponentialRampToValueAtTime(.001,when+dur);
+  o.connect(g);g.connect(audio.destination);o.start(when);o.stop(when+dur+.05);
+}
+function startMusic(){
+  stopMusic();
+  if(!musicOn||!ensureAudio())return;
+  var song=theme==="xmas"?JINGLE:CALM;
+  var beat=theme==="xmas"?.30:.42;
+  musicPlaying=true; musicStep=0; nextNoteAt=audio.currentTime+.06;
+  musicTimer=setInterval(function(){
+    while(nextNoteAt<audio.currentTime+.35){
+      var n=song[musicStep%song.length], dur=n[1]*beat;
+      if(n[0]){noteAt(n[0],nextNoteAt,Math.max(dur*.95,.18),.11);
+        if(theme==="xmas"&&musicStep%2===0)noteAt(n[0]-24,nextNoteAt,dur*1.6,.045,"sine");}
+      nextNoteAt+=dur; musicStep++;
+    }
+  },90);
+}
+function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null;musicPlaying=false;}
+function syncMusicBtns(){
+  [$("music"),$("musicMenu")].forEach(function(b){
+    if(!b)return; b.textContent="🎵 音樂："+(musicOn?"開":"關");
+    b.setAttribute("aria-pressed",musicOn);});
+}
+function toggleMusic(){
+  musicOn=!musicOn; syncMusicBtns();
+  if(musicOn)startMusic(); else stopMusic();
+}
+/* ---------- 遊戲流程 ---------- */
 function startTimer(){
   if(started)return; started=true;
   timer=setInterval(function(){seconds++;$("time").textContent=fmt(seconds);},1000);
 }
-function flip(btn,card){
-  if(lock||btn.classList.contains("up"))return;
+function remember(idx){
+  if(mode!=="ai")return;
+  aiMem.delete(idx); aiMem.set(idx,deck[idx].pair);
+  var cap=AI_CAP[aiLevel];
+  while(aiMem.size>cap)aiMem.delete(aiMem.keys().next().value);
+}
+function humanFlip(idx){
+  if(mode!=="solo"&&players[current]&&players[current].isAI)return;
+  flip(idx);
+}
+function flip(idx){
+  var card=deck[idx], btn=card.btn;
+  if(lock||card.done||btn.classList.contains("up"))return false;
   startTimer();
   btn.classList.add("up");
   btn.setAttribute("aria-label","已翻開："+card.label);
-  beep(520,.08);
-  if(!first){first={btn:btn,card:card};return;}
-  moves++; updateHud();
-  var a=first; first=null;
-  if(a.card.pair===card.pair){
-    a.btn.classList.add("matched","pop"); btn.classList.add("matched","pop");
-    matched++; updateHud(); beep(880,.15);
+  beep(560,.06); remember(idx);
+  if(first===null){first=idx;return true;}
+  var a=first; first=null; moves++; updateHud();
+  if(deck[a].pair===card.pair){
+    deck[a].done=card.done=true;
+    [a,idx].forEach(function(i){
+      deck[i].btn.classList.add("matched","pop");
+      if(mode!=="solo"){deck[i].btn.classList.add("owned");
+        deck[i].btn.style.setProperty("--pc",players[current].color);}
+      aiMem.delete(i);
+    });
+    matched++; beep(880,.14);
+    if(mode!=="solo"){players[current].score++;renderScores();}
+    updateHud();
     if(matched===count/2)finish();
+    else if(mode==="ai"&&players[current].isAI)scheduleAI(420);
   }else{
-    lock=true; beep(220,.12);
+    lock=true; beep(220,.1);
+    var seq=gameSeq;
     setTimeout(function(){
-      a.btn.classList.remove("up"); btn.classList.remove("up");
-      a.btn.setAttribute("aria-label","未翻開的牌"); btn.setAttribute("aria-label","未翻開的牌");
+      if(seq!==gameSeq)return;
+      [a,idx].forEach(function(i){
+        deck[i].btn.classList.remove("up");
+        deck[i].btn.setAttribute("aria-label","未翻開的牌");});
       lock=false;
-    },900);
+      if(mode!=="solo"){current=(current+1)%players.length;renderScores();
+        if(mode==="ai"&&players[current].isAI)scheduleAI(380);}
+    },600);
   }
+  return true;
+}
+function aiChoose(){
+  var open=deck.filter(function(c){return !c.done;});
+  /* 記得的配對優先 */
+  var byPair={};
+  aiMem.forEach(function(pair,idx){if(!deck[idx].done){(byPair[pair]=byPair[pair]||[]).push(idx);}});
+  for(var p in byPair)if(byPair[p].length>=2)return byPair[p].slice(0,2);
+  var unknown=open.filter(function(c){return !aiMem.has(c.idx);});
+  var firstPick=(unknown.length?unknown:open)[Math.floor(Math.random()*(unknown.length?unknown.length:open.length))].idx;
+  /* 翻第一張後若記得它的配對就翻配對，否則隨機 */
+  return [firstPick,null];
+}
+function scheduleAI(delay){
+  if(aiBusy)return; aiBusy=true;
+  var seq=gameSeq;
+  setTimeout(function(){
+    aiBusy=false;
+    if(seq!==gameSeq||mode!=="ai"||!players[current]||!players[current].isAI)return;
+    if(matched===count/2)return;
+    var pick=aiChoose();
+    if(!flip(pick[0])){scheduleAI(300);return;}
+    setTimeout(function(){
+      if(seq!==gameSeq)return;
+      var second=pick[1];
+      if(second===null||second===undefined){
+        var mate=null;
+        aiMem.forEach(function(pair,idx){
+          if(idx!==pick[0]&&pair===deck[pick[0]].pair&&!deck[idx].done)mate=idx;});
+        if(mate!==null)second=mate;
+        else{
+          var rest=deck.filter(function(c){return !c.done&&c.idx!==pick[0];});
+          var unk=rest.filter(function(c){return !aiMem.has(c.idx);});
+          var pool=unk.length?unk:rest;
+          second=pool[Math.floor(Math.random()*pool.length)].idx;
+        }
+      }
+      flip(second);
+    },430);
+  },delay||380);
 }
 function finish(){
   clearInterval(timer);
-  var best=getBest(), isNew=false;
-  if(!best||moves<best.moves||(moves===best.moves&&seconds<best.seconds)){
-    isNew=true;
-    try{localStorage.setItem(bestKey(),JSON.stringify({moves:moves,seconds:seconds}));}catch(e){}
+  var title=$("modalTitle"), score=$("modalScore");
+  if(mode==="solo"){
+    var best=getBest(),isNew=false;
+    if(!best||moves<best.moves||(moves===best.moves&&seconds<best.seconds)){
+      isNew=true;
+      try{localStorage.setItem(bestKey(),JSON.stringify({moves:moves,seconds:seconds}));}catch(e){}
+    }
+    title.textContent="全部配對完成！";
+    score.innerHTML="步數 <b>"+moves+"</b> 步・時間 <b>"+fmt(seconds)+"</b>"+
+      (isNew?'<div class="newrec">🎉 新紀錄！</div>':(best?'<div>最佳紀錄：'+best.moves+' 步・'+fmt(best.seconds)+'</div>':""));
+    updateHud();
+  }else{
+    var ranked=players.slice().sort(function(a,b){return b.score-a.score;});
+    var top=ranked[0].score, winners=ranked.filter(function(p){return p.score===top;});
+    title.textContent=winners.length>1?"平手！":(winners[0].isAI?"AI 獲勝":winners[0].name+" 獲勝！");
+    score.innerHTML=ranked.map(function(p,i){
+      return '<div class="rank"><span class="dot" style="background:'+p.color+'">'+(players.indexOf(p)+1)+'</span>'+
+        p.name+'：<b>'+p.score+'</b> 對</div>';}).join("")+
+      '<div>共 '+moves+' 步・'+fmt(seconds)+'</div>';
   }
-  updateHud();
-  $("modalScore").innerHTML="步數 <b>"+moves+"</b> 步・時間 <b>"+fmt(seconds)+"</b>"+
-    (isNew?'<div class="newrec">🎉 新紀錄！</div>':(best?'<div>最佳紀錄：'+best.moves+' 步・'+fmt(best.seconds)+'</div>':""));
-  setTimeout(function(){$("modal").classList.add("show");$("again").focus();},450);
+  beep(990,.2);
+  setTimeout(function(){$("modal").classList.add("show");$("again").focus();},380);
 }
 function newGame(){
+  gameSeq++;
   deck=makeDeck(); first=null; lock=false; moves=0; matched=0; seconds=0; started=false;
-  clearInterval(timer);
-  $("hint").textContent=THEMES.filter(function(x){return x.id===theme;})[0].hint;
+  aiMem=new Map(); aiBusy=false;
+  clearInterval(timer); setupPlayers();
+  $("hint").textContent=themeObj().hint+(mode==="solo"?"":(mode==="ai"?" 你先翻，配對成功再翻一次；AI 只記得它看過的牌。":" 輪流翻，配對成功得分並再翻一次。"));
   $("modal").classList.remove("show");
   render();
 }
-$("start").onclick=function(){$("menu").hidden=true;$("game").hidden=false;newGame();};
+$("start").onclick=function(){
+  $("menu").hidden=true;$("game").hidden=false;newGame();
+  if(musicOn)startMusic();
+};
 $("restart").onclick=newGame;
 $("again").onclick=newGame;
-function toMenu(){$("modal").classList.remove("show");$("game").hidden=true;$("menu").hidden=false;clearInterval(timer);buildMenu();}
+function toMenu(){gameSeq++;$("modal").classList.remove("show");$("game").hidden=true;$("menu").hidden=false;clearInterval(timer);buildMenu();}
 $("tomenu").onclick=toMenu;
 $("changeTheme").onclick=toMenu;
+$("music").onclick=toggleMusic;
+$("musicMenu").onclick=toggleMusic;
 $("sound").onclick=function(){
   soundOn=!soundOn;
   this.textContent="音效："+(soundOn?"開":"關");
   this.setAttribute("aria-pressed",soundOn);
-  if(soundOn)beep(660,.1);
+  if(soundOn)beep(660,.08);
 };
-window.addEventListener("resize",function(){if(!$("game").hidden)$("board").style.gridTemplateColumns="repeat("+cols()+",1fr)";});
+window.addEventListener("resize",function(){
+  if(!$("game").hidden)$("board").style.gridTemplateColumns="repeat("+cols()+",1fr)";
+  if(!$("menu").hidden)renderPreview();
+});
 buildMenu();
+/* 測試掛鉤（自動驗證用，不影響遊玩） */
+window.__memoryTest={flip:flip,humanFlip:humanFlip,newGame:newGame,
+  setMode:function(m,h,l){mode=m;if(h)humans=h;if(l)aiLevel=l;},
+  setThemeCount:function(t,c){theme=t;count=c;},
+  state:function(){return {mode:mode,current:current,matched:matched,moves:moves,lock:lock,
+    scores:players.map(function(p){return p.score;}),deck:deck.map(function(c){return c.pair;}),
+    done:deck.map(function(c){return !!c.done;}),musicOn:musicOn,musicPlaying:musicPlaying,
+    modal:$("modal").classList.contains("show")};}};
 </script>
 </body>
 </html>
