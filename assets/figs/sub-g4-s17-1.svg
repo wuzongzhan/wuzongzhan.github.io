@@ -1,3 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="1.2乘5先算12乘5等於60，一位小數積點一位得6.0">
-<text x="220" y="34" text-anchor="middle" class="zf-b">1.2×5：先當整數乘，再點回小數點</text><text x="220" y="86" text-anchor="middle" class="zf-b zf-l">12×5＝60</text><text x="220" y="126" text-anchor="middle" class="zf-a zf-b zf-l">一位小數，積點一位：6.0</text><text x="220" y="168" text-anchor="middle" class="zf-b">1.2 是 12 個 0.1，乘 5 是 60 個 0.1</text><text x="220" y="196" text-anchor="middle" class="zf-s">算前先估：1.2 約 1，乘 5 約 5 到 6</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" class="zf" role="img" aria-label="1.2 乘 5 的面積模型，長方形寬 1.2 分成 1 和 0.2，高 5，面積 5 加 1 等於 6.0">
+<text x="220" y="30" text-anchor="middle" class="zf-b">1.2 × 5：拆成 1 和 0.2 來乘</text>
+<rect x="70" y="58" width="170" height="120" class="zf-ln zf-fill"/>
+<rect x="240" y="58" width="42" height="120" class="zf-ln zf-fill2"/>
+<text x="155" y="52" text-anchor="middle" class="zf-b">1</text>
+<text x="261" y="52" text-anchor="middle" class="zf-b">0.2</text>
+<text x="155" y="126" text-anchor="middle" class="zf-l zf-b zf-a">1×5＝5</text>
+<text x="261" y="118" text-anchor="middle" class="zf-s">0.2×5</text>
+<text x="261" y="140" text-anchor="middle" class="zf-b zf-tr">＝1.0</text>
+<path d="M52 58 V178" class="zf-ln"/>
+<text x="40" y="124" text-anchor="middle" class="zf-b">5</text>
+<path d="M70 196 H282" class="zf-ln"/>
+<text x="176" y="218" text-anchor="middle" class="zf-b">寬 1.2</text>
+<text x="352" y="96" text-anchor="middle" class="zf-l">1.2</text>
+<text x="352" y="124" text-anchor="middle" class="zf-l">× 5</text>
+<path d="M318 134 H386" class="zf-ln"/>
+<text x="352" y="162" text-anchor="middle" class="zf-l zf-b zf-a">6.0</text>
+<text x="352" y="196" text-anchor="middle" class="zf-s">一位小數</text>
+<text x="352" y="216" text-anchor="middle" class="zf-s">積點一位</text>
 </svg>

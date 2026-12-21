@@ -1,3 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="1836除以18商102，中間的0不能漏寫成12">
-<text x="220" y="34" text-anchor="middle" class="zf-b">1836÷18：商中間的 0 不能漏</text><text x="220" y="84" text-anchor="middle" class="zf-b">18÷18 商 1，下一位 3＜18 商 0</text><text x="220" y="122" text-anchor="middle" class="zf-b">再算 36÷18 商 2</text><text x="220" y="162" text-anchor="middle" class="zf-a zf-b zf-l">商是 102，不是 12</text><text x="220" y="196" text-anchor="middle" class="zf-s">先判斷商是三位數，漏寫 0 立刻發現</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 268" class="zf" role="img" aria-label="直式除法 1836 除以 18，商 102，十位 3 比 18 小要商 0 占位，漏寫會變成 12">
+<text x="220" y="30" text-anchor="middle" class="zf-b">1836 ÷ 18 ＝ 102，商中間的 0 不能漏</text>
+<text x="150" y="72" text-anchor="middle" class="zf-l zf-b">1</text>
+<circle cx="176" cy="64" r="15" class="zf-ln zf-acc"/>
+<text x="176" y="72" text-anchor="middle" class="zf-l zf-b zf-a">0</text>
+<text x="202" y="72" text-anchor="middle" class="zf-l zf-b">2</text>
+<path d="M128 82 H232" class="zf-ln"/>
+<path d="M128 82 Q116 108 128 134" class="zf-ln"/>
+<text x="88" y="120" text-anchor="middle" class="zf-l zf-b">1</text>
+<text x="112" y="120" text-anchor="middle" class="zf-l zf-b">8</text>
+<text x="150" y="120" text-anchor="middle" class="zf-l">1</text>
+<text x="176" y="120" text-anchor="middle" class="zf-l">8</text>
+<text x="202" y="120" text-anchor="middle" class="zf-l">3</text>
+<text x="228" y="120" text-anchor="middle" class="zf-l">6</text>
+<text x="150" y="150" text-anchor="middle" class="zf-l">1</text>
+<text x="176" y="150" text-anchor="middle" class="zf-l">8</text>
+<path d="M138 160 H232" class="zf-ln"/>
+<text x="202" y="188" text-anchor="middle" class="zf-l">3</text>
+<text x="228" y="188" text-anchor="middle" class="zf-l">6</text>
+<text x="202" y="216" text-anchor="middle" class="zf-l">3</text>
+<text x="228" y="216" text-anchor="middle" class="zf-l">6</text>
+<path d="M190 226 H242" class="zf-ln"/>
+<text x="228" y="254" text-anchor="middle" class="zf-l zf-b zf-a">0</text>
+<path d="M242 180 H266" class="zf-ln zf-acc"/>
+<text x="274" y="186" class="zf-s">3 ＜ 18，先商 0 占位</text>
+<text x="274" y="214" class="zf-s">再拉下 6，36÷18 商 2</text>
+<text x="274" y="242" class="zf-s zf-tr">漏寫 0 就變成 12</text>
 </svg>
