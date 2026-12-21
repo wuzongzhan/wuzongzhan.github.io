@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="高度後排1 3 2前排2 1 1,從右邊看">
+<text x="280" y="52" text-anchor="middle" style="font-size:25px" class="zf-b">上視圖（格內數字是高度）</text>
+<rect x="172" y="92" width="72" height="72" class="zf-ln zf-fill"/>
+<text x="208" y="140" text-anchor="middle" style="font-size:34px" class="zf-a zf-b">1</text>
+<rect x="244" y="92" width="72" height="72" class="zf-ln zf-fill"/>
+<text x="280" y="140" text-anchor="middle" style="font-size:34px" class="zf-a zf-b">3</text>
+<rect x="316" y="92" width="72" height="72" class="zf-ln zf-fill"/>
+<text x="352" y="140" text-anchor="middle" style="font-size:34px" class="zf-a zf-b">2</text>
+<rect x="172" y="164" width="72" height="72" class="zf-ln zf-fill"/>
+<text x="208" y="212" text-anchor="middle" style="font-size:34px" class="zf-a zf-b">2</text>
+<rect x="244" y="164" width="72" height="72" class="zf-ln zf-fill"/>
+<text x="280" y="212" text-anchor="middle" style="font-size:34px" class="zf-a zf-b">1</text>
+<rect x="316" y="164" width="72" height="72" class="zf-ln zf-fill"/>
+<text x="352" y="212" text-anchor="middle" style="font-size:34px" class="zf-a zf-b">1</text>
+<text x="146" y="136" text-anchor="middle" style="font-size:22px" class="zf-m">後</text>
+<text x="146" y="208" text-anchor="middle" style="font-size:22px" class="zf-m">前</text>
+<text x="208" y="270" text-anchor="middle" style="font-size:22px" class="zf-m">左</text>
+<text x="352" y="270" text-anchor="middle" style="font-size:22px" class="zf-m">右</text>
+<line x1="560" y1="164" x2="470" y2="164" class="zf-ln zf-acc" stroke-width="4"/>
+<polygon points="462,164 478,156 478,172" class="zf-solid zf-acc"/>
+<text x="540" y="132" text-anchor="middle" style="font-size:23px" class="zf-a zf-b">從右邊看</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="積木後排左中右高3 1 1,前排1 2 1">
+<text x="320" y="44" text-anchor="middle" style="font-size:25px" class="zf-b">積木堆疊（從前面看）</text>
+<polygon points="258,196 300,217 300,259 258,238" class="zf-ln zf-fill2"/>
+<polygon points="342,196 300,217 300,259 342,238" class="zf-ln zf-fill"/>
+<polygon points="300,175 342,196 300,217 258,196" class="zf-ln zf-fill"/>
+<polygon points="258,154 300,175 300,217 258,196" class="zf-ln zf-fill2"/>
+<polygon points="342,154 300,175 300,217 342,196" class="zf-ln zf-fill"/>
+<polygon points="300,133 342,154 300,175 258,154" class="zf-ln zf-fill"/>
+<polygon points="258,112 300,133 300,175 258,154" class="zf-ln zf-fill2"/>
+<polygon points="342,112 300,133 300,175 342,154" class="zf-ln zf-fill"/>
+<polygon points="300,91 342,112 300,133 258,112" class="zf-ln zf-fill"/>
+<polygon points="300,217 342,238 342,280 300,259" class="zf-ln zf-fill2"/>
+<polygon points="384,217 342,238 342,280 384,259" class="zf-ln zf-fill"/>
+<polygon points="342,196 384,217 342,238 300,217" class="zf-ln zf-fill"/>
+<polygon points="342,238 384,259 384,301 342,280" class="zf-ln zf-fill2"/>
+<polygon points="426,238 384,259 384,301 426,280" class="zf-ln zf-fill"/>
+<polygon points="384,217 426,238 384,259 342,238" class="zf-ln zf-fill"/>
+<polygon points="216,217 258,238 258,280 216,259" class="zf-ln zf-fill2"/>
+<polygon points="300,217 258,238 258,280 300,259" class="zf-ln zf-fill"/>
+<polygon points="258,196 300,217 258,238 216,217" class="zf-ln zf-fill"/>
+<polygon points="258,238 300,259 300,301 258,280" class="zf-ln zf-fill2"/>
+<polygon points="342,238 300,259 300,301 342,280" class="zf-ln zf-fill"/>
+<polygon points="300,217 342,238 300,259 258,238" class="zf-ln zf-fill"/>
+<polygon points="258,196 300,217 300,259 258,238" class="zf-ln zf-fill2"/>
+<polygon points="342,196 300,217 300,259 342,238" class="zf-ln zf-fill"/>
+<polygon points="300,175 342,196 300,217 258,196" class="zf-ln zf-fill"/>
+<polygon points="300,259 342,280 342,322 300,301" class="zf-ln zf-fill2"/>
+<polygon points="384,259 342,280 342,322 384,301" class="zf-ln zf-fill"/>
+<polygon points="342,238 384,259 342,280 300,259" class="zf-ln zf-fill"/>
+<line x1="320" y1="338" x2="320" y2="312" class="zf-ln zf-acc" stroke-width="3"/>
+<polygon points="320,306 313,320 327,320" class="zf-solid zf-acc"/>
+<text x="352" y="340" text-anchor="middle" style="font-size:22px" class="zf-m">前面</text>
+</svg>

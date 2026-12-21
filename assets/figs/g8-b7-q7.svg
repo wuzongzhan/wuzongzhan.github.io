@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="以A、B為圓心、半徑恰為AB一半畫弧，兩弧只在中點M相切">
+<path d="M183.1 50.6 A150 150 0 0 1 183.1 349.4" class="zf-ln zf-dash zf-mut" fill="none"/>
+<path d="M456.9 349.4 A150 150 0 0 1 456.9 50.6" class="zf-ln zf-dash zf-mut" fill="none"/>
+<line x1="170.0" y1="200.0" x2="470.0" y2="200.0" class="zf-ln"/>
+<circle cx="170.0" cy="200.0" r="5" class="zf-solid"/>
+<circle cx="470.0" cy="200.0" r="5" class="zf-solid"/>
+<circle cx="320.0" cy="200.0" r="5" class="zf-solid zf-trap"/>
+<text x="148.0" y="210.0" text-anchor="middle" font-size="24" class="zf-b">A</text>
+<text x="492.0" y="210.0" text-anchor="middle" font-size="24" class="zf-b">B</text>
+<text x="320.0" y="168.0" text-anchor="middle" font-size="24" class="zf-b zf-tr">M</text>
+<text x="320.0" y="330.0" text-anchor="middle" font-size="22" class="zf-m">半徑 ＝ AB 的一半</text>
+</svg>

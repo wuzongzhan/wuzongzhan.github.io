@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="前視圖欄高2 1,左視圖後欄2前欄1">
+<text x="170" y="52" text-anchor="middle" style="font-size:25px" class="zf-b">前視圖</text>
+<text x="470" y="52" text-anchor="middle" style="font-size:25px" class="zf-b">左視圖</text>
+<rect x="105" y="216" width="56" height="52" class="zf-ln zf-fill2"/>
+<rect x="105" y="164" width="56" height="52" class="zf-ln zf-fill2"/>
+<rect x="167" y="216" width="56" height="52" class="zf-ln zf-fill2"/>
+<line x1="91" y1="268" x2="237" y2="268" class="zf-ln" stroke-width="3"/>
+<rect x="405" y="216" width="56" height="52" class="zf-ln zf-fill"/>
+<rect x="405" y="164" width="56" height="52" class="zf-ln zf-fill"/>
+<rect x="467" y="216" width="56" height="52" class="zf-ln zf-fill"/>
+<line x1="391" y1="268" x2="537" y2="268" class="zf-ln" stroke-width="3"/>
+<text x="133" y="306" text-anchor="middle" style="font-size:22px" class="zf-m">左</text>
+<text x="195" y="306" text-anchor="middle" style="font-size:22px" class="zf-m">右</text>
+<text x="433" y="306" text-anchor="middle" style="font-size:22px" class="zf-m">後</text>
+<text x="495" y="306" text-anchor="middle" style="font-size:22px" class="zf-m">前</text>
+<text x="320" y="344" text-anchor="middle" style="font-size:23px" class="zf-m">沒有給上視圖</text>
+</svg>

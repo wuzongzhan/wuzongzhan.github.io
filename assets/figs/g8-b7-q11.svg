@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="作中垂線時以A為圓心的弧半徑較大、以B為圓心的弧半徑較小，交點連線偏離中點">
+<path d="M208.2 -26.7 A220 220 0 0 1 387.9 159.4" class="zf-ln zf-dash zf-mut" fill="none"/>
+<path d="M387.9 220.6 A220 220 0 0 1 208.2 406.7" class="zf-ln zf-dash zf-mut" fill="none"/>
+<path d="M311.6 167.7 A160 160 0 0 1 442.2 32.4" class="zf-ln zf-dash zf-mut" fill="none"/>
+<path d="M442.2 347.6 A160 160 0 0 1 311.6 212.3" class="zf-ln zf-dash zf-mut" fill="none"/>
+<line x1="170.0" y1="190.0" x2="470.0" y2="190.0" class="zf-ln"/>
+<line x1="358.0" y1="75.7" x2="358.0" y2="304.3" class="zf-ln zf-trap"/>
+<line x1="320.0" y1="60.0" x2="320.0" y2="320.0" class="zf-ln zf-dash zf-mut"/>
+<circle cx="170.0" cy="190.0" r="5" class="zf-solid"/>
+<circle cx="470.0" cy="190.0" r="5" class="zf-solid"/>
+<circle cx="358.0" cy="75.7" r="5" class="zf-solid zf-trap"/>
+<circle cx="358.0" cy="304.3" r="5" class="zf-solid zf-trap"/>
+<circle cx="320.0" cy="190.0" r="5" class="zf-solid"/>
+<text x="148.0" y="200.0" text-anchor="middle" font-size="24" class="zf-b">A</text>
+<text x="492.0" y="200.0" text-anchor="middle" font-size="24" class="zf-b">B</text>
+<text x="385.0" y="70.0" text-anchor="middle" font-size="24" class="zf-b zf-tr">P</text>
+<text x="385.0" y="322.0" text-anchor="middle" font-size="24" class="zf-b zf-tr">Q</text>
+<text x="300.0" y="222.0" text-anchor="middle" font-size="24" class="zf-b">M</text>
+<text x="150.0" y="345.0" text-anchor="middle" font-size="20" class="zf-m">虛線＝真正的中垂線位置</text>
+</svg>
