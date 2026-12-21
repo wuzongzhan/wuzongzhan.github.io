@@ -362,6 +362,26 @@
   function boot() {
     document.querySelectorAll('.zz-ans[data-ans]:not([data-daily])').forEach(function (b) { wire(b); });
     document.querySelectorAll('.zz-yiti').forEach(initYiti);
+    document.querySelectorAll('.zz-share').forEach(initShare);
+  }
+  /* 題目頁「分享這題」：手機叫出系統分享；不支援時複製網址 */
+  function initShare(box) {
+    var btn = box.querySelector('.zz-share__btn'), msg = box.querySelector('.zz-share__msg');
+    var url = box.getAttribute('data-url') || location.href, title = box.getAttribute('data-title') || document.title;
+    function ga(method) { try { if (window.gtag) window.gtag('event', 'share', { method: method, content_type: 'problem', item_id: location.pathname }); } catch (e) {} }
+    var line = box.querySelector('.zz-share__line');
+    if (line) line.addEventListener('click', function () { ga('line'); });
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var text = '這題你會嗎？' + title;
+      if (navigator.share) {
+        navigator.share({ title: title, text: text, url: url }).then(function () { ga('system'); }).catch(function () {});
+        return;
+      }
+      var done = function () { msg.textContent = '網址複製好了，貼給同學就可以。'; ga('copy'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text + ' ' + url).then(done, function () { msg.textContent = url; });
+      else msg.textContent = url;
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
