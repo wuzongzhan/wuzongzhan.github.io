@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="積木後排左3右1,前排左右各1">
+<text x="320" y="44" text-anchor="middle" style="font-size:25px" class="zf-b">積木堆疊（從前面看）</text>
+<polygon points="278,201 320,222 320,264 278,243" class="zf-ln zf-fill2"/>
+<polygon points="362,201 320,222 320,264 362,243" class="zf-ln zf-fill"/>
+<polygon points="320,180 362,201 320,222 278,201" class="zf-ln zf-fill"/>
+<polygon points="278,159 320,180 320,222 278,201" class="zf-ln zf-fill2"/>
+<polygon points="362,159 320,180 320,222 362,201" class="zf-ln zf-fill"/>
+<polygon points="320,138 362,159 320,180 278,159" class="zf-ln zf-fill"/>
+<polygon points="278,117 320,138 320,180 278,159" class="zf-ln zf-fill2"/>
+<polygon points="362,117 320,138 320,180 362,159" class="zf-ln zf-fill"/>
+<polygon points="320,96 362,117 320,138 278,117" class="zf-ln zf-fill"/>
+<polygon points="320,222 362,243 362,285 320,264" class="zf-ln zf-fill2"/>
+<polygon points="404,222 362,243 362,285 404,264" class="zf-ln zf-fill"/>
+<polygon points="362,201 404,222 362,243 320,222" class="zf-ln zf-fill"/>
+<polygon points="236,222 278,243 278,285 236,264" class="zf-ln zf-fill2"/>
+<polygon points="320,222 278,243 278,285 320,264" class="zf-ln zf-fill"/>
+<polygon points="278,201 320,222 278,243 236,222" class="zf-ln zf-fill"/>
+<polygon points="278,243 320,264 320,306 278,285" class="zf-ln zf-fill2"/>
+<polygon points="362,243 320,264 320,306 362,285" class="zf-ln zf-fill"/>
+<polygon points="320,222 362,243 320,264 278,243" class="zf-ln zf-fill"/>
+<line x1="320" y1="336" x2="320" y2="312" class="zf-ln zf-acc" stroke-width="3"/>
+<polygon points="320,306 313,320 327,320" class="zf-solid zf-acc"/>
+<text x="356" y="338" text-anchor="middle" style="font-size:22px" class="zf-m">前面</text>
+</svg>

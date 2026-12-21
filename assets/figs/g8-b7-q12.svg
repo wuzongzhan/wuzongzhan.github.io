@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="已作出60度與90度兩射線，平分兩者之間的30度角得到75度射線">
+<path d="M200.0 100.0 A200 200 0 0 1 400.0 300.0" class="zf-ln zf-dash zf-mut" fill="none"/>
+<path d="M230.7 86.8 A80 80 0 0 1 340.0 57.5" class="zf-ln zf-dash zf-mut" fill="none"/>
+<path d="M245.9 34.5 A80 80 0 0 1 256.6 156.6" class="zf-ln zf-dash zf-mut" fill="none"/>
+<line x1="200.0" y1="300.0" x2="560.0" y2="300.0" class="zf-ln"/>
+<line x1="200.0" y1="300.0" x2="345.0" y2="48.9" class="zf-ln zf-dash zf-mut"/>
+<line x1="200.0" y1="300.0" x2="200.0" y2="30.0" class="zf-ln zf-dash zf-mut"/>
+<line x1="200.0" y1="300.0" x2="277.6" y2="10.2" class="zf-ln zf-acc"/>
+<circle cx="200.0" cy="300.0" r="5" class="zf-solid"/>
+<circle cx="300.0" cy="126.8" r="5" class="zf-solid"/>
+<circle cx="200.0" cy="100.0" r="5" class="zf-solid"/>
+<circle cx="265.8" cy="54.5" r="5" class="zf-solid zf-acc"/>
+<text x="176.0" y="328.0" text-anchor="middle" font-size="24" class="zf-b">O</text>
+<text x="368.0" y="105.0" text-anchor="middle" font-size="24" class="zf-m">60°</text>
+<text x="168.0" y="80.0" text-anchor="middle" font-size="24" class="zf-m">90°</text>
+
+<text x="470.0" y="345.0" text-anchor="middle" font-size="20" class="zf-m">虛線弧＝作圖痕跡</text>
+</svg>

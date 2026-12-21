@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="複製一個角：兩邊以等半徑畫弧，再以弦長為半徑在新邊上截出等弧">
+<path d="M180.7 195.7 A110 110 0 0 1 220.0 280.0" class="zf-ln zf-dash zf-mut" fill="none"/>
+<path d="M470.7 195.7 A110 110 0 0 1 510.0 280.0" class="zf-ln zf-dash zf-mut" fill="none"/>
+<path d="M429.5 233.5 A92.98 92.98 0 0 1 526.1 188.4" class="zf-ln zf-dash zf-mut" fill="none"/>
+<line x1="110.0" y1="280.0" x2="300.0" y2="280.0" class="zf-ln"/>
+<line x1="110.0" y1="280.0" x2="245.0" y2="119.1" class="zf-ln"/>
+<line x1="400.0" y1="280.0" x2="590.0" y2="280.0" class="zf-ln"/>
+<line x1="400.0" y1="280.0" x2="535.0" y2="119.1" class="zf-ln zf-acc"/>
+<circle cx="110.0" cy="280.0" r="5" class="zf-solid"/>
+<circle cx="400.0" cy="280.0" r="5" class="zf-solid"/>
+<circle cx="220.0" cy="280.0" r="5" class="zf-solid"/>
+<circle cx="180.7" cy="195.7" r="5" class="zf-solid"/>
+<circle cx="510.0" cy="280.0" r="5" class="zf-solid"/>
+<circle cx="470.7" cy="195.7" r="5" class="zf-solid zf-acc"/>
+<text x="88.0" y="308.0" text-anchor="middle" font-size="24" class="zf-b">O</text>
+<text x="378.0" y="308.0" text-anchor="middle" font-size="24" class="zf-b">P</text>
+<text x="222.0" y="312.0" text-anchor="middle" font-size="24" class="zf-b">D</text>
+<text x="168.0" y="188.0" text-anchor="middle" font-size="24" class="zf-b">E</text>
+<text x="512.0" y="312.0" text-anchor="middle" font-size="24" class="zf-b">D'</text>
+<text x="492.0" y="188.0" text-anchor="middle" font-size="24" class="zf-b zf-a">E'</text>
+<text x="320.0" y="348.0" text-anchor="middle" font-size="20" class="zf-m">虛線弧＝作圖痕跡</text>
+</svg>

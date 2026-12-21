@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" class="zf" role="img" aria-label="過直線外一點P作垂線：以P為圓心畫弧交直線於C、D，再分別以C、D為圓心等半徑畫弧交於Q，連PQ">
+<path d="M519.4 173.0 A220 220 0 0 1 120.6 173.0" class="zf-ln zf-dash zf-mut" fill="none"/>
+<path d="M339.7 292.7 A165 165 0 0 1 166.0 414.4" class="zf-ln zf-dash zf-mut" fill="none"/>
+<path d="M474.0 414.4 A165 165 0 0 1 300.3 292.7" class="zf-ln zf-dash zf-mut" fill="none"/>
+<line x1="70.0" y1="250.0" x2="570.0" y2="250.0" class="zf-ln"/>
+<line x1="320.0" y1="80.0" x2="320.0" y2="337.9" class="zf-ln zf-acc"/>
+<path d="M320 250 h18 v-18" class="zf-ln" fill="none"/>
+<circle cx="320.0" cy="80.0" r="5" class="zf-solid zf-acc"/>
+<circle cx="180.4" cy="250.0" r="5" class="zf-solid"/>
+<circle cx="459.6" cy="250.0" r="5" class="zf-solid"/>
+<circle cx="320.0" cy="337.9" r="5" class="zf-solid zf-acc"/>
+<circle cx="320.0" cy="250.0" r="5" class="zf-solid"/>
+<text x="320.0" y="58.0" text-anchor="middle" font-size="24" class="zf-b zf-a">P</text>
+<text x="172.0" y="282.0" text-anchor="middle" font-size="24" class="zf-b">C</text>
+<text x="468.0" y="282.0" text-anchor="middle" font-size="24" class="zf-b">D</text>
+<text x="348.0" y="348.0" text-anchor="middle" font-size="24" class="zf-b zf-a">Q</text>
+<text x="352.0" y="242.0" text-anchor="middle" font-size="24" class="zf-b">H</text>
+<text x="130.0" y="120.0" text-anchor="middle" font-size="20" class="zf-m">虛線弧＝作圖痕跡</text>
+</svg>
