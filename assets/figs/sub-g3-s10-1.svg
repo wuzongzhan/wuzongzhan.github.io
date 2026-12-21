@@ -1,3 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 124" class="zf" role="img" aria-label="直式除法 96 除以 4，先分十位再分個位">
-<text x="120" y="30" text-anchor="middle" class="zf-l zf-b">96 ÷ 4</text><text x="120" y="62" text-anchor="middle" class="zf-s">先分十位：9 ÷ 4 商 2 餘 1</text><text x="120" y="88" text-anchor="middle" class="zf-s">再分個位：16 ÷ 4 商 4</text><text x="120" y="114" text-anchor="middle" class="zf-s">從最高位開始分</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 228" class="zf" role="img" aria-label="直式除法 61 除以 7，商 8，7 乘 8 等於 56，61 減 56 餘 5，餘數 5 比除數 7 小">
+<text x="220" y="30" text-anchor="middle" class="zf-b">61 ÷ 7：商 8，餘數 5</text>
+<text x="168" y="74" text-anchor="middle" class="zf-l zf-b zf-a">8</text>
+<path d="M118 84 H196" class="zf-ln"/>
+<path d="M118 84 Q106 108 118 132" class="zf-ln"/>
+<text x="92" y="120" text-anchor="middle" class="zf-l zf-b">7</text>
+<text x="142" y="120" text-anchor="middle" class="zf-l">6</text>
+<text x="168" y="120" text-anchor="middle" class="zf-l">1</text>
+<text x="142" y="152" text-anchor="middle" class="zf-l">5</text>
+<text x="168" y="152" text-anchor="middle" class="zf-l">6</text>
+<path d="M128 162 H196" class="zf-ln"/>
+<text x="168" y="194" text-anchor="middle" class="zf-l zf-b zf-a">5</text>
+<path d="M206 66 H232" class="zf-ln zf-acc"/>
+<text x="242" y="72" class="zf-s">商寫在個位上面</text>
+<path d="M206 144 H232" class="zf-ln zf-acc"/>
+<text x="242" y="150" class="zf-s">7 × 8 ＝ 56，先乘</text>
+<path d="M206 186 H232" class="zf-ln zf-acc"/>
+<text x="242" y="192" class="zf-s">餘數 5 ＜ 7，再減</text>
 </svg>

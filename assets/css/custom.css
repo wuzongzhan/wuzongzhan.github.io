@@ -753,3 +753,22 @@ html.dark .zz-tag--bank { color: var(--zz-on-primary) !important; }
 
 .zz-note--sub { margin-left: 1rem; border-left: 4px solid var(--zz-accent, #2563eb); }
 @media (max-width:640px){ .zz-note--sub{ margin-left:0.35rem; } }
+
+/* ===== 2026-12-21 檢修：單元重點 sticky 篩選、題庫年級列、數感按鈕、首頁標題 ===== */
+/* 桌機 sticky 篩選列約 140px＋導覽列，錨點跳卡片時不要被蓋住上緣 */
+@media (min-width: 1024px) {
+  html body .zz-note { scroll-margin-top: 14.5rem; }
+  html body .zz-pindex__unit { scroll-margin-top: 14.5rem; }
+}
+/* 題庫年級按鈕列：桌機全部攤開換行，不要右端被裁住要橫捲；手機保留橫捲但右邊漸層提示還有 */
+@media (min-width: 1024px) {
+  html body .zz-pfilter__grades { flex-wrap: wrap; overflow-x: visible; }
+}
+@media (max-width: 1023px) {
+  html body .zz-pfilter__grades { padding-right: 1.5rem; mask-image: linear-gradient(to right, #000 92%, transparent); }
+}
+/* 數感檢測選項按鈕：文字不拆行，格子放寬，不再擠成橢圓 */
+html body .zz-ns__grades { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
+html body .zz-ns__g { white-space: nowrap; }
+/* 首頁標題：在逗號處斷行，螢光底不超出字尾 */
+html body .zz-today__title { font-size: clamp(1.6rem, 8vw, 2.7rem); white-space: nowrap; letter-spacing: 0; }

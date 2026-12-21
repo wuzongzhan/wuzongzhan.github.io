@@ -1,3 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" class="zf" role="img" aria-label="240除以32試商，32看成30試商8，32乘8等於256太大，改商7">
-<text x="220" y="34" text-anchor="middle" class="zf-b">240÷32：先估商，再調整</text><text x="220" y="80" text-anchor="middle" class="zf-b">32 看成 30，先試商 8</text><text x="220" y="118" text-anchor="middle" class="zf-tr zf-b">32×8＝256，比 240 大</text><text x="220" y="152" text-anchor="middle" class="zf-a zf-b">商太大，改商 7</text><text x="220" y="192" text-anchor="middle" class="zf-s">試商乘回去檢查，太大減 1、太小加 1</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" class="zf" role="img" aria-label="直式除法 240 除以 32，32 看成 30 試商 8，32 乘 8 等於 256 比 240 大，改商 7，32 乘 7 等於 224，餘 16">
+<text x="220" y="30" text-anchor="middle" class="zf-b">240 ÷ 32：試商太大就減 1</text>
+<text x="176" y="66" text-anchor="middle" class="zf-l zf-tr">8</text>
+<path d="M164 72 L188 48" class="zf-ln zf-trap"/>
+<text x="202" y="74" text-anchor="middle" class="zf-l zf-b zf-a">7</text>
+<path d="M128 84 H232" class="zf-ln"/>
+<path d="M128 84 Q116 110 128 136" class="zf-ln"/>
+<text x="88" y="122" text-anchor="middle" class="zf-l zf-b">3</text>
+<text x="112" y="122" text-anchor="middle" class="zf-l zf-b">2</text>
+<text x="150" y="122" text-anchor="middle" class="zf-l">2</text>
+<text x="176" y="122" text-anchor="middle" class="zf-l">4</text>
+<text x="202" y="122" text-anchor="middle" class="zf-l">0</text>
+<text x="150" y="154" text-anchor="middle" class="zf-l">2</text>
+<text x="176" y="154" text-anchor="middle" class="zf-l">2</text>
+<text x="202" y="154" text-anchor="middle" class="zf-l">4</text>
+<path d="M138 164 H232" class="zf-ln"/>
+<text x="176" y="196" text-anchor="middle" class="zf-l zf-b zf-a">1</text>
+<text x="202" y="196" text-anchor="middle" class="zf-l zf-b zf-a">6</text>
+<path d="M242 58 H266" class="zf-ln zf-trap"/>
+<text x="274" y="64" class="zf-s">32 看成 30 試商 8</text>
+<text x="274" y="92" class="zf-s zf-tr">32×8＝256＞240 太大</text>
+<path d="M242 146 H266" class="zf-ln zf-acc"/>
+<text x="274" y="152" class="zf-s">改商 7：32×7＝224</text>
+<path d="M242 188 H266" class="zf-ln zf-acc"/>
+<text x="274" y="194" class="zf-s">餘數 16 ＜ 32</text>
 </svg>

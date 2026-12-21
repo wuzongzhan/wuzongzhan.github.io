@@ -24,14 +24,15 @@ math: true
 var q=f.querySelector('[name=nq]'),grade=f.querySelector('[name=grade]'),stage=f.querySelector('[name=stage]'),sem=f.querySelector('[name=sem]'),exam=f.querySelector('[name=exam]'),count=f.querySelector('[data-notes-count]');
 function cascade(){var elem=stage.value==='elem';[].forEach.call(exam.options,function(o){o.hidden=elem&&o.value==='2';o.textContent=o.value==='1'?(elem?'期中考':'第一次段考'):o.value==='3'?(elem?'期末考':'第三次段考'):o.textContent;});if(elem&&exam.value==='2')exam.value='';[].forEach.call(grade.options,function(o){o.hidden=!!(stage.value&&o.dataset.stage&&o.dataset.stage!==stage.value);});
 if(grade.value&&stage.value&&grade.selectedOptions[0].dataset.stage!==stage.value)grade.value='';}
-function apply(){cascade();var w=q.value.trim().toLowerCase(),n=0,sc=(sem.value&&exam.value)?+(sem.value+exam.value):0;
+function apply(){cascade();var w=q.value.replace(/\s+/g,'').toLowerCase(),n=0,sc=(sem.value&&exam.value)?+(sem.value+exam.value):0;
 document.querySelectorAll('.zz-note[data-stage]').forEach(function(c){
-var ok=(!grade.value||c.dataset.grade===grade.value)&&(!stage.value||c.dataset.stage===stage.value)&&(!sc||+c.dataset.scope===sc)&&(!sem.value||Math.floor(+c.dataset.scope/10)===+sem.value)&&(!exam.value||+c.dataset.scope%10===+exam.value)&&(!w||c.dataset.t.indexOf(w)>-1);
+var ok=(!grade.value||c.dataset.grade===grade.value)&&(!stage.value||c.dataset.stage===stage.value)&&(!sc||+c.dataset.scope===sc)&&(!sem.value||Math.floor(+c.dataset.scope/10)===+sem.value)&&(!exam.value||+c.dataset.scope%10===+exam.value)&&(!w||c.dataset.t.replace(/\s+/g,'').indexOf(w)>-1);
 c.hidden=!ok;if(ok)n++;});
 document.querySelectorAll('[data-notes-section]').forEach(function(s){var any=[].some.call(s.querySelectorAll('.zz-note'),function(c){return !c.hidden;});s.hidden=!any;
-var h=s.previousElementSibling;while(h&&h.tagName!=='H2')h=h.previousElementSibling;if(h)h.hidden=!any;});
+var h=s.previousElementSibling;while(h&&h.tagName==='H2'){h.hidden=!any;h=h.previousElementSibling;}});
 count.textContent=n;}
-[q,grade,stage,sem,exam].forEach(function(el){el.addEventListener('input',apply);el.addEventListener('change',apply);});apply();})();
+[q,grade,stage,sem,exam].forEach(function(el){el.addEventListener('input',apply);el.addEventListener('change',apply);});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();})();
 </script>
 
 <script>

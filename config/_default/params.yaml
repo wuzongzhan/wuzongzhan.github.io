@@ -108,7 +108,7 @@ hugoblox:
     style: minimal                      # minimal | columns | centered
     language_switcher: false
     # Custom footer text (HTML supported)
-    text: '<a href="/experience/">吳宗展的經歷</a>・<a href="https://lin.ee/W6qez21" target="_blank" rel="noopener">LINE 官方帳號</a>・教學影片在 YouTube 頻道 <a href="https://www.youtube.com/@ZONG-JHANWu" target="_blank" rel="noopener">數學腦開發中</a>'
+    text: '<a href="/experience/">吳宗展的經歷</a>・<a href="https://lin.ee/W6qez21" target="_blank" rel="noopener">LINE 官方帳號（輸入「考卷」領免費精選考卷）</a>・教學影片在 YouTube 頻道 <a href="https://www.youtube.com/@ZONG-JHANWu" target="_blank" rel="noopener">數學腦開發中</a>'
 
   # ────────────────────────────────────────────────────────────────────────────
   # COPYRIGHT
