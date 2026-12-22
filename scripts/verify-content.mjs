@@ -48,6 +48,12 @@ if (li > 0) {
     }
   }
   console.log(`檢查了 ${files.length} 個頁面、${seen.size} 個站內連結`);
+  // 護欄測試（2026-12-22）：CI 的 --links 步驟順便跑四道文字掃描，FAIL 擋合併。
+  // 不直接改 workflow（整合權限不允許），改掛在既有檢查入口。
+  try {
+    const { execFileSync } = await import('node:child_process');
+    execFileSync(process.execPath, [path.join(ROOT, 'scripts/guardrails.mjs'), site], { stdio: 'inherit' });
+  } catch { err('護欄測試 FAIL（見上方輸出）'); }
   finish('站內連結檢查');
 }
 
