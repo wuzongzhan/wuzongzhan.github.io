@@ -399,6 +399,33 @@
      "$6$"
     ],
     "pic": "amc8-2026-12-q6"
+   },
+   {
+    "no": "7",
+    "date": "12/23",
+    "q": "正方形 $ABCD$ 的邊長是 $6$，$E$ 是 $\\overline{BC}$ 的中點，$F$ 是 $\\overline{CD}$ 的中點，$\\overline{AE}$ 和 $\\overline{BF}$ 交於 $G$。四邊形 $GECF$ 的面積是多少？",
+    "methods": [
+     {
+      "title": "解法一：$\\overline{AE}\\perp\\overline{BF}$，用相似三角形",
+      "body": "$\\triangle ABE$ 和 $\\triangle BCF$ 全等（兩股都是 $6$ 和 $3$），所以 $\\angle BAE=\\angle CBF$。$\\angle BAE+\\angle AEB=90^\\circ$，於是 $\\angle GBE+\\angle GEB=90^\\circ$，$\\angle BGE=90^\\circ$。\n\n$\\triangle BGE\\sim\\triangle ABE$（都有直角、共用 $\\angle E$）。$\\overline{AE}=\\sqrt{6^2+3^2}=3\\sqrt5$，相似比 $\\overline{BE}:\\overline{AE}=3:3\\sqrt5=1:\\sqrt5$，面積比 $1:5$。\n\n$\\triangle ABE=\\dfrac12\\times6\\times3=9$，$\\triangle BGE=\\dfrac95$。\n\n$GECF=\\triangle BCF-\\triangle BGE=9-\\dfrac95=\\dfrac{36}5$，選 (C)。"
+     },
+     {
+      "title": "解法二：坐標法",
+      "body": "$A(0,0)$、$B(6,0)$、$C(6,6)$、$D(0,6)$，$E(6,3)$、$F(3,6)$。\n\n$\\overline{AE}$：$y=\\dfrac12x$；$\\overline{BF}$：$y=-2(x-6)$。聯立得 $G\\left(\\dfrac{24}5,\\dfrac{12}5\\right)$。\n\n$\\triangle BGE$ 的底 $\\overline{BE}=3$，高是 $G$ 到 $x=6$ 的距離 $6-\\dfrac{24}5=\\dfrac65$，面積 $\\dfrac12\\times3\\times\\dfrac65=\\dfrac95$。\n\n$GECF=\\triangle BCF-\\triangle BGE=9-\\dfrac95=\\dfrac{36}5$。"
+     }
+    ],
+    "answer": "$\\dfrac{36}{5}$，選 (C)",
+    "check": "鞋帶公式算 $G\\left(\\frac{24}5,\\frac{12}5\\right)$、$E(6,3)$、$C(6,6)$、$F(3,6)$ 圍成的面積，也是 $\\dfrac{36}5=7.2$ $\\checkmark$。",
+    "trap": "1. 以為 $G$ 是 $\\overline{BF}$ 的中點，$\\triangle BGE$ 算成 $\\triangle BEF$ 的一半 $\\dfrac94$，得到 $9-\\dfrac94=\\dfrac{27}4$，選 (B)。$G$ 其實把 $\\overline{BF}$ 分成 $2:3$，$\\triangle BGE$ 是 $\\triangle BEF$ 的 $\\dfrac25$。\n2. 沒發現 $\\overline{AE}\\perp\\overline{BF}$，想直接找 $GECF$ 的邊長，會卡住。",
+    "think": "四邊形 $AGFD$ 的面積是多少？（提示：整個正方形扣掉哪幾塊？）",
+    "choices": [
+     "$6$",
+     "$\\dfrac{27}{4}$",
+     "$\\dfrac{36}{5}$",
+     "$\\dfrac{15}{2}$",
+     "$8$"
+    ],
+    "pic": "amc8-2026-12-q7"
    }
   ]
  },
@@ -432,6 +459,33 @@
      "$\\dfrac{37}{216}$",
      "$\\dfrac29$",
      "$\\dfrac{61}{216}$"
+    ]
+   },
+   {
+    "no": "2",
+    "date": "12/23",
+    "q": "小安和小平約在晚上 $7$ 點到 $8$ 點之間見面。兩人各自在這一小時內隨機到達（每個時刻的機會都一樣），先到的人最多等 $20$ 分鐘，對方還沒來就離開。兩人能見到面的機率是多少？",
+    "methods": [
+     {
+      "title": "解法一：畫成正方形，算面積",
+      "body": "設小安在 $7$ 點過 $x$ 分到、小平在 $7$ 點過 $y$ 分到，$(x,y)$ 平均分布在邊長 $60$ 的正方形裡。\n\n見得到面 $\\Leftrightarrow|x-y|<20$，是正方形中間沿著對角線的一條帶子。\n\n帶子外面是兩個直角三角形，兩股都是 $60-20=40$，面積合計 $2\\times\\dfrac12\\times40^2=1600$。\n\n機率 $=\\dfrac{3600-1600}{3600}=\\dfrac59$，選 (D)。",
+      "pic": "amc10-2026-12-q2-m1"
+     },
+     {
+      "title": "解法二：用比例，不算面積",
+      "body": "見不到面的兩個三角形，股長都是 $40$，拼起來剛好是一個邊長 $40$ 的正方形。它和大正方形的邊長比是 $40:60=2:3$，面積比是 $4:9$，所以見不到面的機率是 $\\dfrac49$。\n\n見得到面的機率 $=1-\\dfrac49=\\dfrac59$。"
+     }
+    ],
+    "answer": "$\\dfrac59$，選 (D)",
+    "check": "用電腦隨機模擬 $40$ 萬次，見到面的比例約 $0.555$，和 $\\dfrac59\\approx0.556$ 相符 $\\checkmark$。",
+    "trap": "1. 以為「等 $20$ 分鐘占一小時的 $\\dfrac13$」，答 $\\dfrac13$。兩個人誰先到都可以，帶子是對角線**兩側**各 $20$ 分鐘。\n2. 答 $\\dfrac23$：把帶子寬當成 $40$、直接用 $\\dfrac{40}{60}$。面積要用平方算，不是長度的比。",
+    "think": "如果希望見到面的機率至少是 $\\dfrac34$，先到的人至少要等幾分鐘？",
+    "choices": [
+     "$\\dfrac13$",
+     "$\\dfrac49$",
+     "$\\dfrac12$",
+     "$\\dfrac59$",
+     "$\\dfrac23$"
     ]
    }
   ]
@@ -470,6 +524,33 @@
      "$89$",
      "$\\dfrac{89}{2}$",
      "$\\dfrac{91}{2}$"
+    ]
+   },
+   {
+    "no": "2",
+    "date": "12/23",
+    "q": "正數 $r$ 使方程組 $x^2+y^2=r^2$、$|x|+|y|=7$ 恰好有 $4$ 組實數解 $(x,y)$。所有這樣的 $r$，它們的平方加起來是多少？",
+    "methods": [
+     {
+      "title": "解法一：畫圖看圓和正方形的交點",
+      "body": "$|x|+|y|=7$ 是頂點在 $(\\pm7,0)$、$(0,\\pm7)$ 的正方形。原點到它的距離最近是到邊的中點 $\\dfrac7{\\sqrt2}$，最遠是到頂點 $7$。\n\n- $r<\\dfrac7{\\sqrt2}$ 或 $r>7$：沒有交點。\n- $r=\\dfrac7{\\sqrt2}$：圓切在四條邊的中點，$4$ 個交點。\n- $\\dfrac7{\\sqrt2}<r<7$：圓和每條邊交 $2$ 次，$8$ 個交點。\n- $r=7$：圓只通過四個頂點，$4$ 個交點。\n\n所以 $r^2=\\dfrac{49}2$ 或 $49$，和是 $\\dfrac{147}2$，選 (C)。",
+      "pic": "amc12-2026-12-q2-m1"
+     },
+     {
+      "title": "解法二：在第一象限解，再用對稱",
+      "body": "第一象限（含軸上）$x+y=7$，$x,y\\ge0$。代入 $x^2+(7-x)^2=r^2$：$2x^2-14x+49-r^2=0$。\n\n這個二次方程式在 $0\\le x\\le7$ 的根，就是那一條邊上的交點。根的和是 $7$，兩根對稱於 $x=\\dfrac72$。\n\n- 判別式 $=0$（$r^2=\\dfrac{49}2$）：一個根 $x=\\dfrac72$，四條邊各 $1$ 個，共 $4$ 組。\n- $r^2=49$：根是 $0$ 和 $7$，是頂點，每個頂點被相鄰兩條邊共用，共 $4$ 組。\n- $\\dfrac{49}2<r^2<49$：兩個根都在 $0$ 和 $7$ 之間，每條邊 $2$ 個，共 $8$ 組。\n\n答案 $\\dfrac{49}2+49=\\dfrac{147}2$。"
+     }
+    ],
+    "answer": "$\\dfrac{147}{2}$，選 (C)",
+    "check": "$r^2=\\dfrac{49}2$：$\\left(\\dfrac72\\right)^2\\times2=\\dfrac{49}2$ $\\checkmark$；$r=7$：$(7,0)$ 滿足兩式 $\\checkmark$；$r=6$ 時第一象限有 $\\left(\\dfrac{7\\pm\\sqrt{23}}2,\\dfrac{7\\mp\\sqrt{23}}2\\right)$ 兩組，全部 $8$ 組，不合 $\\checkmark$。",
+    "trap": "1. 只想到「相切」那一種，答 $\\dfrac{49}2$，選 (A)。圓剛好通過四個頂點時，交點也只有 $4$ 個。\n2. 第一象限解出兩組，就以為一律乘 $4$ 得到 $8$；頂點在坐標軸上，會被相鄰的兩個象限重複算到，要特別小心。",
+    "think": "把條件改成「恰好有 $8$ 組實數解」，$r^2$ 的範圍是什麼？",
+    "choices": [
+     "$\\dfrac{49}{2}$",
+     "$49$",
+     "$\\dfrac{147}{2}$",
+     "$98$",
+     "$\\dfrac{245}{2}$"
     ]
    }
   ]
