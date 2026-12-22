@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" class="zf" role="img" aria-label="正方形 ABCD 邊長 6，E 是 BC 的中點，F 是 CD 的中點。AE 和 BF 交於 G，而且 AE 垂直 BF。要求的是四邊形 GECF 的面積">
+<polygon points="193.6,153.2 232,134 232,38 136,38" class="zf-ln zf-fill2"/>
+<polygon points="40,230 232,230 232,38 40,38" class="zf-ln"/>
+<line x1="40" y1="230" x2="232" y2="134" class="zf-ln"/>
+<line x1="232" y1="230" x2="136" y2="38" class="zf-ln"/>
+<polyline points="200.8,149.6 197.2,142.5 190,146" class="zf-ln zf-thin"/>
+<line x1="226" y1="182" x2="238" y2="182" class="zf-ln zf-thin"/>
+<line x1="226" y1="86" x2="238" y2="86" class="zf-ln zf-thin"/>
+<line x1="186" y1="44" x2="186" y2="32" class="zf-ln zf-thin"/>
+<line x1="182" y1="44" x2="182" y2="32" class="zf-ln zf-thin"/>
+<line x1="90" y1="44" x2="90" y2="32" class="zf-ln zf-thin"/>
+<line x1="86" y1="44" x2="86" y2="32" class="zf-ln zf-thin"/>
+<text x="28" y="242" text-anchor="middle" class="zf-i zf-l">A</text>
+<text x="244" y="242" text-anchor="middle" class="zf-i zf-l">B</text>
+<text x="244" y="38" text-anchor="middle" class="zf-i zf-l">C</text>
+<text x="28" y="38" text-anchor="middle" class="zf-i zf-l">D</text>
+<text x="245" y="140" text-anchor="middle" class="zf-i zf-l">E</text>
+<text x="136" y="28" text-anchor="middle" class="zf-i zf-l">F</text>
+<text x="191.6" y="177.2" text-anchor="middle" class="zf-i zf-l">G</text>
+<text x="136" y="221" text-anchor="middle" class="zf-s zf-b">6</text>
+</svg>
