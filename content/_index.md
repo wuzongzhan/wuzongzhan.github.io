@@ -12,7 +12,8 @@ sections:
     content:
       h1: true
       kicker: 數學腦開發中・今日一題
-      title: 段考的題目，講到你會。
+      title: 一天一題，養出數學腦。
+      subtitle: 段考的題目，講到你會。
       lead: 國小、國中、高中都有。照段考範圍選年級，自己算，再看兩三種解法，卡住就看重點卡。<span class="zz-nb">全部免費</span>，<span class="zz-nb">不用登入</span>。
       start: '2026-12-12'
     design:
