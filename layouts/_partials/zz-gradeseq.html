@@ -1,0 +1,7 @@
+{{/* 一個年級的題目頁，依題庫順序（weight）排好。用 partialCached 依年級快取，整站只算一次。
+     傳入 dict "pages" 題庫所有題目頁、"grade" 年級 id。回傳 slice，每一題是 dict "key" "url" "unit" "short" "i"（在年級裡的順序）。 */}}
+{{ $seq := slice }}
+{{ range $i, $p := sort (where .pages "Params.grade" .grade) "Weight" }}
+  {{ $seq = $seq | append (dict "key" $p.Params.key "url" $p.RelPermalink "unit" $p.Params.unit "short" $p.Params.short "i" $i) }}
+{{ end }}
+{{ return $seq }}

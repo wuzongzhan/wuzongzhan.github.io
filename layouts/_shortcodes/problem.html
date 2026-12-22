@@ -7,6 +7,7 @@
 {{ if not $found }}{{ errorf "找不到題目 %s（data/%s.json）" $key $data }}{{ end }}
 {{ $g := dict }}{{ range partial "zz-grades.html" . }}{{ if eq .id $p.Params.grade }}{{ $g = . }}{{ end }}{{ end }}
 {{ if not ($p.Store.Get "zzans") }}{{ $p.Store.Set "zzans" true }}{{ with resources.Get "js/zz-answer.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}{{ end }}
+{{ with resources.Get "js/zz-probpage.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
 {{ define "_zztag" }}{{ with site.GetPage (printf "/tags/%s" .t) }}<a class="zz-tagchip{{ with $.k }} zz-tagchip--{{ . }}{{ end }}" href="{{ .RelPermalink }}">{{ $.t }}</a>{{ else }}<span class="zz-tagchip">{{ .t }}</span>{{ end }}{{ end }}
 <div class="zz-probpage">
   <p class="zz-probpage__src">{{ $found.set.title }}・第 {{ $found.p.no }} 題{{ with $found.set.range }}・<span>{{ $p.RenderString . }}</span>{{ end }}</p>
@@ -20,8 +21,33 @@
     {{ if gt (len $past) 2 }}{{ $hiddenPast := slice }}{{ range after 2 $past }}{{ $hiddenPast = $hiddenPast | append .label }}{{ end }}<span class="zz-tagchip zz-tagchip--past zz-tagchip--past-more" title="{{ delimit $hiddenPast "、" }}">+{{ sub (len $past) 2 }}</span>{{ end }}
     {{ range $p.Params.methods }}{{ template "_zztag" (dict "t" . "k" "method") }}{{ end }}
   </p>
-  <p class="zz-yiti__hint">先自己算，寫下答案對一對，再點開解法看別的想法。</p>
   {{ partial "zz-prob.html" (dict "set" $found.set "p" $found.p "page" $p "data" $data "solo" true) }}
+  {{/* 進度地圖：同年級同單元的題目依題庫順序排成一排圓點，顏色照這台裝置的作答紀錄（JS 上色）。
+       「下一題」預設是單元裡的下一題；JS 會跳過已經做對的題目，整個單元都做對了就到下一個單元（data-out）。 */}}
+  {{ $seq := partialCached "zz-gradeseq.html" (dict "pages" $p.CurrentSection.RegularPages "grade" $p.Params.grade) $p.Params.grade }}
+  {{ $unitSeq := where $seq "unit" $p.Params.unit }}
+  {{ $curI := -1 }}{{ range $seq }}{{ if eq .key $key }}{{ $curI = .i }}{{ end }}{{ end }}
+  {{ $out := false }}
+  {{ range $seq }}{{ if and (not $out) (gt .i $curI) (ne .unit $p.Params.unit) }}{{ $out = . }}{{ end }}{{ end }}
+  {{ if not $out }}{{ range $seq }}{{ if and (not $out) (ne .unit $p.Params.unit) }}{{ $out = . }}{{ end }}{{ end }}{{ end }}
+  {{ $nextIn := false }}
+  {{ range $unitSeq }}{{ if and (not $nextIn) (gt .i $curI) }}{{ $nextIn = . }}{{ end }}{{ end }}
+  {{ $next := $nextIn | default $out }}
+  {{ if and (not $next) (gt (len $unitSeq) 1) }}{{ $next = index $unitSeq 0 }}{{ end }}
+  <section class="zz-pmap not-prose" id="zz-pmap" data-zz-pmap data-cur="{{ $key }}" data-base="{{ "problems/" | relURL }}"{{ with $out }} data-out="{{ .url }}" data-out-unit="{{ .unit }}"{{ end }}>
+    <div class="zz-pmap__head">
+      <h2 class="zz-probpage__h">{{ $p.Params.unit }}・進度地圖</h2>
+      <p class="zz-pmap__count" data-zz-pcount>共 {{ len $unitSeq }} 題</p>
+    </div>
+    <ol class="zz-pmap__dots">{{ range $i, $it := $unitSeq }}<li><a href="{{ $it.url }}" data-key="{{ $it.key }}" title="{{ $it.short }}"{{ if eq $it.key $key }} class="is-cur" aria-current="page"{{ end }}>{{ add $i 1 }}</a></li>{{ end }}</ol>
+    <p class="zz-pmap__legend" aria-hidden="true"><span class="is-solved">做對</span><span class="is-fix">訂正中</span><span class="is-peek">看過解法</span><span>還沒做</span></p>
+    {{ with $next }}<div class="zz-pmap__row"><a class="zz-btn zz-btn--primary zz-pmap__next" data-zz-next href="{{ .url }}">下一題<span data-zz-next-sub>{{ if ne .unit $p.Params.unit }}・{{ .unit }}{{ end }}</span></a></div>{{ end }}
+    <details class="zz-pmap__wrong" data-zz-wrong hidden>
+      <summary>錯題訂正（<span data-zz-wrong-n>0</span> 題）</summary>
+      <p class="zz-pmap__rule">答錯的題目會收進來。之後在不同天、第一次就答對，累計 3 次才會移出。</p>
+      <ul class="zz-problist" data-zz-wrong-list></ul>
+    </details>
+  </section>
   <div class="zz-share" data-title="{{ $g.label }}・{{ $p.Params.unit }}：{{ $p.Params.short | default $p.Title }}" data-url="{{ $p.Permalink }}">
     <p class="zz-share__lead">這題你的同學會嗎？傳給他試試。</p>
     <div class="zz-share__row">

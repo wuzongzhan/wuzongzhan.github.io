@@ -1,5 +1,5 @@
 {{/* 一道一題多解題目：題目、附圖、作答框、各種解法、答案驗算。
-     傳入 dict "set" 題組、"p" 題目、"page" 頁面、"data" data 檔名、"solo" 是否在題目自己的頁面（true 時不放「單獨一頁」連結）。 */}}
+     傳入 dict "set" 題組、"p" 題目、"page" 頁面、"data" data 檔名、"solo" 是否在題目自己的頁面（true 時不放「單獨一頁」連結，解法先收起來，要先自己做或用提示階梯，見 zz-gate.html）。 */}}
 {{ $set := .set }}{{ $pr := .p }}{{ $page := .page }}{{ $sid := $set.id }}
 {{ $key := printf "%s-q%v" $sid $pr.no }}
 <article class="zz-prob" id="{{ $key }}" data-key="{{ $key }}">
@@ -8,6 +8,7 @@
   {{ with $pr.pic }}{{ partial "zz-pic.html" . }}{{ end }}
   {{ range $pr.figs }}<figure class="zz-fig"><img src="{{ . | relURL }}" alt="題目附圖" loading="lazy" decoding="async"></figure>{{ end }}
   {{ partial "zz-ans.html" (dict "key" $key "page" $page "choices" $pr.choices) }}
+  {{ if .solo }}{{ partial "zz-gate.html" (dict "p" $pr "page" $page "key" $key) }}<div class="zz-gate-sols" data-zz-sols>{{ end }}
   {{ with $pr.setup }}<details class="zz-sol"><summary>先整理已知</summary><div class="zz-sol__body">{{ $page.RenderString (dict "display" "block") . }}</div></details>{{ end }}
   {{ range $pr.methods }}<details class="zz-sol"><summary>{{ $page.RenderString .title }}</summary><div class="zz-sol__body">{{ $page.RenderString (dict "display" "block") .body }}{{ with .pic }}{{ partial "zz-pic.html" . }}{{ end }}</div></details>{{ end }}
   <details class="zz-sol zz-sol--ans"><summary>看答案、驗算和想一想</summary><div class="zz-sol__body">
@@ -16,4 +17,5 @@
     {{ with $pr.trap }}<div class="zz-callout zz-callout--trap"><p class="zz-callout__title">常見陷阱</p><div>{{ $page.RenderString (dict "display" "block") . }}</div></div>{{ end }}
     {{ with $pr.think }}<div class="zz-callout zz-callout--note"><p class="zz-callout__title">想一想</p><div>{{ $page.RenderString (dict "display" "block") . }}</div></div>{{ end }}
   </div></details>
+  {{ if .solo }}</div>{{ end }}
 </article>
