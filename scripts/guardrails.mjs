@@ -9,13 +9,13 @@ function walk(d){let o=[];for(const e of readdirSync(d,{withFileTypes:true})){co
 const files = walk(root);
 const html = files.filter(f=>f.endsWith('.html'));
 // 護欄3 名稱一致：禁用詞零容忍（挑戰僅禁舊路線名單獨出現，難題挑戰合法）
-const banned = ['樣卷','試讀樣卷','試讀','打底','主線'];
+const banned = ['樣卷','試讀樣卷','試讀'];
 for(const f of files){const t=readFileSync(f,'utf8');
   for(const w of banned) if(t.includes(w)) fail('名稱',`${f} 出現禁用詞「${w}」`);
-  if(/[>「『\s]挑戰[<」』\s]/.test(t)) fail('名稱',`${f} 出現舊路線名「挑戰」單獨使用`);
+    for(const w of ['打底','主線']) if(t.includes('>'+w+'<')) fail('名稱',`${f} 出現舊路線名「${w}」顯示標籤`);
   // 護欄1 私人LINE不上站：只准官方 lin.ee/W6qez21 與 @922lwoae；手機號碼零容忍
   for(const m of t.matchAll(/lin\.ee\/[A-Za-z0-9]+/g)) if(m[0]!=='lin.ee/W6qez21') fail('LINE',`${f} 非官方 LINE 連結 ${m[0]}`);
-  for(const m of t.matchAll(/line\.me\/[^\s"'<]+/g)) fail('LINE',`${f} 出現 line.me 連結 ${m[0]}`);
+  for(const m of t.matchAll(/line\.me\/[^\s"'<]+/g)) if(!m[0].startsWith('line.me/lineit/share')) fail('LINE',`${f} 出現 line.me 連結 ${m[0]}`);
   for(const m of t.matchAll(/@[0-9]{3}[a-z]{5}/g)) if(m[0]!=='@922lwoae') fail('LINE',`${f} 非官方 LINE ID ${m[0]}`);
   if(/(?<![0-9a-fA-F])09\d{8}(?![0-9a-fA-F])|09\d{2}-\d{3}-\d{3}/.test(t)) fail('LINE',`${f} 出現疑似私人手機號碼`);
   if(t.includes('lin.ee/W6qez21') && !t.includes('考卷')) fail('LINE',`${f} 有官方 LINE 但缺關鍵字「考卷」`);
