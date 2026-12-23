@@ -20,5 +20,5 @@ main:
     url: check/
     weight: 35
   - name: 給家長
-    url: "/#parents"
+    url: parents/
     weight: 40
