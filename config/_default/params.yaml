@@ -320,9 +320,9 @@ zz:
     - name: 年級
       sheet: true
       icon: grades
-    - name: 練功
-      url: courses/elementary/dojo/
-      icon: dojo
+    - name: 重點
+      url: notes/
+      icon: notes
     - name: 題庫
       url: problems/
       icon: bank
