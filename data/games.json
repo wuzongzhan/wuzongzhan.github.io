@@ -24,6 +24,20 @@
    "chapters": [
     "g7-ratio"
    ]
+  },
+  {
+   "id": "pizza",
+   "name": "糰糰披薩店",
+   "url": "/lab/pizza/",
+   "chapters": [
+    "g6-circle"
+   ]
+  },
+  {
+   "id": "daily",
+   "name": "每日謎題",
+   "url": "/lab/daily/",
+   "chapters": []
   }
  ]
 }

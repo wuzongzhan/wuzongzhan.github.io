@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="每日算式方陣：5×5 的格子，每行每列 1 到 5 各出現一次；粗框裡的數字用標示的加減乘除算，要等於左上角的數。每天一題，全台灣同一題，比誰解得快。">
+<title>每日算式方陣｜數學腦開發中</title>
+<meta name="claude:search" content="每日算式方陣是一個數字邏輯謎題：N×N 格子每一行、每一列都填 1 到 N 各一次（像數獨的拉丁方陣），格子被粗框分成好幾塊，每一塊左上角寫著目標數和運算（＋ − × ÷），塊裡的數字用那個運算要算出目標數。每天依台北日期產生同一題，保證唯一解，有計時、最快紀錄和連續解題天數。適合國小到國中練四則運算和因數。">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('wc-color-theme');}catch(e){}
+var dark=t?t==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+if(dark)document.documentElement.classList.add('dark');
+var R=document.documentElement;function sync(){var v=R.getAttribute('data-theme');if(v==='dark')R.classList.add('dark');else if(v==='light')R.classList.remove('dark');}sync();new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['data-theme']});})();
+</script>
+<link rel="stylesheet" href="../daily.css">
+<style>
+.board .c{font-size:clamp(1.3rem,7.5vw,2rem)}
+.board .c .cl{position:absolute;left:4px;top:2px;font-size:clamp(.62rem,2.8vw,.82rem);font-weight:700;color:var(--muted);line-height:1}
+.board .c.sel{background:color-mix(in srgb,var(--hl) 55%,var(--cell))}
+.board .c.peer{background:color-mix(in srgb,var(--hl) 18%,var(--cell))}
+.board .c.err{color:var(--bad)}
+.board .c.cbad .cl{color:var(--bad)}
+.pad{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.pad button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 0;font-size:1.2rem;font-weight:800;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>算式方陣<small id="sub">每日一題</small></h1>
+    <div><a class="iconbtn" href="../">每日謎題</a> <button class="iconbtn" id="themeBtn" type="button">深淺</button></div>
+  </header>
+  <div class="bar"><span class="chip" id="dateChip"></span><span class="chip">⏱ <b id="clock">0:00</b></span><span class="chip">已填 <b id="cnt">0</b></span></div>
+  <div class="board" id="board"></div>
+  <div class="pad" id="pad"></div>
+  <div class="toast" id="toast">先點一格，再按下面的數字。電腦可以直接打數字鍵，方向鍵移動。</div>
+  <div class="tools"><button type="button" id="undoBtn">復原</button><button type="button" id="clearBtn">全部清掉</button><button type="button" id="hintBtn">提示（+30 秒）</button></div>
+  <div class="rules"><b>規則</b><ol><li>每一行、每一列，1 到 <span class="nn">5</span> 都剛好出現一次。</li><li>粗框圍起來的一塊，左上角寫著「目標數＋運算」。塊裡的數字用那個運算，要算出目標數。</li><li>減法和除法的塊只有兩格，用大的減（除）小的。只有一格的塊，直接填那個數。</li></ol>例如「12×」兩格，可能是 3 和 4，也可能是 2 和 6（但 6 超過範圍就不行）。今天的題目全台灣都一樣，而且只有一個答案。</div>
+  <div class="mode" style="margin-top:10px"><span class="note" style="margin:0 6px 0 0">練習題：</span><button type="button" data-n="4">4×4</button><button type="button" data-n="5">5×5</button><button type="button" data-n="6">6×6</button></div>
+  <div class="note">小技巧：「×」的塊先想因數分解，「+」的塊先想最大最小可能。例如 5×5 裡的「2÷」只能是 1、2 或 2、4。</div>
+</div>
+<div class="overlay" id="ov" hidden><div class="panel" id="ovPanel"></div></div>
+<script src="../common.js"></script>
+<script>
+/*ENGINE-START*/
+var CALC = (function () {
+  function fits(op, t, vals, full) {
+    if (!full) { if (op === '+') return vals.reduce(function (a, b) { return a + b; }, 0) < t + .5; if (op === '×') return t % vals.reduce(function (a, b) { return a * b; }, 1) === 0; return true; }
+    if (op === '') return vals[0] === t;
+    if (op === '+') return vals.reduce(function (a, b) { return a + b; }, 0) === t;
+    if (op === '×') return vals.reduce(function (a, b) { return a * b; }, 1) === t;
+    if (op === '−') return Math.abs(vals[0] - vals[1]) === t;
+    if (op === '÷') return Math.max(vals[0], vals[1]) / Math.min(vals[0], vals[1]) === t;
+  }
+  function count(n, cages, cage, lim) {
+    var g = [], cnt = 0, i; for (i = 0; i < n * n; i++) g.push(0);
+    (function rec(i) {
+      if (cnt >= lim) return; if (i === n * n) { cnt++; return; }
+      var x = i % n, y = (i - x) / n;
+      for (var v = 1; v <= n; v++) {
+        var bad = false; for (var k = 0; k < n; k++) if (g[y * n + k] === v || g[k * n + x] === v) { bad = true; break; }
+        if (bad) continue; g[i] = v;
+        var C = cages[cage[i]], vals = C.cells.map(function (q) { return g[q]; }).filter(function (z) { return z; });
+        if (fits(C.op, C.t, vals, vals.length === C.cells.length)) rec(i + 1);
+        g[i] = 0;
+      }
+    })(0);
+    return cnt;
+  }
+  function gen(seed, n, rng) {
+    var r = rng(seed);
+    function perm(a) { return a.map(function (v) { return [r(), v]; }).sort(function (x, y) { return x[0] - y[0]; }).map(function (x) { return x[1]; }); }
+    function range(k) { return Array.from({ length: k }, function (_, i) { return i; }); }
+    for (var attempt = 0; attempt < 300; attempt++) {
+      var rows = perm(range(n)), cols = perm(range(n)), sym = perm(range(n).map(function (i) { return i + 1; })), L = [];
+      for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) L.push(sym[(rows[y] + cols[x]) % n]);
+      var cage = range(n * n).map(function () { return -1; }), cid = 0, order = perm(range(n * n));
+      order.forEach(function (k) {
+        if (cage[k] >= 0) return;
+        var size = r() < .05 ? 1 : r() < .55 ? 2 : 3, cells = [k]; cage[k] = cid;
+        while (cells.length < size) {
+          var fr = [];
+          cells.forEach(function (c) { var cx = c % n, cy = (c - cx) / n; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var X = cx + d[0], Y = cy + d[1]; if (X >= 0 && Y >= 0 && X < n && Y < n && cage[Y * n + X] < 0) fr.push(Y * n + X); }); });
+          if (!fr.length) break; var c2 = fr[Math.floor(r() * fr.length)]; cage[c2] = cid; cells.push(c2);
+        }
+        cid++;
+      });
+      var cages = [];
+      for (var c = 0; c < cid; c++) {
+        var cells = []; cage.forEach(function (g, k) { if (g === c) cells.push(k); });
+        var v = cells.map(function (k) { return L[k]; }), op, t, mx = Math.max.apply(null, v), mn = Math.min.apply(null, v);
+        if (cells.length === 1) { op = ''; t = v[0]; }
+        else if (cells.length === 2 && mx % mn === 0 && r() < .5) { op = '÷'; t = mx / mn; }
+        else if (cells.length === 2 && r() < .4) { op = '−'; t = mx - mn; }
+        else if (r() < .5) { op = '+'; t = v.reduce(function (a, b) { return a + b; }, 0); }
+        else { op = '×'; t = v.reduce(function (a, b) { return a * b; }, 1); }
+        cells.sort(function (a, b) { return a - b; });
+        cages.push({ cells: cells, op: op, t: t });
+      }
+      if (count(n, cages, cage, 2) === 1) return { n: n, L: L, cages: cages, cage: cage };
+    }
+    return null;
+  }
+  return { gen: gen, fits: fits, count: count };
+})();
+if (typeof module !== 'undefined') module.exports = CALC;
+/*ENGINE-END*/
+</script>
+<script>
+(function () {
+  var D = DAILY, $ = D.$, GA = D.ga('daily_calc'), KEY = 'zz-daily-calc';
+  D.theme();
+  var today = D.today(), P, st, hist, T, hints, daily, sizeKey, sel = 0;
+  function load(n, seed, isDaily) {
+    P = null; for (var k = 0; !P && k < 10; k++) P = CALC.gen(seed + k * 999, n, D.rng);
+    daily = isDaily; sizeKey = isDaily ? 'd' : 'p' + n; hints = 0; hist = []; sel = 0;
+    st = P.L.map(function () { return 0; });
+    $('dateChip').textContent = isDaily ? today.label + ' 今日題' : '練習 ' + n + '×' + n;
+    $('sub').textContent = isDaily ? '每日一題' : '練習題';
+    document.querySelectorAll('.nn').forEach(function (e) { e.textContent = n; });
+    if (T) T.done = true; T = D.timer($('clock')); T.done = false;
+    build(); GA('game_start', { mode: isDaily ? 'daily' : 'practice', size: n });
+    var S = D.load(KEY); if (isDaily && S.done && S.done[today.key]) $('toast').textContent = '今天這題你已經解過了（' + D.fmt(S.done[today.key].s) + '），再解一次不會改紀錄。';
+  }
+  function bd(side, w) { return 'border-' + side + ':' + (w ? '1.5px solid var(--bold)' : '.5px solid color-mix(in srgb,var(--bold) 22%,transparent)') + ';'; }
+  function build() {
+    var n = P.n, b = $('board'), h = '';
+    b.style.gridTemplateColumns = 'repeat(' + n + ',1fr)';
+    for (var i = 0; i < n * n; i++) {
+      var x = i % n, y = (i - x) / n, g = P.cage[i], C = P.cages[g];
+      var s = bd('top', y === 0 || P.cage[i - n] !== g) + bd('left', x === 0 || P.cage[i - 1] !== g) + bd('bottom', y === n - 1 || P.cage[i + n] !== g) + bd('right', x === n - 1 || P.cage[i + 1] !== g);
+      var lab = C.cells[0] === i ? '<span class="cl">' + C.t + (C.op || '') + '</span>' : '';
+      h += '<div class="c" data-i="' + i + '" role="button" style="' + s + '">' + lab + '<span class="v"></span></div>';
+    }
+    b.innerHTML = h;
+    b.querySelectorAll('.c').forEach(function (c) { c.onclick = function () { sel = +c.getAttribute('data-i'); render(); }; });
+    var p = ''; for (var v = 1; v <= n; v++) p += '<button type="button" data-v="' + v + '">' + v + '</button>'; p += '<button type="button" data-v="0">⌫</button>';
+    $('pad').innerHTML = p; $('pad').style.gridTemplateColumns = 'repeat(' + (n + 1) + ',1fr)';
+    $('pad').querySelectorAll('button').forEach(function (bt) { bt.onclick = function () { put(+bt.getAttribute('data-v')); }; });
+    render();
+  }
+  function put(v) { if (T.done || sel < 0) return; if (st[sel] === v) return; hist.push(st.slice()); st[sel] = v; render(); check(); }
+  function errors() {
+    var n = P.n, e = {}, cb = {}, i, j;
+    for (i = 0; i < n * n; i++) if (st[i]) { var x = i % n, y = (i - x) / n; for (j = 0; j < n; j++) { if (j !== x && st[y * n + j] === st[i]) e[i] = 1; if (j !== y && st[j * n + x] === st[i]) e[i] = 1; } }
+    P.cages.forEach(function (C, k) { var vals = C.cells.map(function (q) { return st[q]; }); if (vals.every(function (v) { return v; }) && !CALC.fits(C.op, C.t, vals, true)) cb[k] = 1; });
+    return { e: e, cb: cb };
+  }
+  function render() {
+    var n = P.n, E = errors(), cells = $('board').children, filled = 0, sx = sel % n, sy = (sel - sx) / n;
+    for (var i = 0; i < st.length; i++) {
+      var c = cells[i], x = i % n, y = (i - x) / n;
+      c.querySelector('.v').textContent = st[i] || ''; if (st[i]) filled++;
+      c.classList.toggle('sel', i === sel); c.classList.toggle('peer', i !== sel && (x === sx || y === sy));
+      c.classList.toggle('err', !!E.e[i]); c.classList.toggle('cbad', !!E.cb[P.cage[i]]);
+    }
+    $('cnt').textContent = filled + '/' + st.length;
+  }
+  function check() {
+    if (st.some(function (v) { return !v; })) return;
+    var E = errors(); if (Object.keys(E.e).length || Object.keys(E.cb).length) { $('toast').textContent = '都填滿了，但有紅色的地方算不對或重複了。'; return; }
+    T.stop(); T.done = true; document.body.classList.add('win'); setTimeout(function () { document.body.classList.remove('win'); }, 700);
+    GA('game_end', { mode: daily ? 'daily' : 'practice', seconds: Math.round(T.secs()), hints: hints });
+    setTimeout(function () { D.finish({ key: KEY, name: '算式方陣', emoji: '🔢', secs: T.secs(), hints: hints, daily: daily, dayKey: today.key, dayLabel: today.label, size: sizeKey, onPractice: function () { load(5, Date.now() % 1e9, false); } }); }, 500);
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!$('ov').hidden || !P) return; var n = P.n;
+    if (/^[0-9]$/.test(e.key) && +e.key <= n) { put(+e.key); e.preventDefault(); }
+    else if (e.key === 'Backspace' || e.key === 'Delete') { put(0); e.preventDefault(); }
+    else if (e.key.indexOf('Arrow') === 0) {
+      var x = sel % n, y = (sel - x) / n;
+      if (e.key === 'ArrowLeft') x = Math.max(0, x - 1); if (e.key === 'ArrowRight') x = Math.min(n - 1, x + 1);
+      if (e.key === 'ArrowUp') y = Math.max(0, y - 1); if (e.key === 'ArrowDown') y = Math.min(n - 1, y + 1);
+      sel = y * n + x; render(); e.preventDefault();
+    }
+  });
+  $('undoBtn').onclick = function () { if (hist.length && !T.done) { st = hist.pop(); render(); } };
+  $('clearBtn').onclick = function () { if (T.done) return; hist.push(st.slice()); st = st.map(function () { return 0; }); render(); };
+  $('hintBtn').onclick = function () {
+    if (T.done) return;
+    var wrong = -1, empty = -1;
+    for (var i = 0; i < st.length; i++) { if (st[i] && st[i] !== P.L[i]) { wrong = i; break; } if (!st[i] && empty < 0) empty = i; }
+    var k = wrong >= 0 ? wrong : empty; if (k < 0) return;
+    hist.push(st.slice()); hints++; T.pen += 30; st[k] = P.L[k]; sel = k;
+    $('toast').textContent = wrong >= 0 ? '提示：有一格填錯了，已經幫你改過來。' : '提示：幫你填好一格。';
+    render(); check();
+  };
+  document.querySelectorAll('.mode button').forEach(function (b) { b.onclick = function () { load(+b.getAttribute('data-n'), Date.now() % 1e9, false); }; });
+  load(5, today.num * 7 + 5, true);
+})();
+</script>
+</body>
+</html>
