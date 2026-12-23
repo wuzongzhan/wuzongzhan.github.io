@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="每日種樹謎題：果園被分成好幾塊彩色的地，每一塊、每一行、每一列都剛好種一棵樹，樹跟樹不能相鄰（斜的也不行）。每天一題，全台灣同一題，比誰解得快。">
+<title>每日種樹謎題｜數學腦開發中</title>
+<meta name="claude:search" content="每日種樹謎題是一個邏輯謎題：N×N 的果園分成 N 塊彩色區域，每一行、每一列、每一塊區域都要剛好種一棵樹，任兩棵樹不能上下左右或斜角相鄰。每天依台北日期產生同一題，保證只有唯一解，有計時、最快紀錄、連續解題天數和可分享的成績。">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('wc-color-theme');}catch(e){}
+var dark=t?t==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+if(dark)document.documentElement.classList.add('dark');
+var R=document.documentElement;function sync(){var v=R.getAttribute('data-theme');if(v==='dark')R.classList.add('dark');else if(v==='light')R.classList.remove('dark');}sync();new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['data-theme']});})();
+</script>
+<link rel="stylesheet" href="../daily.css">
+<style>
+.board .c{font-size:clamp(1.1rem,6vw,1.7rem)}
+.board .c .x{color:var(--muted);font-size:.7em;font-weight:400}
+.board .c.err .t{filter:drop-shadow(0 0 3px var(--bad))}
+.board .c.err::after{content:"";position:absolute;inset:3px;border:2px solid var(--bad);border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>種樹謎題<small id="sub">每日一題</small></h1>
+    <div><a class="iconbtn" href="../">每日謎題</a> <button class="iconbtn" id="themeBtn" type="button">深淺</button></div>
+  </header>
+  <div class="bar"><span class="chip" id="dateChip"></span><span class="chip">⏱ <b id="clock">0:00</b></span><span class="chip">🌳 <b id="cnt">0</b></span></div>
+  <div class="board" id="board"></div>
+  <div class="toast" id="toast">點一下畫 ✕（確定不能種），點兩下種樹，點三下清掉。</div>
+  <div class="tools"><button type="button" id="undoBtn">復原</button><button type="button" id="clearBtn">全部清掉</button><button type="button" id="hintBtn">提示（+30 秒）</button></div>
+  <div class="rules"><b>規則</b><ol><li>每一<b>行</b>、每一<b>列</b>都剛好一棵樹。</li><li>每一塊<b>顏色</b>的地也剛好一棵樹。</li><li>樹跟樹不能碰在一起，<b>斜角也不行</b>。</li></ol>糰糰的果園每天都重新劃地。今天的題目全台灣都一樣，而且只有一個答案。</div>
+  <div class="mode" style="margin-top:10px"><span class="note" style="margin:0 6px 0 0">練習題：</span><button type="button" data-n="7">7×7</button><button type="button" data-n="8">8×8</button><button type="button" data-n="9">9×9</button></div>
+  <div class="note">小技巧：一塊地如果整塊都在同一行，那一行別的地方都不能種。兩塊地都只在同兩列裡，那兩列就被它們包了。這種「數數看還剩幾個位置」的推理，跟數學的鴿籠原理是同一個想法。</div>
+</div>
+<div class="overlay" id="ov" hidden><div class="panel" id="ovPanel"></div></div>
+<script src="../common.js"></script>
+<script>
+/*ENGINE-START*/
+var TREES = (function () {
+  function gen(n, seed, rng) {
+    var r = rng(seed);
+    function shuffle(a) { return a.map(function (v) { return [r(), v]; }).sort(function (x, y) { return x[0] - y[0]; }).map(function (x) { return x[1]; }); }
+    function place() { var p = [], used = {}; (function rec(i) { if (i === n) return true; var cs = shuffle(Array.from({ length: n }, function (_, k) { return k; })); for (var j = 0; j < cs.length; j++) { var c = cs[j]; if (used[c] || (i && Math.abs(p[i - 1] - c) <= 1)) continue; p.push(c); used[c] = 1; if (rec(i + 1)) return true; p.pop(); used[c] = 0; } return false; })(0); return p; }
+    function sols(reg, lim) { var out = [], colU = [], regU = [], cur = []; (function rec(i, prev) { if (out.length >= lim) return; if (i === n) { out.push(cur.slice()); return; } for (var c = 0; c < n; c++) { if (colU[c] || (i && Math.abs(prev - c) <= 1)) continue; var g = reg[i * n + c]; if (regU[g]) continue; colU[c] = regU[g] = 1; cur.push(c); rec(i + 1, c); cur.pop(); colU[c] = regU[g] = 0; } })(0, -9); return out; }
+    var D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    function connected(reg, g) { var cells = []; for (var k = 0; k < n * n; k++) if (reg[k] === g) cells.push(k); if (!cells.length) return false; var seen = {}, st = [cells[0]], cnt = 1; seen[cells[0]] = 1; while (st.length) { var q = st.pop(), x = q % n, y = (q - x) / n; D4.forEach(function (d) { var X = x + d[0], Y = y + d[1], z = Y * n + X; if (X >= 0 && Y >= 0 && X < n && Y < n && reg[z] === g && !seen[z]) { seen[z] = 1; cnt++; st.push(z); } }); } return cnt === cells.length; }
+    for (var restart = 0; restart < 80; restart++) {
+      var p = place(), isQ = {}, reg = [], k; for (k = 0; k < n * n; k++) reg.push(-1);
+      p.forEach(function (c, i) { reg[i * n + c] = i; isQ[i * n + c] = 1; });
+      var left = n * n - n;
+      while (left > 0) { var g = Math.floor(r() * n), fr = []; for (k = 0; k < n * n; k++) if (reg[k] === g) { var x = k % n, y = (k - x) / n; D4.forEach(function (d) { var X = x + d[0], Y = y + d[1]; if (X >= 0 && X < n && Y >= 0 && Y < n && reg[Y * n + X] < 0) fr.push(Y * n + X); }); } if (fr.length) { reg[fr[Math.floor(r() * fr.length)]] = g; left--; } }
+      for (var step = 0; step < 400; step++) {
+        var S = sols(reg, 2); if (S.length === 1) return { n: n, reg: reg, sol: p };
+        var alt = S.filter(function (s) { return s.some(function (c, i) { return c !== p[i]; }); })[0], cand = [];
+        alt.forEach(function (c, i) { if (!isQ[i * n + c]) cand.push(i * n + c); });
+        var q = cand[Math.floor(r() * cand.length)], qx = q % n, qy = (q - qx) / n, g0 = reg[q], nb = [];
+        D4.forEach(function (d) { var X = qx + d[0], Y = qy + d[1]; if (X >= 0 && Y >= 0 && X < n && Y < n && reg[Y * n + X] !== g0) nb.push(reg[Y * n + X]); });
+        if (!nb.length) continue; reg[q] = nb[Math.floor(r() * nb.length)]; if (!connected(reg, g0)) reg[q] = g0;
+      }
+    }
+    return null;
+  }
+  return { gen: gen };
+})();
+if (typeof module !== 'undefined') module.exports = TREES;
+/*ENGINE-END*/
+</script>
+<script>
+(function () {
+  var D = DAILY, $ = D.$, GA = D.ga('daily_trees'), KEY = 'zz-daily-trees';
+  D.theme();
+  var today = D.today(), P, st, hist, T, hints, daily, sizeKey;
+  function load(n, seed, isDaily) {
+    P = null; for (var k = 0; !P && k < 10; k++) P = TREES.gen(n, seed + k * 7777, D.rng);
+    daily = isDaily; sizeKey = isDaily ? 'd' : 'p' + n; hints = 0; hist = [];
+    st = P.reg.map(function () { return 0; }); // 0 空 1 ✕ 2 樹
+    var saved = isDaily && D.load(KEY).done && D.load(KEY).done[today.key];
+    $('dateChip').textContent = isDaily ? today.label + ' 今日題' : '練習 ' + n + '×' + n;
+    $('sub').textContent = isDaily ? '每日一題' : '練習題';
+    if (T) T.done = true; T = D.timer($('clock')); T.done = false;
+    build(); GA('game_start', { mode: isDaily ? 'daily' : 'practice', size: n });
+    if (saved) { $('toast').textContent = '今天這題你已經解過了（' + D.fmt(saved.s) + '），再解一次不會改紀錄。'; }
+  }
+  function bd(side, w) { return 'border-' + side + ':' + (w > 1 ? '1.5px solid var(--bold)' : '.5px solid color-mix(in srgb,var(--bold) 22%,transparent)') + ';'; }
+  function build() {
+    var n = P.n, b = $('board'), h = '';
+    b.style.gridTemplateColumns = 'repeat(' + n + ',1fr)';
+    for (var i = 0; i < n * n; i++) {
+      var x = i % n, y = (i - x) / n, g = P.reg[i];
+      var bt = y === 0 || P.reg[i - n] !== g ? 3 : 1, bl = x === 0 || P.reg[i - 1] !== g ? 3 : 1;
+      var bb = y === n - 1 || P.reg[i + n] !== g ? 3 : 1, br = x === n - 1 || P.reg[i + 1] !== g ? 3 : 1;
+      h += '<div class="c" data-i="' + i + '" role="button" aria-label="第' + (y + 1) + '列第' + (x + 1) + '格" style="background:var(--r' + g + ');' + bd('top', bt) + bd('left', bl) + bd('bottom', bb) + bd('right', br) + '"></div>';
+    }
+    b.innerHTML = h;
+    b.querySelectorAll('.c').forEach(function (c) { c.onclick = function () { tap(+c.getAttribute('data-i')); }; });
+    render();
+  }
+  function tap(i) { if (T.done) return; hist.push(st.slice()); st[i] = (st[i] + 1) % 3; render(); check(); }
+  function bad() {
+    var n = P.n, e = {}, trees = []; st.forEach(function (v, i) { if (v === 2) trees.push(i); });
+    trees.forEach(function (a) { trees.forEach(function (b) { if (a >= b) return; var ax = a % n, ay = (a - ax) / n, bx = b % n, by = (b - bx) / n;
+      if (ay === by || ax === bx || P.reg[a] === P.reg[b] || (Math.abs(ax - bx) <= 1 && Math.abs(ay - by) <= 1)) { e[a] = e[b] = 1; } }); });
+    return { e: e, trees: trees };
+  }
+  function render() {
+    var B = bad(), cells = $('board').children;
+    for (var i = 0; i < st.length; i++) {
+      var c = cells[i]; c.innerHTML = st[i] === 2 ? '<span class="t">🌳</span>' : st[i] === 1 ? '<span class="x">✕</span>' : '';
+      c.classList.toggle('err', !!B.e[i] && st[i] === 2);
+    }
+    $('cnt').textContent = B.trees.length + '/' + P.n;
+  }
+  function check() {
+    var B = bad();
+    if (B.trees.length === P.n && !Object.keys(B.e).length) {
+      T.stop(); T.done = true; document.body.classList.add('win'); setTimeout(function () { document.body.classList.remove('win'); }, 700);
+      GA('game_end', { mode: daily ? 'daily' : 'practice', seconds: Math.round(T.secs()), hints: hints });
+      setTimeout(function () { D.finish({ key: KEY, name: '種樹', emoji: '🌳', secs: T.secs(), hints: hints, daily: daily, dayKey: today.key, dayLabel: today.label, size: sizeKey, onPractice: function () { load(8, Date.now() % 1e9, false); } }); }, 500);
+    }
+  }
+  $('undoBtn').onclick = function () { if (hist.length && !T.done) { st = hist.pop(); render(); } };
+  $('clearBtn').onclick = function () { if (T.done) return; hist.push(st.slice()); st = st.map(function () { return 0; }); render(); };
+  $('hintBtn').onclick = function () {
+    if (T.done) return;
+    // 找一個還沒種對的樹位置；先清掉放錯的樹
+    var n = P.n, wrong = -1, i;
+    for (i = 0; i < st.length; i++) { var y = Math.floor(i / n); if (st[i] === 2 && P.sol[y] !== i % n) { wrong = i; break; } }
+    hist.push(st.slice()); hints++; T.pen += 30;
+    if (wrong >= 0) { st[wrong] = 1; $('toast').textContent = '提示：這棵樹種錯位置了，已經幫你改成 ✕。'; }
+    else { for (var y2 = 0; y2 < n; y2++) { var k = y2 * n + P.sol[y2]; if (st[k] !== 2) { st[k] = 2; $('toast').textContent = '提示：第 ' + (y2 + 1) + ' 列的樹種在這裡。'; break; } } }
+    render(); check();
+  };
+  document.querySelectorAll('.mode button').forEach(function (b) { b.onclick = function () { load(+b.getAttribute('data-n'), Date.now() % 1e9, false); }; });
+  load(8, today.num * 3 + 11, true);
+})();
+</script>
+</body>
+</html>

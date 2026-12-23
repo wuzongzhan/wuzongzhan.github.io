@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="暴走電梯：大樓電梯的按鈕壞了，只剩「+3」「×2」這種怪按鈕。乘客急著要去不同樓層，用最少的按鍵把大家送到；按錯會衝上屋頂、掉進地下室，乘客越等越暴走。適合小五到國一四則運算和逆推。">
+<title>暴走電梯：只剩 +3 和 ×2 的電梯｜數學腦開發中</title>
+<meta name="claude:search" content="暴走電梯是一個搞笑的路線規劃謎題：電梯按鈕壞了，只剩下像「+3」「×2」「−1」「÷2」這樣的運算按鈕，按一下電梯就把樓層做那個運算。電梯裡的乘客要去不同樓層，用最少按鍵把大家都送到，超過 30 樓會衝上屋頂被風吹，低於 1 樓會掉進地下室，按太多乘客會暴走爬出天花板。適合國小高年級到國一練四則運算、逆推和最短步數。">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('wc-color-theme');}catch(e){}
+var dark=t?t==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+if(dark)document.documentElement.classList.add('dark');
+var R=document.documentElement;function sync(){var v=R.getAttribute('data-theme');if(v==='dark')R.classList.add('dark');else if(v==='light')R.classList.remove('dark');}sync();new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['data-theme']});})();
+</script>
+<style>
+:root{--bg:#fbf8f0;--grid:rgba(30,64,175,.07);--card:#fff;--soft:#f3eee2;--line:#e2dac8;--ink:#1e2a4a;--muted:#56607a;
+--primary:#1d4ed8;--on-primary:#fff;--hl:#fde68a;--good:#16a34a;--bad:#dc2626;--steel:#cbd5e1;--car:#fbbf24;--shadow:0 2px 0 rgba(30,42,74,.18)}
+html.dark{--bg:#0e1322;--grid:rgba(148,170,230,.05);--card:#161d30;--soft:#1c2439;--line:#2b3550;--ink:#e9edf6;--muted:#a3aec6;
+--primary:#9db4ff;--on-primary:#0b1020;--hl:#ffd66b;--good:#5bd38a;--bad:#ff7b7b;--steel:#334155;--car:#d97706;--shadow:0 2px 0 rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:12px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.4rem;margin:4px 0}
+h1 small{font-size:.75rem;color:var(--muted);font-weight:400;margin-left:6px}
+a{color:var(--primary)}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:.85rem;cursor:pointer}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 8px;text-align:center}
+.box b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.box span{font-size:.72rem;color:var(--muted)}
+.game{display:grid;grid-template-columns:1fr 1.05fr;gap:10px;align-items:start}
+.tower{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 30px;overflow:hidden}
+.roof{height:22px;text-align:center;font-size:.75rem;color:var(--muted);border-bottom:3px solid var(--ink);margin-bottom:2px}
+.fl{height:14px;position:relative;border-bottom:1px dashed color-mix(in srgb,var(--line) 80%,transparent);font-size:.7rem}
+.fl .n{position:absolute;left:-26px;width:22px;text-align:right;color:var(--muted);top:0;line-height:14px;font-variant-numeric:tabular-nums}
+.fl .want{position:absolute;right:2px;top:-3px;font-size:.85rem;line-height:1}
+.fl.goal{background:color-mix(in srgb,var(--hl) 35%,transparent)}
+.base{height:16px;text-align:center;font-size:.7rem;color:var(--muted);border-top:3px solid var(--ink)}
+.car{position:absolute;left:30px;right:6px;height:16px;background:var(--car);border-radius:4px;transition:top .45s cubic-bezier(.5,1.6,.5,1);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;color:#1e2a4a;z-index:2;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.side{display:flex;flex-direction:column;gap:8px}
+.panelbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.display{background:#111827;color:#fb923c;font-family:ui-monospace,monospace;font-size:2.1rem;text-align:center;border-radius:10px;padding:4px;letter-spacing:2px;font-variant-numeric:tabular-nums}
+.btns{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.btns button{aspect-ratio:1.4;border-radius:50%;border:3px solid var(--steel);background:radial-gradient(circle at 35% 30%,#fff,#e5e7eb);color:#111827;font-size:1.5rem;font-weight:900;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+html.dark .btns button{background:radial-gradient(circle at 35% 30%,#475569,#1e293b);color:#f8fafc}
+.btns button:active{transform:translateY(2px);box-shadow:none}
+.btns button.lit{border-color:#fb923c;box-shadow:0 0 10px #fb923c}
+.btns button:disabled{opacity:.5}
+.riders{display:flex;flex-wrap:wrap;gap:6px;min-height:52px}
+.rider{display:flex;flex-direction:column;align-items:center;font-size:.72rem;background:var(--soft);border-radius:10px;padding:3px 6px}
+.rider .e{font-size:1.6rem;line-height:1.1}
+.rider.wild{animation:wild .3s infinite}
+@keyframes wild{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.small{display:flex;gap:6px;margin-top:8px}
+.small button{flex:1;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:7px 0;font-size:.85rem;cursor:pointer}
+.toast{min-height:44px;margin:10px 0 6px;padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.92rem;line-height:1.45}
+.toast b{background:var(--hl);color:#1e2a4a;padding:0 4px;border-radius:4px}
+.fly{position:fixed;font-size:2rem;pointer-events:none;z-index:20;animation:fly 1.6s ease-in forwards}
+@keyframes fly{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),-70vh) rotate(720deg);opacity:0}}
+.drop{position:fixed;font-size:2rem;pointer-events:none;z-index:20;animation:drop 1.2s ease-in forwards}
+@keyframes drop{to{transform:translateY(60vh) rotate(-360deg);opacity:0}}
+.overlay{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 84%,transparent);display:flex;align-items:center;justify-content:center;z-index:10;padding:14px;overflow:auto}
+.overlay[hidden]{display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;max-width:400px;width:100%;max-height:calc(100vh - 28px);overflow:auto;margin:auto;box-shadow:0 6px 24px rgba(0,0,0,.12);font-size:.93rem;line-height:1.55}
+.panel h2{margin:0 0 6px;font-size:1.15rem;font-family:"Noto Serif TC",serif}
+.big{display:block;width:100%;margin-top:10px;padding:10px;border:0;border-radius:12px;background:var(--primary);color:var(--on-primary);font-size:1rem;font-weight:700;cursor:pointer}
+.big.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.lv button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:6px 0;font-weight:800;cursor:pointer;line-height:1.25;font-size:.85rem}
+.lv button small{display:block;font-weight:400;color:#f59e0b;min-height:1em}
+.lv button:disabled{opacity:.4;cursor:default}
+.res{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:8px 0;font-variant-numeric:tabular-nums}
+.res span:nth-child(even){text-align:right;font-weight:700}
+.stars{color:#f59e0b;letter-spacing:1px}
+.story{background:var(--soft);border-radius:10px;padding:8px 10px;margin:6px 0}
+.note{font-size:.8rem;color:var(--muted);margin-top:14px;line-height:1.5}
+@media (max-width:440px){.game{grid-template-columns:1fr 1fr}.display{font-size:1.6rem}}
+@media (prefers-reduced-motion:reduce){.car{transition:none}.fly,.drop,.rider.wild{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>暴走電梯<small>只剩怪按鈕</small></h1>
+    <div><button class="iconbtn" id="menuBtn" type="button">選關</button> <button class="iconbtn" id="themeBtn" type="button">深淺</button></div>
+  </header>
+  <div class="hud">
+    <div class="box"><b id="hLv">1</b><span>第幾關</span></div>
+    <div class="box"><b id="hPress">0</b><span>按了幾下</span></div>
+    <div class="box"><b id="hPar">?</b><span>管理員紀錄</span></div>
+    <div class="box"><b id="hScore">0</b><span>總分</span></div>
+  </div>
+  <div class="game">
+    <div class="tower" id="tower"></div>
+    <div class="side">
+      <div class="panelbox"><div class="display" id="disp">1</div><div class="btns" id="btns"></div>
+        <div class="small"><button type="button" id="undoBtn">倒退一步</button><button type="button" id="resetBtn">重來</button></div></div>
+      <div class="panelbox"><div style="font-size:.8rem;color:var(--muted);margin-bottom:4px">電梯裡的乘客</div><div class="riders" id="riders"></div></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div class="note">玩法：按一個按鈕，電梯就把現在的樓層做那個運算，例如在 4 樓按「×2」就到 8 樓。乘客到了自己的樓層會自己下去。超過 30 樓會衝上屋頂，低於 1 樓會掉進地下室，按太多下乘客會暴走。<br>想用最少步數，試試<b>倒著想</b>：要到 22 樓，上一步可能是 11 樓按 ×2，也可能是 19 樓按 +3。<a href="/courses/adventure/">回闖關冒險</a></div>
+</div>
+<div class="overlay" id="ov"><div class="panel" id="ovPanel"></div></div>
+
+<script>
+/*ENGINE-START*/
+var LIFT = (function () {
+  var TOP = 30;
+  var OPS = {
+    '+3': function (f) { return f + 3; }, '+4': function (f) { return f + 4; }, '+5': function (f) { return f + 5; }, '+7': function (f) { return f + 7; },
+    '×2': function (f) { return f * 2; }, '×3': function (f) { return f * 3; },
+    '−1': function (f) { return f - 1; }, '−2': function (f) { return f - 2; }, '−3': function (f) { return f - 3; },
+    '÷2': function (f) { return f % 2 ? null : f / 2; }
+  };
+  var P = ['👴', '👩‍💼', '🧒', '🐶', '👵', '🧑‍🍳', '👨‍🔧', '🐱', '🧑‍🎤', '👮'];
+  var LEVELS = [
+    { name: '早上八點', btns: ['+3', '×2'], riders: [7], story: '電梯按鈕被一隻搗蛋猴子拆了，只剩「+3」和「×2」。阿公要去 7 樓。' },
+    { name: '上班尖峰', btns: ['+3', '×2'], riders: [8, 11], story: '兩個人趕著打卡，一個 8 樓、一個 11 樓。' },
+    { name: '22 樓的狗', btns: ['+3', '×2'], riders: [22], story: '一隻狗要去 22 樓找主人。倒著想：誰按 ×2 會變 22？' },
+    { name: '三個人一起', btns: ['+3', '×2'], riders: [10, 13, 26], story: '三位乘客，順路的話一趟就能送完。' },
+    { name: '新的怪按鈕', btns: ['×3', '−2'], riders: [7, 19], story: '猴子又來了，這次只剩「×3」和「−2」。' },
+    { name: '多了一個往下', btns: ['+3', '×2', '−1'], riders: [5, 9, 17], story: '修理工裝回一個「−1」，可是另外兩個還是怪按鈕。' },
+    { name: '除以二', btns: ['÷2', '+7', '×2'], riders: [4, 11, 29], story: '新按鈕「÷2」：樓層是單數的時候按它會卡住冒煙。' },
+    { name: '下午茶', btns: ['+5', '×2', '−3'], riders: [9, 14, 23], story: '三位客人要去不同樓層喝下午茶，路線要想好順序。' },
+    { name: '猴子大魔王', btns: ['+4', '×2', '−3'], riders: [5, 10, 17, 28], story: '最後一關：四位乘客，搗蛋猴子坐在電梯頂上看你出糗。' }
+  ];
+  // 最少要按幾下才能把所有人送到（廣度優先搜尋）
+  function par(L) {
+    var n = L.riders.length, full = (1 << n) - 1, seen = {}, q = [[1, 0]], d = 0;
+    while (q.length && d < 25) {
+      var nq = [];
+      for (var i = 0; i < q.length; i++) {
+        var f = q[i][0], m = q[i][1]; if (m === full) return d;
+        L.btns.forEach(function (b) { var g = OPS[b](f); if (g == null || g < 1 || g > TOP) return; var mm = m; L.riders.forEach(function (r, j) { if (r === g) mm |= 1 << j; }); var k = g * 64 + mm; if (!seen[k]) { seen[k] = 1; nq.push([g, mm]); } });
+      }
+      q = nq; d++;
+    }
+    return null;
+  }
+  // 從目前狀態到送完還要幾步，順便回傳下一步按哪個（給提示用）
+  function hint(L, floor, mask) {
+    var n = L.riders.length, full = (1 << n) - 1, seen = {}, q = [[floor, mask, null]];
+    seen[floor * 64 + mask] = 1;
+    while (q.length) {
+      var nq = [];
+      for (var i = 0; i < q.length; i++) {
+        var s = q[i]; if (s[1] === full) return s[2];
+        L.btns.forEach(function (b) { var g = OPS[b](s[0]); if (g == null || g < 1 || g > TOP) return; var mm = s[1]; L.riders.forEach(function (r, j) { if (r === g) mm |= 1 << j; }); var k = g * 64 + mm; if (!seen[k]) { seen[k] = 1; nq.push([g, mm, s[2] || b]); } });
+      }
+      q = nq;
+    }
+    return null;
+  }
+  function press(G, b) {
+    var g = OPS[b](G.floor), ev = { b: b, from: G.floor };
+    G.presses++; G.hist.push([G.floor, G.mask]);
+    if (g == null) { ev.jam = true; return ev; }
+    if (g > TOP) { ev.roof = true; G.dead = 'roof'; return ev; }
+    if (g < 1) { ev.basement = true; G.dead = 'basement'; return ev; }
+    G.floor = g; ev.to = g; ev.drop = [];
+    G.L.riders.forEach(function (r, j) { if (r === g && !(G.mask >> j & 1)) { G.mask |= 1 << j; ev.drop.push(j); } });
+    if (G.mask === (1 << G.L.riders.length) - 1) G.won = true;
+    else if (G.presses >= G.par + 4) { G.dead = 'wild'; ev.wild = true; }
+    return ev;
+  }
+  function Game(i) { var L = LEVELS[i]; return { L: L, i: i, floor: 1, mask: 0, presses: 0, hist: [], par: par(L), won: false, dead: null }; }
+  return { TOP: TOP, OPS: OPS, P: P, LEVELS: LEVELS, par: par, hint: hint, press: press, Game: Game };
+})();
+if (typeof module !== 'undefined') module.exports = LIFT;
+/*ENGINE-END*/
+</script>
+<script>
+(function () {
+  if (typeof document === 'undefined') return;
+  var GAME = 'elevator';
+  var GA = (function () {
+    var id = 'G-MWHJ0MNC15', ok = false;
+    try { ok = localStorage.getItem('zz-consent') === 'granted' && location.hostname === 'wuzongzhan.github.io'; } catch (e) {}
+    if (ok) {
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      gtag('js', new Date()); gtag('config', id);
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(s);
+    }
+    var t0 = Date.now(), sent = false;
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && !sent && ok) { sent = true; gtag('event', 'game_playtime', { game: GAME, seconds: Math.round((Date.now() - t0) / 1000) }); } });
+    return function (name, p) { if (!ok) return; p = p || {}; p.game = GAME; gtag('event', name, p); };
+  })();
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'zz-elevator-v1', SAVE = {};
+  try { SAVE = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(SAVE)); } catch (e) {} }
+  var G = null, total = 0, run = 0, t0 = 0, plays = 0, hints = 0, lock = false;
+  var FH = 14;
+  function say(h) { $('toast').innerHTML = h; }
+  function mood(G) { var over = G.presses - G.par; return over < 0 ? '😀' : over === 0 ? '🙂' : over === 1 ? '😐' : over === 2 ? '😠' : '🤬'; }
+  function tower() {
+    var h = '<div class="roof">屋頂（31 樓以上）🌬️</div>';
+    for (var f = LIFT.TOP; f >= 1; f--) {
+      var w = ''; G.L.riders.forEach(function (r, j) { if (r === f && !(G.mask >> j & 1)) w += LIFT.P[(G.i + j) % LIFT.P.length]; });
+      h += '<div class="fl' + (w ? ' goal' : '') + '" data-f="' + f + '"><span class="n">' + (f % 5 === 0 || f === 1 || w ? f : '') + '</span>' + (w ? '<span class="want">' + w + '</span>' : '') + '</div>';
+    }
+    h += '<div class="base">地下室</div><div class="car" id="car"></div>';
+    $('tower').innerHTML = h; place();
+  }
+  function place() {
+    var row = $('tower').querySelector('.fl[data-f="' + Math.max(1, Math.min(LIFT.TOP, G.floor)) + '"]');
+    var car = $('car'); car.style.top = (row.offsetTop - 1) + 'px'; car.textContent = G.floor + ' 樓';
+  }
+  function riders() {
+    var h = '';
+    G.L.riders.forEach(function (r, j) { if (G.mask >> j & 1) return; h += '<div class="rider' + (G.presses - G.par >= 3 ? ' wild' : '') + '"><span class="e">' + LIFT.P[(G.i + j) % LIFT.P.length] + '</span>' + r + ' 樓 ' + mood(G) + '</div>'; });
+    $('riders').innerHTML = h || '<span style="color:var(--muted);font-size:.85rem">都送到了！</span>';
+  }
+  function ui() {
+    $('hLv').textContent = G.i + 1; $('hPress').textContent = G.presses; $('hPar').textContent = G.par + ' 下'; $('hScore').textContent = total;
+    $('disp').textContent = G.floor; riders(); place();
+  }
+  function buttons() {
+    $('btns').innerHTML = G.L.btns.map(function (b) { return '<button type="button" data-b="' + b + '">' + b + '</button>'; }).join('') + '<button type="button" data-hint="1" style="font-size:.95rem">提示</button>';
+    $('btns').querySelectorAll('button[data-b]').forEach(function (bt) { bt.onclick = function () { push(bt.getAttribute('data-b'), bt); }; });
+    $('btns').querySelector('[data-hint]').onclick = hint;
+  }
+  function burst(cls, emo) {
+    var r = $('car').getBoundingClientRect();
+    emo.forEach(function (e, k) { var d = document.createElement('div'); d.className = cls; d.textContent = e; d.style.left = (r.left + 10 + k * 26) + 'px'; d.style.top = r.top + 'px'; d.style.setProperty('--dx', ((k % 2 ? 1 : -1) * (40 + k * 30)) + 'px'); document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1700); });
+  }
+  function remaining() { var a = []; G.L.riders.forEach(function (r, j) { if (!(G.mask >> j & 1)) a.push(LIFT.P[(G.i + j) % LIFT.P.length]); }); return a; }
+  function push(b, el) {
+    if (!G || lock || G.won || G.dead) return;
+    if (el) { el.classList.add('lit'); setTimeout(function () { el.classList.remove('lit'); }, 250); }
+    var left = remaining(), ev = LIFT.press(G, b);
+    if (ev.jam) { say('🔥 ' + ev.from + ' 樓是單數，按「÷2」卡住冒煙了！（還是算一下）'); ui(); return; }
+    if (ev.roof) { G.floor = LIFT.TOP; ui(); burst('fly', left.concat(['🐒'])); say('🌬️ ' + ev.from + ' ' + b.replace('×', '× ').replace('+', '+ ') + ' 超過 30 樓！電梯衝破屋頂，乘客全被風吹走了～'); return later(fail, 1400); }
+    if (ev.basement) { G.floor = 1; ui(); burst('drop', left); say('🕳️ 掉進地下室！大家摔成一團。'); return later(fail, 1300); }
+    ui();
+    if (ev.drop.length) say(ev.drop.map(function (j) { return LIFT.P[(G.i + j) % LIFT.P.length]; }).join('') + '「謝啦～」到 ' + ev.to + ' 樓下車了。');
+    else if (G.presses > G.par && !G.won) say(['「欸，你是不是按錯了？」', '「快一點啦！我要遲到了！」', '「我要爬出去了！！」'][Math.min(2, G.presses - G.par - 1)]);
+    else say(ev.from + ' ' + b + ' → ' + ev.to + ' 樓');
+    if (G.won) later(clear, 700);
+    else if (ev.wild) { burst('fly', left); say('🤬 乘客受不了了，從天花板的逃生口爬出去了！'); later(fail, 1400); }
+  }
+  function later(f, ms) { lock = true; setTimeout(function () { lock = false; f(); }, ms); }
+  function hint() {
+    if (!G || G.won || G.dead) return;
+    var b = LIFT.hint(G.L, G.floor, G.mask); hints++;
+    say(b ? '提示：從 ' + G.floor + ' 樓出發，下一步按「<b>' + b + '</b>」是最短路線的一部分。（這關用了提示，最多兩顆星）' : '從這裡已經送不完了，按「重來」吧。');
+  }
+  function start(i) {
+    plays++; GA(plays > 1 ? 'game_replay' : 'game_start', { level: i + 1 });
+    G = LIFT.Game(i); hints = 0; t0 = Date.now(); lock = false; $('ov').hidden = true;
+    tower(); buttons(); ui(); say('<b>' + G.L.name + '</b>：' + G.L.story);
+  }
+  function clear() {
+    var st = G.presses === G.par && !hints ? 3 : G.presses <= G.par + 2 ? 2 : 1, secs = (Date.now() - t0) / 1000;
+    run = st === 3 ? run + 1 : 0;
+    var gain = 200 + Math.round(200 * G.par / G.presses) + Math.max(0, Math.round(120 - secs * 3)) + (run > 1 ? 50 * (run - 1) : 0);
+    total += gain;
+    SAVE.lv = SAVE.lv || {}; var p = SAVE.lv[G.i] || { stars: 0, best: 0 }; SAVE.lv[G.i] = { stars: Math.max(p.stars, st), best: Math.max(p.best, gain) }; SAVE.total = Math.max(SAVE.total || 0, total); save();
+    GA('game_end', { level: G.i + 1, stars: st, score: gain });
+    var h = '<h2>' + G.L.name + '：全部送到！</h2><div class="stars" style="font-size:1.6rem">' + '★★★'.slice(0, st) + '<span style="color:var(--line)">' + '★★★'.slice(st) + '</span></div>' +
+      '<div class="res"><span>你按了</span><span>' + G.presses + ' 下</span><span>最少可以</span><span>' + G.par + ' 下</span><span>時間</span><span>' + Math.round(secs) + ' 秒</span>' + (run > 1 ? '<span>連續最少步</span><span>' + run + ' 關</span>' : '') + '<span>這關得分</span><span>+' + gain + '</span><span>這一趟總分</span><span>' + total + '</span></div>';
+    if (G.presses > G.par) h += '<div class="story">只要 ' + G.par + ' 下就送得完！試試從最遠的樓層倒著想，每一步問自己「上一層是幾樓？」</div>';
+    if (G.i + 1 < LIFT.LEVELS.length) h += '<button class="big" id="nx" type="button">下一關：' + LIFT.LEVELS[G.i + 1].name + '</button>';
+    else h += '<div class="story">搗蛋猴子被你氣到自己把按鈕裝回去了。大樓恢復正常！</div>';
+    h += '<button class="big alt" id="rp" type="button">重玩這關</button><button class="big alt" id="mn" type="button">選關</button>';
+    $('ovPanel').innerHTML = h; $('ov').hidden = false;
+    if ($('nx')) $('nx').onclick = function () { start(G.i + 1); }; $('rp').onclick = function () { start(G.i); }; $('mn').onclick = menu;
+    $('hScore').textContent = total;
+  }
+  function fail() {
+    run = 0; GA('game_end', { level: G.i + 1, stars: 0 });
+    var why = G.dead === 'roof' ? '電梯衝上屋頂了' : G.dead === 'basement' ? '電梯掉進地下室了' : '乘客暴走了';
+    var h = '<h2>' + why + '！</h2><div class="story">這關最少 ' + G.par + ' 下就送得完。按之前先算：這一下會到幾樓？會不會超過 30 樓？</div><button class="big" id="rp" type="button">再試一次</button><button class="big alt" id="mn" type="button">選關</button>';
+    $('ovPanel').innerHTML = h; $('ov').hidden = false; $('rp').onclick = function () { start(G.i); }; $('mn').onclick = menu;
+  }
+  function menu() {
+    var h = '<h2>暴走電梯</h2><div class="story">一隻搗蛋猴子把大樓電梯的按鈕拆光了，只剩下一些奇怪的按鈕：按「+3」上三層，按「×2」樓層變兩倍…乘客一個比一個急，你是今天的電梯小弟。</div><div class="lv">';
+    LIFT.LEVELS.forEach(function (L, i) { var s = SAVE.lv && SAVE.lv[i], open = i === 0 || (SAVE.lv && SAVE.lv[i - 1]); h += '<button type="button" data-i="' + i + '"' + (open ? '' : ' disabled') + '>' + (i + 1) + '. ' + L.btns.join(' ') + '<small>' + (s ? '★★★'.slice(0, s.stars) : '') + '</small></button>'; });
+    h += '</div><div class="res"><span>最高總分</span><span>' + (SAVE.total || 0) + '</span></div><div class="note">紀錄存在這台裝置上。三顆星＝跟管理員一樣，用最少的按鍵送完。</div>';
+    if (G && !G.won && !G.dead) h += '<button class="big alt" id="rs" type="button">繼續</button>';
+    $('ovPanel').innerHTML = h; $('ov').hidden = false;
+    $('ovPanel').querySelectorAll('.lv button').forEach(function (b) { b.onclick = function () { if (!b.disabled) { total = 0; run = 0; start(+b.getAttribute('data-i')); } }; });
+    if ($('rs')) $('rs').onclick = function () { $('ov').hidden = true; };
+  }
+  $('undoBtn').onclick = function () { if (!G || lock || G.won || G.dead || !G.hist.length) return; var p = G.hist.pop(); G.floor = p[0]; G.mask = p[1]; tower(); ui(); say('倒退一步（按的次數還是照算）。'); };
+  $('resetBtn').onclick = function () { if (G && !lock) start(G.i); };
+  document.addEventListener('keydown', function (e) { if (!$('ov').hidden || !G) return; var k = +e.key; if (k >= 1 && k <= G.L.btns.length) push(G.L.btns[k - 1]); });
+  $('menuBtn').onclick = menu;
+  $('themeBtn').onclick = function () { var d = !document.documentElement.classList.contains('dark'); document.documentElement.classList.toggle('dark', d); try { localStorage.setItem('wc-color-theme', d ? 'dark' : 'light'); } catch (e) {} };
+  window.addEventListener('resize', function () { if (G) place(); });
+  G = LIFT.Game(0); tower(); buttons(); ui(); menu();
+})();
+</script>
+</body>
+</html>

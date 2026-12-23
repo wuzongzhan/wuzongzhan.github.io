@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="做壞蛋糕：點點的食譜被弄亂了，手上是 4 人份，門口卻來了 12 個客人。自己把麵粉、糖、蛋、牛奶、泡打粉換算成剛好的量，比例錯了蛋糕會爆炸、塌成煎餅、硬得像磚頭。適合小六比例、國一比例式。">
+<title>做壞蛋糕：用比例救回派對｜數學腦開發中</title>
+<meta name="claude:search" content="做壞蛋糕是一個搞笑的烘焙比例遊戲：食譜寫的是 4 人份或 6 人份，客人卻有 8、10、12 個，玩家自己把麵粉、糖、蛋、牛奶、泡打粉按比例放大縮小。比例對了蛋糕又高又軟、客人吃得很開心；泡打粉太多會爆炸，太少會塌成煎餅，麵粉太多硬得像磚頭，糖太多甜到客人臉都綠了。後面幾關食譜被撕破只剩比例，或是材料不夠要算最多能做幾人份。適合小六比與比值、國一比例式。">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('wc-color-theme');}catch(e){}
+var dark=t?t==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+if(dark)document.documentElement.classList.add('dark');
+var R=document.documentElement;function sync(){var v=R.getAttribute('data-theme');if(v==='dark')R.classList.add('dark');else if(v==='light')R.classList.remove('dark');}sync();new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['data-theme']});})();
+</script>
+<style>
+:root{--bg:#fbf8f0;--grid:rgba(30,64,175,.07);--card:#fff;--soft:#f3eee2;--line:#e2dac8;--ink:#1e2a4a;--muted:#56607a;
+--primary:#1d4ed8;--on-primary:#fff;--hl:#fde68a;--good:#16a34a;--bad:#dc2626;--paper:#fffaf0;--sponge:#f6c56b;--cream:#fff7ed;--berry:#e11d48;--shadow:0 2px 0 rgba(30,42,74,.18)}
+html.dark{--bg:#0e1322;--grid:rgba(148,170,230,.05);--card:#161d30;--soft:#1c2439;--line:#2b3550;--ink:#e9edf6;--muted:#a3aec6;
+--primary:#9db4ff;--on-primary:#0b1020;--hl:#ffd66b;--good:#5bd38a;--bad:#ff7b7b;--paper:#232b42;--sponge:#d9a446;--cream:#f5e9d8;--berry:#fb7185;--shadow:0 2px 0 rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;min-height:100vh}
+.wrap{max-width:540px;margin:0 auto;padding:12px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.4rem;margin:4px 0}
+h1 small{font-size:.75rem;color:var(--muted);font-weight:400;margin-left:6px}
+a{color:var(--primary)}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:.85rem;cursor:pointer}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 8px;text-align:center}
+.box b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.box span{font-size:.72rem;color:var(--muted)}
+.guests{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:8px}
+.guests .row{font-size:1.5rem;letter-spacing:1px;line-height:1.3}
+.guests small{color:var(--muted)}
+.recipe{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:6px 6px 18px 6px;padding:10px 14px;box-shadow:var(--shadow);transform:rotate(-.6deg);margin-bottom:10px;font-family:"Noto Serif TC",serif}
+.recipe h3{margin:0 0 4px;font-size:1.05rem}
+.recipe ul{margin:0;padding-left:1.1em;line-height:1.6}
+.recipe .torn{color:var(--muted);text-decoration:line-through wavy}
+.recipe .scrib{display:inline-block;background:repeating-linear-gradient(-30deg,var(--muted) 0 2px,transparent 2px 5px);color:transparent;border-radius:3px;min-width:3em}
+.recipe .clip{position:absolute;right:12px;top:-10px;font-size:1.4rem}
+.pantry{font-size:.85rem;background:var(--soft);border-radius:10px;padding:6px 10px;margin-bottom:8px}
+.mix{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.ing{display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line)}
+.ing:last-child{border-bottom:0}
+.ing .ic{font-size:1.5rem;text-align:center}
+.ing .nm{font-size:.95rem}
+.ing .nm small{display:block;color:var(--muted);font-size:.75rem}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:1.1rem;cursor:pointer}
+.step input{width:4.6em;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);text-align:center;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.serv{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:6px;font-weight:700}
+.bake{display:block;width:100%;margin-top:10px;padding:13px;border:0;border-radius:14px;background:var(--berry);color:#fff;font-size:1.15rem;font-weight:800;cursor:pointer}
+.oven{position:relative;height:190px;border-radius:16px;background:linear-gradient(#2a2a2a,#111);margin-top:10px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border:6px solid #57534e}
+.oven.on{box-shadow:inset 0 0 40px #f97316}
+.oven .glass{position:absolute;inset:10px;border-radius:10px;background:rgba(255,190,120,.08)}
+.cake{position:relative;margin-bottom:14px;transition:all .6s}
+.plate{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:200px;height:10px;border-radius:50%;background:#e7e5e4}
+.react{font-size:1.7rem;letter-spacing:2px;text-align:center;min-height:2.2rem;margin-top:8px}
+.toast{min-height:44px;margin:10px 0 6px;padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.92rem;line-height:1.45}
+.toast b{background:var(--hl);color:#1e2a4a;padding:0 4px;border-radius:4px}
+.overlay{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 84%,transparent);display:flex;align-items:center;justify-content:center;z-index:10;padding:14px;overflow:auto}
+.overlay[hidden]{display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;max-width:400px;width:100%;max-height:calc(100vh - 28px);overflow:auto;margin:auto;box-shadow:0 6px 24px rgba(0,0,0,.12);font-size:.93rem;line-height:1.55}
+.panel h2{margin:0 0 6px;font-size:1.15rem;font-family:"Noto Serif TC",serif}
+.big{display:block;width:100%;margin-top:10px;padding:10px;border:0;border-radius:12px;background:var(--primary);color:var(--on-primary);font-size:1rem;font-weight:700;cursor:pointer}
+.big.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.lv{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:8px 0}
+.lv button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:6px 8px;font-weight:700;cursor:pointer;line-height:1.25;font-size:.85rem;text-align:left}
+.lv button small{display:block;font-weight:400;color:#f59e0b;min-height:1em}
+.lv button:disabled{opacity:.4;cursor:default}
+.res{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:8px 0;font-variant-numeric:tabular-nums}
+.res span:nth-child(even){text-align:right;font-weight:700}
+.stars{color:#f59e0b;letter-spacing:1px}
+.talk{display:flex;gap:8px;align-items:flex-start;margin:8px 0}
+.talk img{width:54px;height:54px;object-fit:contain;flex:none}
+.talk p{margin:0;background:var(--soft);border-radius:10px;padding:6px 9px}
+.talk p b{display:block;font-size:.8rem;color:var(--muted)}
+.chk{width:100%;border-collapse:collapse;font-size:.85rem;margin:6px 0}
+.chk td,.chk th{border-bottom:1px solid var(--line);padding:3px 4px;text-align:right}
+.chk td:first-child,.chk th:first-child{text-align:left}
+.chk .bad{color:var(--bad);font-weight:700}.chk .ok{color:var(--good);font-weight:700}
+.note{font-size:.8rem;color:var(--muted);margin-top:14px;line-height:1.5}
+.shake{animation:shake .45s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.cake,.shake{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>做壞蛋糕<small>比例救派對</small></h1>
+    <div><button class="iconbtn" id="menuBtn" type="button">選關</button> <button class="iconbtn" id="themeBtn" type="button">深淺</button></div>
+  </header>
+  <div class="hud">
+    <div class="box"><b id="hLv">1</b><span>第幾場派對</span></div>
+    <div class="box"><b id="hGuests">0</b><span>客人</span></div>
+    <div class="box"><b id="hTime">0</b><span>秒</span></div>
+    <div class="box"><b id="hScore">0</b><span>總分</span></div>
+  </div>
+  <div class="guests" id="guests"></div>
+  <div class="recipe" id="recipe"></div>
+  <div class="pantry" id="pantry" hidden></div>
+  <div class="mix" id="mix"></div>
+  <button class="bake" type="button" id="bakeBtn">放進烤箱！</button>
+  <div class="oven" id="oven"><div class="glass"></div><div class="plate"></div><div class="cake" id="cake"></div></div>
+  <div class="react" id="react"></div>
+  <div class="toast" id="toast"></div>
+  <div class="note">玩法：看食譜是幾人份，再看門口來了幾個客人，自己把每一樣材料換算好再烤。比例差一點點沒關係，差太多就會出事：泡打粉太多會爆炸，太少會塌掉；麵粉太多硬得像磚頭；牛奶太多黏成一攤；糖太多甜到客人臉都綠了。<br>這是小六「比與比值」、國一「比例式」的遊戲。<a href="/courses/adventure/">回闖關冒險</a></div>
+</div>
+<div class="overlay" id="ov"><div class="panel" id="ovPanel"></div></div>
+
+<script>
+/*ENGINE-START*/
+var CAKE = (function () {
+  var ING = [
+    { k: 'flour', name: '麵粉', ic: '🌾', unit: 'g', step: 10 },
+    { k: 'sugar', name: '糖', ic: '🍬', unit: 'g', step: 10 },
+    { k: 'egg', name: '蛋', ic: '🥚', unit: '顆', step: 1 },
+    { k: 'milk', name: '牛奶', ic: '🥛', unit: 'ml', step: 10 },
+    { k: 'pow', name: '泡打粉', ic: '🧂', unit: '小匙', step: 1 }
+  ];
+  // base：食譜的份量（serves 人份）；guests：來的客人；mode：show 全部看得到、torn 被撕破只剩比例、pantry 材料有限要自己決定做幾人份
+  var LEVELS = [
+    { name: '點點的生日', serves: 4, guests: 8, base: { flour: 200, sugar: 120, egg: 2, milk: 150, pow: 2 }, mode: 'show', story: '點點的生日派對！食譜是 4 人份，可是來了 8 個朋友。' },
+    { name: '全班都來了', serves: 4, guests: 12, base: { flour: 200, sugar: 120, egg: 2, milk: 150, pow: 2 }, mode: 'show', story: '消息傳開了，門口站了 12 個人。' },
+    { name: '只來了 6 個', serves: 4, guests: 6, base: { flour: 200, sugar: 120, egg: 2, milk: 150, pow: 2 }, mode: 'show', story: '這次只來 6 個人，4 人份不夠，8 人份又太多。' },
+    { name: '阿嬤的 6 人份', serves: 6, guests: 10, base: { flour: 240, sugar: 150, egg: 3, milk: 180, pow: 3 }, mode: 'show', story: '糰糰翻出阿嬤的食譜，是 6 人份的，客人有 10 個。' },
+    { name: '被狗咬爛的食譜', serves: 4, guests: 8, base: { flour: 200, sugar: 150, egg: 2, milk: 150, pow: 2 }, mode: 'torn', clues: ['麵粉：糖：牛奶 ＝ 4：3：3', '每個人要 50 g 麵粉', '每 2 個人 1 顆蛋', '泡打粉跟蛋一樣多'], story: '食譜被小狗咬爛了，只剩幾行字。8 個客人已經坐好了。' },
+    { name: '材料不夠了', serves: 4, guests: 14, base: { flour: 200, sugar: 100, egg: 3, milk: 160, pow: 2 }, mode: 'pantry', stock: { flour: 700, sugar: 300, egg: 10, milk: 500, pow: 12 }, story: '來了 14 個人，可是冰箱裡的材料不夠全部做。先算最多能做幾人份，能餵飽越多人越好。' },
+    { name: '颱風夜的派對', serves: 6, guests: 15, base: { flour: 300, sugar: 120, egg: 4, milk: 240, pow: 3 }, mode: 'pantry', stock: { flour: 800, sugar: 400, egg: 9, milk: 600, pow: 10 }, story: '颱風天超市沒開，只有家裡的存貨。15 個人困在家裡，最多能讓幾個人吃到蛋糕？' }
+  ];
+  function ideal(L, n) { var o = {}; ING.forEach(function (I) { o[I.k] = L.base[I.k] * n / L.serves; }); return o; }
+  // 最多能做幾人份（材料限制）
+  function maxServe(L) {
+    if (L.mode !== 'pantry') return L.guests;
+    var best = 0;
+    for (var n = 1; n <= L.guests; n++) {
+      var id = ideal(L, n), ok = ING.every(function (I) { var need = I.k === 'egg' || I.k === 'pow' ? Math.round(id[I.k] - 0.01) : id[I.k]; return need <= L.stock[I.k] + 1e-9; });
+      if (ok) best = n;
+    }
+    return best;
+  }
+  // 評分：每樣材料跟應該放的量比，蛋和泡打粉差半個以內都算對
+  function judge(L, n, amt) {
+    var id = ideal(L, n), rows = [], worst = { q: 1 }, over = false;
+    ING.forEach(function (I) {
+      var want = id[I.k], got = +amt[I.k] || 0, r = want ? got / want : 1, q;
+      if ((I.k === 'egg' || I.k === 'pow') && Math.abs(got - want) <= 0.5) q = 1, r = 1;
+      else q = Math.max(0, 1 - Math.abs(r - 1) / 0.4);
+      if (L.mode === 'pantry' && got > L.stock[I.k]) over = true;
+      var row = { I: I, want: want, got: got, r: r, q: q }; rows.push(row);
+      if (q < worst.q) worst = row;
+    });
+    var quality = Math.min.apply(null, rows.map(function (x) { return x.q; }));
+    var look = 'perfect';
+    if (worst.q < 0.75) {
+      var k = worst.I.k, hi = worst.r > 1;
+      look = k === 'pow' ? (hi ? 'boom' : 'flat') : k === 'flour' ? (hi ? 'brick' : 'puddle') : k === 'milk' ? (hi ? 'puddle' : 'dry') : k === 'egg' ? (hi ? 'rubber' : 'crumble') : (hi ? 'sweet' : 'bland');
+    }
+    return { rows: rows, quality: over ? 0 : quality, look: over ? 'none' : look, over: over };
+  }
+  return { ING: ING, LEVELS: LEVELS, ideal: ideal, maxServe: maxServe, judge: judge };
+})();
+if (typeof module !== 'undefined') module.exports = CAKE;
+/*ENGINE-END*/
+</script>
+<script>
+(function () {
+  if (typeof document === 'undefined') return;
+  var GAME = 'cake';
+  var GA = (function () {
+    var id = 'G-MWHJ0MNC15', ok = false;
+    try { ok = localStorage.getItem('zz-consent') === 'granted' && location.hostname === 'wuzongzhan.github.io'; } catch (e) {}
+    if (ok) {
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      gtag('js', new Date()); gtag('config', id);
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(s);
+    }
+    var t0 = Date.now(), sent = false;
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && !sent && ok) { sent = true; gtag('event', 'game_playtime', { game: GAME, seconds: Math.round((Date.now() - t0) / 1000) }); } });
+    return function (name, p) { if (!ok) return; p = p || {}; p.game = GAME; gtag('event', name, p); };
+  })();
+  var $ = function (id) { return document.getElementById(id); };
+  var IMG = 'https://wuzongzhan.github.io/media/characters/';
+  var FACES = ['🧒', '👧', '👦', '🧑', '👩', '👨', '👵', '👴', '🐶', '🐱', '🦊', '🐼', '🐸', '🐨', '🐯'];
+  var KEY = 'zz-cake-v1', SAVE = {};
+  try { SAVE = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(SAVE)); } catch (e) {} }
+  var L = null, li = 0, amt = {}, n = 0, t0 = 0, timer = 0, total = 0, run = 0, plays = 0, baking = false;
+  function talk(who, pose, name, text) { return '<div class="talk"><img src="' + IMG + (who === 't' ? 'tuantuan-' : 'diandian-') + pose + '.webp" alt="" width="54" height="54" onerror="this.remove()"><p><b>' + name + '</b>' + text + '</p></div>'; }
+  function say(h) { $('toast').innerHTML = h; }
+  function fmt(x) { return Math.round(x * 10) / 10; }
+  function guests(faces) { var a = []; for (var i = 0; i < L.guests; i++) a.push(faces ? faces[i] || '😐' : FACES[(i * 7 + li) % FACES.length]); return a.join(''); }
+  function recipe() {
+    var h = '<span class="clip">📌</span><h3>' + (L.mode === 'torn' ? '食譜（被咬爛了）' : '蛋糕食譜・' + L.serves + ' 人份') + '</h3>';
+    if (L.mode === 'torn') h += '<ul>' + L.clues.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '<li><span class="scrib">糖</span>　<span class="scrib">烤箱</span> 180 度</li></ul>';
+    else h += '<ul>' + CAKE.ING.map(function (I) { return '<li>' + I.name + ' ' + L.base[I.k] + ' ' + I.unit + '</li>'; }).join('') + '</ul>';
+    $('recipe').innerHTML = h;
+    if (L.mode === 'pantry') { $('pantry').hidden = false; $('pantry').innerHTML = '🧊 冰箱裡只有：' + CAKE.ING.map(function (I) { return I.name + ' ' + L.stock[I.k] + ' ' + I.unit; }).join('、'); }
+    else $('pantry').hidden = true;
+  }
+  function mix() {
+    var h = '';
+    if (L.mode === 'pantry') h += '<div class="serv"><span>要做幾人份？</span><span class="step"><button type="button" id="nD">−</button><input id="nIn" inputmode="numeric" value="' + n + '" aria-label="人份"><button type="button" id="nU">＋</button></span></div>';
+    CAKE.ING.forEach(function (I) {
+      h += '<div class="ing"><span class="ic">' + I.ic + '</span><span class="nm">' + I.name + '<small>' + I.unit + '</small></span><span class="step"><button type="button" data-k="' + I.k + '" data-d="-1">−</button><input id="in-' + I.k + '" inputmode="decimal" value="' + amt[I.k] + '" aria-label="' + I.name + '"><button type="button" data-k="' + I.k + '" data-d="1">＋</button></span></div>';
+    });
+    $('mix').innerHTML = h;
+    $('mix').querySelectorAll('button[data-k]').forEach(function (b) {
+      b.onclick = function () { var k = b.getAttribute('data-k'), I = CAKE.ING.filter(function (x) { return x.k === k; })[0]; amt[k] = Math.max(0, fmt((+amt[k] || 0) + I.step * +b.getAttribute('data-d'))); $('in-' + k).value = amt[k]; };
+    });
+    CAKE.ING.forEach(function (I) { $('in-' + I.k).oninput = function () { amt[I.k] = this.value; }; });
+    if (L.mode === 'pantry') {
+      $('nD').onclick = function () { n = Math.max(1, n - 1); $('nIn').value = n; $('hGuests').textContent = n + '/' + L.guests; };
+      $('nU').onclick = function () { n = Math.min(L.guests, n + 1); $('nIn').value = n; $('hGuests').textContent = n + '/' + L.guests; };
+      $('nIn').oninput = function () { n = Math.max(1, Math.min(L.guests, Math.round(+this.value) || 1)); $('hGuests').textContent = n + '/' + L.guests; };
+    }
+  }
+  // 蛋糕的樣子
+  function cakeHTML(look) {
+    var S = 'var(--sponge)', C = 'var(--cream)', B = 'var(--berry)';
+    var layer = function (w, h, c, extra) { return '<div style="width:' + w + 'px;height:' + h + 'px;background:' + c + ';border-radius:10px 10px 4px 4px;margin:0 auto;' + (extra || '') + '"></div>'; };
+    if (look === 'perfect' || look === 'sweet' || look === 'bland') return '<div style="text-align:center;font-size:1.1rem;letter-spacing:6px">🕯️🕯️🕯️</div>' + layer(120, 16, C, 'border-radius:12px 12px 0 0;box-shadow:inset 0 -6px 0 ' + B) + layer(140, 34, S) + layer(140, 8, C) + layer(150, 34, S);
+    if (look === 'flat') return layer(170, 14, S, 'border-radius:50%;') + '<div style="text-align:center;font-size:.8rem;color:#ddd">（扁掉了）</div>';
+    if (look === 'boom') return '<div style="font-size:3.5rem;text-align:center;line-height:1">💥</div><div style="text-align:center;font-size:1.4rem;letter-spacing:8px">🟫🍰🟫</div>';
+    if (look === 'brick') return layer(130, 60, '#a8a29e', 'border-radius:4px;box-shadow:inset 0 0 0 3px #78716c') + '<div style="text-align:center;font-size:.8rem;color:#ddd">（硬得像磚頭）</div>';
+    if (look === 'puddle') return layer(190, 12, S, 'border-radius:40% 60% 30% 70%;opacity:.85') + '<div style="text-align:center;font-size:.8rem;color:#ddd">（黏成一攤）</div>';
+    if (look === 'dry' || look === 'crumble') return '<div style="text-align:center;font-size:1.8rem;letter-spacing:2px">🟫🟨🟫🟨</div><div style="text-align:center;font-size:.8rem;color:#ddd">（乾到碎掉）</div>';
+    if (look === 'rubber') return layer(140, 40, '#fde047', 'border-radius:30px') + '<div style="text-align:center;font-size:.8rem;color:#ddd">（Q 彈到像橡皮）</div>';
+    return '<div style="font-size:2rem;color:#ddd">？</div>';
+  }
+  var TEXT = { perfect: '又高又軟，完美！', sweet: '看起來很好，可是……甜到牙齒會痛！', bland: '看起來很好，可是吃起來沒有味道。', flat: '泡打粉太少，蛋糕塌成一張煎餅。', boom: '泡打粉放太多，蛋糕在烤箱裡爆炸了！', brick: '麵粉放太多，硬得像磚頭，客人的牙齒差點斷掉。', puddle: '太濕了，蛋糕黏成一攤爛泥。', dry: '牛奶太少，乾到一咬就碎。', crumble: '蛋太少，黏不起來，整個碎掉。', rubber: '蛋太多，Q 彈得像橡皮擦。', none: '材料不夠，有一樣東西冰箱裡根本沒那麼多。' };
+  function bake() {
+    if (baking || !L) return;
+    CAKE.ING.forEach(function (I) { amt[I.k] = +($('in-' + I.k).value) || 0; });
+    var J = CAKE.judge(L, n, amt); baking = true; clearInterval(timer);
+    $('oven').classList.add('on'); $('cake').innerHTML = ''; $('react').textContent = ''; say('烤箱嗡嗡響……');
+    setTimeout(function () {
+      $('oven').classList.remove('on'); $('cake').innerHTML = cakeHTML(J.look);
+      if (J.look === 'boom' || J.look === 'brick') { var o = $('oven'); o.classList.remove('shake'); void o.offsetWidth; o.classList.add('shake'); }
+      var q = J.quality, fed = L.mode === 'pantry' ? n : L.guests;
+      var face = q >= 0.9 ? '😍' : q >= 0.75 ? '😋' : q >= 0.4 ? '😕' : J.look === 'sweet' ? '🤢' : J.look === 'boom' ? '😱' : '🤮';
+      var faces = []; for (var i = 0; i < L.guests; i++) faces.push(i < fed ? face : '😭');
+      $('react').textContent = faces.join('');
+      say(TEXT[J.look] + (L.mode === 'pantry' && fed < L.guests ? '（有 ' + (L.guests - fed) + ' 個人沒吃到）' : ''));
+      setTimeout(function () { baking = false; result(J, fed); }, 1300);
+    }, 1400);
+  }
+  function result(J, fed) {
+    var secs = (Date.now() - t0) / 1000, max = CAKE.maxServe(L), q = J.quality;
+    var st = q >= 0.9 && fed >= max ? 3 : q >= 0.75 && fed >= max - 1 ? 2 : q >= 0.4 ? 1 : 0;
+    run = st === 3 ? run + 1 : 0;
+    var gain = st ? Math.round(fed * 30 * q) + Math.max(0, Math.round(150 - secs * 2)) + (run > 1 ? 50 * (run - 1) : 0) : 0;
+    total += gain; $('hScore').textContent = total;
+    SAVE.lv = SAVE.lv || {}; var p = SAVE.lv[li] || { stars: 0, best: 0 }; SAVE.lv[li] = { stars: Math.max(p.stars, st), best: Math.max(p.best, gain) }; SAVE.total = Math.max(SAVE.total || 0, total); save();
+    GA('game_end', { level: li + 1, stars: st, score: gain });
+    var h = '<h2>' + (st ? L.name + '：成功！' : '派對搞砸了……') + '</h2>' + (st ? '<div class="stars" style="font-size:1.6rem">' + '★★★'.slice(0, st) + '<span style="color:var(--line)">' + '★★★'.slice(st) + '</span></div>' : '');
+    h += '<table class="chk"><tr><th>材料</th><th>你放</th><th>應該</th><th></th></tr>' + J.rows.map(function (r) { var good = r.q >= 0.9; return '<tr><td>' + r.I.ic + ' ' + r.I.name + '</td><td>' + r.got + '</td><td>' + fmt(r.want) + '</td><td class="' + (good ? 'ok' : 'bad') + '">' + (good ? '✓' : r.got > r.want ? '太多' : '太少') + '</td></tr>'; }).join('') + '</table>';
+    h += '<div class="res">' + (L.mode === 'pantry' ? '<span>做了幾人份</span><span>' + fed + '（最多可以 ' + max + '）</span>' : '') + '<span>時間</span><span>' + Math.round(secs) + ' 秒</span><span>這場得分</span><span>+' + gain + '</span></div>';
+    if (!st || st < 3) h += talk('d', 'calc', '點點', L.mode === 'pantry' ? '先算每一樣材料「夠做幾人份」：材料量 ÷ 每人要用的量。最少的那一樣，就決定最多能做幾人份。' : '先算客人是食譜的幾倍：' + L.guests + ' ÷ ' + L.serves + '。每樣材料都乘上同一個倍數，比例才不會跑掉。');
+    if (st && li + 1 < CAKE.LEVELS.length) h += '<button class="big" id="nx" type="button">下一場：' + CAKE.LEVELS[li + 1].name + '</button>';
+    else if (st) h += talk('t', 'cheer', '糰糰', '七場派對都辦成功了！你是比例大師！');
+    h += '<button class="big alt" id="rp" type="button">重做一次</button><button class="big alt" id="mn" type="button">選關</button>';
+    $('ovPanel').innerHTML = h; $('ov').hidden = false;
+    if ($('nx')) $('nx').onclick = function () { start(li + 1); }; $('rp').onclick = function () { start(li); }; $('mn').onclick = menu;
+  }
+  function start(i) {
+    plays++; if (plays > 0) GA(plays > 1 ? 'game_replay' : 'game_start', { level: i + 1 });
+    li = i; L = CAKE.LEVELS[i]; n = L.mode === 'pantry' ? L.serves : L.guests; amt = {};
+    CAKE.ING.forEach(function (I) { amt[I.k] = L.mode === 'torn' ? 0 : L.base[I.k]; });
+    $('hLv').textContent = i + 1; $('hGuests').textContent = L.mode === 'pantry' ? n + '/' + L.guests : L.guests; $('hScore').textContent = total;
+    $('guests').innerHTML = '<small>門口的客人</small><div class="row">' + guests() + '</div>';
+    recipe(); mix(); $('cake').innerHTML = ''; $('react').textContent = ''; $('ov').hidden = true; baking = false;
+    say('<b>' + L.name + '</b>：' + L.story + (L.mode === 'torn' ? '' : '（材料欄先填了食譜原本的量）'));
+    t0 = Date.now(); clearInterval(timer); timer = setInterval(function () { $('hTime').textContent = Math.round((Date.now() - t0) / 1000); }, 500);
+  }
+  function menu() {
+    var h = '<h2>做壞蛋糕</h2>' + talk('d', 'say-with', '點點', '我要辦派對！可是我的食譜都是 4 人份、6 人份的，客人來的數量每次都不一樣……') + talk('t', 'say-hard', '糰糰', '上次我隨便亂加，蛋糕直接在烤箱裡爆炸。這次交給你算！') + '<div class="lv">';
+    CAKE.LEVELS.forEach(function (lv, i) { var s = SAVE.lv && SAVE.lv[i], open = i === 0 || (SAVE.lv && SAVE.lv[i - 1] && SAVE.lv[i - 1].stars > 0); h += '<button type="button" data-i="' + i + '"' + (open ? '' : ' disabled') + '>' + (i + 1) + '. ' + lv.name + '<small>' + (s ? '★★★'.slice(0, s.stars) : '') + '</small></button>'; });
+    h += '</div><div class="res"><span>最高總分</span><span>' + (SAVE.total || 0) + '</span></div><div class="note">紀錄存在這台裝置上。分數＝吃到的人數 × 蛋糕好吃的程度＋速度＋連續完美。</div>';
+    $('ovPanel').innerHTML = h; $('ov').hidden = false;
+    $('ovPanel').querySelectorAll('.lv button').forEach(function (b) { b.onclick = function () { if (!b.disabled) { total = 0; run = 0; start(+b.getAttribute('data-i')); } }; });
+  }
+  $('bakeBtn').onclick = bake;
+  $('menuBtn').onclick = menu;
+  $('themeBtn').onclick = function () { var d = !document.documentElement.classList.contains('dark'); document.documentElement.classList.toggle('dark', d); try { localStorage.setItem('wc-color-theme', d ? 'dark' : 'light'); } catch (e) {} };
+  plays = -1; start(0); menu();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="拋物線投石：你是山谷村的投石手，拖動拋物線的頂點來瞄準。畫面只畫出上升的半邊，落點要用「拋物線左右對稱」自己推，越過城牆、穿過洞穴，把佔領村子的史萊姆打回去。適合國三二次函數。">
+<title>拋物線投石：用對稱軸打下史萊姆｜數學腦開發中</title>
+<meta name="claude:search" content="拋物線投石是一個彈弓投石類的瞄準遊戲：在坐標方格紙上拖動拋物線的頂點 (h, k)，投石機從固定的點丟出石頭，石頭沿著 y = a(x − h)² + k 飛。瞄準時只看得到上升的半邊，下降的半邊要靠拋物線對稱自己推，越過城牆、避開洞頂，打中站在地上和平台上的史萊姆。十關，石頭用得越少、越快分數越高。適合國三二次函數的頂點、對稱軸與圖形。">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('wc-color-theme');}catch(e){}
+var dark=t?t==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+if(dark)document.documentElement.classList.add('dark');
+var R=document.documentElement;function sync(){var v=R.getAttribute('data-theme');if(v==='dark')R.classList.add('dark');else if(v==='light')R.classList.remove('dark');}sync();new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['data-theme']});})();
+</script>
+<style>
+:root{--bg:#fbf8f0;--grid:rgba(30,64,175,.07);--card:#fff;--soft:#f3eee2;--line:#e2dac8;--ink:#1e2a4a;--muted:#56607a;
+--primary:#1d4ed8;--on-primary:#fff;--hl:#fde68a;--good:#16a34a;--bad:#dc2626;--shadow:0 2px 0 rgba(30,42,74,.18)}
+html.dark{--bg:#0e1322;--grid:rgba(148,170,230,.05);--card:#161d30;--soft:#1c2439;--line:#2b3550;--ink:#e9edf6;--muted:#a3aec6;
+--primary:#9db4ff;--on-primary:#0b1020;--hl:#ffd66b;--good:#5bd38a;--bad:#ff7b7b;--shadow:0 2px 0 rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:12px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.4rem;margin:4px 0}
+h1 small{font-size:.75rem;color:var(--muted);font-weight:400;margin-left:6px}
+a{color:var(--primary)}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:.85rem;cursor:pointer}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 8px;text-align:center}
+.box b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.box span{font-size:.72rem;color:var(--muted)}
+.field{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:auto;cursor:crosshair}
+.aim{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.eq{font-family:"Noto Serif TC",serif;font-size:1.05rem;font-weight:700;font-variant-numeric:tabular-nums}
+.eq .v{background:var(--hl);color:#1e2a4a;border-radius:6px;padding:0 5px}
+.nudge{display:flex;gap:4px}
+.nudge button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:9px;width:38px;height:38px;font-size:1rem;cursor:pointer}
+.fire{border:0;background:var(--bad);color:#fff;border-radius:12px;padding:10px 20px;font-size:1.05rem;font-weight:800;cursor:pointer}
+.fire:disabled{opacity:.45}
+.toast{min-height:44px;margin:10px 0 6px;padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.92rem;line-height:1.45}
+.toast b{background:var(--hl);color:#1e2a4a;padding:0 4px;border-radius:4px}
+.overlay{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 84%,transparent);display:flex;align-items:center;justify-content:center;z-index:10;padding:14px;overflow:auto}
+.overlay[hidden]{display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;max-width:400px;width:100%;max-height:calc(100vh - 28px);overflow:auto;margin:auto;box-shadow:0 6px 24px rgba(0,0,0,.12);font-size:.93rem;line-height:1.55}
+.panel h2{margin:0 0 6px;font-size:1.15rem;font-family:"Noto Serif TC",serif}
+.big{display:block;width:100%;margin-top:10px;padding:10px;border:0;border-radius:12px;background:var(--primary);color:var(--on-primary);font-size:1rem;font-weight:700;cursor:pointer}
+.big.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.lv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+.lv button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:6px 0;font-weight:800;cursor:pointer;line-height:1.2}
+.lv button small{display:block;font-weight:400;color:#f59e0b;font-size:.75rem;min-height:1em}
+.lv button:disabled{opacity:.4;cursor:default}
+.res{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:8px 0;font-variant-numeric:tabular-nums}
+.res span:nth-child(even){text-align:right;font-weight:700}
+.stars{color:#f59e0b;letter-spacing:1px}
+.note{font-size:.8rem;color:var(--muted);margin-top:14px;line-height:1.5}
+.story{background:var(--soft);border-radius:10px;padding:8px 10px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>拋物線投石<small>國三二次函數</small></h1>
+    <div><button class="iconbtn" id="menuBtn" type="button">選關</button> <button class="iconbtn" id="themeBtn" type="button">深淺</button></div>
+  </header>
+  <div class="hud">
+    <div class="box"><b id="hLv">1</b><span>第幾關</span></div>
+    <div class="box"><b id="hStone">●●●</b><span>剩下的石頭</span></div>
+    <div class="box"><b id="hSlime">0</b><span>剩下的史萊姆</span></div>
+    <div class="box"><b id="hScore">0</b><span>總分</span></div>
+  </div>
+  <div class="field"><canvas id="cv" width="880" height="560" aria-label="坐標方格紙上的戰場，點或拖曳來放拋物線的頂點"></canvas></div>
+  <div class="aim">
+    <div class="eq" id="eq"></div>
+    <div class="nudge"><button type="button" id="hL" aria-label="頂點往左">←</button><button type="button" id="hR" aria-label="頂點往右">→</button><button type="button" id="kD" aria-label="頂點往下">↓</button><button type="button" id="kU" aria-label="頂點往上">↑</button></div>
+    <button class="fire" type="button" id="fireBtn">投！</button>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div class="note">玩法：在方格紙上點一下（或拖曳），就是放拋物線的<b>頂點</b>；投石機的位置固定，石頭會從投石機出發、經過頂點，再對稱地落下。瞄準線只畫上升的半邊，下降的半邊跟它<b>對稱於對稱軸 x = h</b>，要自己推。一關三顆石頭，用越少越好。電腦可以用方向鍵移動頂點、空白鍵投。<br><a href="/courses/adventure/">回闖關冒險</a></div>
+</div>
+<div class="overlay" id="ov"><div class="panel" id="ovPanel"></div></div>
+
+<script>
+/*ENGINE-START*/
+var PARA = (function () {
+  // 世界坐標：x 0～20、y 0～12，地面 y = 0。walls 是實心的牆或平台：[x1, x2, y1, y2]
+  var LEVELS = [
+    { name: '第一顆石頭', launch: [0, 0], slimes: [[10, 0]], walls: [], story: '史萊姆佔了村口的麥田。投石機在 (0, 0)，最近的一隻站在 (10, 0)。', hint: '石頭落地的地方，會跟投石機對稱於對稱軸。投石機在 x = 0、史萊姆在 x = 10，對稱軸就在正中間。' },
+    { name: '越過城牆', launch: [0, 0], slimes: [[14, 0]], walls: [[4, 5, 0, 5]], story: '牠們在村子外面搭了一道 5 格高的牆。', hint: '牆在 x = 4，對稱軸 x = 7 的話，牆的位置跟 x = 10 對稱。上升那半邊在 x = 10 的高度，就是石頭經過牆時的高度。' },
+    { name: '貼著牆的史萊姆', launch: [0, 0], slimes: [[8, 0]], walls: [[6, 6.6, 0, 5]], story: '這隻躲在牆後面，牆離牠只有兩格。', hint: '牆很靠近落點，所以石頭要丟得很高、很陡。對稱軸 x = 4，牆 x = 6 對稱到 x = 2，看上升半邊在 x = 2 有多高。' },
+    { name: '高台上的哨兵', launch: [0, 0], slimes: [[16, 4]], walls: [[14, 20, 0, 3.5]], story: '一隻史萊姆站在 4 格高的高台上放哨。', hint: '石頭要在下降時剛好經過 (16, 4)。在上升半邊找到高度 4 的那一點，它對稱過去就是石頭在下降時高度 4 的位置。' },
+    { name: '一石二鳥', launch: [0, 0], slimes: [[6, 3], [12, 0]], walls: [[5.5, 6.5, 0, 2.5]], story: '兩隻史萊姆，一隻站在石柱上，一隻在地上。', hint: '一條拋物線可以同時經過兩隻。地上那隻決定對稱軸，再調高度讓石頭經過 (6, 3)。' },
+    { name: '低矮的山洞', launch: [0, 0], slimes: [[12, 0]], walls: [[3, 9, 6.5, 12], [10, 10.6, 0, 2]], story: '山洞的洞頂很低，石頭丟太高會撞到。', hint: '頂點不能超過洞頂，又要飛過 x = 10 那塊石頭。先決定落點，再算最高可以多高。' },
+    { name: '從懸崖丟下去', launch: [0, 4], slimes: [[14, 0]], walls: [[0, 1, 0, 4]], story: '你把投石機推到 4 格高的懸崖上。', hint: '從 (0, 4) 丟出，落回 y = 4 的地方跟懸崖對稱，但史萊姆在更低的 y = 0，要飛得更遠。用 y = a(x − h)² + k 算算看。' },
+    { name: '兩座塔', launch: [0, 0], slimes: [[7, 5], [18, 0]], walls: [[6.5, 7.5, 0, 4.5], [11, 11.6, 0, 6]], story: '兩隻史萊姆分別守著塔頂和塔後面。', hint: '一顆石頭很難兩隻都打到，先想清楚每一顆要打哪一隻。' },
+    { name: '洞穴深處', launch: [0, 2], slimes: [[9, 2], [15, 5]], walls: [[0, 1, 0, 2], [4, 13, 8, 12], [8.5, 9.5, 0, 1.5], [14, 20, 0, 4.5]], story: '最後的巢穴在洞穴裡，洞頂很低，兩隻站在不同高度。', hint: '從 (0, 2) 丟，打 (9, 2) 的話對稱軸在 4.5，但頂點只能放整數格。打高台那隻要算下降時經過 (15, 5)。' },
+    { name: '史萊姆王', launch: [0, 0], slimes: [[18, 0], [10, 6], [6, 0]], walls: [[9.5, 10.5, 0, 5.5], [13, 13.6, 0, 8], [7, 7.6, 0, 3]], story: '史萊姆王帶著兩個衛兵。三隻、三顆石頭，一顆都不能浪費。', hint: '三隻的位置都跟對稱有關：每一隻都能找到一個整數頂點剛好打中。' }
+  ];
+  var HIT = 0.6, R = 0.18;
+  function shape(L, v) { var x0 = L.launch[0], y0 = L.launch[1], h = v[0], k = v[1]; if (h <= x0 || k <= y0) return null; return { h: h, k: k, a: (y0 - k) / ((x0 - h) * (x0 - h)) }; }
+  function y(s, x) { return s.a * (x - s.h) * (x - s.h) + s.k; }
+  // 模擬一顆石頭：回傳路徑、打中哪些史萊姆、停在哪裡
+  function fly(L, v, alive) {
+    var s = shape(L, v); if (!s) return null;
+    var path = [], hits = [], x = L.launch[0], stop = 'out', dx = 0.02;
+    for (; x <= 22; x += dx) {
+      var yy = y(s, x); path.push([x, yy]);
+      if (yy < -0.2) { stop = 'ground'; break; }
+      var blocked = L.walls.some(function (w) { return x + R >= w[0] && x - R <= w[1] && yy + R >= w[2] && yy - R <= w[3]; });
+      if (blocked && x > L.launch[0] + 0.5) { stop = 'wall'; break; }
+      L.slimes.forEach(function (p, i) { if (alive[i] && hits.indexOf(i) < 0 && Math.hypot(p[0] - x, p[1] + 0.45 - yy) < HIT) hits.push(i); });
+    }
+    return { s: s, path: path, hits: hits, stop: stop, end: path[path.length - 1] };
+  }
+  return { LEVELS: LEVELS, shape: shape, y: y, fly: fly, HIT: HIT };
+})();
+if (typeof module !== 'undefined') module.exports = PARA;
+/*ENGINE-END*/
+</script>
+<script>
+(function () {
+  if (typeof document === 'undefined') return;
+  var GAME = 'parabola';
+  var GA = (function () {
+    var id = 'G-MWHJ0MNC15', ok = false;
+    try { ok = localStorage.getItem('zz-consent') === 'granted' && location.hostname === 'wuzongzhan.github.io'; } catch (e) {}
+    if (ok) {
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      gtag('js', new Date()); gtag('config', id);
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(s);
+    }
+    var t0 = Date.now(), sent = false;
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && !sent && ok) { sent = true; gtag('event', 'game_playtime', { game: GAME, seconds: Math.round((Date.now() - t0) / 1000) }); } });
+    return function (name, p) { if (!ok) return; p = p || {}; p.game = GAME; gtag('event', name, p); };
+  })();
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'zz-parabola-v1', SAVE = {};
+  try { SAVE = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(SAVE)); } catch (e) {} }
+  var cv = $('cv'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, U = 40, OX = 40, OY = H - 40;
+  var lvIdx = 0, L = null, v = [5, 6], alive = [], stones = 3, flying = null, total = 0, run = 0, t0 = 0, plays = 0, fx = [], trails = [], busy = false;
+  function X(x) { return OX + x * U; } function Y(y) { return OY - y * U; }
+  function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  function dark() { return document.documentElement.classList.contains('dark'); }
+  function say(h) { $('toast').innerHTML = h; }
+  function frac(n, d) { var g = function (a, b) { return b ? g(b, a % b) : a; }, q = g(Math.abs(n), Math.abs(d)); n /= q; d /= q; if (d < 0) { n = -n; d = -d; } return d === 1 ? String(n) : (n < 0 ? '−' : '') + Math.abs(n) + '/' + d; }
+  function eq() {
+    var s = PARA.shape(L, v);
+    if (!s) { $('eq').innerHTML = '頂點要放在投石機的右上方'; return; }
+    var x0 = L.launch[0], y0 = L.launch[1], num = y0 - v[1], den = (x0 - v[0]) * (x0 - v[0]);
+    $('eq').innerHTML = '頂點 <span class="v">(' + v[0] + ', ' + v[1] + ')</span>　y = ' + frac(num, den) + '(x − ' + v[0] + ')² + ' + v[1];
+  }
+  function slimeDraw(x, y, t, sad) {
+    var px = X(x), py = Y(y), bob = Math.sin(t / 300 + x) * 2;
+    ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.ellipse(px, py - 13 + bob / 2, 15, 13 - bob / 3, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#16a34a'; ctx.beginPath(); ctx.ellipse(px, py - 1, 16, 4, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px - 5, py - 16 + bob / 2, 4, 0, 7); ctx.arc(px + 5, py - 16 + bob / 2, 4, 0, 7); ctx.fill();
+    ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(px - 4, py - 15 + bob / 2, 2, 0, 7); ctx.arc(px + 6, py - 15 + bob / 2, 2, 0, 7); ctx.fill();
+    if (lvIdx === 9 && x === 18) { ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.moveTo(px - 10, py - 24); ctx.lineTo(px - 6, py - 33); ctx.lineTo(px, py - 26); ctx.lineTo(px + 6, py - 33); ctx.lineTo(px + 10, py - 24); ctx.fill(); }
+  }
+  function draw(t) {
+    var dk = dark();
+    ctx.clearRect(0, 0, W, H);
+    // 天空和方格紙
+    var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, dk ? '#111a33' : '#eaf4ff'); g.addColorStop(1, dk ? '#1a2238' : '#fdf8ec'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.lineWidth = 1;
+    for (var i = 0; i <= 20; i++) { ctx.strokeStyle = i % 5 ? (dk ? 'rgba(148,170,230,.10)' : 'rgba(30,64,175,.08)') : (dk ? 'rgba(148,170,230,.22)' : 'rgba(30,64,175,.18)'); ctx.beginPath(); ctx.moveTo(X(i), Y(0)); ctx.lineTo(X(i), Y(12.5)); ctx.stroke(); }
+    for (i = 0; i <= 12; i++) { ctx.strokeStyle = i % 5 ? (dk ? 'rgba(148,170,230,.10)' : 'rgba(30,64,175,.08)') : (dk ? 'rgba(148,170,230,.22)' : 'rgba(30,64,175,.18)'); ctx.beginPath(); ctx.moveTo(X(0), Y(i)); ctx.lineTo(X(20.5), Y(i)); ctx.stroke(); }
+    ctx.fillStyle = css('--muted'); ctx.font = '13px system-ui'; ctx.textAlign = 'center';
+    for (i = 0; i <= 20; i += 2) ctx.fillText(i, X(i), Y(0) + 18);
+    ctx.textAlign = 'right'; for (i = 2; i <= 12; i += 2) ctx.fillText(i, X(0) - 6, Y(i) + 4);
+    // 地面
+    ctx.fillStyle = dk ? '#2b3a2a' : '#bbd59a'; ctx.fillRect(0, Y(0), W, H - Y(0));
+    ctx.fillStyle = dk ? '#3c5236' : '#9bc072'; ctx.fillRect(0, Y(0), W, 6);
+    // 牆和平台（石磚）
+    L.walls.forEach(function (w) {
+      var x1 = X(w[0]), x2 = X(Math.min(w[1], 21)), y1 = Y(w[3]), y2 = Y(w[2]);
+      ctx.fillStyle = dk ? '#5b5f6e' : '#b9a89a'; ctx.fillRect(x1, y1, x2 - x1, y2 - y1);
+      ctx.strokeStyle = dk ? '#3d404c' : '#8f7f72'; ctx.lineWidth = 1;
+      for (var yy = y1; yy < y2; yy += 14) { ctx.beginPath(); ctx.moveTo(x1, yy); ctx.lineTo(x2, yy); ctx.stroke(); var off = ((yy - y1) / 14) % 2 ? 0 : 14; for (var xx = x1 + off; xx < x2; xx += 28) { ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx, Math.min(yy + 14, y2)); ctx.stroke(); } }
+    });
+    // 投石機
+    var lx = X(L.launch[0]), ly = Y(L.launch[1]);
+    ctx.fillStyle = '#8b5a2b'; ctx.fillRect(lx - 14, ly - 8, 30, 8); ctx.strokeStyle = '#6b3f1d'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(lx, ly - 6); ctx.lineTo(lx + 14, ly - 26); ctx.stroke();
+    ctx.fillStyle = '#4b5563'; ctx.beginPath(); ctx.arc(lx + 15, ly - 28, 6, 0, 7); ctx.fill();
+    // 史萊姆
+    L.slimes.forEach(function (p, i) { if (alive[i]) slimeDraw(p[0], p[1], t); });
+    // 之前的軌跡（淡淡的）
+    trails.forEach(function (tr) { ctx.strokeStyle = dk ? 'rgba(255,214,107,.25)' : 'rgba(180,83,9,.22)'; ctx.lineWidth = 2; ctx.setLineDash([3, 5]); ctx.beginPath(); tr.forEach(function (p, j) { if (j % 5) return; j ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1])); }); ctx.stroke(); ctx.setLineDash([]); });
+    // 瞄準：上升半邊＋頂點＋對稱軸
+    var s = PARA.shape(L, v);
+    if (s && !flying) {
+      ctx.strokeStyle = dk ? 'rgba(157,180,255,.45)' : 'rgba(29,78,216,.3)'; ctx.setLineDash([6, 6]); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(X(v[0]), Y(0)); ctx.lineTo(X(v[0]), Y(12.5)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = css('--primary'); ctx.font = '12px system-ui'; ctx.textAlign = 'left'; ctx.fillText('x = ' + v[0], X(v[0]) + 4, Y(12.2));
+      ctx.strokeStyle = css('--bad'); ctx.lineWidth = 3; ctx.setLineDash([9, 6]); ctx.beginPath();
+      for (var x = L.launch[0]; x <= v[0] + 1e-9; x += 0.05) { var yy2 = PARA.y(s, x); x === L.launch[0] ? ctx.moveTo(X(x), Y(yy2)) : ctx.lineTo(X(x), Y(yy2)); }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.fillStyle = css('--bad'); ctx.beginPath(); ctx.arc(X(v[0]), Y(v[1]), 7, 0, 7); ctx.fill();
+    ctx.fillStyle = css('--ink'); ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'center'; ctx.fillText('(' + v[0] + ', ' + v[1] + ')', X(v[0]), Y(v[1]) - 12);
+    // 飛行中的石頭
+    if (flying) {
+      var P = flying.r.path, n = Math.min(P.length - 1, Math.floor(flying.i));
+      ctx.strokeStyle = dk ? '#ffd66b' : '#b45309'; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (var j = 0; j <= n; j += 3) j ? ctx.lineTo(X(P[j][0]), Y(P[j][1])) : ctx.moveTo(X(P[j][0]), Y(P[j][1])); ctx.stroke();
+      ctx.fillStyle = '#4b5563'; ctx.beginPath(); ctx.arc(X(P[n][0]), Y(P[n][1]), 7, 0, 7); ctx.fill();
+    }
+    fx = fx.filter(function (f) { return t - f.t < 900; });
+    fx.forEach(function (f) { var a = 1 - (t - f.t) / 900; ctx.globalAlpha = a; ctx.fillStyle = f.c; ctx.font = 'bold 20px system-ui'; ctx.textAlign = 'center'; ctx.fillText(f.text, X(f.x), Y(f.y) - 30 - (1 - a) * 30); ctx.globalAlpha = 1;
+      if (f.burst) for (var q = 0; q < 8; q++) { var ang = q * Math.PI / 4, rr = (1 - a) * 30; ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(X(f.x) + Math.cos(ang) * rr, Y(f.y) - 12 + Math.sin(ang) * rr, 4 * a, 0, 7); ctx.fill(); } });
+  }
+  function hud() {
+    $('hLv').textContent = lvIdx + 1; $('hStone').textContent = '●'.repeat(stones) + '○'.repeat(3 - stones);
+    $('hSlime').textContent = alive.filter(Boolean).length; $('hScore').textContent = total; $('fireBtn').disabled = !!flying || busy;
+  }
+  function loop(t) {
+    if (flying) {
+      flying.i += 6;
+      var P = flying.r.path, n = Math.floor(flying.i);
+      flying.r.hits.forEach(function (i) { var p = L.slimes[i]; if (!flying.done[i] && P[Math.min(n, P.length - 1)][0] >= p[0] - 0.3) { flying.done[i] = 1; alive[i] = false; fx.push({ x: p[0], y: p[1], text: '啵！', c: '#16a34a', t: t, burst: true }); hud(); } });
+      if (n >= P.length - 1) { var r = flying.r; flying = null; landed(r, t); }
+    }
+    draw(t); requestAnimationFrame(loop);
+  }
+  function landed(r, t) {
+    trails.push(r.path); if (trails.length > 3) trails.shift();
+    var e = r.end;
+    if (!r.hits.length) fx.push({ x: e[0], y: Math.max(0, e[1]), text: r.stop === 'wall' ? '咚！' : '噗…', c: css('--muted'), t: t });
+    var left = alive.filter(Boolean).length;
+    if (!left) { setTimeout(clear, 600); return; }
+    if (!stones) { setTimeout(fail, 700); return; }
+    if (r.hits.length) say('打中 ' + r.hits.length + ' 隻！還剩 ' + left + ' 隻。');
+    else if (r.stop === 'wall') {
+      var wx = nearestWall(e[0]), m = 2 * v[0] - wx;
+      if (wx <= v[0]) say('石頭在上升的時候就撞到 x = ' + wx + ' 的東西了，頂點要再高一點，或往別的地方放。');
+      else if (m > L.launch[0]) say('石頭撞到 x = ' + wx + ' 的牆。它跟上升半邊的 x = ' + m + ' 對稱，看看上升半邊在 x = ' + m + ' 有沒有比牆高。');
+      else say('石頭撞到 x = ' + wx + ' 的牆。對稱軸離牆太遠了，石頭飛到牆那邊時已經掉得很低。');
+    }
+    else say('沒打中，石頭落在 x ≈ ' + Math.round(e[0] * 10) / 10 + '。落點跟投石機對稱於 x = ' + v[0] + '，想打 x = ' + nearestSlime() + ' 的話對稱軸要放哪？');
+    busy = false; hud();
+  }
+  function nearestWall(x) { var b = null, d = 99; L.walls.forEach(function (w) { var c = Math.abs(w[0] - x); if (c < d) { d = c; b = w[0]; } }); return b; }
+  function nearestSlime() { var s = L.slimes.filter(function (p, i) { return alive[i]; })[0]; return s ? s[0] : '?'; }
+  function fire() {
+    if (flying || busy || !stones) return;
+    var r = PARA.fly(L, v, alive);
+    if (!r) { say('頂點要放在投石機的<b>右上方</b>，石頭才會往右飛。'); return; }
+    stones--; busy = true; flying = { r: r, i: 0, done: {} }; hud();
+  }
+  function startLevel(i) {
+    plays++; GA(plays > 1 ? 'game_replay' : 'game_start', { level: i + 1 });
+    lvIdx = i; L = PARA.LEVELS[i]; alive = L.slimes.map(function () { return true; }); stones = 3; trails = []; flying = null; busy = false;
+    v = [L.launch[0] + 4, L.launch[1] + 5]; t0 = Date.now(); $('ov').hidden = true;
+    eq(); hud(); say('<b>' + L.name + '</b>：' + L.story);
+  }
+  function clear() {
+    var used = 3 - stones, st = used === 1 ? 3 : used === 2 ? 2 : 1, secs = (Date.now() - t0) / 1000;
+    run = used === 1 ? run + 1 : 0;
+    var gain = 300 + 150 * stones + Math.max(0, Math.round(100 - secs * 2)) + (run > 1 ? 50 * (run - 1) : 0);
+    total += gain;
+    SAVE.lv = SAVE.lv || {}; var p = SAVE.lv[lvIdx] || { stars: 0, best: 0 }; SAVE.lv[lvIdx] = { stars: Math.max(p.stars, st), best: Math.max(p.best, gain) };
+    SAVE.total = Math.max(SAVE.total || 0, total); save(); hud();
+    GA('game_end', { level: lvIdx + 1, stars: st, score: gain });
+    var h = '<h2>' + L.name + '：通過！</h2><div class="stars" style="font-size:1.6rem">' + '★★★'.slice(0, st) + '<span style="color:var(--line)">' + '★★★'.slice(st) + '</span></div>' +
+      '<div class="res"><span>用了幾顆石頭</span><span>' + used + '</span><span>時間</span><span>' + Math.round(secs) + ' 秒</span>' + (run > 1 ? '<span>連續一顆就過</span><span>' + run + ' 關</span>' : '') + '<span>這關得分</span><span>+' + gain + '</span><span>這一趟總分</span><span>' + total + '</span></div>';
+    if (used > 1) h += '<div class="story">' + L.hint + '</div>';
+    if (lvIdx + 1 < PARA.LEVELS.length) h += '<button class="big" id="nx" type="button">下一關：' + PARA.LEVELS[lvIdx + 1].name + '</button>';
+    else h += '<div class="story">史萊姆王被打飛到山的另一頭，山谷村又是你們的了！</div>';
+    h += '<button class="big alt" id="rp" type="button">重玩這關</button><button class="big alt" id="mn" type="button">選關</button>';
+    $('ovPanel').innerHTML = h; $('ov').hidden = false;
+    if ($('nx')) $('nx').onclick = function () { startLevel(lvIdx + 1); };
+    $('rp').onclick = function () { startLevel(lvIdx); }; $('mn').onclick = menu;
+  }
+  function fail() {
+    run = 0; GA('game_end', { level: lvIdx + 1, stars: 0 });
+    var h = '<h2>石頭用完了</h2><div class="story">' + L.hint + '</div><button class="big" id="rp" type="button">再試一次</button><button class="big alt" id="mn" type="button">選關</button>';
+    $('ovPanel').innerHTML = h; $('ov').hidden = false;
+    $('rp').onclick = function () { startLevel(lvIdx); }; $('mn').onclick = menu;
+  }
+  function menu() {
+    var h = '<h2>拋物線投石</h2><div class="story">山谷村被一群史萊姆佔領了。村長把村裡唯一的投石機交給你：<b>它丟出的石頭，一定走一條拋物線</b>。你只能決定這條拋物線的頂點在哪裡。</div>' +
+      '<div>瞄準時只看得到上升的半邊，下降的半邊要靠<b>對稱</b>自己推。一關三顆石頭，越少、越快，分數越高。</div><div class="lv">';
+    PARA.LEVELS.forEach(function (lv, i) {
+      var s = SAVE.lv && SAVE.lv[i], open = i === 0 || (SAVE.lv && SAVE.lv[i - 1]);
+      h += '<button type="button" data-i="' + i + '"' + (open ? '' : ' disabled') + '>' + (i + 1) + '<small>' + (s ? '★★★'.slice(0, s.stars) : '') + '</small></button>';
+    });
+    h += '</div><div class="res"><span>最高總分</span><span>' + (SAVE.total || 0) + '</span></div><div class="note">紀錄存在這台裝置上。每一關的地形固定，可以重玩拿三顆星。</div>';
+    if (L && alive.some(Boolean)) h += '<button class="big alt" id="rs" type="button">繼續</button>';
+    $('ovPanel').innerHTML = h; $('ov').hidden = false;
+    $('ovPanel').querySelectorAll('.lv button').forEach(function (b) { b.onclick = function () { if (!b.disabled) { total = 0; run = 0; startLevel(+b.getAttribute('data-i')); } }; });
+    if ($('rs')) $('rs').onclick = function () { $('ov').hidden = true; };
+  }
+  function setV(h, k) { v = [Math.max(L.launch[0] + 1, Math.min(20, h)), Math.max(L.launch[1] + 1, Math.min(12, k))]; eq(); }
+  function fromEvent(e) { var r = cv.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * W, py = (e.clientY - r.top) / r.height * H; return [Math.round((px - OX) / U), Math.round((OY - py) / U)]; }
+  var dragging = false;
+  cv.addEventListener('pointerdown', function (e) { if (flying || !L) return; dragging = true; cv.setPointerCapture(e.pointerId); var p = fromEvent(e); setV(p[0], p[1]); });
+  cv.addEventListener('pointermove', function (e) { if (!dragging) return; var p = fromEvent(e); setV(p[0], p[1]); });
+  cv.addEventListener('pointerup', function () { dragging = false; });
+  $('hL').onclick = function () { setV(v[0] - 1, v[1]); }; $('hR').onclick = function () { setV(v[0] + 1, v[1]); };
+  $('kD').onclick = function () { setV(v[0], v[1] - 1); }; $('kU').onclick = function () { setV(v[0], v[1] + 1); };
+  $('fireBtn').onclick = fire;
+  document.addEventListener('keydown', function (e) {
+    if (!$('ov').hidden || !L) return;
+    var m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+    if (m) { setV(v[0] + m[0], v[1] + m[1]); e.preventDefault(); } else if (e.key === ' ' || e.key === 'Enter') { fire(); e.preventDefault(); }
+  });
+  $('menuBtn').onclick = menu;
+  $('themeBtn').onclick = function () { var d = !dark(); document.documentElement.classList.toggle('dark', d); try { localStorage.setItem('wc-color-theme', d ? 'dark' : 'light'); } catch (e) {} };
+  L = PARA.LEVELS[0]; alive = L.slimes.map(function () { return true; }); eq();
+  requestAnimationFrame(loop); menu();
+})();
+</script>
+</body>
+</html>

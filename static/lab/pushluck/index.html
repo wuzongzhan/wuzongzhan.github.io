@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="見好就收：你是礦坑裡的挖金礦工，每擲一次骰子就多挖一點金子，擲到坍方就這一趟全部泡湯。每一擲都要決定再挖還是收工，跟對手比誰先存到目標。適合高二機率與期望值。">
+<title>見好就收：挖金礦的期望值對決｜數學腦開發中</title>
+<meta name="claude:search" content="見好就收是一個擲骰冒險（push your luck）遊戲：每回合一直擲骰子累積這一趟挖到的金子，擲到坍方的面這一趟就歸零，隨時可以收工把金子存進金庫。跟膽小鼠、莽撞熊、精算狐等對手輪流挖，先存到目標的人贏。每座礦坑的骰子不一樣（兩個坍方面、兩顆骰子、加倍面），要算期望值才知道什麼時候該收手。適合高二機率與期望值。">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('wc-color-theme');}catch(e){}
+var dark=t?t==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+if(dark)document.documentElement.classList.add('dark');
+var R=document.documentElement;function sync(){var v=R.getAttribute('data-theme');if(v==='dark')R.classList.add('dark');else if(v==='light')R.classList.remove('dark');}sync();new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['data-theme']});})();
+</script>
+<style>
+:root{--bg:#fbf8f0;--grid:rgba(30,64,175,.07);--card:#fff;--soft:#f3eee2;--line:#e2dac8;--ink:#1e2a4a;--muted:#56607a;
+--primary:#1d4ed8;--on-primary:#fff;--hl:#fde68a;--good:#16a34a;--bad:#dc2626;--gold:#d97706;--rock:#78716c;--cave:#efe6d6;--shadow:0 2px 0 rgba(30,42,74,.18)}
+html.dark{--bg:#0e1322;--grid:rgba(148,170,230,.05);--card:#161d30;--soft:#1c2439;--line:#2b3550;--ink:#e9edf6;--muted:#a3aec6;
+--primary:#9db4ff;--on-primary:#0b1020;--hl:#ffd66b;--good:#5bd38a;--bad:#ff7b7b;--gold:#fbbf24;--rock:#a8a29e;--cave:#1f2638;--shadow:0 2px 0 rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:12px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.4rem;margin:4px 0}
+h1 small{font-size:.75rem;color:var(--muted);font-weight:400;margin-left:6px}
+a{color:var(--primary)}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:.85rem;cursor:pointer}
+.race{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:10px 0}
+.race .row{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:.9rem}
+.race .row .nm{width:5.5em;white-space:nowrap}
+.race .track{flex:1;height:16px;background:var(--soft);border:1px solid var(--line);border-radius:8px;overflow:hidden;position:relative}
+.race .track i{display:block;height:100%;transition:width .4s}
+.race .track .pend{position:absolute;top:0;height:100%;background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--gold) 55%,transparent) 0 6px,transparent 6px 12px)}
+.race .row b{width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+.mine{position:relative;background:var(--cave);border:1px solid var(--line);border-radius:16px;padding:14px 12px;min-height:250px;overflow:hidden;text-align:center}
+.mine.shake{animation:shake .5s}
+@keyframes shake{20%{transform:translate(-6px,2px)}40%{transform:translate(6px,-2px)}60%{transform:translate(-4px,1px)}80%{transform:translate(3px,0)}}
+.who{font-size:.9rem;color:var(--muted)}
+.dicebox{display:flex;justify-content:center;gap:12px;margin:12px 0}
+.die{width:78px;height:78px;border-radius:16px;background:var(--card);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:2.1rem;font-weight:900;box-shadow:0 4px 0 color-mix(in srgb,var(--ink) 35%,transparent);font-variant-numeric:tabular-nums}
+.die.roll{animation:roll .45s linear}
+@keyframes roll{0%{transform:rotate(0) scale(.9)}50%{transform:rotate(180deg) scale(1.1)}100%{transform:rotate(360deg) scale(1)}}
+.die.bust{background:var(--bad);color:#fff;border-color:var(--bad)}
+.die.mult{background:var(--gold);color:#fff;border-color:var(--gold)}
+.cart{font-size:1.05rem;margin-top:6px}
+.cart b{font-size:2rem;color:var(--gold);font-variant-numeric:tabular-nums;display:block;line-height:1.1}
+.coins{min-height:30px;font-size:1.1rem;letter-spacing:-3px;line-height:1}
+.faces{display:flex;justify-content:center;gap:5px;margin-top:10px;flex-wrap:wrap}
+.faces span{width:30px;height:30px;border-radius:7px;background:var(--card);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800}
+.faces span.b{background:color-mix(in srgb,var(--bad) 22%,var(--card))}
+.faces span.m{background:color-mix(in srgb,var(--gold) 28%,var(--card))}
+.faces .lab{width:100%;font-size:.75rem;color:var(--muted);margin-bottom:2px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.acts button{border:0;border-radius:14px;padding:14px 0;font-size:1.1rem;font-weight:800;cursor:pointer}
+.acts .dig{background:var(--gold);color:#fff}
+.acts .bank{background:var(--good);color:#fff}
+.acts button:disabled{opacity:.35;cursor:default}
+.boom{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;font-weight:900;color:var(--bad);pointer-events:none;animation:boom .9s ease-out forwards}
+@keyframes boom{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.4)}}
+.toast{min-height:44px;margin:10px 0 6px;padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.92rem;line-height:1.45}
+.toast b{background:var(--hl);color:#1e2a4a;padding:0 4px;border-radius:4px}
+.overlay{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 84%,transparent);display:flex;align-items:center;justify-content:center;z-index:10;padding:14px;overflow:auto}
+.overlay[hidden]{display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;max-width:400px;width:100%;max-height:calc(100vh - 28px);overflow:auto;margin:auto;box-shadow:0 6px 24px rgba(0,0,0,.12);font-size:.93rem;line-height:1.55}
+.panel h2{margin:0 0 6px;font-size:1.15rem;font-family:"Noto Serif TC",serif}
+.big{display:block;width:100%;margin-top:10px;padding:10px;border:0;border-radius:12px;background:var(--primary);color:var(--on-primary);font-size:1rem;font-weight:700;cursor:pointer}
+.big.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.mrow{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.mrow>div{flex:1}.mrow small{color:var(--muted)}
+.mrow button{border:1px solid var(--line);background:var(--primary);color:var(--on-primary);border-radius:10px;padding:6px 12px;font-weight:700;cursor:pointer}
+.mrow.locked{opacity:.5}.mrow.locked button{background:var(--soft);color:var(--muted);cursor:default}
+.stars{color:#f59e0b;letter-spacing:1px}
+.res{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:8px 0;font-variant-numeric:tabular-nums}
+.res span:nth-child(even){text-align:right;font-weight:700}
+.bars{margin:8px 0}
+.bars div{display:flex;align-items:center;gap:6px;font-size:.8rem;margin:2px 0}
+.bars i{display:block;height:12px;background:var(--gold);border-radius:3px}
+.bars i.over{background:var(--bad)}
+.note{font-size:.8rem;color:var(--muted);margin-top:14px;line-height:1.5}
+.story{background:var(--soft);border-radius:10px;padding:8px 10px;margin:6px 0}
+@media (prefers-reduced-motion:reduce){.die.roll,.mine.shake,.boom{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>見好就收<small>挖金礦機率對決</small></h1>
+    <div><button class="iconbtn" id="menuBtn" type="button">選礦坑</button> <button class="iconbtn" id="themeBtn" type="button">深淺</button></div>
+  </header>
+  <div class="race" id="race"></div>
+  <div class="mine" id="mine">
+    <div class="who" id="who"></div>
+    <div class="dicebox" id="dice"></div>
+    <div class="cart">這一趟挖到<b id="haul">0</b></div>
+    <div class="coins" id="coins"></div>
+    <div class="faces" id="faces"></div>
+  </div>
+  <div class="acts"><button class="dig" type="button" id="digBtn">再挖一次</button><button class="bank" type="button" id="bankBtn">收工，存起來</button></div>
+  <div class="toast" id="toast"></div>
+  <div class="note">玩法：輪到你的時候一直按「再挖一次」，擲出的點數就是挖到的金子，會先放在礦車裡。擲到 💥 坍方，這一趟礦車裡的金子全沒了，換對手挖。按「收工」才會把礦車裡的金子存進金庫。誰先存到目標誰贏。<br>想贏，就要算：再擲一次，<b>平均能多挖幾塊</b>，跟<b>坍方會丟掉幾塊</b>比，哪個大？這就是期望值。<a href="/courses/adventure/">回闖關冒險</a></div>
+</div>
+<div class="overlay" id="ov"><div class="panel" id="ovPanel"></div></div>
+
+<script>
+/*ENGINE-START*/
+var LUCK = (function () {
+  // 骰子的面：數字＝挖到的金子；'B'＝坍方；'X2'＝這一趟加倍
+  var MINES = [
+    { name: '新手礦坑', faces: ['B', 2, 3, 4, 5, 6], dice: 1, target: 60, rival: { name: '膽小鼠', icon: '🐭', stop: 8, talk: '我挖到 8 塊就收工，安全第一。' },
+      story: '老礦工說：骰子六個面，只有一面是坍方。膽小鼠每次挖一點點就跑，你要比牠先存到 60 塊。' },
+    { name: '鬆動的礦坑', faces: ['B', 'B', 2, 3, 5, 6], dice: 1, target: 50, rival: { name: '莽撞熊', icon: '🐻', stop: 25, talk: '不挖到 25 塊我不走！' },
+      story: '這座礦坑的岩壁鬆了，骰子有兩面會坍方。莽撞熊還是一樣不挖到 25 塊不走。' },
+    { name: '雙鎬礦坑', faces: ['B', 2, 3, 4, 5, 6], dice: 2, target: 80, rival: { name: '謹慎狐', icon: '🦊', stop: 12, talk: '兩顆骰子好危險，我挖到 12 塊就收。' },
+      story: '這裡一次擲兩顆骰子，兩顆加起來是挖到的金子；但只要有一顆坍方，這一趟就泡湯。謹慎狐挖到 12 塊就收，牠收得太早了嗎？' },
+    { name: '金礦脈', faces: ['B', 1, 2, 3, 'X2', 6], dice: 1, target: 60, rival: { name: '穩健兔', icon: '🐰', stop: 12, talk: '不管哪座礦坑，我都挖到 12 塊就收工。' },
+      story: '金礦脈裡有一面是「×2」，礦車裡的金子會直接加倍，坍方只有一面。礦車越滿，×2 越值錢，該收手的點還一樣嗎？' },
+    { name: '礦坑之王', faces: ['B', 1, 2, 3, 4, 'X2'], dice: 1, target: 70, rival: { name: '礦坑老鼠王', icon: '👑', stop: 'smart', talk: '我會看比分決定要不要冒險。' },
+      story: '最後的對手是礦坑老鼠王，牠會看比分調整要不要冒險。你也要學會：落後的時候，該多冒一點險嗎？' }
+  ];
+  function rng(seed) { var s = seed >>> 0 || 1; return function () { s = (Math.imul(s, 1103515245) + 12345) >>> 0; return (s >>> 8) / 16777216; }; }
+  function Game(mi, seed) {
+    var M = MINES[mi];
+    return { mi: mi, M: M, r: rng(seed || (mi + 1) * 8191 + 3), bank: [0, 0], haul: 0, turn: 0, rolls: 0, turns: [0, 0], busts: [0, 0], stopsAt: [], streak: 0, bestStreak: 0, over: false, winner: -1, last: null };
+  }
+  function rollOnce(G) {
+    var out = []; for (var i = 0; i < G.M.dice; i++) out.push(G.M.faces[Math.floor(G.r() * 6)]);
+    G.rolls++;
+    var bust = out.indexOf('B') >= 0;
+    if (bust) { G.last = { faces: out, bust: true, lost: G.haul }; G.busts[G.turn]++; if (G.turn === 0) G.streak = 0; G.haul = 0; endTurn(G); return G.last; }
+    var add = 0, mult = 1; out.forEach(function (f) { if (f === 'X2') mult *= 2; else add += f; });
+    var before = G.haul; G.haul = (G.haul + add) * mult;
+    G.last = { faces: out, bust: false, gain: G.haul - before };
+    return G.last;
+  }
+  function bank(G) {
+    if (G.turn === 0) { G.stopsAt.push(G.haul); if (G.haul > 0) { G.streak++; G.bestStreak = Math.max(G.bestStreak, G.streak); } }
+    G.bank[G.turn] += G.haul; G.haul = 0;
+    if (G.bank[G.turn] >= G.M.target) { G.over = true; G.winner = G.turn; return; }
+    endTurn(G);
+  }
+  function endTurn(G) { G.turns[G.turn]++; G.turn = 1 - G.turn; G.haul = 0; }
+  // 對手要不要再挖
+  function rivalWants(G) {
+    var R = G.M.rival, me = G.bank[1], you = G.bank[0], need = G.M.target - me;
+    if (G.haul >= need) return false;
+    var stop = R.stop;
+    if (stop === 'smart') { stop = 12; var diff = you - me; if (diff > 20) stop = 22; else if (diff < -20) stop = 8; if (G.M.target - you <= 12) stop = need; }
+    return G.haul < stop;
+  }
+  return { MINES: MINES, Game: Game, roll: rollOnce, bank: bank, rivalWants: rivalWants };
+})();
+if (typeof module !== 'undefined') module.exports = LUCK;
+/*ENGINE-END*/
+</script>
+<script>
+(function () {
+  if (typeof document === 'undefined') return;
+  var GAME = 'pushluck';
+  var GA = (function () {
+    var id = 'G-MWHJ0MNC15', ok = false;
+    try { ok = localStorage.getItem('zz-consent') === 'granted' && location.hostname === 'wuzongzhan.github.io'; } catch (e) {}
+    if (ok) {
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      gtag('js', new Date()); gtag('config', id);
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(s);
+    }
+    var t0 = Date.now(), sent = false;
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && !sent && ok) { sent = true; gtag('event', 'game_playtime', { game: GAME, seconds: Math.round((Date.now() - t0) / 1000) }); } });
+    return function (name, p) { if (!ok) return; p = p || {}; p.game = GAME; gtag('event', name, p); };
+  })();
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'zz-pushluck-v1', SAVE = {};
+  try { SAVE = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(SAVE)); } catch (e) {} }
+  var G = null, busy = false, plays = 0, t0 = 0;
+  function face(f) { return f === 'B' ? '💥' : f === 'X2' ? '×2' : f; }
+  function say(h) { $('toast').innerHTML = h; }
+  function race() {
+    var M = G.M, h = '';
+    [['你', '⛏️', 0], [M.rival.name, M.rival.icon, 1]].forEach(function (p) {
+      var i = p[2], pct = Math.min(100, 100 * G.bank[i] / M.target), pend = G.turn === i ? Math.min(100 - pct, 100 * G.haul / M.target) : 0;
+      h += '<div class="row"><span class="nm">' + p[1] + ' ' + p[0] + '</span><span class="track"><i style="width:' + pct + '%;background:' + (i ? 'var(--rock)' : 'var(--gold)') + '"></i><span class="pend" style="left:' + pct + '%;width:' + pend + '%"></span></span><b>' + G.bank[i] + '</b></div>';
+    });
+    $('race').innerHTML = h + '<div class="who" style="text-align:right">先存到 <b>' + M.target + '</b> 塊的人贏</div>';
+  }
+  function view(dice) {
+    $('haul').textContent = G.haul;
+    $('coins').textContent = '🪙'.repeat(Math.min(40, Math.ceil(G.haul / 2)));
+    $('who').innerHTML = G.over ? '' : G.turn === 0 ? '輪到<b>你</b>挖' : '輪到 ' + G.M.rival.icon + ' <b>' + G.M.rival.name + '</b> 挖';
+    if (dice) $('dice').innerHTML = dice.map(function (f) { return '<div class="die roll' + (f === 'B' ? ' bust' : f === 'X2' ? ' mult' : '') + '">' + face(f) + '</div>'; }).join('');
+    $('digBtn').disabled = $('bankBtn').disabled = busy || G.over || G.turn !== 0;
+    $('bankBtn').disabled = $('bankBtn').disabled || G.haul === 0;
+    race();
+  }
+  function facesStrip() {
+    var M = G.M;
+    $('faces').innerHTML = '<span class="lab">這座礦坑的骰子' + (M.dice > 1 ? '（一次擲 ' + M.dice + ' 顆，有一顆 💥 就坍方）' : '') + '</span>' +
+      M.faces.map(function (f) { return '<span class="' + (f === 'B' ? 'b' : f === 'X2' ? 'm' : '') + '">' + face(f) + '</span>'; }).join('');
+  }
+  function boom() {
+    var m = $('mine'); m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake');
+    var b = document.createElement('div'); b.className = 'boom'; b.textContent = '轟！坍方'; m.appendChild(b); setTimeout(function () { b.remove(); }, 900);
+  }
+  function dig() {
+    if (busy || G.over || G.turn !== 0) return;
+    var r = LUCK.roll(G); busy = true; view(r.faces);
+    setTimeout(function () {
+      busy = false;
+      if (r.bust) { boom(); say('💥 坍方！礦車裡的 <b>' + r.lost + '</b> 塊金子全沒了。'); view(); setTimeout(rivalTurn, 1100); }
+      else { say('挖到 ' + r.gain + ' 塊，礦車裡有 <b>' + G.haul + '</b> 塊。再挖，還是收工？'); view(); }
+    }, 460);
+  }
+  function bankIt() {
+    if (busy || G.over || G.turn !== 0 || !G.haul) return;
+    var h = G.haul; LUCK.bank(G); say('收工！把 ' + h + ' 塊存進金庫。'); view();
+    if (G.over) return end(); setTimeout(rivalTurn, 700);
+  }
+  function rivalTurn() {
+    if (G.over || G.turn !== 1) { view(); return; }
+    busy = true; view([]);
+    say(G.M.rival.icon + ' ' + G.M.rival.name + '：「' + G.M.rival.talk + '」');
+    (function step() {
+      if (!LUCK.rivalWants(G)) {
+        var h = G.haul; LUCK.bank(G); busy = false; view();
+        say(G.M.rival.icon + ' ' + G.M.rival.name + ' 收工，存了 ' + h + ' 塊。輪到你。');
+        if (G.over) return end(); return;
+      }
+      var r = LUCK.roll(G); view(r.faces);
+      setTimeout(function () {
+        if (r.bust) { boom(); busy = false; view(); say(G.M.rival.icon + ' ' + G.M.rival.name + ' 挖到坍方，' + r.lost + ' 塊全沒了！輪到你。'); return; }
+        view(); setTimeout(step, 420);
+      }, 520);
+    })();
+  }
+  function end() {
+    busy = false; view();
+    var M = G.M, win = G.winner === 0, secs = (Date.now() - t0) / 1000, margin = G.bank[0] - G.bank[1];
+    var score = win ? 500 + 5 * Math.max(0, margin) + Math.max(0, 200 - 10 * G.turns[0]) + 20 * G.bestStreak : 0;
+    var st = !win ? 0 : margin >= M.target * 0.5 ? 3 : margin >= M.target * 0.2 ? 2 : 1;
+    SAVE.m = SAVE.m || {}; var p = SAVE.m[G.mi] || { best: 0, stars: 0, wins: 0 };
+    SAVE.m[G.mi] = { best: Math.max(p.best, score), stars: Math.max(p.stars, st), wins: p.wins + (win ? 1 : 0) }; save();
+    GA('game_end', { level: G.mi + 1, score: score, won: win ? 1 : 0 });
+    // 每一次收工時礦車裡有多少：畫成長條，對照這座礦坑的平衡點
+    var be = breakEven(M), h = '<h2>' + (win ? '你贏了！' : M.rival.name + ' 先存到了…') + '</h2>';
+    if (win) h += '<div class="stars" style="font-size:1.6rem">' + '★★★'.slice(0, st) + '<span style="color:var(--line)">' + '★★★'.slice(st) + '</span></div>';
+    h += '<div class="res"><span>金庫</span><span>你 ' + G.bank[0] + '：' + G.bank[1] + ' ' + M.rival.name + '</span><span>你挖了幾趟</span><span>' + G.turns[0] + '（坍方 ' + G.busts[0] + ' 次）</span><span>連續成功收工</span><span>' + G.bestStreak + ' 次</span>' + (win ? '<span>得分</span><span>' + score + '</span>' : '') + '<span>這座礦坑最佳</span><span>' + SAVE.m[G.mi].best + '</span></div>';
+    if (G.stopsAt.length) {
+      h += '<div>你每次收工時礦車裡有幾塊：</div><div class="bars">' + G.stopsAt.slice(-8).map(function (s) { return '<div><span style="width:2.2em;text-align:right">' + s + '</span><i style="width:' + Math.min(220, s * 4) + 'px"></i></div>'; }).join('') + '</div>';
+    }
+    h += '<div class="story">' + be + '</div>';
+    h += '<button class="big" id="again" type="button">再挑戰一次</button>';
+    if (win && G.mi + 1 < LUCK.MINES.length) h += '<button class="big alt" id="next" type="button">下一座：' + LUCK.MINES[G.mi + 1].name + '</button>';
+    h += '<button class="big alt" id="mn" type="button">選礦坑</button>';
+    $('ovPanel').innerHTML = h; $('ov').hidden = false;
+    $('again').onclick = function () { start(G.mi); }; if ($('next')) $('next').onclick = function () { start(G.mi + 1); }; $('mn').onclick = menu;
+  }
+  // 算給玩家看：礦車裡有 t 塊時，再擲一次的期望值
+  function breakEven(M) {
+    if (M.dice === 1 && M.faces.indexOf('X2') < 0) {
+      var b = M.faces.filter(function (f) { return f === 'B'; }).length, sum = M.faces.reduce(function (a, f) { return a + (typeof f === 'number' ? f : 0); }, 0);
+      var t = sum / b;
+      return '算一算：再擲一次，平均多挖 ' + sum + '/6 塊；但有 ' + b + '/6 的機率丟掉礦車裡全部 t 塊。<br>' + sum + '/6 ＞ ' + b + '/6 × t，也就是 t ＜ ' + Math.round(t * 10) / 10 + ' 的時候，再擲比較划算；超過就該收工。';
+    }
+    if (M.dice === 2) return '兩顆骰子：不坍方的機率是 (5/6)² = 25/36。不坍方時平均挖 2 × 4 = 8 塊，所以再擲平均多挖 25/36 × 8 ≈ 5.6 塊，坍方機率 11/36 會丟掉 t 塊。<br>5.6 ＞ 11/36 × t，也就是 t ＜ 約 18 塊時再擲划算。';
+    return '有「×2」的時候，礦車越滿，×2 帶來的好處越大，但坍方丟掉的也越多。寫出期望值：再擲一次的平均變化 ＝ Σ（每一面的機率 ×（擲到它之後的金子 − 現在的金子））。算算看 t 等於多少時剛好是 0。';
+  }
+  function start(mi) {
+    plays++; GA(plays > 1 ? 'game_replay' : 'game_start', { level: mi + 1 });
+    G = LUCK.Game(mi, Date.now() % 100000 + 1); busy = false; t0 = Date.now(); $('ov').hidden = true;
+    facesStrip(); $('dice').innerHTML = '<div class="die">⛏️</div>'; view();
+    say('<b>' + G.M.name + '</b>：' + G.M.story);
+  }
+  function menu() {
+    var h = '<h2>見好就收</h2><div class="story">你是山裡的挖金礦工。每擲一次骰子就挖到一點金子，可是礦坑隨時會坍方。<b>貪心就會全部泡湯，太膽小又輸給對手。</b></div><div>五座礦坑，每座的骰子都不一樣，對手的個性也不一樣。</div>';
+    LUCK.MINES.forEach(function (M, i) {
+      var s = (SAVE.m && SAVE.m[i]) || { best: 0, stars: 0 }, open = i === 0 || (SAVE.m && SAVE.m[i - 1] && SAVE.m[i - 1].wins > 0);
+      h += '<div class="mrow' + (open ? '' : ' locked') + '"><div><b>' + (i + 1) + '. ' + M.name + '</b>　' + M.rival.icon + ' ' + M.rival.name + '<br><small>骰子：' + M.faces.map(face).join(' ') + (M.dice > 1 ? '（擲兩顆）' : '') + '・目標 ' + M.target + '</small><br><span class="stars">' + '★★★'.slice(0, s.stars) + '</span>' + (s.best ? ' <small>最佳 ' + s.best + '</small>' : '') + '</div><button type="button" data-i="' + i + '"' + (open ? '' : ' disabled') + '>' + (open ? '下礦坑' : '未開放') + '</button></div>';
+    });
+    h += '<div class="note">紀錄存在這台裝置上。擲骰有運氣成分，但算得準的人長期一定贏得多。</div>';
+    $('ovPanel').innerHTML = h; $('ov').hidden = false;
+    $('ovPanel').querySelectorAll('button[data-i]').forEach(function (b) { b.onclick = function () { if (!b.disabled) start(+b.getAttribute('data-i')); }; });
+  }
+  $('digBtn').onclick = dig; $('bankBtn').onclick = bankIt;
+  document.addEventListener('keydown', function (e) { if (!$('ov').hidden) return; if (e.key === ' ' || e.key === 'Enter') { dig(); e.preventDefault(); } else if (e.key === 's' || e.key === 'S' || e.key === 'Escape') bankIt(); });
+  $('menuBtn').onclick = menu;
+  $('themeBtn').onclick = function () { var d = !document.documentElement.classList.contains('dark'); document.documentElement.classList.toggle('dark', d); try { localStorage.setItem('wc-color-theme', d ? 'dark' : 'light'); } catch (e) {} };
+  G = LUCK.Game(0); facesStrip(); $('dice').innerHTML = '<div class="die">⛏️</div>'; view(); menu();
+})();
+</script>
+</body>
+</html>
