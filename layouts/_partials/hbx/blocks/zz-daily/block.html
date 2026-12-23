@@ -15,6 +15,7 @@
     <div class="zz-today__head">
       <p class="zz-today__kicker">{{ $c.kicker | default "今日一題多解" }}<span class="zz-daily__date"></span></p>
       {{ printf "<%s class=\"zz-today__title\">%s</%s>" $tag ($c.title | default "今天想練哪一題？") $tag | safeHTML }}
+      {{ with $c.subtitle }}<p class="zz-today__sub">{{ . }}</p>{{ end }}
       {{ with $c.lead }}<p class="zz-today__lead">{{ . | safeHTML }}</p>{{ end }}
     </div>
     <div class="zz-gradepick" role="tablist" aria-label="選年級">

@@ -597,3 +597,7 @@ html.dark .zz-wm { background: #2b5b70; }
 @media (max-width: 640px) {
   .zz-pfilter__sel { flex-direction: column; align-items: stretch; gap: 0.15rem; font-size: 0.78rem; }
 }
+
+/* 首頁主標語下的副標（2026-12-22：主標回到數學腦，段考那句當副標） */
+.zz-today__sub { margin: 0.6rem 0 0; color: var(--zz-ink); font-weight: 800; font-size: clamp(1.1rem, 3.6vw, 1.35rem); letter-spacing: 0.02em; }
+html.dark .zz-today__sub { color: var(--zz-highlight); }
