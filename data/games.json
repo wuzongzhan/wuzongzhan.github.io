@@ -38,6 +38,36 @@
    "name": "每日謎題",
    "url": "/lab/daily/",
    "chapters": []
+  },
+  {
+   "id": "parabola",
+   "name": "拋物線投石",
+   "url": "/lab/parabola/",
+   "chapters": [
+    "g9-quadratic"
+   ]
+  },
+  {
+   "id": "pushluck",
+   "name": "見好就收",
+   "url": "/lab/pushluck/",
+   "chapters": [
+    "g11-probability"
+   ]
+  },
+  {
+   "id": "elevator",
+   "name": "暴走電梯",
+   "url": "/lab/elevator/",
+   "chapters": [
+    "g7-equation"
+   ]
+  },
+  {
+   "id": "cake",
+   "name": "做壞蛋糕",
+   "url": "/lab/cake/",
+   "chapters": []
   }
  ]
 }
