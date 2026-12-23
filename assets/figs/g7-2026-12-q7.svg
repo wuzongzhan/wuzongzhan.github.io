@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 430" class="zf" role="img" aria-label="大樓的樓層從下到上是 B5、B4、B3、B2、B1、1、2 一直到 12 樓，中間沒有 0 樓。B1 的上面直接就是 1 樓。電梯從 B3 到 7 樓，往上經過 9 層樓">
+<rect x="120" y="383" width="90" height="22" class="zf-ln zf-fillm"/>
+<text x="165" y="399" text-anchor="middle" class="zf-s">B5　(−5)</text>
+<rect x="120" y="361" width="90" height="22" class="zf-ln zf-fillm"/>
+<text x="165" y="377" text-anchor="middle" class="zf-s">B4　(−4)</text>
+<rect x="120" y="339" width="90" height="22" class="zf-ln zf-fill2"/>
+<text x="165" y="355" text-anchor="middle" class="zf-s zf-b">B3　(−3)</text>
+<rect x="120" y="317" width="90" height="22" class="zf-ln zf-fill2"/>
+<text x="165" y="333" text-anchor="middle" class="zf-s">B2　(−2)</text>
+<rect x="120" y="295" width="90" height="22" class="zf-ln zf-fill2"/>
+<text x="165" y="311" text-anchor="middle" class="zf-s">B1　(−1)</text>
+<rect x="120" y="273" width="90" height="22" class="zf-ln zf-fill2"/>
+<text x="165" y="289" text-anchor="middle" class="zf-s">1</text>
+<rect x="120" y="251" width="90" height="22" class="zf-ln zf-fill2"/>
+<text x="165" y="267" text-anchor="middle" class="zf-s">2</text>
+<rect x="120" y="229" width="90" height="22" class="zf-ln zf-fill2"/>
+<text x="165" y="245" text-anchor="middle" class="zf-s">3</text>
+<rect x="120" y="207" width="90" height="22" class="zf-ln zf-fill2"/>
+<text x="165" y="223" text-anchor="middle" class="zf-s">4</text>
+<rect x="120" y="185" width="90" height="22" class="zf-ln zf-fill2"/>
+<text x="165" y="201" text-anchor="middle" class="zf-s">5</text>
+<rect x="120" y="163" width="90" height="22" class="zf-ln zf-fill2"/>
+<text x="165" y="179" text-anchor="middle" class="zf-s">6</text>
+<rect x="120" y="141" width="90" height="22" class="zf-ln zf-fill2"/>
+<text x="165" y="157" text-anchor="middle" class="zf-s zf-b">7</text>
+<rect x="120" y="119" width="90" height="22" class="zf-ln zf-bg"/>
+<text x="165" y="135" text-anchor="middle" class="zf-s">8</text>
+<rect x="120" y="97" width="90" height="22" class="zf-ln zf-bg"/>
+<text x="165" y="113" text-anchor="middle" class="zf-s">9</text>
+<rect x="120" y="75" width="90" height="22" class="zf-ln zf-bg"/>
+<text x="165" y="91" text-anchor="middle" class="zf-s">10</text>
+<rect x="120" y="53" width="90" height="22" class="zf-ln zf-bg"/>
+<text x="165" y="69" text-anchor="middle" class="zf-s">11</text>
+<rect x="120" y="31" width="90" height="22" class="zf-ln zf-bg"/>
+<text x="165" y="47" text-anchor="middle" class="zf-s">12</text>
+<line x1="70" y1="295" x2="240" y2="295" class="zf-ln zf-thick"/>
+<text x="68" y="289" text-anchor="end" class="zf-s zf-m">地面</text>
+<text x="218" y="300" text-anchor="start" class="zf-s zf-tr">← 沒有 0 樓</text>
+<line x1="98" y1="350" x2="98" y2="152" class="zf-ln zf-acc"/>
+<polygon points="98,152 101.5,159.2 94.5,159.2" class="zf-solid zf-acc"/>
+<text x="90" y="260" text-anchor="end" class="zf-b zf-a">9 層</text>
+<text x="180" y="18" text-anchor="middle" class="zf-b">從 B3 往上數到 7 樓</text>
+</svg>

@@ -346,8 +346,11 @@ function updateHud(){
 }
 /* ---------- 音效與音樂（WebAudio 合成） ---------- */
 function ensureAudio(){
+  /* iOS Safari 預設 ambient session 會被 iPhone 靜音開關靜音，改 playback 才聽得到 */
+  try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
   if(!audio){try{audio=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
-  if(audio&&audio.state==="suspended")audio.resume();
+  /* iOS 中斷（來電/切背景）後 state 是 interrupted 不是 suspended，非 running 都要 resume */
+  if(audio&&audio.state!=="running"){try{var p=audio.resume();if(p&&p.catch)p.catch(function(){});}catch(e){}}
   return audio;
 }
 function beep(freq,dur){
@@ -385,8 +388,8 @@ function startMusic(){
   musicTimer=setInterval(function(){
     while(nextNoteAt<audio.currentTime+.35){
       var n=song[musicStep%song.length], dur=n[1]*beat;
-      if(n[0]){noteAt(n[0],nextNoteAt,Math.max(dur*.95,.18),.11);
-        if(theme==="xmas"&&musicStep%2===0)noteAt(n[0]-24,nextNoteAt,dur*1.6,.045,"sine");}
+      if(n[0]){noteAt(n[0],nextNoteAt,Math.max(dur*.95,.18),theme==="xmas"?.18:.14);
+        if(theme==="xmas"&&musicStep%2===0)noteAt(n[0]-24,nextNoteAt,dur*1.6,.06,"sine");}
       nextNoteAt+=dur; musicStep++;
     }
   },90);
@@ -401,6 +404,14 @@ function toggleMusic(){
   musicOn=!musicOn; syncMusicBtns();
   if(musicOn)startMusic(); else stopMusic();
 }
+/* 切回前景或再次觸碰時，若音樂應播放但 context 被中斷，重新 resume（排程時間落後就重置，避免補播一串音） */
+function resumeMusicAudio(){
+  if(!musicPlaying||!audio||audio.state==="running")return;
+  ensureAudio();
+  if(nextNoteAt<audio.currentTime)nextNoteAt=audio.currentTime+.06;
+}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)resumeMusicAudio();});
+document.addEventListener("pointerdown",resumeMusicAudio);
 /* ---------- 遊戲流程 ---------- */
 function startTimer(){
   if(started)return; started=true;

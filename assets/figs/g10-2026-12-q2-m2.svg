@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 250" class="zf" role="img" aria-label="圓 x 平方加 y 平方等於 25，圓外一點 P(7,1)。兩條切線分別切在 T1(3,4) 和 T2(4,負3)，OT1 和 OT2 都和切線垂直。虛線 7x+y=25 是連接兩個切點的切點弦，不是切線">
+<circle cx="130" cy="140" r="85" class="zf-ln"/>
+<line x1="19.5" y1="140" x2="276.2" y2="140" class="zf-ln zf-thin zf-mut"/>
+<polygon points="276.2,140 270.8,142.6 270.8,137.4" class="zf-solid zf-mut"/>
+<line x1="130" y1="252.2" x2="130" y2="27.8" class="zf-ln zf-thin zf-mut"/>
+<polygon points="130,27.8 132.6,33.2 127.4,33.2" class="zf-solid zf-mut"/>
+<line x1="164" y1="59.2" x2="257.2" y2="129.1" class="zf-ln zf-acc"/>
+<line x1="180.2" y1="214.8" x2="255.1" y2="114.8" class="zf-ln zf-acc"/>
+<line x1="178.4" y1="54.2" x2="200.6" y2="208.8" class="zf-ln zf-trap zf-dash"/>
+<line x1="130" y1="140" x2="181" y2="72" class="zf-ln zf-thin"/>
+<line x1="130" y1="140" x2="198" y2="191" class="zf-ln zf-thin"/>
+<polyline points="176.2,78.4 182.6,83.2 187.4,76.8" class="zf-ln zf-thin"/>
+<polyline points="191.6,186.2 196.4,179.8 202.8,184.6" class="zf-ln zf-thin"/>
+<circle cx="130" cy="140" r="3" class="zf-solid zf-ink"/>
+<circle cx="249" cy="123" r="3" class="zf-solid zf-ink"/>
+<circle cx="181" cy="72" r="3" class="zf-solid zf-ink"/>
+<circle cx="198" cy="191" r="3" class="zf-solid zf-ink"/>
+<text x="120" y="156" text-anchor="middle" class="zf-i zf-s">O</text>
+<text x="283" y="133" text-anchor="middle" class="zf-s zf-b">P(7, 1)</text>
+<text x="137" y="72" text-anchor="middle" class="zf-s zf-b zf-a">T₁(3, 4)</text>
+<text x="152" y="207" text-anchor="middle" class="zf-s zf-b zf-a">T₂(4, −3)</text>
+<text x="213.3" y="38" text-anchor="start" class="zf-s zf-tr">切點弦 7x + y = 25</text>
+</svg>
