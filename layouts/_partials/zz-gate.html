@@ -1,0 +1,30 @@
+{{/* 題目頁的「自己先做」和提示階梯。解法先收起來，答對、用完提示或按「直接看解法」才打開（assets/js/zz-probpage.js）。
+     提示從題目資料自動整理，不用另外寫：
+       1. 方向：各解法的名稱（拿掉「解法一：」）
+       2. 第一步：解法一的第一句（數學式 $…$ 裡的句號不算）；第一句太長、幾乎就是整個解法時跳過
+       3. 小心陷阱：題目的 trap（有才放）
+     傳入 dict "p" 題目、"page" 頁面、"key" 題目代號。沒開 JavaScript 時整塊不顯示，解法照常可以點開。 */}}
+{{ $pr := .p }}{{ $page := .page }}
+{{ $names := slice }}
+{{ range $pr.methods }}{{ $n := replaceRE `^\s*解法[一二三四五六七八九十0-9]+\s*[：:]\s*` "" .title }}{{ with $n }}{{ $names = $names | append . }}{{ end }}{{ end }}
+{{ $step := "" }}
+{{ with index $pr.methods 0 }}{{ $body := strings.TrimSpace .body }}
+  {{ with findRE `^(?:[^$。\n]|\$[^$\n]*\$)+。` $body 1 }}{{ $s := index . 0 }}
+    {{ if and (ge (len $s) 12) (lt (mul (len $s) 10) (mul (len $body) 7)) }}{{ $step = $s }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $rungs := slice "dir" }}{{ if $step }}{{ $rungs = $rungs | append "step" }}{{ end }}{{ if $pr.trap }}{{ $rungs = $rungs | append "trap" }}{{ end }}
+<div class="zz-gate not-prose" data-zz-gate data-key="{{ .key }}" data-rungs="{{ len $rungs }}">
+  <script>document.documentElement.classList.add('zz-js')</script>
+  <p class="zz-gate__lead">解法先收起來了。先自己做做看，卡住了就拿提示，一次只給一點。</p>
+  <ol class="zz-hints">
+    <li class="zz-hint" data-rung="1" hidden><span class="zz-hint__tag">提示 1・方向</span>{{ if gt (len $names) 1 }}這題可以從這幾個方向想：{{ else }}可以從這個方向想：{{ end }}{{ range $i, $n := $names }}{{ if $i }}、{{ end }}<b>{{ $page.RenderString $n }}</b>{{ end }}。</li>
+    {{ with $step }}<li class="zz-hint" data-rung="2" hidden><span class="zz-hint__tag">提示 2・第一步</span>{{ $page.RenderString . }}</li>{{ end }}
+    {{ with $pr.trap }}<li class="zz-hint" data-rung="{{ len $rungs }}" hidden><span class="zz-hint__tag">提示 {{ len $rungs }}・小心陷阱</span><div>{{ $page.RenderString (dict "display" "block") . }}</div></li>{{ end }}
+  </ol>
+  <p class="zz-gate__note" data-zz-gate-note hidden></p>
+  <div class="zz-gate__row">
+    <button type="button" class="zz-btn zz-btn--sm zz-gate__hint" data-zz-hint>卡住了，給我提示 1/{{ len $rungs }}</button>
+    <button type="button" class="zz-gate__peek" data-zz-peek>直接看解法</button>
+  </div>
+</div>

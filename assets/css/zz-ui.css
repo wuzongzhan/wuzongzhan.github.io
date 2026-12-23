@@ -598,6 +598,50 @@ html.dark .zz-wm { background: #2b5b70; }
   .zz-pfilter__sel { flex-direction: column; align-items: stretch; gap: 0.15rem; font-size: 0.78rem; }
 }
 
+
+/* ===== 題目頁：自己先做、提示階梯、進度地圖（layouts/_partials/zz-gate.html、assets/js/zz-probpage.js）===== */
+.zz-gate { display: none; }
+.zz-js .zz-gate { display: block; margin: 0.9rem 0; padding: 0.9rem 1rem; border: 1.5px dashed var(--zz-line); border-radius: var(--zz-r); background: var(--zz-soft); }
+.zz-js .zz-gate-sols:not(.is-open) { display: none; }
+.zz-gate__lead { margin: 0 0 0.6rem; color: var(--zz-muted); font-size: 0.95rem; }
+.zz-gate.is-open .zz-gate__lead, .zz-gate.is-open .zz-gate__row { display: none; }
+.zz-gate__note { margin: 0; font-weight: 700; color: var(--zz-ink); }
+.zz-hints { list-style: none; margin: 0 0 0.6rem; padding: 0; }
+.zz-hint { margin: 0 0 0.5rem; padding: 0.55rem 0.8rem; border-radius: var(--zz-r-sm); background: var(--zz-card); border-left: 4px solid var(--zz-primary); line-height: 1.6; }
+.zz-hint[hidden] { display: none; }
+.zz-hint__tag { display: block; margin-bottom: 0.15rem; color: var(--zz-primary); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; }
+.zz-hint:last-child:not(:first-child) { border-left-color: var(--zz-wrong); }
+.zz-hint > div > p { margin: 0; }
+.zz-gate__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; }
+.zz-gate__hint { display: inline-flex; align-items: center; padding: 0 1rem; border: 1.5px solid var(--zz-primary); border-radius: 999px; background: var(--zz-card); color: var(--zz-primary); font-weight: 700; cursor: pointer; }
+.zz-gate__hint.zz-btn--primary { background: var(--zz-primary); color: var(--zz-on-primary); }
+.zz-gate__peek { min-height: 2.5rem; padding: 0 0.25rem; border: 0; background: none; color: var(--zz-muted); font-size: 0.9rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.zz-pmap { margin: 1.25rem 0; padding: 1rem; border: 1px solid var(--zz-line); border-radius: var(--zz-r); background: var(--zz-card); scroll-margin-top: 5rem; }
+.zz-pmap__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
+.zz-pmap__head .zz-probpage__h { margin: 0; }
+.zz-pmap__count { margin: 0; color: var(--zz-muted); font-size: 0.9rem; font-weight: 700; }
+.zz-pmap__dots { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0.75rem 0 0.5rem; padding: 0; }
+.zz-pmap__dots li { margin: 0; padding: 0; }
+.zz-pmap__dots a { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border: 1.5px solid var(--zz-line); border-radius: 999px; background: var(--zz-card); color: var(--zz-muted); font-size: 0.8rem; font-weight: 700; text-decoration: none; font-variant-numeric: tabular-nums; }
+.zz-pmap__dots a.is-solved { background: var(--zz-right); border-color: var(--zz-right); color: #fff; }
+.zz-pmap__dots a.is-fix { background: color-mix(in srgb, var(--zz-wrong) 16%, var(--zz-card)); border-color: var(--zz-wrong); color: var(--zz-wrong); }
+.zz-pmap__dots a.is-peek { background: color-mix(in srgb, var(--zz-highlight) 55%, var(--zz-card)); border-color: color-mix(in srgb, var(--zz-highlight) 80%, var(--zz-ink)); color: var(--zz-ink); }
+.zz-pmap__dots a.is-cur { outline: 3px solid var(--zz-primary); outline-offset: 2px; color: var(--zz-ink); }
+.zz-pmap__legend { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; margin: 0 0 0.75rem; color: var(--zz-muted); font-size: 0.8rem; }
+.zz-pmap__legend span::before { content: ""; display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.3rem; border: 1.5px solid var(--zz-line); border-radius: 999px; vertical-align: -0.05rem; }
+.zz-pmap__legend .is-solved::before { background: var(--zz-right); border-color: var(--zz-right); }
+.zz-pmap__legend .is-fix::before { background: color-mix(in srgb, var(--zz-wrong) 16%, var(--zz-card)); border-color: var(--zz-wrong); }
+.zz-pmap__legend .is-peek::before { background: color-mix(in srgb, var(--zz-highlight) 55%, var(--zz-card)); }
+.zz-pmap__row { display: flex; }
+.zz-pmap__next { display: inline-flex; align-items: center; justify-content: center; flex: 1 1 auto; max-width: 22rem; padding: 0 1.25rem; border-radius: 999px; background: var(--zz-primary); color: var(--zz-on-primary); font-weight: 800; text-decoration: none; }
+.zz-pmap__next::after { content: " →"; white-space: pre; }
+.zz-pmap__wrong { margin-top: 0.9rem; border-top: 1px solid var(--zz-line); padding-top: 0.6rem; }
+.zz-pmap__wrong > summary { cursor: pointer; font-weight: 800; color: var(--zz-wrong); min-height: 2.5rem; display: flex; align-items: center; }
+.zz-pmap__rule { margin: 0.2rem 0 0.5rem; color: var(--zz-muted); font-size: 0.85rem; }
+.zz-pmap__wrong li small { margin-left: 0.5rem; color: var(--zz-muted); }
+
 /* 首頁主標語下的副標（2026-12-22：主標回到數學腦，段考那句當副標） */
 .zz-today__sub { margin: 0.6rem 0 0; color: var(--zz-ink); font-weight: 800; font-size: clamp(1.1rem, 3.6vw, 1.35rem); letter-spacing: 0.02em; }
 html.dark .zz-today__sub { color: var(--zz-highlight); }
+

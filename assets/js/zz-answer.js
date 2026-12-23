@@ -127,6 +127,7 @@
 
   var CHEER = ['很好，這題拿下了。', '漂亮，觀念有通。', '穩穩的，繼續保持。', '這題的陷阱你躲過了。'];
   function showNext(box, key) {
+    if (window.ZZProb && !box.hasAttribute('data-daily')) return window.ZZProb.showNext(box, key);
     var more = document.querySelector('.zz-probpage__more');
     if (!more || box.querySelector('.zz-next')) return;
     var sv = solved();
@@ -183,6 +184,7 @@
     if (sig) box.dataset.lastMiss = sig;
     track(box, box.getAttribute('data-key') || '', false, tries);
     if (box.getAttribute('data-key') && !box.classList.contains('is-solved')) markWrong(box.getAttribute('data-key'));
+    box.dispatchEvent(new CustomEvent('zz:miss', { bubbles: true, detail: box.getAttribute('data-key') || '' }));
     var msg = box.querySelector('.zz-ans__msg');
     msg.className = 'zz-ans__msg is-wrong';
     msg.textContent = WRONG[tries % WRONG.length] + (box.querySelector('input') ? ' 填充題也檢查一下格式：分數寫 3/4、根號 sqrt(2)、不用加單位。' : '');
