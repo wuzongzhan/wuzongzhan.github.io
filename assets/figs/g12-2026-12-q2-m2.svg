@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 170" class="zf" role="img" aria-label="五顆球排成一列，兩顆白球把三顆紅球分成三段：第一顆白球前面、兩顆白球中間、第二顆白球後面。三段的地位一樣，所以每顆紅球落在第一段的機率是三分之一，第一顆白球前面平均有 1 顆紅球">
+<rect x="20" y="40" width="72" height="60" rx="10" class="zf-ln zf-thin zf-dash zf-fillm"/>
+<text x="56" y="125" text-anchor="middle" class="zf-s zf-m">第一段</text>
+<rect x="148" y="40" width="104" height="60" rx="10" class="zf-ln zf-thin zf-dash zf-fillm"/>
+<text x="200" y="125" text-anchor="middle" class="zf-s zf-m">第二段</text>
+<rect x="308" y="40" width="112" height="60" rx="10" class="zf-ln zf-thin zf-dash zf-fillm"/>
+<text x="364" y="125" text-anchor="middle" class="zf-s zf-m">第三段</text>
+<circle cx="120" cy="70" r="18" class="zf-ln zf-bg"/>
+<text x="120" y="76" text-anchor="middle" class="zf-b">白</text>
+<circle cx="280" cy="70" r="18" class="zf-ln zf-bg"/>
+<text x="280" y="76" text-anchor="middle" class="zf-b">白</text>
+<circle cx="56" cy="70" r="15" class="zf-ln zf-fill2"/>
+<text x="56" y="76" text-anchor="middle" class="zf-s zf-b zf-a">紅</text>
+<circle cx="182" cy="70" r="15" class="zf-ln zf-fill2"/>
+<text x="182" y="76" text-anchor="middle" class="zf-s zf-b zf-a">紅</text>
+<circle cx="362" cy="70" r="15" class="zf-ln zf-fill2"/>
+<text x="362" y="76" text-anchor="middle" class="zf-s zf-b zf-a">紅</text>
+<text x="56" y="30" text-anchor="middle" class="zf-s zf-a">取到白球前的紅球</text>
+<text x="220" y="155" text-anchor="middle" class="zf-b">3 顆紅球平均分到 3 段 → 第一段平均 1 顆，E(X) = 1 + 1 = 2</text>
+</svg>

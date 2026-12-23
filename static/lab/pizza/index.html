@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="糰糰披薩店：客人一群一群進來，人數都不一樣。用手指劃刀，把圓形、方形、三角形、不規則形的披薩切成剛好的片數；切得越平均，客人越開心、小費越多。適合小四到小六分數、角度與面積。">
+<title>糰糰披薩店：切出一樣大的披薩｜數學腦開發中</title>
+<meta name="claude:search" content="糰糰披薩店是一個切披薩的經營遊戲：客人一組一組進店，人數 2 到 6 人不等，披薩有圓形、正方形、長方形、三角形、梯形和 L 形。玩家用手指或滑鼠劃直線切披薩，片數等於人數就能上菜。每片越接近 1/n 客人越開心、小費越高，切得大小差很多客人會生氣。圓形可以從圓心切，五等分要算 360÷5＝72 度。適合國小分數、圓心角與面積。">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('wc-color-theme');}catch(e){}
+var dark=t?t==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+if(dark)document.documentElement.classList.add('dark');
+var R=document.documentElement;function sync(){var v=R.getAttribute('data-theme');if(v==='dark')R.classList.add('dark');else if(v==='light')R.classList.remove('dark');}sync();new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['data-theme']});})();
+</script>
+<style>
+:root{--bg:#fbf8f0;--grid:rgba(30,64,175,.07);--card:#fff;--soft:#f3eee2;--line:#e2dac8;--ink:#1e2a4a;--muted:#56607a;
+--primary:#1d4ed8;--on-primary:#fff;--hl:#fde68a;--good:#16a34a;--bad:#dc2626;--shadow:0 2px 0 rgba(30,42,74,.18)}
+html.dark{--bg:#0e1322;--grid:rgba(148,170,230,.05);--card:#161d30;--soft:#1c2439;--line:#2b3550;--ink:#e9edf6;--muted:#a3aec6;
+--primary:#9db4ff;--on-primary:#0b1020;--hl:#ffd66b;--good:#5bd38a;--bad:#ff7b7b;--shadow:0 2px 0 rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;min-height:100vh}
+.wrap{max-width:500px;margin:0 auto;padding:12px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.4rem;margin:4px 0}
+h1 small{font-size:.75rem;color:var(--muted);font-weight:400;margin-left:6px}
+a{color:var(--primary)}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:.85rem;cursor:pointer}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 8px;text-align:center}
+.box b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.box span{font-size:.72rem;color:var(--muted)}
+.guest{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:8px}
+.guest .faces{font-size:1.6rem;letter-spacing:2px;flex:1;line-height:1.2}
+.guest .need{text-align:right;font-size:.85rem;color:var(--muted)}
+.guest .need b{display:block;font-size:1.3rem;color:var(--ink)}
+.pat{height:8px;border-radius:5px;background:var(--soft);overflow:hidden;border:1px solid var(--line);margin-bottom:8px}
+.pat i{display:block;height:100%;background:var(--good)}
+.pat i.low{background:var(--bad)}
+.tableau{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:auto;cursor:crosshair}
+.count{position:absolute;right:12px;top:10px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:2px 8px;font-weight:800;font-variant-numeric:tabular-nums}
+.count.ok{background:var(--good);color:#fff;border-color:var(--good)}
+.btns{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;margin-top:8px}
+.btns button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 0;font-size:.95rem;font-weight:700;cursor:pointer}
+.btns .serve{background:var(--primary);color:var(--on-primary);border:0}
+.btns button:disabled{opacity:.4;cursor:default}
+.toast{min-height:42px;margin:10px 0 6px;padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.92rem;line-height:1.45}
+.toast b{background:var(--hl);color:#1e2a4a;padding:0 4px;border-radius:4px}
+.overlay{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 84%,transparent);display:flex;align-items:center;justify-content:center;z-index:10;padding:14px;overflow:auto}
+.overlay[hidden]{display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;max-width:390px;width:100%;max-height:calc(100vh - 28px);overflow:auto;margin:auto;box-shadow:0 6px 24px rgba(0,0,0,.12);font-size:.93rem;line-height:1.55}
+.panel h2{margin:0 0 6px;font-size:1.15rem;font-family:"Noto Serif TC",serif}
+.big{display:block;width:100%;margin-top:10px;padding:10px;border:0;border-radius:12px;background:var(--primary);color:var(--on-primary);font-size:1rem;font-weight:700;cursor:pointer}
+.big.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.talk{display:flex;gap:8px;align-items:flex-start;margin:8px 0}
+.talk img{width:54px;height:54px;object-fit:contain;flex:none}
+.talk p{margin:0;background:var(--soft);border-radius:10px;padding:6px 9px}
+.talk p b{display:block;font-size:.8rem;color:var(--muted)}
+.day{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.day>div{flex:1}.day small{color:var(--muted)}
+.day button{border:1px solid var(--line);background:var(--primary);color:var(--on-primary);border-radius:10px;padding:6px 12px;font-weight:700;cursor:pointer}
+.day.locked{opacity:.5}.day.locked button{background:var(--soft);color:var(--muted);cursor:default}
+.stars{color:#f59e0b;letter-spacing:1px}
+.res{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:8px 0;font-variant-numeric:tabular-nums}
+.res span:nth-child(even){text-align:right;font-weight:700}
+.note{font-size:.8rem;color:var(--muted);margin-top:14px;line-height:1.5}
+.verdict{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.verdict span{background:var(--soft);border-radius:8px;padding:2px 7px;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>糰糰披薩店<small>切出一樣大</small></h1>
+    <div><button class="iconbtn" id="menuBtn" type="button">選天數</button> <button class="iconbtn" id="themeBtn" type="button">深淺</button></div>
+  </header>
+  <div class="hud">
+    <div class="box"><b id="hDay">1</b><span>第幾天</span></div>
+    <div class="box"><b id="hScore">0</b><span>今天收入</span></div>
+    <div class="box"><b id="hCombo">0</b><span>連續好評</span></div>
+    <div class="box"><b id="hLeft">0</b><span>還有幾組客人</span></div>
+  </div>
+  <div class="guest" id="guest"><div class="faces" id="faces"></div><div class="need" id="need"></div></div>
+  <div class="pat"><i id="patBar"></i></div>
+  <div class="tableau" id="tableau"><canvas id="cv" width="600" height="600" aria-label="披薩砧板，用手指或滑鼠劃直線切披薩"></canvas><div class="count" id="count">1 片</div></div>
+  <div class="btns">
+    <button type="button" id="undoBtn">收回一刀</button>
+    <button type="button" id="newBtn">換一個新的</button>
+    <button type="button" class="serve" id="serveBtn">上菜</button>
+  </div>
+  <div class="toast" id="toast">按住拖一條直線就是切一刀。切到片數跟客人人數一樣，就能上菜。</div>
+  <div class="note">切得越平均，客人越開心、小費越多；大小差很多，拿到小片的客人會生氣。圓形披薩的圓周上有刻度，每一格是 30 度；砧板上的方格一格是一樣大的，可以數格子算面積。<br>這是國小「分數、圓心角、面積」的遊戲：n 個人分，每片都要是整個的 1/n。<a href="/courses/adventure/">回闖關冒險</a></div>
+</div>
+<div class="overlay" id="ov"><div class="panel" id="ovPanel"></div></div>
+
+<script>
+/*ENGINE-START*/
+var PIZZA = (function () {
+  var N = 200; // 計算用的格點解析度（N × N）
+  var SHAPES = {
+    circle: { name: '圓形', kind: 'circle', cx: 100, cy: 100, r: 86 },
+    square: { name: '正方形', poly: [[20, 20], [180, 20], [180, 180], [20, 180]] },
+    rect: { name: '長方形', poly: [[10, 50], [190, 50], [190, 150], [10, 150]] },
+    tri: { name: '三角形', poly: [[100, 20], [180, 170], [20, 170]] },
+    trap: { name: '梯形', poly: [[60, 40], [140, 40], [180, 160], [20, 160]] },
+    ell: { name: 'L 形', poly: [[30, 30], [100, 30], [100, 100], [170, 100], [170, 170], [30, 170]] },
+    hex: { name: '六邊形', poly: (function () { var p = []; for (var i = 0; i < 6; i++) { var a = Math.PI / 6 + i * Math.PI / 3; p.push([100 + 86 * Math.cos(a), 100 + 86 * Math.sin(a)]); } return p; })() }
+  };
+  var DAYS = [
+    { name: '開張：圓形披薩', shapes: ['circle'], sizes: [2, 4, 2, 4, 8], pat: 34, fixed: true },
+    { name: '方形披薩上市', shapes: ['square', 'rect'], sizes: [2, 3, 4, 5, 6, 3], pat: 30 },
+    { name: '三個人、五個人怎麼分', shapes: ['circle'], sizes: [3, 6, 5, 3, 5, 6], pat: 30 },
+    { name: '三角形和梯形', shapes: ['tri', 'trap', 'square'], sizes: [2, 3, 4, 2, 3, 4], pat: 30 },
+    { name: '怪形狀大集合', shapes: ['ell', 'hex', 'trap', 'circle'], sizes: [2, 3, 4, 6, 2, 3, 4], pat: 32 },
+    { name: '週末客滿', shapes: ['circle', 'square', 'rect', 'tri', 'hex', 'ell'], sizes: [2, 3, 4, 5, 6, 3, 4, 5], pat: 26 }
+  ];
+  function rng(seed) { var s = seed >>> 0 || 1; return function () { s = (Math.imul(s, 1103515245) + 12345) >>> 0; return (s >>> 8) / 16777216; }; }
+  function inPoly(x, y, P) { var c = false; for (var i = 0, j = P.length - 1; i < P.length; j = i++) { var a = P[i], b = P[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
+  function mask(S) {
+    var m = new Uint8Array(N * N);
+    for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+      var px = x + .5, py = y + .5, ins = S.kind === 'circle' ? (px - S.cx) * (px - S.cx) + (py - S.cy) * (py - S.cy) <= S.r * S.r : inPoly(px, py, S.poly);
+      if (ins) m[y * N + x] = 1;
+    }
+    return m;
+  }
+  // 把刀痕畫進格點：離線段 0.75 格以內的格點被切掉
+  function carve(m, c) {
+    var x1 = c[0], y1 = c[1], x2 = c[2], y2 = c[3], dx = x2 - x1, dy = y2 - y1, L2 = dx * dx + dy * dy || 1, w = .75;
+    var minx = Math.max(0, Math.floor(Math.min(x1, x2) - 2)), maxx = Math.min(N - 1, Math.ceil(Math.max(x1, x2) + 2));
+    var miny = Math.max(0, Math.floor(Math.min(y1, y2) - 2)), maxy = Math.min(N - 1, Math.ceil(Math.max(y1, y2) + 2));
+    for (var y = miny; y <= maxy; y++) for (var x = minx; x <= maxx; x++) {
+      var px = x + .5, py = y + .5, t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / L2));
+      var qx = x1 + t * dx - px, qy = y1 + t * dy - py;
+      if (qx * qx + qy * qy <= w * w) m[y * N + x] = 0;
+    }
+  }
+  function label(m) {
+    var lab = new Int32Array(N * N), areas = [], stack = [];
+    for (var i = 0; i < N * N; i++) {
+      if (!m[i] || lab[i]) continue;
+      var id = areas.length + 1, cnt = 0; lab[i] = id; stack.push(i);
+      while (stack.length) {
+        var k = stack.pop(); cnt++;
+        var x = k % N, y = (k - x) / N;
+        if (x > 0 && m[k - 1] && !lab[k - 1]) { lab[k - 1] = id; stack.push(k - 1); }
+        if (x < N - 1 && m[k + 1] && !lab[k + 1]) { lab[k + 1] = id; stack.push(k + 1); }
+        if (y > 0 && m[k - N] && !lab[k - N]) { lab[k - N] = id; stack.push(k - N); }
+        if (y < N - 1 && m[k + N] && !lab[k + N]) { lab[k + N] = id; stack.push(k + N); }
+      }
+      areas.push(cnt);
+    }
+    // 小於整個披薩 0.4% 的碎屑不算一片（刀痕邊上的零星格點）
+    var tot = areas.reduce(function (a, b) { return a + b; }, 0), keep = [];
+    areas.forEach(function (a, i) { if (a >= tot * 0.004) keep.push(i + 1); });
+    return { lab: lab, areas: keep.map(function (id) { return areas[id - 1]; }), ids: keep };
+  }
+  function Game(dayIdx, seed) {
+    var D = DAYS[dayIdx], r = rng(seed || (dayIdx + 1) * 104729), orders = [];
+    D.sizes.forEach(function (n, i) { orders.push({ n: n, shape: D.fixed ? D.shapes[i % D.shapes.length] : D.shapes[Math.floor(r() * D.shapes.length)] }); });
+    var G = { day: dayIdx, D: D, orders: orders, idx: -1, score: 0, combo: 0, bestCombo: 0, served: 0, lost: 0, tips: 0, t: 0, over: false, events: [], results: [] };
+    nextOrder(G);
+    return G;
+  }
+  function nextOrder(G) {
+    G.idx++;
+    if (G.idx >= G.orders.length) { G.over = true; G.cur = null; G.events.push({ type: 'closed' }); return; }
+    var o = G.orders[G.idx], S = SHAPES[o.shape];
+    G.cur = { n: o.n, shape: o.shape, S: S, base: mask(S), cuts: [], P: G.D.pat + 4 * o.n, left: G.D.pat + 4 * o.n, redo: 0 };
+    recompute(G);
+  }
+  function recompute(G) {
+    var c = G.cur, m = c.base.slice(); c.cuts.forEach(function (k) { carve(m, k); }); c.m = m; c.L = label(m);
+  }
+  function cut(G, seg) { if (!G.cur || G.over) return; G.cur.cuts.push(seg); recompute(G); }
+  function undo(G) { if (!G.cur || !G.cur.cuts.length) return; G.cur.cuts.pop(); recompute(G); }
+  function fresh(G) { if (!G.cur) return; G.cur.cuts = []; G.cur.redo++; G.cur.left -= 3; recompute(G); }
+  function pieces(G) { return G.cur ? G.cur.L.areas.length : 0; }
+  // 評分：每片跟 1/n 差多少
+  function judge(areas, n) {
+    var tot = areas.reduce(function (a, b) { return a + b; }, 0), fair = tot / n;
+    var ratios = areas.map(function (a) { return a / fair; }).sort(function (a, b) { return a - b; });
+    var dev = Math.max.apply(null, ratios.map(function (r) { return Math.abs(r - 1); }));
+    var moods = ratios.map(function (r) { return r < 0.8 ? 'mad' : r < 0.92 ? 'meh' : r <= 1.08 ? 'happy' : 'greedy'; });
+    var quality = Math.max(0, 1 - dev / 0.45);
+    return { ratios: ratios, dev: dev, moods: moods, quality: quality };
+  }
+  function serve(G) {
+    var c = G.cur; if (!c || pieces(G) !== c.n) return null;
+    var J = judge(c.L.areas, c.n), speed = Math.max(0, c.left / c.P);
+    var tip = Math.round(100 * J.quality * (0.5 + 0.5 * speed));
+    var good = J.dev <= 0.12;
+    G.combo = good ? G.combo + 1 : 0; G.bestCombo = Math.max(G.bestCombo, G.combo);
+    var bonus = G.combo > 1 ? 20 * (G.combo - 1) : 0, gain = 40 + tip + bonus;
+    G.score += gain; G.tips += tip; G.served++;
+    var res = { type: 'served', J: J, tip: tip, bonus: bonus, gain: gain, n: c.n, shape: c.shape, good: good };
+    G.results.push(res); G.events.push(res);
+    nextOrder(G);
+    return res;
+  }
+  function tick(G, dt) {
+    if (G.over || !G.cur) return;
+    G.t += dt; G.cur.left -= dt;
+    if (G.cur.left <= 0) { G.lost++; G.combo = 0; G.events.push({ type: 'leave', n: G.cur.n }); nextOrder(G); }
+  }
+  function maxScore(G) { var n = G.orders.length, s = n * 140; for (var k = 1; k < n; k++) s += 20 * k; return s; }
+  function stars(G) { var m = maxScore(G), f = G.score; if (G.served < Math.ceil(G.orders.length * 0.6) || f < 0.2 * m) return 0; return f >= 0.6 * m ? 3 : f >= 0.42 * m ? 2 : 1; }
+  return { N: N, SHAPES: SHAPES, DAYS: DAYS, Game: Game, cut: cut, undo: undo, fresh: fresh, pieces: pieces, serve: serve, tick: tick, judge: judge, maxScore: maxScore, stars: stars };
+})();
+if (typeof module !== 'undefined') module.exports = PIZZA;
+/*ENGINE-END*/
+</script>
+<script>
+(function () {
+  if (typeof document === 'undefined') return;
+  var GAME = 'pizza';
+  var GA = (function () {
+    var id = 'G-MWHJ0MNC15', ok = false;
+    try { ok = localStorage.getItem('zz-consent') === 'granted' && location.hostname === 'wuzongzhan.github.io'; } catch (e) {}
+    if (ok) {
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      gtag('js', new Date()); gtag('config', id);
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(s);
+    }
+    var t0 = Date.now(), sent = false;
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && !sent && ok) { sent = true; gtag('event', 'game_playtime', { game: GAME, seconds: Math.round((Date.now() - t0) / 1000) }); } });
+    return function (name, p) { if (!ok) return; p = p || {}; p.game = GAME; gtag('event', name, p); };
+  })();
+  var $ = function (id) { return document.getElementById(id); };
+  var IMG = 'https://wuzongzhan.github.io/media/characters/';
+  var GUESTS = ['🧒', '👧', '👦', '🧑', '👩', '👨', '👵', '👴', '🧓', '👱'];
+  var MOOD = { mad: '😠', meh: '😕', happy: '😊', greedy: '😋' };
+  var KEY = 'zz-pizza-v1', SAVE = {};
+  try { SAVE = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(SAVE)); } catch (e) {} }
+  var cv = $('cv'), ctx = cv.getContext('2d'), SC = cv.width / PIZZA.N, G = null, drag = null, raf = 0, last = 0, paused = true, plays = 0, img = null;
+
+  function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+  function talk(who, pose, name, text) { return '<div class="talk"><img src="' + IMG + (who === 't' ? 'tuantuan-' : 'diandian-') + pose + '.webp" alt="" width="54" height="54" onerror="this.remove()"><p><b>' + name + '</b>' + text + '</p></div>'; }
+  function say(h) { $('toast').innerHTML = h; }
+  // 披薩外觀：餅皮邊、起司、臘腸片（每個披薩固定位置），切開後每片顏色略有不同
+  function decor() {
+    var N = PIZZA.N, c = G.cur; if (c.decor) return c.decor;
+    var dec = new Uint8Array(N * N), b = c.base, i, x, y;
+    for (i = 0; i < N * N; i++) {
+      if (!b[i]) continue; x = i % N; y = (i - x) / N;
+      for (var dy = -4; dy <= 4 && !dec[i]; dy++) for (var dx = -4; dx <= 4; dx++) {
+        if (dx * dx + dy * dy > 16) continue; var X = x + dx, Y = y + dy;
+        if (X < 0 || Y < 0 || X >= N || Y >= N || !b[Y * N + X]) { dec[i] = 1; break; }
+      }
+    }
+    var seed = (G.day + 1) * 97 + G.idx * 31, rr = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    for (var k = 0, tries = 0; k < 14 && tries < 400; tries++) {
+      var px = Math.floor(rr() * N), py = Math.floor(rr() * N), ok = true;
+      for (var q = -7; q <= 7 && ok; q++) for (var w2 = -7; w2 <= 7; w2++) { var j = (py + q) * N + px + w2; if (py + q < 0 || py + q >= N || px + w2 < 0 || px + w2 >= N || !b[j] || dec[j] === 1) { ok = false; break; } }
+      if (!ok) continue; k++;
+      for (q = -6; q <= 6; q++) for (w2 = -6; w2 <= 6; w2++) if (q * q + w2 * w2 <= 36) dec[(py + q) * N + px + w2] = q * q + w2 * w2 <= 6 ? 3 : 2;
+    }
+    return (c.decor = dec);
+  }
+  function paintPizza() {
+    var N = PIZZA.N, c = G.cur, im = ctx.createImageData(N, N), d = im.data, lab = c.L.lab, idx = {}, dec = decor();
+    c.L.ids.forEach(function (id, i) { idx[id] = i; });
+    var many = c.L.areas.length > 1;
+    for (var i = 0; i < N * N; i++) {
+      var o = i * 4;
+      if (c.base[i] && !c.m[i]) { d[o] = 92; d[o + 1] = 52; d[o + 2] = 22; d[o + 3] = 255; continue; }
+      if (!c.m[i]) continue;
+      var k = idx[lab[i]], tint = k == null ? 0.6 : many ? 0.86 + 0.14 * ((k * 5) % 7) / 6 : 1;
+      var col = dec[i] === 1 ? [214, 140, 62] : dec[i] === 2 ? [196, 48, 38] : dec[i] === 3 ? [226, 92, 70] : [250, 202, 92];
+      d[o] = col[0] * tint; d[o + 1] = col[1] * tint; d[o + 2] = col[2] * tint; d[o + 3] = 255;
+    }
+    var off = document.createElement('canvas'); off.width = N; off.height = N; off.getContext('2d').putImageData(im, 0, 0);
+    img = off;
+  }
+  function draw() {
+    var W = cv.width; ctx.clearRect(0, 0, W, W);
+    if (!G || !G.cur) return;
+    var S = G.cur.S;
+    // 方格砧板
+    ctx.strokeStyle = css('--line'); ctx.lineWidth = 1;
+    for (var g = 0; g <= 20; g++) { var p = g * W / 20; ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, W); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(W, p); ctx.stroke(); }
+    ctx.imageSmoothingEnabled = false; ctx.drawImage(img, 0, 0, W, W);
+    ctx.fillStyle = css('--ink');
+    if (S.kind === 'circle') {
+      ctx.strokeStyle = css('--ink'); ctx.lineWidth = 2;
+      for (var t = 0; t < 12; t++) { var a = t * Math.PI / 6, r1 = S.r * SC + 4, r2 = S.r * SC + (t % 3 ? 12 : 20); ctx.beginPath(); ctx.moveTo(S.cx * SC + r1 * Math.cos(a), S.cy * SC + r1 * Math.sin(a)); ctx.lineTo(S.cx * SC + r2 * Math.cos(a), S.cy * SC + r2 * Math.sin(a)); ctx.stroke(); }
+      ctx.beginPath(); ctx.arc(S.cx * SC, S.cy * SC, 5, 0, 7); ctx.fill();
+    }
+    if (drag && drag.x2 != null) {
+      ctx.strokeStyle = css('--bad'); ctx.lineWidth = 3; ctx.setLineDash([10, 7]);
+      ctx.beginPath(); ctx.moveTo(drag.x1 * SC, drag.y1 * SC); ctx.lineTo(drag.x2 * SC, drag.y2 * SC); ctx.stroke(); ctx.setLineDash([]);
+    }
+  }
+  function ui() {
+    if (!G) return;
+    $('hDay').textContent = G.day + 1; $('hScore').textContent = G.score; $('hCombo').textContent = G.combo; $('hLeft').textContent = G.orders.length - G.idx;
+    if (!G.cur) return;
+    var n = G.cur.n, k = PIZZA.pieces(G), f = [];
+    for (var i = 0; i < n; i++) f.push(GUESTS[(G.idx * 3 + i) % GUESTS.length]);
+    $('faces').textContent = f.join('');
+    $('need').innerHTML = '<b>' + n + ' 個人</b>' + G.cur.S.name + '披薩';
+    $('count').textContent = k + ' 片'; $('count').classList.toggle('ok', k === n);
+    $('serveBtn').disabled = k !== n; $('undoBtn').disabled = !G.cur.cuts.length;
+    $('serveBtn').textContent = k === n ? '上菜' : k < n ? '還差 ' + (n - k) + ' 片' : '多了 ' + (k - n) + ' 片';
+    var fr = Math.max(0, G.cur.left / G.cur.P); $('patBar').style.width = (100 * fr) + '%'; $('patBar').classList.toggle('low', fr < .3);
+  }
+  function pos(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * PIZZA.N, (e.clientY - r.top) / r.height * PIZZA.N]; }
+  cv.addEventListener('pointerdown', function (e) { if (!G || G.over || paused) return; var p = pos(e); drag = { x1: p[0], y1: p[1] }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', function (e) { if (!drag) return; var p = pos(e); drag.x2 = p[0]; drag.y2 = p[1]; draw(); });
+  cv.addEventListener('pointerup', function (e) {
+    if (!drag) return; var p = pos(e), d = drag; drag = null;
+    if (Math.hypot(p[0] - d.x1, p[1] - d.y1) < 8) { draw(); return; }
+    var before = PIZZA.pieces(G);
+    PIZZA.cut(G, [d.x1, d.y1, p[0], p[1]]); paintPizza(); draw(); ui();
+    var after = PIZZA.pieces(G);
+    if (after === before) say('這一刀沒有把任何一片切開。刀要從一邊的邊緣切到另一邊（或切到另一刀上）才會分開。');
+    else if (after === G.cur.n) say('剛好 ' + after + ' 片！覺得夠平均就按<b>上菜</b>。');
+    else if (after > G.cur.n) say('切太多片了，按<b>收回一刀</b>。');
+    else say('現在 ' + after + ' 片，還要 ' + (G.cur.n - after) + ' 片。');
+  });
+  cv.addEventListener('pointercancel', function () { drag = null; draw(); });
+  $('undoBtn').onclick = function () { PIZZA.undo(G); paintPizza(); draw(); ui(); };
+  $('newBtn').onclick = function () { PIZZA.fresh(G); paintPizza(); draw(); ui(); say('換了一個新披薩（客人多等了一下）。'); };
+  $('serveBtn').onclick = function () {
+    var res = PIZZA.serve(G); if (!res) return;
+    var moods = res.J.moods.map(function (m) { return MOOD[m]; }).join('');
+    var smallest = Math.round(100 * res.J.ratios[0] / res.n), biggest = Math.round(100 * res.J.ratios[res.J.ratios.length - 1] / res.n);
+    var msg = moods + ' ';
+    if (res.good) msg += '每片都差不多是 1/' + res.n + '，客人很滿意！小費 ' + res.tip + (res.bonus ? '，連續好評 +' + res.bonus : '') + '。';
+    else msg += '最小那片只有整個的 ' + smallest + '%，最大的有 ' + biggest + '%（平分應該每片 ' + Math.round(100 / res.n) + '%）。拿到小片的人不開心，小費只有 ' + res.tip + '。';
+    say(msg);
+    after();
+  };
+  function after() {
+    G.events.splice(0).forEach(function (e) { if (e.type === 'leave') say('😤 ' + e.n + ' 位客人等太久，走掉了。'); });
+    if (G.over) { endDay(); return; }
+    paintPizza(); draw(); ui();
+  }
+  function loop(ts) {
+    if (!G || G.over) return;
+    var dt = last ? Math.min(.25, (ts - last) / 1000) : 0; last = ts;
+    if (!paused) { var i = G.idx; PIZZA.tick(G, dt); if (G.idx !== i || G.over) after(); else ui(); }
+    if (!G.over) raf = requestAnimationFrame(loop);
+  }
+  function startDay(d) {
+    plays++; GA(plays > 1 ? 'game_replay' : 'game_start', { level: d + 1 });
+    G = PIZZA.Game(d); paused = false; last = 0; $('ov').hidden = true;
+    paintPizza(); draw(); ui();
+    var first = d === 0 && !(SAVE.d && SAVE.d[0]);
+    say(first ? '第一組 2 個人：從圓周的一邊<b>穿過圓心</b>拖到另一邊，切成兩半就好。' : PIZZA.DAYS[d].name + '：客人來了！');
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  }
+  function endDay() {
+    cancelAnimationFrame(raf);
+    var d = G.day, st = PIZZA.stars(G), f = G.score;
+    SAVE.d = SAVE.d || {}; var prev = SAVE.d[d] || { best: 0, stars: 0 }, nb = f > prev.best;
+    SAVE.d[d] = { best: Math.max(prev.best, f), stars: Math.max(prev.stars, st) }; save();
+    GA('game_end', { level: d + 1, score: f, stars: st });
+    var avg = G.results.length ? G.results.reduce(function (a, r) { return a + r.J.dev; }, 0) / G.results.length : 1;
+    var h = '<h2>' + PIZZA.DAYS[d].name + '：打烊</h2><div class="stars" style="font-size:1.6rem">' + '★★★'.slice(0, st) + '<span style="color:var(--line)">' + '★★★'.slice(st) + '</span></div>' +
+      '<div class="res"><span>上菜</span><span>' + G.served + ' / ' + G.orders.length + ' 組</span><span>小費</span><span>' + G.tips + '</span><span>最長連續好評</span><span>' + G.bestCombo + '</span>' +
+      '<span>平均誤差</span><span>' + Math.round(avg * 100) + '%</span><span>今天收入</span><span>' + f + (nb ? '（新紀錄）' : '') + '</span><span>你的最佳</span><span>' + SAVE.d[d].best + '</span></div>';
+    if (st === 0) h += talk('d', 'say-again', '點點', '圓形披薩從圓心切，n 個人就把 360 度分成 n 份：3 個人每片 120 度，5 個人每片 72 度。');
+    else if (st < 3) h += talk('t', 'think', '糰糰', '方形可以先數方格：一排 20 格，分 4 份就是每 5 格切一刀。三角形和梯形，想想「底一樣、高一樣，面積就一樣」。');
+    else h += talk('d', 'cheer', '點點', '每一片都切得好平均，客人都笑著走出去！');
+    h += '<button class="big" id="again" type="button">再開一次這天</button>';
+    if (st > 0 && d + 1 < PIZZA.DAYS.length) h += '<button class="big alt" id="nextDay" type="button">下一天：' + PIZZA.DAYS[d + 1].name + '</button>';
+    h += '<button class="big alt" id="toMenu" type="button">選天數</button>';
+    $('ovPanel').innerHTML = h; $('ov').hidden = false;
+    $('again').onclick = function () { startDay(d); };
+    if ($('nextDay')) $('nextDay').onclick = function () { startDay(d + 1); };
+    $('toMenu').onclick = menu;
+  }
+  function menu() {
+    paused = true;
+    var h = '<h2>糰糰披薩店</h2>' + talk('t', 'wave', '糰糰', '我和點點開了披薩店！客人一組一組進來，有時 2 個人，有時 5 個人。') +
+      talk('d', 'ruler', '點點', '要把披薩切成剛好那麼多片，而且每片要一樣大。切不平均，拿到小片的人會生氣喔。') +
+      '<div class="note" style="margin:4px 0 6px">分數：上菜 40＋小費（越平均、越快越多）＋連續好評加分。每天的客人順序固定，可以重玩刷新紀錄。</div>';
+    var total = 0;
+    PIZZA.DAYS.forEach(function (D, i) {
+      var s = (SAVE.d && SAVE.d[i]) || { best: 0, stars: 0 }; total += s.best;
+      var open = i === 0 || (SAVE.d && SAVE.d[i - 1] && SAVE.d[i - 1].stars > 0);
+      h += '<div class="day' + (open ? '' : ' locked') + '"><div><b>第 ' + (i + 1) + ' 天・' + D.name + '</b><br><small>' + D.shapes.map(function (k) { return PIZZA.SHAPES[k].name; }).join('、') + '・' + D.sizes.length + ' 組客人</small><br><span class="stars">' + '★★★'.slice(0, s.stars) + '</span>' + (s.best ? ' <small>最佳 ' + s.best + '</small>' : '') + '</div>' +
+        '<button type="button" data-d="' + i + '"' + (open ? '' : ' disabled') + '>' + (open ? '開店' : '未開放') + '</button></div>';
+    });
+    h += '<div class="note">六天最佳收入加總：<b>' + total + '</b>（紀錄存在這台裝置上）</div>';
+    if (G && !G.over) h += '<button class="big alt" id="resume" type="button">繼續營業</button>';
+    $('ovPanel').innerHTML = h; $('ov').hidden = false;
+    $('ovPanel').querySelectorAll('button[data-d]').forEach(function (b) { b.onclick = function () { if (!b.disabled) startDay(+b.getAttribute('data-d')); }; });
+    if ($('resume')) $('resume').onclick = function () { $('ov').hidden = true; paused = false; last = 0; };
+  }
+  $('menuBtn').onclick = menu;
+  $('themeBtn').onclick = function () {
+    var d = !document.documentElement.classList.contains('dark');
+    document.documentElement.classList.toggle('dark', d);
+    try { localStorage.setItem('wc-color-theme', d ? 'dark' : 'light'); } catch (e) {}
+    if (G && G.cur) draw();
+  };
+  document.addEventListener('visibilitychange', function () { if (document.hidden && G && !G.over && !paused) menu(); });
+  menu();
+})();
+</script>
+</body>
+</html>

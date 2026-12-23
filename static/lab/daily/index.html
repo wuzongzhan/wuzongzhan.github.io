@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="數學腦每日謎題：種樹謎題、零一格子、算式方陣，每天各一題，全台灣同一題。計時解題，記下最快紀錄和連續天數，複製成績跟同學比。">
+<title>每日謎題：種樹・零一格子・算式方陣｜數學腦開發中</title>
+<meta name="claude:search" content="數學腦開發中的每日謎題區：每天依台北日期出三題邏輯謎題，種樹謎題（每行每列每區一棵樹、不能相鄰）、零一格子（二進位，每行每列三個 0 三個 1）、算式方陣（每行每列 1 到 5，框內加減乘除等於目標數），每題保證唯一解，有計時、紀錄、連續天數和分享成績。">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('wc-color-theme');}catch(e){}
+var dark=t?t==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+if(dark)document.documentElement.classList.add('dark');
+var R=document.documentElement;function sync(){var v=R.getAttribute('data-theme');if(v==='dark')R.classList.add('dark');else if(v==='light')R.classList.remove('dark');}sync();new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['data-theme']});})();
+</script>
+<link rel="stylesheet" href="daily.css">
+<style>
+.pz{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+.pz .ic{font-size:2rem;width:48px;text-align:center}
+.pz b{font-size:1.1rem;font-family:"Noto Serif TC",serif}
+.pz small{display:block;color:var(--muted);font-size:.85rem;line-height:1.45}
+.pz .st{margin-left:auto;text-align:right;font-size:.82rem;white-space:nowrap}
+.pz .st .ok{color:var(--good);font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>每日謎題<small id="d"></small></h1><div><button class="iconbtn" id="themeBtn" type="button">深淺</button></div></header>
+  <p style="margin:6px 0 4px;line-height:1.6">每天三題，全台灣的人拿到的題目都一樣，每一題都只有一個答案。解完可以複製成績，傳給同學比比看誰快。</p>
+  <a class="pz" href="trees/"><span class="ic">🌳</span><span><b>種樹謎題</b><small>每行、每列、每塊地各一棵樹，樹不能碰在一起。</small></span><span class="st" id="s-trees"></span></a>
+  <a class="pz" href="binary/"><span class="ic">01</span><span><b>零一格子</b><small>填 0 和 1，每行每列一樣多，不能三個連在一起。</small></span><span class="st" id="s-binary"></span></a>
+  <a class="pz" href="calc/"><span class="ic">🔢</span><span><b>算式方陣</b><small>每行每列 1～5 各一次，框裡加減乘除要算對。</small></span><span class="st" id="s-calc"></span></a>
+  <div class="note">紀錄只存在這台裝置上。題目每天台灣時間半夜 12 點換新。<a href="/courses/adventure/">回闖關冒險</a></div>
+</div>
+<script src="common.js"></script>
+<script>
+(function () {
+  var D = DAILY, t = D.today(); D.theme(); D.$('d').textContent = t.label;
+  ['trees', 'binary', 'calc'].forEach(function (k) {
+    var S = D.load('zz-daily-' + k), done = S.done && S.done[t.key];
+    D.$('s-' + k).innerHTML = done ? '<span class="ok">✓ ' + D.fmt(done.s) + '</span><br>連續 ' + (S.streak || 1) + ' 天' : '今天還沒解' + (S.streak ? '<br>連續 ' + S.streak + ' 天' : '');
+  });
+})();
+</script>
+</body>
+</html>

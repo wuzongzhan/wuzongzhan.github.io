@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 290" class="zf" role="img" aria-label="|x|+|y|=7 是頂點在 (±7,0)、(0,±7) 的正方形（菱形）。半徑 7/√2 的圓剛好切在四條邊的中點，有 4 個交點；半徑在 7/√2 和 7 之間的圓和每條邊交 2 次，共 8 個交點；半徑 7 的圓只通過 4 個頂點">
+<polygon points="255,140 150,35 45,140 150,245" class="zf-ln"/>
+<circle cx="150" cy="140" r="74.2" class="zf-ln zf-acc"/>
+<circle cx="150" cy="140" r="90" class="zf-ln zf-thin zf-mut zf-dash"/>
+<circle cx="150" cy="140" r="105" class="zf-ln zf-acc"/>
+<circle cx="202.5" cy="87.5" r="3.5" class="zf-solid zf-acc"/>
+<circle cx="255" cy="140" r="3.5" class="zf-solid zf-acc"/>
+<circle cx="97.5" cy="87.5" r="3.5" class="zf-solid zf-acc"/>
+<circle cx="150" cy="35" r="3.5" class="zf-solid zf-acc"/>
+<circle cx="97.5" cy="192.5" r="3.5" class="zf-solid zf-acc"/>
+<circle cx="45" cy="140" r="3.5" class="zf-solid zf-acc"/>
+<circle cx="202.5" cy="192.5" r="3.5" class="zf-solid zf-acc"/>
+<circle cx="150" cy="245" r="3.5" class="zf-solid zf-acc"/>
+<text x="184.5" y="122" text-anchor="middle" class="zf-s zf-b zf-a">r = 7/√2</text>
+<text x="223.5" y="41" text-anchor="middle" class="zf-s zf-b zf-a">r = 7</text>
+<text x="42" y="269" text-anchor="start" class="zf-s zf-m">半徑在中間：8 個交點</text>
+</svg>
