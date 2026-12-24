@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" class="zf" role="img" aria-label="先乘上 2 減 1 等於 1。2 減 1 乘 2 加 1 等於 2 平方減 1，再乘 2 平方加 1 等於 2 的 4 次方減 1，再乘 2 的 4 次方加 1 等於 2 的 8 次方減 1，最後乘 2 的 8 次方加 1 等於 2 的 16 次方減 1">
+<rect x="40" y="18" width="150" height="34" rx="8" class="zf-ln zf-fill2"/>
+<text x="115" y="40" text-anchor="middle" class="zf-b">(2 − 1)(2 + 1)</text>
+<line x1="200" y1="35" x2="270" y2="35" class="zf-ln zf-acc"/>
+<polygon points="270,35 263.7,38 263.7,32" class="zf-solid zf-acc"/>
+<text x="235" y="27" text-anchor="middle" class="zf-s zf-a">平方差</text>
+<text x="300" y="40" text-anchor="start" class="zf-b">2² − 1</text>
+<rect x="58" y="68" width="150" height="34" rx="8" class="zf-ln zf-bg"/>
+<text x="133" y="90" text-anchor="middle" class="zf-b">× (2² + 1)</text>
+<line x1="218" y1="85" x2="288" y2="85" class="zf-ln zf-acc"/>
+<polygon points="288,85 281.7,88 281.7,82" class="zf-solid zf-acc"/>
+<text x="253" y="77" text-anchor="middle" class="zf-s zf-a">平方差</text>
+<text x="318" y="90" text-anchor="start" class="zf-b">2⁴ − 1</text>
+<rect x="76" y="118" width="150" height="34" rx="8" class="zf-ln zf-bg"/>
+<text x="151" y="140" text-anchor="middle" class="zf-b">× (2⁴ + 1)</text>
+<line x1="236" y1="135" x2="306" y2="135" class="zf-ln zf-acc"/>
+<polygon points="306,135 299.7,138 299.7,132" class="zf-solid zf-acc"/>
+<text x="271" y="127" text-anchor="middle" class="zf-s zf-a">平方差</text>
+<text x="336" y="140" text-anchor="start" class="zf-b">2⁸ − 1</text>
+<rect x="94" y="168" width="150" height="34" rx="8" class="zf-ln zf-bg"/>
+<text x="169" y="190" text-anchor="middle" class="zf-b">× (2⁸ + 1)</text>
+<line x1="254" y1="185" x2="324" y2="185" class="zf-ln zf-acc"/>
+<polygon points="324,185 317.7,188 317.7,182" class="zf-solid zf-acc"/>
+<text x="289" y="177" text-anchor="middle" class="zf-s zf-a">平方差</text>
+<text x="354" y="190" text-anchor="start" class="zf-b zf-a">2¹⁶ − 1</text>
+<text x="230" y="240" text-anchor="middle" class="zf-s zf-m">2 − 1 = 1，乘上它不改變結果；指數一路變 2 倍</text>
+</svg>

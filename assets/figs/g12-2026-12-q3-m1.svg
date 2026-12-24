@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" class="zf" role="img" aria-label="1 加根號3 i 的長度是 2、輻角 60 度。每乘一次就轉 60 度、長度乘 2。n 等於 3 時轉到 180 度，在負實數軸上，值是負 8；n 等於 6 時轉一整圈回到正實數軸，值是 64。圖中長度沒有照比例">
+<line x1="40" y1="150" x2="330" y2="150" class="zf-ln zf-thin zf-mut"/>
+<polygon points="330,150 324.6,152.6 324.6,147.4" class="zf-solid zf-mut"/>
+<line x1="180" y1="272" x2="180" y2="15" class="zf-ln zf-thin zf-mut"/>
+<polygon points="180,15 182.6,20.4 177.4,20.4" class="zf-solid zf-mut"/>
+<text x="325" y="168" text-anchor="end" class="zf-s zf-m">實軸</text>
+<text x="188" y="24" text-anchor="start" class="zf-s zf-m">虛軸</text>
+<circle cx="180" cy="150" r="22" class="zf-ln zf-thin zf-dash zf-mut"/>
+<line x1="180" y1="150" x2="213.1" y2="92.7" class="zf-ln zf-thin"/>
+<polygon points="213.1,92.7 212.6,99.7 207.3,96.6" class="zf-solid zf-ink"/>
+<text x="222.1" y="81.1" text-anchor="start" class="zf-s">n=1：2</text>
+<line x1="180" y1="150" x2="142.7" y2="85.4" class="zf-ln zf-thin"/>
+<polygon points="142.7,85.4 148.5,89.4 143.2,92.4" class="zf-solid zf-ink"/>
+<text x="133.7" y="73.8" text-anchor="end" class="zf-s">n=2：4</text>
+<line x1="180" y1="150" x2="97" y2="150" class="zf-ln zf-trap"/>
+<polygon points="97,150 103.4,147 103.4,153" class="zf-solid zf-trap"/>
+<text x="107" y="138" text-anchor="end" class="zf-s zf-b zf-tr">n=3：−8</text>
+<line x1="180" y1="150" x2="134.3" y2="229.1" class="zf-ln zf-thin"/>
+<polygon points="134.3,229.1 134.8,222.1 140.1,225.2" class="zf-solid zf-ink"/>
+<text x="125.3" y="248.7" text-anchor="end" class="zf-s">n=4：16</text>
+<line x1="180" y1="150" x2="229.9" y2="236.4" class="zf-ln zf-thin"/>
+<polygon points="229.9,236.4 224.1,232.4 229.4,229.4" class="zf-solid zf-ink"/>
+<text x="238.9" y="256" text-anchor="start" class="zf-s">n=5：32</text>
+<line x1="180" y1="150" x2="288.1" y2="150" class="zf-ln zf-acc"/>
+<polygon points="288.1,150 281.8,153 281.8,147" class="zf-solid zf-acc"/>
+<text x="278.1" y="138" text-anchor="start" class="zf-s zf-b zf-a">n=6：64</text>
+<text x="206" y="140" text-anchor="start" class="zf-s zf-a">60°</text>
+<text x="180" y="296" text-anchor="middle" class="zf-s zf-m">每乘一次：轉 60°、長度 ×2（長度未照比例）</text>
+</svg>
