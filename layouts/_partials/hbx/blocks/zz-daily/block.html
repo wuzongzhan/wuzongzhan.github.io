@@ -1,6 +1,6 @@
 {{/* 首頁第一屏：選年級＋今日一題。
      年級清單來自 data/grades.yaml：已開放的年級可以點，「準備中」的年級只顯示。
-     每個年級每天（台灣時間）換一題，最新一天加的每日新題優先顯示，可以按「換一題」。
+     每個年級每天（台灣時間）換一題：照 data/daily_schedule.json 跟著學期進度從題庫挑，可以按「換一題」。
      content：kicker 小標、title 標題、lead 說明、h1（true＝標題用 h1，首頁第一屏用）、start 輪播起算日 */}}
 {{ $page := .wcPage }}
 {{ $c := .wcBlock.content }}
@@ -37,6 +37,30 @@
       {{ range $k, $gr := $groups }}
       <div class="zz-daily__grp" data-g="{{ $gr.id }}"{{ if ne $k 0 }} hidden{{ end }}>
         {{ $n := 0 }}
+        {{/* 每天的題目照 data/daily_schedule.json（scripts/daily-schedule.mjs 依學期進度從題庫排好）。
+             首頁只放昨天到 7 天後這幾天的題目；網站每天半夜自動重建一次，日期一直往後走。 */}}
+        {{ $sched := index (site.Data.daily_schedule | default dict) $gr.id }}
+        {{ if $sched }}
+        {{ $tw := now.UTC.Add (time.ParseDuration "8h") }}
+        {{ range seq 0 8 }}
+          {{ $date := ($tw.AddDate 0 0 (sub . 1)).Format "2006-01-02" }}
+          {{ with index $sched $date }}{{ $sid := index . 0 }}{{ $no := index . 1 }}
+          {{ range where (index site.Data $gr.data) "id" $sid }}{{ $set := . }}
+          {{ range where .problems "no" $no }}
+        {{ $title := strings.TrimSpace (strings.TrimPrefix $gr.label $set.title) }}
+        <article class="zz-daily__item" data-i="{{ $n }}"{{ with $date }} data-date="{{ . }}"{{ end }}{{ if ne $n 0 }} hidden{{ end }}>
+          <p class="zz-daily__label"><span>{{ $gr.short }}</span>{{ $title }}・第 {{ .no }} 題</p>
+          <div class="zz-daily__q">{{ $page.RenderString (dict "display" "block") .q }}</div>
+          {{ with .pic }}{{ partial "zz-pic.html" . }}{{ end }}
+          {{ range .figs }}<figure class="zz-fig"><img src="{{ . | relURL }}" alt="題目附圖" loading="lazy" decoding="async"></figure>{{ end }}
+          {{ partial "zz-ans.html" (dict "key" (printf "%s-q%v" $set.id .no) "page" $page "choices" .choices "daily" true) }}
+          <a class="zz-btn zz-btn--sm zz-daily__sol" href="{{ printf "problems/%s-q%v/" $set.id .no | relURL }}">看 {{ len .methods }} 種解法</a>
+        </article>
+        {{ $n = add $n 1 }}
+          {{ end }}{{ end }}{{ end }}
+        {{ end }}
+        {{ end }}
+        {{ if eq $n 0 }}
         {{/* 這個年級還沒有每日新題或段考題時，改從題庫輪播 */}}
         {{ $useBank := true }}
         {{ range index site.Data $gr.data }}{{ if and (eq .grade $gr.grade) (not .bank) }}{{ $useBank = false }}{{ end }}{{ end }}
@@ -44,7 +68,8 @@
         {{/* 首頁只放每個年級全部的每日新題，加上最多 10 題舊題輪播；其他題目在題庫，不全部塞進首頁，手機才載得快 */}}
         {{ range index site.Data $gr.data }}{{ if and (eq .grade $gr.grade) (or $useBank (not .bank)) }}{{ $set := . }}{{ range .problems }}{{ if or .date (lt $old 10) }}{{ if not .date }}{{ $old = add $old 1 }}{{ end }}
         {{ $title := strings.TrimSpace (strings.TrimPrefix $gr.label $set.title) }}
-        <article class="zz-daily__item" data-i="{{ $n }}"{{ with .date }} data-date="{{ . }}"{{ end }}{{ if ne $n 0 }} hidden{{ end }}>
+        {{ $date := .date }}
+        <article class="zz-daily__item" data-i="{{ $n }}"{{ with $date }} data-date="{{ . }}"{{ end }}{{ if ne $n 0 }} hidden{{ end }}>
           <p class="zz-daily__label"><span>{{ $gr.short }}</span>{{ $title }}・第 {{ .no }} 題</p>
           <div class="zz-daily__q">{{ $page.RenderString (dict "display" "block") .q }}</div>
           {{ with .pic }}{{ partial "zz-pic.html" . }}{{ end }}
@@ -54,6 +79,7 @@
         </article>
         {{ $n = add $n 1 }}
         {{ end }}{{ end }}{{ end }}{{ end }}
+        {{ end }}
       </div>
       {{ end }}
     </div>
@@ -80,6 +106,7 @@
   var s = box.getAttribute('data-start').split('-');
   var tw = new Date(Date.now() + 8 * 3600000);
   var day = Math.floor(tw.getTime() / 86400000) - Math.floor(Date.UTC(+s[0], +s[1] - 1, +s[2]) / 86400000);
+  var todayStr = tw.toISOString().slice(0, 10);
   box.querySelector('.zz-daily__date').textContent = (tw.getUTCMonth() + 1) + ' 月 ' + tw.getUTCDate() + ' 日';
   var tabs = box.querySelectorAll('.zz-daily__tab');
   var grps = {}, cur = {};
@@ -87,8 +114,9 @@
     var id = g.getAttribute('data-g'), items = g.querySelectorAll('.zz-daily__item'), n = items.length;
     grps[id] = items;
     cur[id] = n ? ((day % n) + n) % n : 0;
-    /* 每日新題優先：預設顯示最新一天加的題目（有 date 的題目裡最後一題），沒有每日新題才照日期輪播 */
-    items.forEach(function (it, k) { if (it.getAttribute('data-date')) cur[id] = k; });
+    /* 照日期挑：有今天日期的題目就顯示它；沒有就顯示今天以前最近的一天 */
+    var best = '';
+    items.forEach(function (it, k) { var d = it.getAttribute('data-date'); if (d && d <= todayStr && d >= best) { best = d; cur[id] = k; } });
   });
   function showItem(id) { grps[id].forEach(function (el, k) { el.hidden = k !== cur[id]; }); }
   function marks() {

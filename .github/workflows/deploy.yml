@@ -9,6 +9,9 @@ on:
     branches: ['main']
   # Allows you to run this workflow manually from the Actions tab on GitHub
   workflow_dispatch:
+  # 每天台灣時間 00:10 重建一次，首頁「今日一題」才會每天換（題目照 data/daily_schedule.json）
+  schedule:
+    - cron: '10 16 * * *'
 
 # Provide permission to clone the repo and deploy it to GitHub Pages
 permissions:
@@ -85,6 +88,9 @@ jobs:
     - name: Setup Pages
       id: pages
       uses: actions/configure-pages@v5
+
+    - name: Update daily problem schedule
+      run: node scripts/daily-schedule.mjs
 
     - name: Build with Hugo
       env:
