@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 290" class="zf" role="img" aria-label="正立方體 ABCD-EFGH，底面 ABCD，E、F、G、H 分別在 A、B、C、D 正上方。兩條體對角線 AG 和 BH 都在長方形 ABGH 裡，相交在立方體的中心">
+<polygon points="110,250 230,250 284,91.6 164,91.6" class="zf-nostroke zf-fill"/>
+<line x1="110" y1="250" x2="230" y2="250" class="zf-ln"/>
+<line x1="230" y1="250" x2="284" y2="211.6" class="zf-ln"/>
+<line x1="284" y1="211.6" x2="284" y2="91.6" class="zf-ln"/>
+<line x1="284" y1="91.6" x2="230" y2="130" class="zf-ln"/>
+<line x1="230" y1="130" x2="230" y2="250" class="zf-ln"/>
+<line x1="110" y1="130" x2="230" y2="130" class="zf-ln"/>
+<line x1="230" y1="130" x2="284" y2="91.6" class="zf-ln"/>
+<line x1="284" y1="91.6" x2="164" y2="91.6" class="zf-ln"/>
+<line x1="164" y1="91.6" x2="110" y2="130" class="zf-ln"/>
+<line x1="110" y1="250" x2="110" y2="130" class="zf-ln"/>
+<line x1="110" y1="250" x2="164" y2="211.6" class="zf-ln zf-thin zf-dash zf-mut"/>
+<line x1="164" y1="211.6" x2="284" y2="211.6" class="zf-ln zf-thin zf-dash zf-mut"/>
+<line x1="164" y1="211.6" x2="164" y2="91.6" class="zf-ln zf-thin zf-dash zf-mut"/>
+<line x1="110" y1="250" x2="284" y2="91.6" class="zf-ln zf-acc"/>
+<line x1="230" y1="250" x2="164" y2="91.6" class="zf-ln zf-trap"/>
+<text x="98" y="266" text-anchor="middle" class="zf-i zf-l">A</text>
+<text x="240" y="268" text-anchor="middle" class="zf-i zf-l">B</text>
+<text x="296" y="221.6" text-anchor="middle" class="zf-i zf-l">C</text>
+<text x="150" y="211.6" text-anchor="middle" class="zf-i zf-l">D</text>
+<text x="98" y="132" text-anchor="middle" class="zf-i zf-l">E</text>
+<text x="246" y="154" text-anchor="middle" class="zf-i zf-l">F</text>
+<text x="296" y="91.6" text-anchor="middle" class="zf-i zf-l">G</text>
+<text x="154" y="89.6" text-anchor="middle" class="zf-i zf-l">H</text>
+<text x="170" y="241" text-anchor="middle" class="zf-s zf-b">1</text>
+<circle cx="197" cy="170.8" r="3.2" class="zf-solid zf-ink"/>
+</svg>

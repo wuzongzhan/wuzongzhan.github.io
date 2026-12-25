@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 330" class="zf" role="img" aria-label="走了 3 秒時，小明離燈柱 3 公尺，影子長 1 公尺，影子頭頂 T 離燈柱 4 公尺。以 T 為頂點的小三角形高 1.5、底 1，大三角形高 6、底 4，兩個三角形相似，比是 1 比 4">
+<polygon points="30,300 30,36 206,300" class="zf-nostroke zf-fill"/>
+<polygon points="162,300 162,234 206,300" class="zf-ln zf-fill2"/>
+<line x1="16.8" y1="300" x2="338" y2="300" class="zf-ln"/>
+<line x1="30" y1="300" x2="30" y2="36" class="zf-ln zf-thick"/>
+<line x1="162" y1="300" x2="162" y2="234" class="zf-ln zf-thick zf-acc"/>
+<line x1="30" y1="36" x2="206" y2="300" class="zf-ln zf-thin zf-dash zf-trap"/>
+<text x="214" y="322" text-anchor="middle" class="zf-i zf-l">T</text>
+<text x="44" y="173" text-anchor="middle" class="zf-s zf-b">6</text>
+<text x="154" y="264" text-anchor="end" class="zf-s zf-b zf-a">1.5</text>
+<text x="96" y="291" text-anchor="middle" class="zf-s zf-b">3</text>
+<text x="184" y="291" text-anchor="middle" class="zf-s zf-b zf-tr">1</text>
+<text x="219.2" y="97.6" text-anchor="start" class="zf-s zf-b">小三角形：高 1.5、底 1</text>
+<text x="219.2" y="128.4" text-anchor="start" class="zf-s zf-b">大三角形：高 6、底 4</text>
+<text x="219.2" y="159.2" text-anchor="start" class="zf-s zf-a">高的比 1.5 : 6 = 1 : 4</text>
+<text x="219.2" y="190" text-anchor="start" class="zf-s zf-b zf-a">T 離燈柱 = 小明離燈柱 × 4/3</text>
+</svg>
