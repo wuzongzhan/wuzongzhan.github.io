@@ -1,6 +1,10 @@
 {{/* 把含 LaTeX 的題目文字轉成純文字（給卡片小圖、頁面標題、搜尋描述用）：分數→a/b、次方→上標、下標→下標、希臘字母與函數名保留可讀形式。 */}}
 {{ $s := . }}
+{{/* 先把 \text{…} 這類文字指令拆掉，分數裡有中文字時才轉得成 a/b。 */}}
+{{ $s = replaceRE `\\(?:text|mathrm|textbf|mathbf|operatorname)\{([^{}]*)\}` "$1" $s }}
 {{ $s = replaceRE `\\sqrt\[3\]\{([^{}]*)\}` "∛($1)" $s }}
+{{ $s = replaceRE `\\sqrt\{([^{}]*)\}` "√($1)" $s }}
+{{/* 巢狀根號（\sqrt{9-4\sqrt{5}}）：內層換掉後再換一次外層。 */}}
 {{ $s = replaceRE `\\sqrt\{([^{}]*)\}` "√($1)" $s }}
 {{ $s = replaceRE `\\sqrt(\w)` "√$1" $s }}
 {{ $s = replaceRE `√\((\w+)\)` "√$1" $s }}
@@ -11,8 +15,16 @@
 {{ $s = replaceRE `\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}` "$1/$2" $s }}
 {{ $s = replaceRE `\\[dt]?frac(\w)\{([^{}]*)\}` "$1/$2" $s }}
 {{ $s = replaceRE `\\[dt]?frac(\w)(\w)` "$1/$2" $s }}
+{{ $s = replaceRE `\\[dt]?frac\{([^{}]*)\}(\w)` "($1/$2)" $s }}
+{{/* 分子、分母裡有一層大括號（上標）的分數：\frac1{z^{2026}}、\frac{a^{3x}+1}{a^x}。 */}}
+{{ $s = replaceRE `\\[dt]?frac(\w)\{((?:[^{}]|\{[^{}]*\})*)\}` "$1/($2)" $s }}
+{{ $s = replaceRE `\\[dt]?frac\{((?:[^{}]|\{[^{}]*\})*)\}\{((?:[^{}]|\{[^{}]*\})*)\}` "($1)/($2)" $s }}
 {{ $s = replaceRE `\\begin\{cases\}(.*?)\\end\{cases\}` "{$1}" $s }}
+{{ $s = replaceRE `\\begin\{[bpvB]?matrix\}(.*?)\\end\{[bpvB]?matrix\}` "[$1]" $s }}
+{{ $s = replace $s "&" " " }}
 {{ $s = replace $s `\\` "，" }}
+{{ $s = replace $s `\ ` " " }}
+{{ $s = replace $s `\!` "" }}
 {{ $r := slice `\left` "" `\right` "" `\bigl` "" `\bigr` "" `\displaystyle` "" `\limits` "" `^\circ` "°" `\circ` "°" `\times` "×" `\div` "÷" `\cdots` "⋯" `\ldots` "…" `\dots` "…" `\cdot` "·" `\perp` "⊥" `\cong` "≅" `\pm` "±" `\approx` "≈" `\parallel` "∥" `\angle` "∠" `\triangle` "△" `\leq` "≤" `\geq` "≥" `\le` "≤" `\ge` "≥" `\neq` "≠" `\ne` "≠" `\lt` "<" `\gt` ">" `\pi` "π" `\theta` "θ" `\alpha` "α" `\beta` "β" `\gamma` "γ" `\Gamma` "Γ" `\Delta` "Δ" `\omega` "ω" `\sigma` "σ" `\mu` "μ" `\ell` "ℓ" `\infty` "∞" `\sum` "Σ" `\prod` "Π" `\int` "∫" `\to` "→" `\Rightarrow` "⇒" `\leftrightarrow` "↔" `\sim` "～" `\equiv` "≡" `\cap` "∩" `\cup` "∪" `\in` "∈" `\mid` "|" `\square` "□" `\checkmark` "✓" `\lfloor` "⌊" `\rfloor` "⌋" `\langle` "〈" `\rangle` "〉" `\sin` "sin" `\cos` "cos" `\tan` "tan" `\log` "log" `\ln` "ln" `\lim` "lim" `\max` "max" `\min` "min" `\gcd` "gcd" `\det` "det" `\overline` "" `\overrightarrow` "" `\overleftrightarrow` "" `\widehat` "" `\vec` "" `\bar` "" `\text` "" `\mathrm` "" `\pmod` " mod " `\%` "%" `\,` " " `\;` " " `\:` " " }}
 {{ range $i, $k := $r }}{{ if modBool $i 2 }}{{ $s = replace $s $k (index $r (add $i 1)) }}{{ end }}{{ end }}
 {{ $s = replaceRE `\\[a-zA-Z]+` "" $s }}
@@ -495,6 +507,12 @@
 {{ $s = replaceRE `\^∞` "∞" $s }}
 {{ $s = replaceRE `\^π` "π" $s }}
 {{ $s = replaceRE `\\,` "," $s }}
+{{/* 拿掉指令後留下的分組大括號：{AB}、°{C}、09{:}00。裡面有等號或逗號的（聯立方程式、集合）保留。 */}}
+{{/* 兩組大括號緊連（\frac 裡有上標時留下的）當成分數。 */}}
+{{ $s = replaceRE `\{([^{}]*)\}\{([^{}]*)\}` "($1)/($2)" $s }}
+{{/* 只有數字的（循環小數 0.\overline{36}）保留大括號，免得看成另一個數。 */}}
+{{ $s = replaceRE `\{([^{}=，,;\\]*[^{}=，,;\\\d][^{}=，,;\\]*)\}` "$1" $s }}
+{{ $s = replaceRE `\{([^{}=，,;\\]*[^{}=，,;\\\d][^{}=，,;\\]*)\}` "$1" $s }}
 {{ $s = replaceRE `\\\{` "{" $s }}
 {{ $s = replaceRE `\\\}` "}" $s }}
 {{ $s = replaceRE `[\$]` "" $s }}
