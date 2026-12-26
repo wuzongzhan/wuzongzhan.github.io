@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 290" class="zf" role="img" aria-label="左邊瓶子正放，圓柱瓶身裡的水深 12 公分，上面是形狀不規則的瓶頸。右邊瓶子倒過來放，上方沒有水的部分是高 4 公分的圓柱，瓶身底面直徑 6 公分">
+<rect x="60" y="125" width="70" height="120" class="zf-nostroke zf-fill"/>
+<rect x="60" y="85" width="70" height="160" class="zf-ln"/>
+<polyline points="60,85 70,55 85,39 85,21 105,21 105,39 120,55 130,85" class="zf-ln"/>
+<line x1="52" y1="245" x2="52" y2="125" class="zf-ln zf-thin zf-acc"/>
+<text x="48" y="190" text-anchor="end" class="zf-s zf-b zf-a">12 公分</text>
+<text x="95" y="13" text-anchor="middle" class="zf-s zf-m">瓶頸</text>
+<text x="95" y="267" text-anchor="middle" class="zf-s zf-b">正放</text>
+<line x1="60" y1="249" x2="130" y2="249" class="zf-ln zf-thin"/>
+<text x="95" y="103" text-anchor="middle" class="zf-s"></text>
+<text x="95" y="185" text-anchor="middle" class="zf-s zf-a">水</text>
+<rect x="230" y="61" width="70" height="120" class="zf-nostroke zf-fill"/>
+<polygon points="230,181 240,211 255,227 255,245 275,245 275,227 290,211 300,181" class="zf-ln zf-fill"/>
+<rect x="230" y="21" width="70" height="160" class="zf-ln"/>
+<line x1="308" y1="21" x2="308" y2="61" class="zf-ln zf-thin zf-acc"/>
+<text x="312" y="46" text-anchor="start" class="zf-s zf-b zf-a">4 公分（沒有水）</text>
+<text x="265" y="267" text-anchor="middle" class="zf-s zf-b">倒放</text>
+<text x="265" y="121" text-anchor="middle" class="zf-s zf-a">水</text>
+<text x="95" y="270" text-anchor="middle" class="zf-s"></text>
+<text x="210" y="282" text-anchor="middle" class="zf-s zf-m">瓶身底面直徑 6 公分</text>
+</svg>

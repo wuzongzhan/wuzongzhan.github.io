@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 250" class="zf" role="img" aria-label="游泳池的立體圖：長 25 公尺、寬 10 公尺，池底是斜坡，左端淺 1 公尺、右端深 3 公尺。從側面看是一個梯形">
+<polygon points="50,60 350,60 350,150 50,90" class="zf-ln zf-fill"/>
+<polygon points="50,60 120,20 420,20 350,60" class="zf-ln zf-thin"/>
+<line x1="350" y1="60" x2="420" y2="20" class="zf-ln"/>
+<line x1="420" y1="20" x2="420" y2="110" class="zf-ln zf-thin zf-dash"/>
+<line x1="350" y1="150" x2="420" y2="110" class="zf-ln zf-thin zf-dash"/>
+<line x1="50" y1="60" x2="120" y2="20" class="zf-ln"/>
+<line x1="120" y1="20" x2="420" y2="20" class="zf-ln"/>
+<line x1="420" y1="20" x2="420" y2="20" class="zf-ln"/>
+<text x="200" y="160" text-anchor="middle" class="zf-b">長 25 公尺</text>
+<text x="42" y="80" text-anchor="end" class="zf-s zf-b">1 公尺</text>
+<text x="358" y="110" text-anchor="start" class="zf-s zf-b">3 公尺</text>
+<text x="395" y="42" text-anchor="start" class="zf-s zf-b">寬 10 公尺</text>
+<text x="200" y="118" text-anchor="middle" class="zf-s zf-a">側面是梯形</text>
+</svg>

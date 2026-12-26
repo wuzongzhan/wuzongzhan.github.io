@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 300" class="zf" role="img" aria-label="斜率負 2 的兩條直線 y 等於負 2x 加 4 和 y 等於負 2x 減 4，各和兩軸圍成一個直角三角形，一個在第一象限、一個在第三象限，面積都是 4">
+<line x1="27" y1="150" x2="313" y2="150" class="zf-ln zf-thin zf-mut"/>
+<polygon points="313,150 307.6,152.6 307.6,147.4" class="zf-solid zf-mut"/>
+<line x1="170" y1="290.4" x2="170" y2="9.6" class="zf-ln zf-thin zf-mut"/>
+<polygon points="170,9.6 172.6,15 167.4,15" class="zf-solid zf-mut"/>
+<text x="307.8" y="165.6" text-anchor="middle" class="zf-i zf-s zf-m">x</text>
+<text x="179.1" y="17.4" text-anchor="middle" class="zf-i zf-s zf-m">y</text>
+<polygon points="170,150 222,150 170,46" class="zf-ln zf-thin zf-fill"/>
+<polygon points="170,150 118,150 170,254" class="zf-ln zf-thin zf-fill2"/>
+<line x1="154.4" y1="14.8" x2="253.2" y2="212.4" class="zf-ln zf-acc"/>
+<line x1="185.6" y1="285.2" x2="86.8" y2="87.6" class="zf-ln zf-trap"/>
+<text x="229.8" y="82.4" text-anchor="start" class="zf-s zf-b zf-a">y = −2x + 4</text>
+<text x="110.2" y="225.4" text-anchor="end" class="zf-s zf-b zf-tr">y = −2x − 4</text>
+<text x="232" y="168" text-anchor="middle" class="zf-s">(2, 0)</text>
+<text x="144" y="50" text-anchor="middle" class="zf-s">(0, 4)</text>
+<text x="106" y="142" text-anchor="middle" class="zf-s">(−2, 0)</text>
+<text x="198" y="260" text-anchor="middle" class="zf-s">(0, −4)</text>
+<text x="188.2" y="118.8" text-anchor="middle" class="zf-s zf-b zf-a">4</text>
+<text x="151.8" y="194.2" text-anchor="middle" class="zf-s zf-b zf-tr">4</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" class="zf" role="img" aria-label="L1 是 y 等於 2x，L2 是 y 等於負 x 加 6，兩線交於 (2, 4)。L3 一定通過 (0, 1)：斜率 2 時和 L1 平行、斜率負 1 時和 L2 平行、斜率二分之三時穿過 (2, 4)，這三種都圍不成三角形">
+<line x1="45" y1="200" x2="330" y2="200" class="zf-ln zf-thin zf-mut"/>
+<polygon points="330,200 324.6,202.6 324.6,197.4" class="zf-solid zf-mut"/>
+<line x1="120" y1="245" x2="120" y2="26" class="zf-ln zf-thin zf-mut"/>
+<polygon points="120,26 122.6,31.4 117.4,31.4" class="zf-solid zf-mut"/>
+<text x="324" y="218" text-anchor="middle" class="zf-i zf-s zf-m">x</text>
+<text x="129" y="35" text-anchor="middle" class="zf-i zf-s zf-m">y</text>
+<line x1="102" y1="236" x2="204" y2="32" class="zf-ln"/>
+<text x="196.5" y="29" text-anchor="end" class="zf-i zf-s">L₁</text>
+<line x1="126" y1="26" x2="324" y2="224" class="zf-ln"/>
+<text x="309" y="188" text-anchor="middle" class="zf-i zf-s">L₂</text>
+<line x1="84" y1="242" x2="186" y2="38" class="zf-ln zf-thin zf-dash zf-trap"/>
+<text x="87" y="227" text-anchor="end" class="zf-s zf-tr">k = 2</text>
+<line x1="84" y1="134" x2="192" y2="242" class="zf-ln zf-thin zf-dash zf-trap"/>
+<text x="81" y="128" text-anchor="end" class="zf-s zf-tr">k = −1</text>
+<line x1="84" y1="224" x2="222" y2="17" class="zf-ln zf-acc"/>
+<text x="222" y="32" text-anchor="start" class="zf-s zf-b zf-a">k = 3/2</text>
+<circle cx="180" cy="80" r="4" class="zf-solid zf-acc"/>
+<text x="210" y="92" text-anchor="middle" class="zf-s zf-b">(2, 4)</text>
+<circle cx="120" cy="170" r="3.5" class="zf-solid"/>
+<text x="96" y="180" text-anchor="middle" class="zf-s">(0, 1)</text>
+</svg>

@@ -645,3 +645,13 @@ html.dark .zz-wm { background: #2b5b70; }
 .zz-today__sub { margin: 0.6rem 0 0; color: var(--zz-ink); font-weight: 800; font-size: clamp(1.1rem, 3.6vw, 1.35rem); letter-spacing: 0.02em; }
 html.dark .zz-today__sub { color: var(--zz-highlight); }
 
+
+/* ===== 首頁：本週挑戰題 ===== */
+.zz-weekly__card {
+  padding: 1.25rem 1.25rem 1.4rem; border: 2px solid color-mix(in srgb, var(--zz-primary) 45%, transparent); border-radius: var(--zz-r-lg);
+  background: var(--zz-card); box-shadow: var(--zz-shadow);
+}
+.zz-weekly .zz-h3 { margin: 0.1rem 0 0.75rem; }
+.zz-weekly .zz-ans { background: var(--zz-soft); }
+.zz-weekly__why { margin: 0.9rem 0; color: var(--zz-muted); font-size: 0.95rem; line-height: 1.7; }
+@media (min-width: 768px) { .zz-weekly__card { padding: 1.75rem 2rem 2rem; } }
