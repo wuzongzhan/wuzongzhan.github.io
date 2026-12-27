@@ -19,6 +19,12 @@ sections:
     design:
       spacing:
         padding: ['0', '0', '0', '0']
+  # 本週挑戰題（data/weekly.json，每週日補題時換）
+  - block: zz-weekly
+    id: weekly
+    content:
+      kicker: 本週挑戰題
+      title: 這週全家一起挑戰這一題
   - block: zz-paths
     id: entry
     content:

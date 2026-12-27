@@ -1,0 +1,31 @@
+{{/* 首頁「本週挑戰題」：每週日補題時，從這週今日一題會輪到的題目裡，挑陷阱最好、解法最多的一題。
+     資料在 data/weekly.json（week＝那一週的週日、key＝題組id-q題號、label 年級、unit 單元、why 為什麼選這題），
+     顯示「週日 ≤ 今天（台灣時間）」裡最新的一筆；網站每天半夜重建，下一週的題目時間到了自動換上。 */}}
+{{ $page := .wcPage }}
+{{ $c := .wcBlock.content }}
+{{ $today := (now.UTC.Add (time.ParseDuration "8h")).Format "2006-01-02" }}
+{{ $w := false }}
+{{ range site.Data.weekly }}{{ if le .week $today }}{{ if or (not $w) (gt .week $w.week) }}{{ $w = . }}{{ end }}{{ end }}{{ end }}
+{{ with $w }}
+{{ $parts := split .key "-q" }}
+{{ $no := index $parts (sub (len $parts) 1) }}
+{{ $sid := delimit (first (sub (len $parts) 1) $parts) "-q" }}
+{{ $prob := false }}{{ $set := false }}
+{{ range slice "elem" "yiti" "comp" }}{{ range where (index site.Data .) "id" $sid }}{{ $set = . }}{{ range where .problems "no" $no }}{{ $prob = . }}{{ end }}{{ end }}{{ end }}
+{{ with $prob }}
+<section class="zz-weekly" aria-labelledby="zz-weekly-h">
+<div class="zz-wrap">
+  <div class="zz-weekly__card">
+    <p class="zz-kicker">{{ $c.kicker | default "本週挑戰題" }}</p>
+    <h2 class="zz-h3" id="zz-weekly-h">{{ $c.title | default "這週全家一起挑戰這一題" }}</h2>
+    <p class="zz-daily__label"><span>{{ $w.label }}</span>{{ $w.unit }}</p>
+    <div class="zz-daily__q">{{ $page.RenderString (dict "display" "block") .q }}</div>
+    {{ with .pic }}{{ partial "zz-pic.html" . }}{{ end }}
+    {{ partial "zz-ans.html" (dict "key" $w.key "page" $page "choices" .choices) }}
+    {{ with $w.why }}<p class="zz-weekly__why">{{ . }}</p>{{ end }}
+    <a class="zz-btn zz-btn--sm zz-btn--primary" href="{{ printf "problems/%s/" $w.key | relURL }}">看 {{ len .methods }} 種解法</a>
+  </div>
+</div>
+</section>
+{{ end }}
+{{ end }}
