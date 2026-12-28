@@ -1,0 +1,7 @@
+{{- /* 記住上次看的年級：打開年級專區或某一題時，把年級 id 存在這台裝置（localStorage zz-grade）。
+     題庫和單元重點打開時，網址沒指定年級就直接選這個年級。只存在瀏覽器，不會送出去。 */ -}}
+{{- $page := $ -}}
+{{- $g := "" -}}
+{{- with $page.Params.grade }}{{ if eq (printf "%T" .) "string" }}{{ $g = . }}{{ end }}{{ end -}}
+{{- if not $g }}{{ range partial "zz-grades.html" (dict "all" true) }}{{ if and .url (hasPrefix $page.RelPermalink (.url | relURL)) }}{{ $g = .id }}{{ end }}{{ end }}{{ end -}}
+{{- with $g }}<script>try{localStorage.setItem('zz-grade',{{ . }})}catch(e){}</script>{{ end -}}

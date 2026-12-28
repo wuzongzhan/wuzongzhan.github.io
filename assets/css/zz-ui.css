@@ -451,14 +451,6 @@ html.dark footer { border-top: 1px solid rgb(255 255 255 / 0.05); }
 }
 
 /* 依程度推薦：打底／主線／挑戰三路線（題庫頁） */
-.zz-routes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 0 0 1rem; }
-@media (max-width: 640px) { .zz-routes { grid-template-columns: repeat(2, 1fr); } }
-.zz-route { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; min-height: var(--zz-tap); padding: 0.7rem 0.9rem; border: 1.5px solid var(--zz-line); border-radius: var(--zz-r); background: var(--zz-card); color: var(--zz-ink); cursor: pointer; text-align: left; }
-.zz-route b { font-size: 1.05rem; }
-.zz-route span { font-size: 0.82rem; color: var(--zz-muted); }
-.zz-route:hover { border-color: var(--zz-primary); }
-.zz-route.is-on { background: var(--zz-primary); border-color: var(--zz-primary); color: var(--zz-on-primary); }
-.zz-route.is-on span { color: var(--zz-on-primary); opacity: 0.85; }
 .zz-probpage__route { margin: 1rem 0 0.4rem; font-size: 1rem; }
 .zz-probpage__tip { color: var(--zz-muted); font-size: 0.92rem; }
 .zz-next { margin-top: 0.9rem; padding: 1rem; border: 1.5px solid var(--zz-primary); border-radius: var(--zz-r); background: var(--zz-card); }
@@ -509,7 +501,6 @@ html.dark footer { border-top: 1px solid rgb(255 255 255 / 0.05); }
 .zz-pfilter__sel select { min-height: var(--zz-tap); }
 @media (max-width: 640px) {
   .zz-page { padding-inline: 1rem; }
-  .zz-routes { grid-template-columns: 1fr 1fr; }
   .zz-pfilter__sel { flex: 1 1 42%; }
   .zz-pfilter__sel select { width: 100%; }
   .zz-page__body table { display: block; overflow-x: auto; }
@@ -655,3 +646,23 @@ html.dark .zz-today__sub { color: var(--zz-highlight); }
 .zz-weekly .zz-ans { background: var(--zz-soft); }
 .zz-weekly__why { margin: 0.9rem 0; color: var(--zz-muted); font-size: 0.95rem; line-height: 1.7; }
 @media (min-width: 768px) { .zz-weekly__card { padding: 1.75rem 2rem 2rem; } }
+
+/* 題庫：程度、段考、來源、題型、解法收進「更多篩選」，手機第一屏就看得到題目 */
+.zz-pfilter__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+.zz-pfilter__more { flex: 0 1 auto; }
+.zz-pfilter__more[open] { flex-basis: 100%; order: 3; }
+.zz-pfilter__more > summary { display: inline-flex; align-items: center; min-height: var(--zz-tap); padding: 0 1rem; border: 1.5px solid var(--zz-line); border-radius: 999px; font-weight: 700; color: var(--zz-ink); cursor: pointer; list-style: none; }
+.zz-pfilter__more > summary::-webkit-details-marker { display: none; }
+.zz-pfilter__more > summary::after { content: "▾"; margin-left: 0.35rem; color: var(--zz-muted); }
+.zz-pfilter__more[open] > summary::after { content: "▴"; }
+.zz-pfilter__more > summary span { color: var(--zz-primary); }
+.zz-pfilter__more > .zz-pfilter__row { margin-top: 0.75rem; }
+/* 題庫上方的做題紀錄：收成一行，點開才看錯題本 */
+details.zz-mine { padding: 0.7rem 1rem; }
+details.zz-mine > summary { cursor: pointer; list-style: none; }
+details.zz-mine > summary::-webkit-details-marker { display: none; }
+details.zz-mine.is-plain > summary { cursor: default; }
+.zz-mine__go { color: var(--zz-primary); font-weight: 700; }
+details.zz-mine:not(.is-plain) > summary::after { content: " ▾"; color: var(--zz-primary); }
+details.zz-mine[open] > summary::after { content: " ▴"; }
+details.zz-mine > .zz-mine__rule { margin: 0.6rem 0 0.4rem; color: var(--zz-muted); font-size: 0.9rem; }
