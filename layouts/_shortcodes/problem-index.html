@@ -1,5 +1,6 @@
-{{/* 題庫索引：上面是篩選列（搜尋、年級、難度、解法），下面依年級、單元列出每一題的頁面。
+{{/* 題庫索引：上面是篩選列（搜尋、年級；程度、段考、來源、題型、解法收在「更多篩選」），下面依年級、單元列出每一題的頁面。
      篩選在瀏覽器裡做，網址會記住條件（?g=g7&l=挑戰&type=單選&m=畫圖&q=速率），可以直接傳給學生。
+     網址沒指定年級時，用這台裝置上次看的年級（localStorage zz-grade，hooks/body-end/zz-lastgrade.html 存的）。
      用在 content/problems/_index.md。 */}}
 {{ $pages := .Page.RegularPages }}
 {{ $grades := partial "zz-grades.html" . }}
@@ -8,13 +9,7 @@
 {{ $levels := slice }}{{ range $pages }}{{ with .Params.level }}{{ $l := strings.TrimSuffix "題" . }}{{ if not (in $levels $l) }}{{ $levels = $levels | append $l }}{{ end }}{{ end }}{{ end }}
 {{ $levelOrder := slice "基礎" "標準" "挑戰" }}
 <div class="zz-pindex" data-zz-pfilter>
-  <div class="zz-mine not-prose" data-zz-mine hidden></div>
-  <div class="zz-routes not-prose" role="group" aria-label="依程度選路線">
-    <button type="button" class="zz-route" data-route="" aria-pressed="true"><b>全部</b><span>所有難度都看</span></button>
-    <button type="button" class="zz-route" data-route="基礎" aria-pressed="false"><b>基礎穩固</b><span>觀念還不熟，先補穩</span></button>
-    <button type="button" class="zz-route" data-route="標準" aria-pressed="false"><b>段考程度</b><span>跟學校考試一樣程度</span></button>
-    <button type="button" class="zz-route" data-route="挑戰" aria-pressed="false"><b>難題挑戰</b><span>想拚高分，大考難題型</span></button>
-  </div>
+  <details class="zz-mine not-prose" data-zz-mine hidden></details>
   <form class="zz-pfilter not-prose" role="search" aria-label="篩選題目" onsubmit="return false">
     <label class="zz-pfilter__search">
       <span class="sr-only">搜尋題目</span>
@@ -27,12 +22,15 @@
       <button type="button" class="zz-pfilter__g" data-g="{{ .id }}" aria-pressed="false">{{ .label }}<span>{{ $n }}</span></button>
       {{ end }}{{ end }}
     </div>
+    <div class="zz-pfilter__bar">
+    <details class="zz-pfilter__more" data-zz-more>
+    <summary>更多篩選<span data-zz-moren></span></summary>
     <div class="zz-pfilter__row">
+      <label class="zz-pfilter__sel"><span>程度</span>
+        <select name="l"><option value="">全部程度</option>{{ $lvName := dict "基礎" "基礎穩固：觀念先補穩" "標準" "段考程度" "挑戰" "難題挑戰：大考難題型" }}{{ range $levelOrder }}{{ if in $levels . }}<option value="{{ . }}">{{ index $lvName . }}</option>{{ end }}{{ end }}</select>
+      </label>
       <label class="zz-pfilter__sel"><span>段考衝刺</span>
         <select name="scope"><option value="">全部範圍</option><option value="11">上學期第一次段考</option><option value="12">上學期第二次段考</option><option value="13">上學期第三次段考</option><option value="21">下學期第一次段考</option><option value="22">下學期第二次段考</option><option value="23">下學期第三次段考</option></select>
-      </label>
-      <label class="zz-pfilter__sel"><span>難度</span>
-        <select name="l"><option value="">全部</option>{{ range $levelOrder }}{{ if in $levels . }}<option value="{{ . }}">{{ . }}</option>{{ end }}{{ end }}</select>
       </label>
       <label class="zz-pfilter__sel"><span>歷屆來源</span>
         <select name="past"><option value="">全部</option><option value="會考">會考類題</option><option value="段考">段考常考題型</option><option value="學測">學測類題</option><option value="分科">分科類題</option><option value="AMC">AMC類題</option></select>
@@ -43,6 +41,8 @@
       <label class="zz-pfilter__sel"><span>解法</span>
         <select name="m"><option value="">全部</option>{{ range site.Data.problem_tags._解法 }}{{ if in $methods . }}<option value="{{ . }}">{{ . }}</option>{{ end }}{{ end }}</select>
       </label>
+    </div>
+    </details>
       <p class="zz-pfilter__count" aria-live="polite">共 <strong data-zz-count>{{ len $pages }}</strong> 題</p>
       <button type="button" class="zz-pfilter__clear" data-zz-clear hidden>清除條件</button>
     </div>
@@ -85,8 +85,7 @@
   var empty = root.querySelector('[data-zz-empty]');
   var clear = root.querySelector('[data-zz-clear]');
   var g = '';
-  var rBtns = [].slice.call(root.querySelectorAll('.zz-route'));
-  function setRoute(v) { rBtns.forEach(function (b) { var on = b.dataset.route === v; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
+  var more = root.querySelector('[data-zz-more]'), moreN = root.querySelector('[data-zz-moren]');
   var ids = gBtns.map(function (b) { return b.dataset.g; });
   function setG(v) {
     g = v;
@@ -113,7 +112,9 @@
     });
     count.textContent = total;
     empty.hidden = total > 0;
-    var any = g || scope.value || l.value || m.value || past.value || type.value || q.value.trim();
+    var nMore = [l, scope, past, type, m].filter(function (el) { return el.value; }).length;
+    moreN.textContent = nMore ? '（' + nMore + '）' : '';
+    var any = g || nMore || q.value.trim();
     clear.hidden = !any;
     if (save) {
       var p = new URLSearchParams();
@@ -122,27 +123,31 @@
       history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
     }
   }
-  gBtns.forEach(function (b) { b.addEventListener('click', function () { setG(b.dataset.g); apply(true); }); });
-  rBtns.forEach(function (b) { b.addEventListener('click', function () { l.value = b.dataset.route; setRoute(b.dataset.route); try { localStorage.setItem('zz-route', b.dataset.route); } catch (e) {} apply(true); }); });
-  l.addEventListener('change', function () { setRoute(l.value); try { localStorage.setItem('zz-route', l.value); } catch (e) {} apply(true); });
+  function saveG(v) { try { localStorage.setItem('zz-grade', v); } catch (e) {} }
+  gBtns.forEach(function (b) { b.addEventListener('click', function () { setG(b.dataset.g); saveG(b.dataset.g); apply(true); }); });
+  l.addEventListener('change', function () { try { localStorage.setItem('zz-route', l.value); } catch (e) {} apply(true); });
   m.addEventListener('change', function () { apply(true); });
   past.addEventListener('change', function () { apply(true); });
   type.addEventListener('change', function () { apply(true); });
   scope.addEventListener('change', function () { apply(true); });
   var t; q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { apply(true); }, 150); });
-  clear.addEventListener('click', function () { q.value = ''; l.value = ''; m.value = ''; past.value = ''; type.value = ''; scope.value = ''; setG(''); setRoute(''); try { localStorage.removeItem('zz-route'); } catch (e) {} apply(true); });
+  clear.addEventListener('click', function () { q.value = ''; l.value = ''; m.value = ''; past.value = ''; type.value = ''; scope.value = ''; setG(''); saveG(''); try { localStorage.removeItem('zz-route'); } catch (e) {} apply(true); });
   // 讀網址：?g=&l=&m=&q=；舊連結 #g7 或 #g7-單元 也會先選好年級
   var p = new URLSearchParams(location.search);
   var hash = decodeURIComponent(location.hash.slice(1));
   var hg = p.get('g') || (hash && ids.filter(function (id) { return id && (hash === id || hash.indexOf(id + '-') === 0); })[0]) || '';
+  // 網址沒指定年級：用這台裝置上次看的年級；只帶 #單元 的舊連結不套用，免得跟連結的年級打架
+  if (!hg && !hash && !p.has('g') && !p.get('q')) { try { hg = localStorage.getItem('zz-grade') || ''; } catch (e) {} }
   if (ids.indexOf(hg) > -1) setG(hg);
+  if (g) { var gb = gBtns.filter(function (b) { return b.dataset.g === g; })[0], row = gb && gb.parentNode; if (row) row.scrollLeft = gb.offsetLeft - row.offsetLeft - 8; }
   if (p.get('l')) l.value = p.get('l'); else { try { var saved = localStorage.getItem('zz-route'); if (saved) l.value = saved; } catch (e) {} }
-  setRoute(l.value);
   if (p.get('m')) m.value = p.get('m');
   if (p.get('past')) past.value = p.get('past');
   if (p.get('type')) type.value = p.get('type');
   if (p.get('scope')) scope.value = p.get('scope');
   if (p.get('q')) q.value = p.get('q');
+  // 網址帶了這些條件（例如老師傳的連結）才展開「更多篩選」；記住的程度只顯示在按鈕的數字上
+  if (['l', 'scope', 'past', 'type', 'm'].some(function (k) { return p.get(k); })) more.open = true;
   (function () {
     var solved = {}, wrong = {};
     try { solved = JSON.parse(localStorage.getItem('zz-solved') || '{}'); wrong = JSON.parse(localStorage.getItem('zz-wrong') || '{}'); } catch (e) {}
@@ -155,12 +160,13 @@
     if (!wk.length && !sk.length) return;
     var today = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
     var todayN = sk.filter(function (k) { return solved[k] === today; }).length;
-    var html = '<p class="zz-mine__stats">今天完成 <b>' + todayN + '</b> 題・累計完成 <b>' + sk.length + '</b> 題・錯題本 <b>' + wk.length + '</b> 題</p>';
+    var html = '<summary class="zz-mine__stats">今天完成 <b>' + todayN + '</b> 題・累計 <b>' + sk.length + '</b> 題' + (wk.length ? '・<span class="zz-mine__go">錯題本 <b>' + wk.length + '</b> 題，去訂正</span>' : '') + '</summary>';
     if (wk.length) {
-      html += '<h2 class="zz-mine__h">錯題本，先把這些弄懂</h2><p class="zz-mine__rule">規則：答錯自動收進來；之後在不同天、第一次就答對，累計 3 次才會移出（同一天連對只算 1 次，中間答錯重新計算）。</p><ul class="zz-problist">' + wk.map(function (k) {
+      html += '<p class="zz-mine__rule">規則：答錯自動收進來；之後在不同天、第一次就答對，累計 3 次才會移出（同一天連對只算 1 次，中間答錯重新計算）。</p><ul class="zz-problist">' + wk.map(function (k) {
         return '<li><a href="/problems/' + k + '/">' + (wrong[k].title || k) + '</a><small>錯 ' + wrong[k].n + ' 次・已答對 ' + (wrong[k].ok || 0) + '/3</small></li>';
       }).join('') + '</ul>';
     }
+    if (!wk.length) mine.classList.add('is-plain');
     mine.innerHTML = html; mine.hidden = false;
   })();
   apply(false);

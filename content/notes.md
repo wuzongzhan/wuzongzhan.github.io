@@ -7,7 +7,7 @@ show_breadcrumb: true
 math: true
 ---
 
-先選年級和段考範圍，再看卡片：觀念圖、例題、常見陷阱，看完直接連到題庫練習。搜尋可以打「國三上第二次」。
+先選年級和段考範圍（會記住你上次看的年級），再看卡片：觀念圖、例題、常見陷阱，看完直接連到題庫練習。搜尋可以打「國三上第二次」。
 
 <div class="zz-pfilter not-prose" data-notes-filter>
 <label class="zz-pfilter__search"><span class="sr-only">搜尋單元重點</span><input type="search" name="nq" placeholder="搜尋單元、年級或段考，例如：國三上第二次、圓、比例式" autocomplete="off"></label>
@@ -32,6 +32,9 @@ document.querySelectorAll('[data-notes-section]').forEach(function(s){var any=[]
 var h=s.previousElementSibling;while(h&&h.tagName==='H2'){h.hidden=!any;h=h.previousElementSibling;}});
 count.textContent=n;}
 [q,grade,stage,sem,exam].forEach(function(el){el.addEventListener('input',apply);el.addEventListener('change',apply);});
+grade.addEventListener('change',function(){try{localStorage.setItem('zz-grade',grade.value);}catch(e){}});
+/* 沒帶 #卡片 的網址：先選這台裝置上次看的年級（年級專區、題目頁、題庫存的 zz-grade） */
+if(!location.hash){try{var sg=localStorage.getItem('zz-grade');if(sg&&grade.querySelector('option[value="'+sg+'"]'))grade.value=sg;}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();})();
 </script>
 
