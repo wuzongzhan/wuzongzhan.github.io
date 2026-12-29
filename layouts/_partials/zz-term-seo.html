@@ -1,0 +1,73 @@
+{{/* 標籤頁的 Google 搜尋標題和說明（site_head.html 呼叫）：partial "zz-term-seo.html" . → dict "title" "desc"，
+     不是標籤頁就回傳空的 dict，照原本的標題和說明。
+     依頁上的題目判斷標籤種類：單元（大多數題目的單元就是這個標籤）、年級、解法、難度與歷屆、其他。
+     題目數和舉例的題目都從題庫自動算，新增題目不用改這裡。標題裡的 {brand} 由 site_head 換成網站名稱。 */}}
+{{ $out := dict }}
+{{ if eq .Kind "taxonomy" }}
+  {{ $out = dict
+    "title" "數學題目標籤總覽：依年級、單元、解法找題｜{brand}"
+    "desc" "依學段、年級、難度、解法和單元找數學題目：小三到高三和 AMC 8、AMC 10、AMC 12，免費不用登入，每題至少兩種解法，附答案和驗算。"
+  }}
+{{ else if eq .Kind "term" }}
+  {{ $name := cond (eq .Title "Course") "課程" .Title }}
+  {{ $probs := where .Pages "Params.key" "!=" nil }}
+  {{ $grades := partial "zz-grades.html" . }}
+  {{ $gradeLabels := slice }}{{ range $grades }}{{ $gradeLabels = $gradeLabels | append .label }}{{ end }}
+  {{ $levelLabels := slice "基礎題" "標準題" "挑戰題" "會考類題" "段考常考題型" "學測類題" "分科類題" "AMC類題" }}
+  {{ $methods := site.Data.problem_tags._解法 | default slice }}
+  {{ $unitProbs := where $probs "Params.unit" $name }}
+
+  {{/* 種類，和要拿來算年級範圍、舉例的題目 */}}
+  {{ $kind := "other" }}{{ $set := $probs }}
+  {{ if and $unitProbs (ge (mul (len $unitProbs) 2) (len $probs)) }}{{ $kind = "unit" }}{{ $set = $unitProbs }}
+  {{ else if in $gradeLabels $name }}{{ $kind = "grade" }}
+  {{ else if in $methods $name }}{{ $kind = "method" }}
+  {{ else if in $levelLabels $name }}{{ $kind = "level" }}
+  {{ end }}
+  {{ $n := len $set }}
+
+  {{/* 年級範圍：只有一個年級就寫那個年級，跨年級寫「小五到國一」 */}}
+  {{/* 學校年級和 AMC 分開算：「小三到高三和 AMC」、「AMC 8 到 AMC 12」 */}}
+  {{ $gl := slice }}{{ $cl := slice }}{{ $stages := slice }}
+  {{ range $grades }}{{ if where $set "Params.grade" .id }}
+    {{ if eq .stage "競賽" }}{{ $cl = $cl | append .label }}{{ else }}{{ $gl = $gl | append .label }}{{ end }}
+    {{ $stages = $stages | append .stage }}
+  {{ end }}{{ end }}
+  {{ $span := "" }}
+  {{ if eq (len $gl) 1 }}{{ $span = index $gl 0 }}{{ else if gt (len $gl) 1 }}{{ $span = printf "%s到%s" (index $gl 0) (index $gl (sub (len $gl) 1)) }}{{ end }}
+  {{ if and $gl $cl }}{{ $span = printf "%s和 AMC " $span }}
+  {{ else if eq (len $cl) 1 }}{{ $span = index $cl 0 }}
+  {{ else if gt (len $cl) 1 }}{{ $span = printf "%s 到 %s" (index $cl 0) (index $cl (sub (len $cl) 1)) }}
+  {{ end }}
+  {{ $school := true }}{{ range $stages }}{{ if not (in (slice "國小" "國中") .) }}{{ $school = false }}{{ end }}{{ end }}
+  {{ $contest := and $stages true }}{{ range $stages }}{{ if ne . "競賽" }}{{ $contest = false }}{{ end }}{{ end }}
+  {{ $flavor := "" }}{{ if and $stages $school }}{{ $flavor = "段考練習・" }}{{ else if $contest }}{{ $flavor = "競賽題・" }}{{ end }}
+
+  {{/* 舉兩題當例子，說明每一頁才不會一樣 */}}
+  {{ $eg := slice }}{{ range first 2 (sort $set "Weight") }}{{ $eg = $eg | append (partial "zz-cut.html" (dict "s" .Params.short "n" 30)) }}{{ end }}
+  {{ $egText := "" }}{{ with $eg }}{{ $egText = printf "例如：%s" (delimit . "；") }}{{ end }}
+
+  {{ $title := "" }}{{ $desc := "" }}
+  {{ if eq $n 0 }}
+    {{ $title = printf "%s：相關整理與例題｜{brand}" $name }}
+    {{ $titles := slice }}{{ range first 4 .Pages }}{{ $titles = $titles | append .LinkTitle }}{{ end }}
+    {{ $desc = printf "跟「%s」有關的數學整理頁：%s。" $name (delimit $titles "、") }}
+  {{ else if eq $kind "unit" }}
+    {{ $title = printf "%s%s題目 %d 題：%s一題多解，附答案｜{brand}" $span $name $n $flavor }}
+    {{ $desc = printf "%s%s題目共 %d 題，免費、不用登入，每題至少兩種解法，附答案和驗算%s。%s" $span $name $n (cond $school "，適合段考前練習" "") $egText }}
+  {{ else if eq $kind "grade" }}
+    {{ $title = printf "%s數學題目 %d 題：依單元找題・一題多解，附答案｜{brand}" $name $n }}
+    {{ $desc = printf "%s數學題目共 %d 題，依單元排好，免費、不用登入，每題至少兩種解法，附答案和驗算%s。%s" $name $n (cond $school "，適合段考前練習" "") $egText }}
+  {{ else if eq $kind "method" }}
+    {{ $title = printf "用「%s」解的數學題 %d 題：%s一題多解｜{brand}" $name $n $span }}
+    {{ $desc = printf "%s用「%s」來解的數學題共 %d 題，每題還有其他解法可以對照，附答案和驗算。%s" $span $name $n $egText }}
+  {{ else if eq $kind "level" }}
+    {{ $title = printf "%s %d 題：%s數學一題多解，附答案｜{brand}" $name $n $span }}
+    {{ $desc = printf "%s的%s共 %d 題，免費、不用登入，每題至少兩種解法，附答案和驗算。%s" $span $name $n $egText }}
+  {{ else }}
+    {{ $title = printf "%s數學題目 %d 題：%s一題多解，附答案｜{brand}" $name $n $span }}
+    {{ $desc = printf "跟「%s」有關的%s數學題目共 %d 題，免費、不用登入，每題至少兩種解法，附答案和驗算。%s" $name $span $n $egText }}
+  {{ end }}
+  {{ $out = dict "title" $title "desc" (partial "zz-cut.html" (dict "s" $desc "n" 150)) }}
+{{ end }}
+{{ return $out }}
