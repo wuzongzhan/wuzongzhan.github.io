@@ -1,0 +1,50 @@
+{{/* 從 HugoBlox（kit/modules/blox）複製來的 sitemap.xml，只多一段：把 static/lab/ 裡的小遊戲頁也放進網站地圖。
+     小遊戲是 static 底下的 HTML，不是 Hugo 頁面，原本的網站地圖不會列。
+     自動找 static/lab/ 底下有 index.html 的資料夾（兩層，例如 /lab/daily/trees/），新增遊戲不用改這裡。 */}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  {{/* Check that page is built (has a URL) and is not private. */}}
+  {{ range where (where .Data.Pages "Permalink" "!=" "") "Params.private" "ne" true }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if not .Lastmod.IsZero }}<lastmod>{{ safeHTML ( .Lastmod.Format "2006-01-02T15:04:05-07:00" ) }}</lastmod>{{ end }}
+    {{- with .Sitemap.ChangeFreq }}<changefreq>{{ . }}</changefreq>{{ end }}
+    {{- if ge .Sitemap.Priority 0.0 }}<priority>{{ .Sitemap.Priority }}</priority>{{ end }}
+    {{- if .IsTranslated -}}
+
+    {{- range .Translations -}}
+    <xhtml:link
+      rel="alternate"
+      hreflang="{{ .Language.Lang }}"
+      href="{{ .Permalink }}"
+    />
+    {{- end -}}
+
+    <xhtml:link
+      rel="alternate"
+      hreflang="{{ .Language.Lang }}"
+      href="{{ .Permalink }}"
+    />
+
+    {{- end -}}
+  </url>
+  {{- end -}}
+  {{- $lab := "static/lab" -}}
+  {{- if fileExists $lab -}}
+  {{- range os.ReadDir $lab -}}{{- if .IsDir -}}{{- $d := printf "lab/%s" .Name -}}
+    {{- if fileExists (printf "static/%s/index.html" $d) }}
+  <url>
+    <loc>{{ printf "%s/" $d | absURL }}</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+    {{- end -}}
+    {{- range os.ReadDir (printf "static/%s" $d) -}}{{- if and .IsDir (fileExists (printf "static/%s/%s/index.html" $d .Name)) }}
+  <url>
+    <loc>{{ printf "%s/%s/" $d .Name | absURL }}</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+    {{- end -}}{{- end -}}
+  {{- end -}}{{- end -}}
+  {{- end }}
+</urlset>
