@@ -1,0 +1,23 @@
+{{/* 小遊戲大廳：依 data/games.json 的 stage 分組列出每個遊戲（年級、練到的單元、一句玩法）。
+     新遊戲在 data/games.json 加一筆就會出現，不用改這裡。卡片樣式沿用闖關總覽的 zz-quest。 */}}
+{{ $list := index site.Data.games "list" }}
+<div class="zz-quests zz-games">
+{{ range slice "國小" "國中" "高中" "每天都能玩" }}{{ $s := . }}
+  {{ $mine := where $list "stage" $s }}
+  {{ with $mine }}
+  <section class="zz-quests__grade">
+    <h2 class="zz-quests__h">{{ $s }}</h2>
+    <div class="zz-quests__grid">
+      {{ range . }}
+      <a class="zz-quest" href="{{ .url | relURL }}">
+        <span class="zz-quest__unit">{{ .grade }}・{{ .topic }}</span>
+        <span class="zz-quest__name">{{ .name }}</span>
+        <span class="zz-quest__text">{{ .desc }}</span>
+        <span class="zz-quest__go">開始玩 →</span>
+      </a>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+{{ end }}
+</div>

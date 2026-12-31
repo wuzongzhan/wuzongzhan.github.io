@@ -1,48 +1,72 @@
 {
- "_說明": "小遊戲清單。chapters 是世界地圖上要掛入口的闖關章節 id（data/chapters/*.json 的 id）。單元重點卡的入口寫在 data/notes.json 那張卡的 practice。",
+ "_說明": "小遊戲清單：小遊戲大廳（/lab/，content/lab.md）和世界地圖都讀這裡。新遊戲加一筆就會出現在大廳。stage 是大廳的分組（國小／國中／高中／每天一題），grade 是卡片上的年級標籤，topic 是練到的單元，desc 是一句玩法。chapters 是世界地圖上要掛入口的闖關章節 id（data/chapters/*.json 的 id）。單元重點卡的入口寫在 data/notes.json 那張卡的 practice。",
  "list": [
   {
    "id": "yuefen",
    "name": "約分碰碰",
    "url": "/lab/yuefen/",
+   "stage": "國小",
+   "grade": "小五",
+   "topic": "因數與公因數",
+   "desc": "滑動盤面讓數字相撞，有公因數就一起約掉，用撞出來的公因數打倒大數字魔王。",
    "chapters": [
     "g5-factors"
-   ]
-  },
-  {
-   "id": "mizhidao",
-   "name": "謎之島",
-   "url": "/lab/mizhidao/",
-   "chapters": [
-    "g7-integers"
-   ]
-  },
-  {
-   "id": "memory",
-   "name": "翻牌記憶",
-   "url": "/lab/memory/",
-   "chapters": [
-    "g7-ratio"
    ]
   },
   {
    "id": "pizza",
    "name": "糰糰披薩店",
    "url": "/lab/pizza/",
+   "stage": "國小",
+   "grade": "國小",
+   "topic": "分數、圓心角、面積",
+   "desc": "客人幾個人來，就把披薩切成幾片一樣大的，切得越平均小費越多。",
    "chapters": [
     "g6-circle"
    ]
   },
   {
-   "id": "daily",
-   "name": "每日謎題",
-   "url": "/lab/daily/",
+   "id": "cake",
+   "name": "做壞蛋糕",
+   "url": "/lab/cake/",
+   "stage": "國小",
+   "grade": "小六、國一",
+   "topic": "比與比值、比例式",
+   "desc": "食譜和客人數不一樣，自己換算每樣材料，比例算錯蛋糕會爆炸。",
    "chapters": []
+  },
+  {
+   "id": "mizhidao",
+   "name": "謎之島",
+   "url": "/lab/mizhidao/",
+   "stage": "國中",
+   "grade": "國一",
+   "topic": "整數與數線",
+   "desc": "燈塔的樓層是一條直立的數線，六關讀數線、中點、距離，湊齊密碼才逃得出去。",
+   "chapters": [
+    "g7-integers"
+   ]
+  },
+  {
+   "id": "elevator",
+   "name": "暴走電梯",
+   "url": "/lab/elevator/",
+   "stage": "國中",
+   "grade": "國一",
+   "topic": "一元一次方程式",
+   "desc": "電梯只剩 +3、×2 這種怪按鈕，用最少按鍵把乘客送到樓層，倒著想就像解方程式。",
+   "chapters": [
+    "g7-equation"
+   ]
   },
   {
    "id": "parabola",
    "name": "拋物線投石",
    "url": "/lab/parabola/",
+   "stage": "國中",
+   "grade": "國三",
+   "topic": "二次函數",
+   "desc": "拖動頂點瞄準史萊姆，瞄準線只畫上升的半邊，落點要靠對稱軸自己推。",
    "chapters": [
     "g9-quadratic"
    ]
@@ -51,22 +75,34 @@
    "id": "pushluck",
    "name": "見好就收",
    "url": "/lab/pushluck/",
+   "stage": "高中",
+   "grade": "高二",
+   "topic": "條件機率與期望值",
+   "desc": "擲骰挖金礦，擲到坍方就全部泡湯，算期望值決定什麼時候收手。",
    "chapters": [
     "g11-probability"
    ]
   },
   {
-   "id": "elevator",
-   "name": "暴走電梯",
-   "url": "/lab/elevator/",
+   "id": "memory",
+   "name": "翻牌記憶",
+   "url": "/lab/memory/",
+   "stage": "每天都能玩",
+   "grade": "各年級",
+   "topic": "等值的數",
+   "desc": "翻兩張找配對，數學主題配的是等值的數，例如 1/2 配 2/4、3² 配 9；也有聖誕和幾何主題。",
    "chapters": [
-    "g7-equation"
+    "g7-ratio"
    ]
   },
   {
-   "id": "cake",
-   "name": "做壞蛋糕",
-   "url": "/lab/cake/",
+   "id": "daily",
+   "name": "每日謎題",
+   "url": "/lab/daily/",
+   "stage": "每天都能玩",
+   "grade": "各年級",
+   "topic": "邏輯推理",
+   "desc": "種樹謎題、零一格子、算式方陣，每天半夜 12 點換新題，全台灣同一題。",
    "chapters": []
   }
  ]
