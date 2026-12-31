@@ -666,3 +666,11 @@ details.zz-mine.is-plain > summary { cursor: default; }
 details.zz-mine:not(.is-plain) > summary::after { content: " ▾"; color: var(--zz-primary); }
 details.zz-mine[open] > summary::after { content: " ▴"; }
 details.zz-mine > .zz-mine__rule { margin: 0.6rem 0 0.4rem; color: var(--zz-muted); font-size: 0.9rem; }
+
+/* 找不到頁面（佈景主題的 404）：手機上文字不要貼著螢幕左邊 */
+[data-pagefind-ignore].flex.flex-col.justify-center > article.container { padding-inline: 1rem; }
+
+/* 電腦版導覽列：加了「小遊戲」共 9 項，1280～1439 寬時把間距從 2rem 縮成 1.25rem，才不會擠到搜尋鈕 */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .navbar-nav > :not(:last-child) { margin-inline-end: 1.25rem; margin-inline-start: 0; }
+}
