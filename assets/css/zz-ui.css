@@ -670,7 +670,12 @@ details.zz-mine > .zz-mine__rule { margin: 0.6rem 0 0.4rem; color: var(--zz-mute
 /* 找不到頁面（佈景主題的 404）：手機上文字不要貼著螢幕左邊 */
 [data-pagefind-ignore].flex.flex-col.justify-center > article.container { padding-inline: 1rem; }
 
-/* 電腦版導覽列：加了「小遊戲」共 9 項，1280～1439 寬時把間距從 2rem 縮成 1.25rem，才不會擠到搜尋鈕 */
-@media (min-width: 1280px) and (max-width: 1439px) {
-  .navbar-nav > :not(:last-child) { margin-inline-end: 1.25rem; margin-inline-start: 0; }
+/* 電腦版導覽列：共 9 項，1280～1499 寬時佈景主題的間距會把搜尋和夜讀鈕擠到第二行。
+   這個寬度把項目間距縮成約 28px（連結左右各 0.5rem＋外距 0.75rem），整排放得進一行。
+   佈景主題的間距寫在 Tailwind 的 xl:space-x-8，只改外距蓋不過，所以這裡加 !important。 */
+@media (min-width: 1280px) and (max-width: 1499px) {
+  .navbar-nav { column-gap: 0 !important; }
+  .navbar-nav > li { margin-inline-start: 0 !important; margin-inline-end: 0.75rem !important; padding-inline: 0 !important; }
+  .navbar-nav > li:last-child { margin-inline-end: 0 !important; }
+  .navbar-nav .nav-link { padding-inline: 0.5rem !important; }
 }
