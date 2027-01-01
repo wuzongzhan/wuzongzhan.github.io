@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="description" content="人潮大門：帶著一大群小人往前衝，左右滑選門，+5、×2、÷3/4、×(−4)、x² 讓人數暴增或縮水。刀片牆要扣人，換不換得到好門自己算；最後人數夠多才打得倒王。每次關卡都不一樣，小五到高中都能玩。">
+<title>人潮大門：選對門，帶大軍打王｜數學腦開發中</title>
+<meta name="claude:search" content="人潮大門是一個 3D 跑酷小遊戲：一大群圓滾滾的小人自動往前跑，玩家左右滑選門，門上寫著 +5、×2、÷3/4、×(−4)、x² 等運算，穿過去人數就照那個算。刀片牆會扣固定人數，要算清楚值不值得付；敵人小隊會抵掉人；終點的王要夠多人才打得倒。關卡每次隨機產生，但一定有想得通的路線。分小五、小六、國一、國二、高中五個世界。">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('wc-color-theme');}catch(e){}
+var dark=t?t==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+if(dark)document.documentElement.classList.add('dark');
+var R=document.documentElement;function sync(){var v=R.getAttribute('data-theme');if(v==='dark')R.classList.add('dark');else if(v==='light')R.classList.remove('dark');}sync();new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['data-theme']});})();
+</script>
+<style>
+:root{--bg:#fbf8f0;--grid:rgba(30,64,175,.07);--card:#fff;--soft:#f3eee2;--line:#e2dac8;--ink:#1e2a4a;--muted:#56607a;
+--primary:#1d4ed8;--on-primary:#fff;--bad:#dc2626;--shadow:0 2px 0 rgba(30,42,74,.18)}
+html.dark{--bg:#0e1322;--grid:rgba(148,170,230,.05);--card:#161d30;--soft:#1c2439;--line:#2b3550;--ink:#e9edf6;--muted:#a3aec6;
+--primary:#9db4ff;--on-primary:#0b1020;--bad:#ff7b7b;--shadow:0 2px 0 rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;min-height:100vh}
+.wrap{max-width:540px;margin:0 auto;padding:10px 12px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.4rem;margin:4px 0}
+h1 small{font-size:.75rem;color:var(--muted);font-weight:400;margin-left:6px}
+a{color:var(--primary)}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:.85rem;cursor:pointer;min-height:36px}
+.hud{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;margin:8px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px 8px;text-align:center}
+.box b{display:block;font-size:1.1rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.box span{font-size:.72rem;color:var(--muted)}
+.stage{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#9fd3ff;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%}
+.ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bg) 70%,transparent);padding:14px;overflow:auto}
+.ov[hidden]{display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;max-width:420px;width:100%;box-shadow:var(--shadow);max-height:100%;overflow:auto}
+.panel h2{margin:0 0 6px;font-size:1.25rem}
+.panel p{margin:6px 0;line-height:1.55;font-size:.95rem}
+.world{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.world .wn{font-weight:700;font-size:.95rem}
+.world .wn small{display:block;font-weight:400;color:var(--muted);font-size:.75rem}
+.world .bt{display:flex;gap:6px}
+.world button{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:.88rem;min-height:40px}
+.world button.go{background:var(--primary);color:var(--on-primary);border-color:var(--primary);font-weight:700}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{flex:1;min-width:110px;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:1rem;cursor:pointer}
+.btn.main{background:var(--primary);color:var(--on-primary);border-color:var(--primary);font-weight:700}
+.trace{font-family:ui-monospace,monospace;background:var(--soft);border-radius:10px;padding:8px;font-size:.9rem;line-height:1.7;word-break:break-word}
+.stars{font-size:1.8rem;letter-spacing:4px;color:#f59e0b}
+.note{font-size:.85rem;color:var(--muted);line-height:1.55;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>人潮大門<small>選門變人數</small></h1>
+    <div><button class="iconbtn" id="soundBtn" type="button">聲音：開</button> <button class="iconbtn" id="menuBtn" type="button">選關</button> <button class="iconbtn" id="themeBtn" type="button">深淺</button></div>
+  </header>
+  <div class="hud">
+    <div class="box"><b id="hLv">小五 第 1 關</b><span>關卡</span></div>
+    <div class="box"><b id="hN">0</b><span>你的人數</span></div>
+    <div class="box"><b id="hBoss">?</b><span>王的血</span></div>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div class="ov" id="ov"><div class="panel" id="panel"></div></div>
+  </div>
+  <div class="note">玩法：在畫面上左右滑，或點左半邊、右半邊（鍵盤 ← →），選要穿過哪扇門。刀片牆會扣掉牌子上的人數，有時候付了比較划算。中間有牆的地方不能換邊。前面幾排門都看得到，先想好再走。<a href="/courses/adventure/">回闖關冒險</a></div>
+</div>
+<script>
+/*LOGIC-START*/
+var CROWD = (function () {
+  // 門：'+5' '-3' 'x2' '/2' 'x3/4' '/3/4' 'x-4' '/-2' 'x1.5' 'sq'(平方) 'rt'(開根號)
+  function num(s) { if (s.indexOf('/') > 0) { var p = s.split('/'); return +p[0] / +p[1]; } return +s; }
+  function parse(op) {
+    if (op === 'sq') return { k: 'sq', v: 2, s: '2' };
+    if (op === 'rt') return { k: 'rt', v: 0, s: '0' };
+    return { k: op[0], v: num(op.slice(1)), s: op.slice(1) };
+  }
+  function exact(op, n) {
+    var p = parse(op);
+    switch (p.k) {
+      case '+': return n + p.v; case '-': return n - p.v; case 'x': return n * p.v; case '/': return n / p.v;
+      case 'sq': return n * n; case 'rt': return n < 0 ? NaN : Math.sqrt(n);
+    }
+    return n;
+  }
+  // 人只能是整數：除不盡就有人掉隊（往 0 的方向捨去）
+  function apply(op, n) {
+    var v = exact(op, n);
+    if (isNaN(v)) return { n: 0, drop: Math.abs(n), bad: 'rt' };
+    var r = v < 0 ? -Math.floor(-v + 1e-9) : Math.floor(v + 1e-9);
+    return { n: r, drop: Math.abs(v - r) > 1e-9 ? 1 : 0 };
+  }
+  function label(op) {
+    var p = parse(op);
+    if (p.k === 'sq') return 'x²';
+    if (p.k === 'rt') return '√x';
+    var s = p.s.replace('-', '−'), neg = p.s[0] === '-';
+    if (p.k === '+') return '+' + s;
+    if (p.k === '-') return '−' + s;
+    if (p.k === 'x') return '×' + (neg ? '(' + s + ')' : s);
+    if (p.k === '/') return '÷' + (neg ? '(' + s + ')' : s);
+    return op;
+  }
+  // ev：['g', 左門, 右門, 牆(1/0), 左邊刀片扣幾人, 右邊刀片扣幾人]  ['e', 敵人數]  ['b', 王的血]
+  function run(L, lanes) {
+    var n = L.start, i = 0, trace = [n], dead = false, drops = 0;
+    for (var j = 0; j < L.ev.length && !dead; j++) {
+      var e = L.ev[j];
+      if (e[0] === 'g') {
+        var lane = lanes[i++], toll = (lane ? e[5] : e[4]) || 0;
+        if (toll) { n -= toll; trace.push(n); if (n === 0 || (!L.neg && n < 0)) { dead = true; break; } }
+        var r = apply(lane ? e[2] : e[1], n); n = r.n; drops += r.drop ? 1 : 0; trace.push(n);
+      } else if (e[0] === 'e') { n -= e[1]; trace.push(n); }
+      if (n === 0 || (!L.neg && n < 0)) dead = true;
+    }
+    return { n: n, dead: dead, trace: trace, drops: drops };
+  }
+  function rows(L) { return L.ev.filter(function (e) { return e[0] === 'g'; }); }
+  function boss(L) { for (var j = 0; j < L.ev.length; j++) if (L.ev[j][0] === 'b') return L.ev[j][1]; return 0; }
+  function paths(L) {
+    var rs = rows(L), out = [[]];
+    rs.forEach(function (r, i) {
+      var locked = i > 0 && rs[i - 1][3], nx = [];
+      out.forEach(function (p) { if (locked) nx.push(p.concat([p[i - 1]])); else { nx.push(p.concat([0])); nx.push(p.concat([1])); } });
+      out = nx;
+    });
+    return out;
+  }
+  function win(L, r) { return !r.dead && r.n >= boss(L); }
+  // 幾種「沒在想」的玩法，用來檢查關卡
+  function shown(op) { var p = parse(op); return p.k === 'sq' ? 2 : p.k === 'rt' ? 0 : Math.abs(p.v); }
+  function isMul(op) { var p = parse(op); return p.k === 'x' || p.k === 'sq'; }
+  function looksBad(op) { var p = parse(op); return p.k === '-' || p.k === '/' || p.k === 'rt' || p.v < 0; }
+  function pickBig(a, b) { return shown(a) >= shown(b) ? 0 : 1; }
+  var NAIVE = {
+    mul: function (e) { var a = isMul(e[1]), b = isMul(e[2]); return a && !b ? 0 : b && !a ? 1 : pickBig(e[1], e[2]); },
+    big: function (e) { return pickBig(e[1], e[2]); },
+    safe: function (e) { var a = looksBad(e[1]) || e[4], b = looksBad(e[2]) || e[5]; return a && !b ? 1 : b && !a ? 0 : pickBig(e[1], e[2]); },
+    now: function (e, n) { var a = apply(e[1], n - (e[4] || 0)).n, b = apply(e[2], n - (e[5] || 0)).n; return a >= b ? 0 : 1; }
+  };
+  function play(L, f) {
+    var rs = rows(L), lanes = [], n = L.start, gi = 0;
+    L.ev.forEach(function (e) {
+      if (e[0] === 'g') {
+        var lane = gi > 0 && rs[gi - 1][3] ? lanes[gi - 1] : f(e, n);
+        lanes.push(lane); n = apply(lane ? e[2] : e[1], n - ((lane ? e[5] : e[4]) || 0)).n; gi++;
+      } else if (e[0] === 'e') n -= e[1];
+    });
+    return run(L, lanes);
+  }
+  function analyze(L) {
+    var ps = paths(L), rs = ps.map(function (p) { return run(L, p); }), best = null, bi = -1;
+    rs.forEach(function (r, i) { if (!r.dead && (!best || r.n > best.n)) { best = r; bi = i; } });
+    return { ps: ps, rs: rs, best: best, bestLanes: bi >= 0 ? ps[bi] : null };
+  }
+
+  // ---- 隨機出關 ----
+  function rng(seed) { var a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var POOLS = {
+    g5: { neg: false, start: [2, 9], add: ['+3', '+4', '+5', '+6', '+8', '+10', '+12'], sub: ['-2', '-3', '-4', '-5'], mul: ['x2', 'x3', 'x4'], div: ['/2', '/3'], toll: [2, 6], enemy: [3, 10] },
+    g6: { neg: false, start: [6, 20], add: ['+4', '+5', '+6', '+8', '+10'], sub: ['-3', '-4'], mul: ['x3/4', 'x2/3', 'x3/2', 'x1.5', 'x0.5', 'x5/4', 'x2.5'], div: ['/1/2', '/3/4', '/2/3', '/0.5', '/3/2'], toll: [2, 6], enemy: [3, 10] },
+    g7: { neg: true, start: [2, 9], add: ['+3', '+5', '+8', '+12'], sub: ['-6', '-8', '-10', '-12', '-15'], mul: ['x-2', 'x-3', 'x-4', 'x2', 'x3', 'x-1'], div: ['/-2', '/2'], toll: [2, 6], enemy: [3, 9] },
+    g8: { neg: true, start: [2, 7], add: ['+3', '+4', '+6', '+9'], sub: ['-5', '-7', '-9'], mul: ['sq', 'x3', 'x4', 'x5', 'sq'], div: ['rt', '/2'], toll: [2, 8], enemy: [4, 20] },
+    hs: { neg: false, start: [8, 30], add: ['+5', '+10', '+15', '+20'], sub: ['-5', '-10'], mul: ['x1.5', 'x1.2', 'x2', 'x1.1', 'x1.25'], div: ['/2'], toll: [3, 10], enemy: [5, 20] }
+  };
+  function ri(R, a, b) { return a + Math.floor(R() * (b - a + 1)); }
+  function pick(R, arr) { return arr[Math.floor(R() * arr.length)]; }
+  function op(R, P, kind) { return pick(R, P[kind]); }
+  function oneTry(R, wid, stage) {
+    var P = POOLS[wid], nRows = Math.min(2 + Math.floor((stage + 1) / 2), 6), ev = [];
+    var L = { start: ri(R, P.start[0], P.start[1]), neg: P.neg, ev: ev };
+    for (var i = 0; i < nRows; i++) {
+      // 一扇偏「加」，一扇偏「乘」，順序隨機
+      var kinds = [['add', 'mul'], ['add', 'mul'], ['sub', 'mul'], ['add', 'div'], ['mul', 'div'], ['add', 'sub'], ['mul', 'mul']][ri(R, 0, stage < 2 ? 1 : 6)];
+      var a = op(R, P, kinds[0]), b = op(R, P, kinds[1]); if (a === b) b = op(R, P, 'add'); if (a === b) continue;
+      if (R() < 0.5) { var t = a; a = b; b = t; }
+      var g = ['g', a, b, (stage >= 2 && i < nRows - 1 && R() < 0.3) ? 1 : 0, 0, 0];
+      if (stage >= 2 && R() < 0.45) g[R() < 0.5 ? 4 : 5] = ri(R, P.toll[0], P.toll[1]);
+      ev.push(g);
+      if (stage >= 3 && i < nRows - 1 && R() < 0.3) ev.push(['e', ri(R, P.enemy[0], P.enemy[1])]);
+    }
+    ev.push(['b', 0]);
+    if (rows(L).length < 2) return null;
+    var A = analyze(L); if (!A.best) return null;
+    var best = A.best.n;
+    if (A.best.drops || best < 6 || best > 300) return null;
+    var vals = A.rs.filter(function (r) { return !r.dead; }).map(function (r) { return r.n; });
+    var uniq = vals.filter(function (v, i) { return vals.indexOf(v) === i; }).sort(function (x, y) { return y - x; });
+    var target = stage < 2 ? 0.5 : stage <= 3 ? 0.3 : stage <= 5 ? 0.2 : 0.12, maxRate = stage < 2 ? 0.75 : 0.34, need = stage < 2 ? 1 : 2;
+    var pickB = null, pickD = 9;
+    uniq.forEach(function (bv) {
+      if (bv < 2) return;
+      ev[ev.length - 1][1] = bv;
+      var wins = A.rs.filter(function (r) { return win(L, r); }).length, rate = wins / A.ps.length;
+      if (rate > maxRate) return;
+      var lose = 0; ['mul', 'big', 'safe'].forEach(function (k) { if (!win(L, play(L, NAIVE[k]))) lose++; });
+      if (lose < need) return;
+      var d = Math.abs(rate - target); if (d < pickD) { pickD = d; pickB = { b: bv, rate: rate }; }
+    });
+    if (!pickB || pickD > 0.12) return null;
+    // 王的血放在這個人數和下一個人數之間，留一點餘裕
+    var below = -Infinity; uniq.forEach(function (v) { if (v < pickB.b && v > below) below = v; });
+    var bossHp = pickB.b - ri(R, 0, Math.max(0, Math.min(2, pickB.b - below - 1)));
+    ev[ev.length - 1][1] = bossHp;
+    var rate = pickB.rate;
+    L.best = best; L.rate = rate; L.nowWins = win(L, play(L, NAIVE.now));
+    return L;
+  }
+  var TUTORIAL = { start: 2, neg: false, ev: [['g', '+4', 'x2', 0, 0, 0], ['g', 'x3', '+6', 0, 0, 0], ['b', 10]] };
+  function gen(wid, stage, seed) {
+    if (stage === 1 && wid === 'g5') { var T = JSON.parse(JSON.stringify(TUTORIAL)); T.best = analyze(T).best.n; return T; }
+    var R = rng(seed), L = null, tries = 0, fb = null;
+    while (tries++ < 3000) {
+      L = oneTry(R, wid, stage);
+      if (!L) continue;
+      if (stage >= 4 && L.nowWins && tries < 1500) { fb = fb || L; continue; } // 後面的關卡要往前多看一步
+      return L;
+    }
+    return fb || JSON.parse(JSON.stringify(TUTORIAL));
+  }
+  return { parse: parse, apply: apply, label: label, run: run, rows: rows, boss: boss, paths: paths, win: win, play: play, NAIVE: NAIVE, analyze: analyze, gen: gen, POOLS: POOLS };
+})();
+/*LOGIC-END*/
+(function () {
+  var C = CROWD, $ = function (id) { return document.getElementById(id); };
+  var cv = $('cv'), ctx = cv.getContext('2d'), stage = $('stage');
+  var W = 360, H = 600, DPR = 1, F = 300, HZ = 150, CH = 2, DC = 7, RW = 3.2, FAR = 95;
+  var SPEED = 10, CAP = 260;
+  var WORLDS = [
+    { id: 'g5', name: '小五：加還是乘', tip: '+、−、×、÷' },
+    { id: 'g6', name: '小六：分數和小數', tip: '× 和 ÷ 分數、小數' },
+    { id: 'g7', name: '國一：負數', tip: '人數可以變成負的「欠債兵」' },
+    { id: 'g8', name: '國二：平方', tip: 'x² 和 √x' },
+    { id: 'hs', name: '高中：成長率', tip: '×1.1、×1.5 和固定加' }
+  ];
+  var KEY = 'zz-crowd2', save = {};
+  try { save = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { save = {}; }
+  function store() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} }
+  var muted = !!save.muted;
+
+  // ---------- 顏色 ----------
+  var PAL;
+  function palette() {
+    var d = document.documentElement.classList.contains('dark');
+    PAL = d ? { sky0: '#0b1430', sky1: '#2b3b6b', hill: '#1d3550', grass: '#1f4a2c', grass2: '#1b4227', road: '#3d4360', road2: '#363b56', edge: '#c9d2ff',
+      me: '#5b9bff', meD: '#2f63c9', debt: '#ff6b5e', debtD: '#b8322a', foe: '#ff6b5e', foeD: '#9b2a22', face: '#e9f0ff', gate: 'rgba(120,170,255,.28)', gateB: '#cfe0ff',
+      ink: '#e9edf6', tree: '#2e6b3e', trunk: '#5b4632', boss: '#a874ff', bossD: '#6c3fc0', star: true }
+      : { sky0: '#5fb7ff', sky1: '#d6efff', hill: '#8ccf7e', grass: '#79c264', grass2: '#70b85c', road: '#f3e5c8', road2: '#ebdbb9', edge: '#ffffff',
+      me: '#2f6fed', meD: '#1d4fb8', debt: '#e0453a', debtD: '#a3271f', foe: '#e0453a', foeD: '#8f2019', face: '#ffffff', gate: 'rgba(80,150,255,.25)', gateB: '#ffffff',
+      ink: '#1e2a4a', tree: '#3f9b4f', trunk: '#8a6a45', boss: '#8b5cf6', bossD: '#5b30c4', star: false };
+  }
+
+  // ---------- 聲音（自己合成，不用音檔）----------
+  var AC = null, lastHit = 0;
+  function ac() {
+    if (muted) return null;
+    if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; } }
+    if (AC && AC.state === 'suspended') { try { AC.resume(); } catch (e) {} }
+    return AC;
+  }
+  function tone(f, dur, type, vol, f2, delay) {
+    var a = ac(); if (!a) return;
+    var t = a.currentTime + (delay || 0), o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.15, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.02);
+  }
+  function noise(dur, vol, delay) {
+    var a = ac(); if (!a) return;
+    var t = a.currentTime + (delay || 0), len = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, len, a.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    var s = a.createBufferSource(), g = a.createGain(), fl = a.createBiquadFilter(); fl.type = 'highpass'; fl.frequency.value = 800;
+    s.buffer = b; g.gain.value = vol || 0.2; s.connect(fl); fl.connect(g); g.connect(a.destination); s.start(t);
+  }
+  var SFX = {
+    up: function (big) { [523, 659, 784, big ? 1047 : 0].forEach(function (f, i) { if (f) tone(f, 0.12, 'triangle', 0.14, 0, i * 0.06); }); },
+    down: function () { [440, 349, 262].forEach(function (f, i) { tone(f, 0.16, 'sawtooth', 0.07, 0, i * 0.07); }); },
+    same: function () { tone(440, 0.12, 'triangle', 0.1); },
+    chop: function () { noise(0.18, 0.25); tone(180, 0.15, 'square', 0.08, 90); },
+    clash: function () { noise(0.25, 0.2); tone(110, 0.25, 'sine', 0.25, 60); },
+    hit: function () { var a = ac(); if (!a || a.currentTime - lastHit < 0.05) return; lastHit = a.currentTime; tone(700 + Math.random() * 300, 0.05, 'square', 0.05); },
+    win: function () { [523, 659, 784, 1047, 784, 1047].forEach(function (f, i) { tone(f, 0.16, 'triangle', 0.15, 0, i * 0.11); }); },
+    lose: function () { [392, 370, 330, 262].forEach(function (f, i) { tone(f, 0.25, 'sine', 0.13, 0, i * 0.16); }); }
+  };
+  function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+
+  // ---------- 遊戲狀態 ----------
+  var G = null, raf = 0, last = 0;
+  function build(wi, stageNo, seed) {
+    var w = WORLDS[wi], L = C.gen(w.id, stageNo, seed), z = 34, obj = [], walls = [], gi = 0, lastG = 20;
+    L.ev.forEach(function (e) {
+      if (e[0] === 'g') {
+        var tollL = e[4] || 0, tollR = e[5] || 0, g = { t: 'g', z: z, L: e[1], R: e[2], lock: !!e[3], gi: gi++, toll: [tollL, tollR] };
+        if (tollL || tollR) { obj.push({ t: 'toll', z: z - 8, lane: tollL ? 0 : 1, n: tollL || tollR, gi: g.gi }); walls.push({ z0: z - 10, z1: z, kind: 'toll' }); }
+        obj.push(g); lastG = z; z += (tollL || tollR) ? 30 : 26;
+      } else if (e[0] === 'e') { obj.push({ t: 'e', z: lastG + 10, n: e[1] }); z += 6; }
+      else if (e[0] === 'b') { obj.push({ t: 'b', z: z + 6, hp: e[1] }); z += 6; }
+    });
+    obj.forEach(function (o, i) {
+      if (o.t === 'g' && o.lock) for (var j = i + 1; j < obj.length; j++) if (obj[j].t === 'g') { walls.push({ z0: o.z, z1: obj[j].z, kind: 'lock' }); break; }
+    });
+    return { wi: wi, stage: stageNo, seed: seed, L: L, obj: obj, walls: walls, cz: 0, cx: 0, tx: 0, n: L.start, shown: L.start, bump: 0,
+      lanes: [], trace: [String(L.start)], runners: [], parts: [], pops: [], state: 'run', t: 0, side: -1, wall: null,
+      bossHp: C.boss(L), atBoss: null, fight: null, flash: 0, shake: 0, end: 0 };
+  }
+  function slot(i) { var r = 0.2 * Math.sqrt(i + 0.5), a = i * 2.39996; return { x: Math.cos(a) * r, z: Math.sin(a) * r * 0.75 }; }
+  function syncRunners(dt, instant) {
+    var want = Math.min(Math.abs(G.n), CAP), rs = G.runners, k;
+    if (instant) { rs.length = 0; for (k = 0; k < want; k++) { var s0 = slot(k); rs.push({ x: s0.x, z: s0.z, ph: Math.random() * 6.3, born: 1 }); } return; }
+    var diff = want - rs.length, stepN = Math.max(1, Math.ceil(Math.abs(diff) * Math.min(1, dt * 9)));
+    if (diff > 0) for (k = 0; k < Math.min(diff, stepN); k++) { rs.push({ x: (Math.random() - 0.5) * 0.3, z: 0.6, ph: Math.random() * 6.3, born: 0 }); }
+    else if (diff < 0) for (k = 0; k < Math.min(-diff, stepN); k++) { var r = rs.pop(); if (r) lose(r); }
+    rs.forEach(function (r, i) { var s = slot(i); r.x += (s.x - r.x) * Math.min(1, dt * 6); r.z += (s.z - r.z) * Math.min(1, dt * 6); r.born = Math.min(1, r.born + dt * 4); r.ph += dt * 14; });
+  }
+  function lose(r) {
+    G.parts.push({ k: 'runner', x: G.cx + r.x, z: G.cz + r.z, h: 0, vx: (Math.random() - 0.5) * 6, vz: -2 - Math.random() * 4, vh: 3 + Math.random() * 4, life: 0, max: 0.9, col: G.n < 0 ? PAL.debt : PAL.me, rot: 0, vr: (Math.random() - 0.5) * 20 });
+  }
+  function sparks(x, z, h, col, n) { for (var i = 0; i < n; i++) G.parts.push({ k: 'spark', x: x, z: z, h: h, vx: (Math.random() - 0.5) * 8, vz: (Math.random() - 0.5) * 6, vh: Math.random() * 7, life: 0, max: 0.6 + Math.random() * 0.4, col: col }); }
+  function fmt(n) { return n < 0 ? '−' + (-n) : String(n); }
+  function pop(txt, col, big) { G.pops.push({ txt: txt, col: col, t: 0, big: !!big }); }
+
+  function start(wi, stageNo, seed) {
+    palette();
+    G = build(wi, stageNo, seed == null ? (Date.now() & 0x7fffffff) : seed);
+    syncRunners(0, true); $('ov').hidden = true; hud(); ac();
+    if (G.stage === 1 && G.wi === 0) pop('左右滑，選一扇門', PAL.ink, false);
+    cancelAnimationFrame(raf); last = 0; raf = requestAnimationFrame(loop);
+  }
+  function hud() {
+    if (!G) return;
+    $('hLv').textContent = WORLDS[G.wi].name.split('：')[0] + ' 第 ' + G.stage + ' 關';
+    $('hN').textContent = fmt(Math.round(G.shown)); $('hN').style.color = G.n < 0 ? 'var(--bad)' : '';
+    $('hBoss').textContent = G.fight ? Math.max(0, G.fight.hp) : G.bossHp;
+  }
+
+  // ---------- 每一格的更新 ----------
+  function step(dt) {
+    var g = G; g.t += dt; g.flash = Math.max(0, g.flash - dt * 2.5); g.shake = Math.max(0, g.shake - dt * 3); g.bump = Math.max(0, g.bump - dt * 3);
+    g.shown += (g.n - g.shown) * Math.min(1, dt * 10); if (Math.abs(g.n - g.shown) < 0.5) g.shown = g.n;
+    if (g.state === 'run') {
+      var prev = g.cz; g.cz += SPEED * dt;
+      // 牆：進去的那一刻在哪一邊，就只能待在那一邊
+      if (g.wall && g.cz >= g.wall.z1) g.wall = null;
+      g.walls.forEach(function (w) { if (!g.wall && prev < w.z0 + 0.01 && g.cz >= w.z0) { g.wall = w; g.side = g.cx < 0 ? 0 : 1; } });
+      var tx = g.tx;
+      if (g.wall) tx = g.side === 0 ? Math.min(tx, -RW * 0.45) : Math.max(tx, RW * 0.45);
+      g.cx += (tx - g.cx) * Math.min(1, dt * 9);
+      if (g.wall) g.cx = g.side === 0 ? Math.min(g.cx, -0.5) : Math.max(g.cx, 0.5);
+      for (var i = 0; i < g.obj.length && g.state === 'run'; i++) {
+        var o = g.obj[i]; if (o.done || !(prev < o.z && g.cz >= o.z)) continue;
+        o.done = true;
+        if (o.t === 'toll') {
+          var side = g.cx < 0 ? 0 : 1;
+          if (side === o.lane) {
+            o.paid = true; g.n -= o.n; g.trace.push('刀片 −' + o.n, fmt(g.n)); pop('刀片牆 −' + o.n, PAL.debt, true);
+            SFX.chop(); buzz(40); g.shake = 0.6; sparks(g.cx, g.cz, 0.5, '#cbd5e1', 18);
+            if (g.n === 0 || (!g.L.neg && g.n < 0)) return die('被刀片牆削光了');
+          }
+        } else if (o.t === 'g') {
+          var lane = g.cx < 0 ? 0 : 1, op = lane ? o.R : o.L, was = g.n, r = C.apply(op, g.n);
+          g.lanes.push(lane); o.hit = lane; o.hitT = 0; g.n = r.n; g.trace.push(C.label(op), fmt(g.n));
+          var up = g.n > was;
+          pop(C.label(op) + '  →  ' + fmt(g.n) + (r.drop ? '（有人掉隊）' : ''), up ? '#16a34a' : g.n === was ? PAL.ink : PAL.debt, true);
+          if (up) SFX.up(g.n > was * 1.8 + 3); else if (g.n === was) SFX.same(); else SFX.down();
+          g.bump = 1; g.flash = up ? 0.5 : 0; buzz(up ? 15 : 35);
+          sparks((lane ? 1 : -1) * RW * 0.5, o.z, 1.6, up ? '#ffd34d' : '#9ca3af', up ? 34 : 14);
+          if (Math.sign(g.n) !== Math.sign(was) && g.n !== 0) syncRunners(0, true);
+          hud();
+          if (r.bad === 'rt') return die('負數不能開根號，大家都不見了');
+          if (g.n === 0) return die('人數變成 0，全軍覆沒');
+          if (!g.L.neg && g.n < 0) return die('人數不夠減，全軍覆沒');
+        } else if (o.t === 'e') {
+          g.state = 'clash'; g.clash = { o: o, t: 0, left: o.n }; SFX.clash(); buzz(40);
+        } else if (o.t === 'b') {
+          g.atBoss = g.n; g.state = 'boss'; g.fight = { o: o, hp: o.hp, t: 0, tick: 0 }; hud();
+          if (g.n < 0) { pop('欠債兵不能打王', PAL.debt, true); setTimeout(function () { finish(false); }, 1200); g.state = 'wait'; }
+        }
+      }
+    } else if (g.state === 'clash') {
+      // 敵人一個抵一個
+      var c = g.clash; c.t += dt; g.cz += SPEED * 0.25 * dt;
+      var k = Math.max(1, Math.ceil(c.o.n * dt * 3));
+      k = Math.min(k, c.left); c.left -= k; g.n -= k; c.o.left = c.left;
+      if (k) { sparks(g.cx, g.cz + 1, 0.4, PAL.foe, Math.min(6, k)); hud(); }
+      if (c.left <= 0) {
+        g.trace.push('敵人 −' + c.o.n, fmt(g.n)); pop('敵人小隊 −' + c.o.n, PAL.debt, true); g.state = 'run'; g.clash = null;
+        if (g.n === 0 || (!g.L.neg && g.n < 0)) return die('被敵人小隊打光了');
+      }
+    } else if (g.state === 'boss') {
+      var f = g.fight; f.t += dt; f.tick += dt;
+      while (f.tick > 0.05 && g.n > 0 && f.hp > 0) {
+        f.tick -= 0.05;
+        var d = Math.max(1, Math.ceil(Math.min(g.n, f.hp) / 45)); d = Math.min(d, g.n, f.hp);
+        g.n -= d; f.hp -= d; SFX.hit(); g.shake = 0.25;
+        g.parts.push({ k: 'fly', x: g.cx, z: g.cz, h: 0.3, tx: 0, tz: f.o.z + 6, life: 0, max: 0.35, col: PAL.me });
+        if (Math.random() < 0.5) g.pops.push({ txt: '−' + d, col: '#fff', t: 0, big: false, boss: true, rx: (Math.random() - 0.5) * 80 });
+        hud();
+      }
+      if (f.hp <= 0 || g.n <= 0) { g.state = 'wait'; var won = f.hp <= 0; setTimeout(function () { finish(won); }, 700); }
+    }
+    syncRunners(dt, false);
+    g.obj.forEach(function (o) { if (o.hitT != null) o.hitT += dt; });
+    g.parts.forEach(function (p) {
+      p.life += dt;
+      if (p.k === 'fly') return;
+      p.x += p.vx * dt; p.z += p.vz * dt; p.h += p.vh * dt; p.vh -= 18 * dt; if (p.h < 0) { p.h = 0; p.vh *= -0.3; p.vx *= 0.6; p.vz *= 0.6; }
+      if (p.rot != null) p.rot += p.vr * dt;
+    });
+    g.parts = g.parts.filter(function (p) { return p.life < p.max; });
+    g.pops.forEach(function (p) { p.t += dt; }); g.pops = g.pops.filter(function (p) { return p.t < (p.boss ? 0.6 : 1.5); });
+  }
+  function die(msg) { G.state = 'wait'; SFX.lose(); buzz(80); setTimeout(function () { result(false, msg); }, 900); }
+  function finish(won) {
+    if (won) SFX.win(); else SFX.lose();
+    var msg = won ? '打倒王了！還剩 ' + G.n + ' 人。' : (G.atBoss < 0 ? '欠債兵打不了王，要先把人數翻成正的。' : '人不夠，王還剩 ' + G.fight.hp + ' 點血。');
+    result(won, msg);
+  }
+  function result(won, msg) {
+    var g = G, w = WORLDS[g.wi], best = g.L.best, stars = 0;
+    if (won) { stars = g.atBoss >= best ? 3 : g.atBoss >= (g.bossHp + best) / 2 ? 2 : 1; var cur = save[w.id] || 0; if (g.stage > cur) { save[w.id] = g.stage; store(); } }
+    g.state = 'end';
+    var h = '<h2>' + (won ? '過關！' : '沒過') + '</h2><p>' + msg + '</p>';
+    if (won) h += '<div class="stars">' + '★★★'.slice(0, stars) + '<span style="opacity:.25">' + '★★★'.slice(stars) + '</span></div>';
+    h += '<p style="font-size:.85rem;color:var(--muted);margin-bottom:2px">你走的路：</p><div class="trace">' + g.trace.join(' ') + '</div>';
+    if (stars < 3) h += '<p>同一關換條路走，最多可以帶 <b>' + best + '</b> 人到王面前。</p>';
+    h += '<div class="row"><button class="btn' + (won ? '' : ' main') + '" id="again" type="button">同一關再一次</button>';
+    if (won) h += '<button class="btn main" id="next" type="button">下一關</button>';
+    h += '<button class="btn" id="toMenu" type="button">選關</button></div>';
+    show(h);
+    $('again').onclick = function () { start(g.wi, g.stage, g.seed); };
+    if ($('next')) $('next').onclick = function () { start(g.wi, g.stage + 1); };
+    $('toMenu').onclick = menu;
+    var b = $(won ? 'next' : 'again'); if (b) b.focus();
+  }
+  function show(h) { $('panel').innerHTML = h; $('ov').hidden = false; }
+  function menu() {
+    var h = '<h2>選一個世界</h2><p>每一關都是新的，但一定有想得通的路線。</p>';
+    WORLDS.forEach(function (w, wi) {
+      var m = save[w.id] || 0;
+      h += '<div class="world"><div class="wn">' + w.name + '<small>' + w.tip + (m ? '｜最高過到第 ' + m + ' 關' : '') + '</small></div><div class="bt">';
+      if (m) h += '<button type="button" data-w="' + wi + '" data-s="1">從頭</button>';
+      h += '<button type="button" class="go" data-w="' + wi + '" data-s="' + (m + 1) + '">第 ' + (m + 1) + ' 關</button></div></div>';
+    });
+    show(h);
+    Array.prototype.forEach.call($('panel').querySelectorAll('.world button'), function (b) {
+      b.onclick = function () { start(+b.getAttribute('data-w'), +b.getAttribute('data-s')); };
+    });
+  }
+
+  // ---------- 畫面 ----------
+  function resize() {
+    var w = stage.clientWidth || 360, h = Math.round(Math.min(Math.max(window.innerHeight * 0.66, 460), 720));
+    DPR = Math.min(2, window.devicePixelRatio || 1); W = w; H = h;
+    cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR); cv.style.height = h + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    HZ = H * 0.27; F = W * 0.47 * DC / RW; CH = (H * 0.8 - HZ) * DC / F;
+    draw();
+  }
+  var camZ = 0, camX = 0;
+  function P(X, Z, h) { var d = Z - camZ; if (d < 0.8) return null; var s = F / d; return { x: W / 2 + s * (X - camX), y: HZ + s * (CH - (h || 0)), s: s }; }
+  function quad(a, b, c, d, fill) { if (!a || !b || !c || !d) return; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); }
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function text(t, x, y, size, fill, stroke, weight) {
+    ctx.font = (weight || 900) + ' ' + Math.round(size) + 'px system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (stroke) { ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(3, size * 0.16); ctx.strokeStyle = stroke; ctx.strokeText(t, x, y); }
+    ctx.fillStyle = fill; ctx.fillText(t, x, y);
+  }
+  function runner(p, col, colD, ph, scale, angry, alpha) {
+    var u = p.s * 0.5 * (scale == null ? 1 : scale); if (u < 1) return;
+    ctx.globalAlpha = alpha == null ? 1 : alpha;
+    if (u < 4) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(p.x, p.y - u, Math.max(1, u * 0.7), 0, 6.29); ctx.fill(); ctx.globalAlpha = 1; return; }
+    ctx.fillStyle = 'rgba(0,0,0,.16)'; ctx.beginPath(); ctx.ellipse(p.x, p.y, u * 0.55, u * 0.18, 0, 0, 6.29); ctx.fill();
+    var sw = Math.sin(ph) * u * 0.22;
+    ctx.strokeStyle = colD; ctx.lineWidth = u * 0.17; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(p.x - u * 0.16, p.y - u * 0.45); ctx.lineTo(p.x - u * 0.16 + sw, p.y - u * 0.04); ctx.moveTo(p.x + u * 0.16, p.y - u * 0.45); ctx.lineTo(p.x + u * 0.16 - sw, p.y - u * 0.04); ctx.stroke();
+    ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(p.x, p.y - u * 0.95, u * 0.42, u * 0.55, 0, 0, 6.29); ctx.fill();
+    ctx.fillStyle = PAL.face; ctx.beginPath(); ctx.ellipse(p.x, p.y - u * 1.08, u * 0.27, u * 0.2, 0, 0, 6.29); ctx.fill();
+    ctx.fillStyle = '#1e2a4a'; ctx.beginPath(); ctx.arc(p.x - u * 0.1, p.y - u * 1.1, u * 0.055, 0, 6.29); ctx.arc(p.x + u * 0.1, p.y - u * 1.1, u * 0.055, 0, 6.29); ctx.fill();
+    if (angry) { ctx.strokeStyle = '#1e2a4a'; ctx.lineWidth = u * 0.06; ctx.beginPath(); ctx.moveTo(p.x - u * 0.18, p.y - u * 1.24); ctx.lineTo(p.x - u * 0.03, p.y - u * 1.18); ctx.moveTo(p.x + u * 0.18, p.y - u * 1.24); ctx.lineTo(p.x + u * 0.03, p.y - u * 1.18); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+  }
+  function background() {
+    var g = ctx.createLinearGradient(0, 0, 0, HZ); g.addColorStop(0, PAL.sky0); g.addColorStop(1, PAL.sky1);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, HZ + 2);
+    if (PAL.star) { ctx.fillStyle = 'rgba(255,255,255,.7)'; for (var i = 0; i < 40; i++) { var sx = (i * 97.3) % W, sy = (i * 53.1) % (HZ * 0.8); ctx.fillRect(sx, sy, 1.5, 1.5); } }
+    else { ctx.fillStyle = 'rgba(255,255,255,.85)'; [[0.18, 0.3, 1], [0.7, 0.2, 1.3], [0.45, 0.5, 0.8]].forEach(function (c) { var x = ((c[0] * W - camZ * 0.8 * c[2]) % (W + 120) + W + 120) % (W + 120) - 60, y = c[1] * HZ, r = 16 * c[2]; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.29); ctx.arc(x + r, y + 4, r * 0.8, 0, 6.29); ctx.arc(x - r, y + 5, r * 0.7, 0, 6.29); ctx.fill(); }); }
+    ctx.fillStyle = PAL.hill; ctx.beginPath(); ctx.moveTo(0, HZ);
+    for (var x = 0; x <= W; x += 8) ctx.lineTo(x, HZ - 14 - 10 * Math.sin(x * 0.02 + 1) - 8 * Math.sin(x * 0.051));
+    ctx.lineTo(W, HZ); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = PAL.grass; ctx.fillRect(0, HZ, W, H - HZ);
+    // 草地條紋和路
+    var z0 = Math.floor(camZ / 6) * 6;
+    for (var z = z0 + 1; z < camZ + FAR; z += 6) {
+      if ((Math.floor(z / 6)) % 2 === 0) quad(P(-40, z), P(40, z), P(40, z + 6), P(-40, z + 6), PAL.grass2);
+    }
+    quad(P(-RW - 0.25, camZ + 1), P(RW + 0.25, camZ + 1), P(RW + 0.25, camZ + FAR), P(-RW - 0.25, camZ + FAR), PAL.edge);
+    quad(P(-RW, camZ + 1), P(RW, camZ + 1), P(RW, camZ + FAR), P(-RW, camZ + FAR), PAL.road);
+    for (z = Math.floor(camZ / 4) * 4 + 1; z < camZ + FAR; z += 8) quad(P(-RW, z), P(RW, z), P(RW, z + 4), P(-RW, z + 4), PAL.road2);
+    // 遠處起霧
+    var fg = ctx.createLinearGradient(0, HZ, 0, HZ + (H - HZ) * 0.25); fg.addColorStop(0, PAL.sky1); fg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalAlpha = 0.55; ctx.fillStyle = fg; ctx.fillRect(0, HZ, W, (H - HZ) * 0.25); ctx.globalAlpha = 1;
+  }
+  function tree(X, Z) {
+    var b = P(X, Z, 0), t = P(X, Z, 2.4); if (!b || !t) return;
+    ctx.strokeStyle = PAL.trunk; ctx.lineWidth = Math.max(1, b.s * 0.22); ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(t.x, t.y + b.s * 0.4); ctx.stroke();
+    ctx.fillStyle = PAL.tree; ctx.beginPath(); ctx.arc(t.x, t.y, b.s * 0.95, 0, 6.29); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.beginPath(); ctx.arc(t.x - b.s * 0.3, t.y - b.s * 0.3, b.s * 0.4, 0, 6.29); ctx.fill();
+  }
+  function gate(o) {
+    [0, 1].forEach(function (lane) {
+      var a = lane ? 0.12 : -RW + 0.12, b = lane ? RW - 0.12 : -0.12;
+      var p1 = P(a, o.z, 0), p2 = P(b, o.z, 0), p3 = P(b, o.z, 2.6), p4 = P(a, o.z, 2.6); if (!p1 || !p2 || !p3 || !p4) return;
+      var chosen = o.hit === lane, other = o.hit != null && !chosen, glow = chosen ? Math.max(0, 1 - o.hitT * 1.5) : 0;
+      ctx.globalAlpha = other ? 0.35 : 1;
+      quad(p1, p2, p3, p4, glow ? 'rgba(255,220,90,' + (0.35 + glow * 0.5) + ')' : PAL.gate);
+      ctx.strokeStyle = PAL.gateB; ctx.lineWidth = Math.max(2, p1.s * 0.12); ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p4.x, p4.y); ctx.lineTo(p3.x, p3.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+      var mid = P((a + b) / 2, o.z, 1.35);
+      text(C.label(lane ? o.R : o.L), mid.x, mid.y, Math.min(64, mid.s * 1.05), '#ffffff', '#1e2a4a');
+      ctx.globalAlpha = 1;
+    });
+    var pl = P(0, o.z, 0), pt = P(0, o.z, 2.9);
+    if (pl && pt) { ctx.strokeStyle = PAL.gateB; ctx.lineWidth = Math.max(2, pl.s * 0.18); ctx.beginPath(); ctx.moveTo(pl.x, pl.y); ctx.lineTo(pt.x, pt.y); ctx.stroke(); }
+  }
+  function wallDraw(w) {
+    for (var z = Math.max(w.z0, camZ + 1); z < w.z1; z += 1.5) {
+      var a = P(-0.12, z, 0), b = P(0.12, z, 0), c = P(0.12, z, 0.9), d = P(-0.12, z, 0.9);
+      quad(a, b, c, d, (Math.floor(z / 1.5) % 2) ? '#f59e0b' : '#1e2a4a');
+    }
+  }
+  function tollDraw(o) {
+    var a = o.lane ? 0.15 : -RW + 0.15, b = o.lane ? RW - 0.15 : -0.15;
+    var base = P(a, o.z, 0); if (!base) return;
+    var bar1 = P(a, o.z, 0.35), bar2 = P(b, o.z, 0.35);
+    for (var i = 0; i < 3; i++) {
+      var X = a + (b - a) * (i + 0.5) / 3, c = P(X, o.z, 0.55); if (!c) continue;
+      var R = c.s * 0.55; ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(G.t * 9 + i);
+      ctx.fillStyle = o.paid ? '#ef4444' : '#cbd5e1'; ctx.beginPath();
+      for (var k = 0; k < 16; k++) { var an = k / 16 * 6.283, rad = k % 2 ? R : R * 0.68; ctx.lineTo(Math.cos(an) * rad, Math.sin(an) * rad); }
+      ctx.closePath(); ctx.fill(); ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.arc(0, 0, R * 0.25, 0, 6.29); ctx.fill(); ctx.restore();
+    }
+    if (bar1 && bar2) { ctx.strokeStyle = '#475569'; ctx.lineWidth = Math.max(2, bar1.s * 0.12); ctx.beginPath(); ctx.moveTo(bar1.x, bar1.y); ctx.lineTo(bar2.x, bar2.y); ctx.stroke(); }
+    var sg = P((a + b) / 2, o.z, 1.7);
+    if (sg) { var fs = Math.min(40, sg.s * 0.75), bw = fs * 3.2, bh = fs * 1.3; ctx.fillStyle = '#fff'; rr(sg.x - bw / 2, sg.y - bh / 2, bw, bh, fs * 0.25); ctx.fill(); ctx.strokeStyle = '#dc2626'; ctx.lineWidth = Math.max(2, fs * 0.1); ctx.stroke(); text('−' + o.n + ' 人', sg.x, sg.y, fs, '#dc2626'); }
+  }
+  function enemyDraw(o) {
+    var left = o.left == null ? o.n : o.left, cols = 8, m = Math.min(left, 60);
+    for (var i = m - 1; i >= 0; i--) {
+      var r = Math.floor(i / cols), c = i % cols, X = -RW * 0.8 + (c + 0.5) * (RW * 1.6 / cols), Z = o.z + 0.6 + r * 0.55;
+      var p = P(X, Z, 0); if (p) runner(p, PAL.foe, PAL.foeD, G.t * 3 + i, 1, true);
+    }
+    var lb = P(0, o.z + 1.5, 2.4); if (lb && left > 0) text('敵人 ' + left, lb.x, lb.y, Math.min(34, lb.s * 0.7), PAL.foe, '#fff');
+  }
+  function bossDraw(o) {
+    var p = P(0, o.z + 6, 0); if (!p) return;
+    var hp = G.fight ? Math.max(0, G.fight.hp) : o.hp, sh = G.state === 'boss' ? (Math.random() - 0.5) * 6 : 0, r = p.s * 1.7;
+    ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.beginPath(); ctx.ellipse(p.x, p.y, r * 1.1, r * 0.25, 0, 0, 6.29); ctx.fill();
+    var cx = p.x + sh, cy = p.y - r * 1.05;
+    ctx.fillStyle = PAL.bossD; ctx.beginPath(); ctx.moveTo(cx - r * 0.7, cy - r * 0.7); ctx.lineTo(cx - r * 0.45, cy - r * 1.3); ctx.lineTo(cx - r * 0.2, cy - r * 0.85); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(cx + r * 0.7, cy - r * 0.7); ctx.lineTo(cx + r * 0.45, cy - r * 1.3); ctx.lineTo(cx + r * 0.2, cy - r * 0.85); ctx.fill();
+    ctx.fillStyle = PAL.boss; ctx.beginPath(); ctx.ellipse(cx, cy, r, r * 1.02, 0, 0, 6.29); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx - r * 0.35, cy - r * 0.2, r * 0.22, 0, 6.29); ctx.arc(cx + r * 0.35, cy - r * 0.2, r * 0.22, 0, 6.29); ctx.fill();
+    ctx.fillStyle = '#1e2a4a'; ctx.beginPath(); ctx.arc(cx - r * 0.3, cy - r * 0.15, r * 0.1, 0, 6.29); ctx.arc(cx + r * 0.3, cy - r * 0.15, r * 0.1, 0, 6.29); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(cx - r * 0.4, cy + r * 0.35); for (var k = 0; k <= 6; k++) ctx.lineTo(cx - r * 0.4 + k * r * 0.8 / 6, cy + r * 0.35 + (k % 2 ? r * 0.18 : 0)); ctx.fill();
+    var bw = Math.min(W * 0.6, r * 2.4), bx = cx - bw / 2, by = cy - r * 1.55, full = o.hp || 1;
+    ctx.fillStyle = 'rgba(0,0,0,.35)'; rr(bx, by, bw, 14, 7); ctx.fill();
+    ctx.fillStyle = '#ef4444'; rr(bx + 2, by + 2, Math.max(0, (bw - 4) * hp / full), 10, 5); ctx.fill();
+    text('王 ' + hp, cx, by - 16, Math.min(34, Math.max(18, r * 0.35)), '#fff', '#1e2a4a');
+  }
+  function draw() {
+    if (!G) return;
+    palette();
+    var g = G; camZ = g.cz - DC; camX = g.cx * 0.35;
+    ctx.save();
+    if (g.shake) ctx.translate((Math.random() - 0.5) * 8 * g.shake, (Math.random() - 0.5) * 6 * g.shake);
+    background();
+    var list = [];
+    for (var tz = Math.floor(camZ / 9) * 9 + 9; tz < camZ + FAR; tz += 9) { (function (z) { list.push({ z: z, f: function () { tree(-RW - 2, z); tree(RW + 2, z); tree(-RW - 5, z + 4); tree(RW + 5, z + 4); } }); })(tz); }
+    g.walls.forEach(function (w) { if (w.z1 > camZ && w.z0 < camZ + FAR) list.push({ z: w.z1, f: function () { wallDraw(w); } }); });
+    g.obj.forEach(function (o) {
+      if (o.z < camZ + 0.5 || o.z > camZ + FAR) return;
+      if (o.t === 'g') list.push({ z: o.z, f: function () { gate(o); } });
+      else if (o.t === 'toll') list.push({ z: o.z, f: function () { tollDraw(o); } });
+      else if (o.t === 'e') list.push({ z: o.z + 0.5, f: function () { enemyDraw(o); } });
+      else if (o.t === 'b') list.push({ z: o.z, f: function () { bossDraw(o); } });
+    });
+    var neg = g.n < 0, col = neg ? PAL.debt : PAL.me, colD = neg ? PAL.debtD : PAL.meD;
+    g.runners.forEach(function (r) { var Z = g.cz + r.z; list.push({ z: Z, f: function () { var p = P(g.cx + r.x, Z, 0); if (p) runner(p, col, colD, r.ph, 0.4 + r.born * 0.6); } }); });
+    g.parts.forEach(function (p) {
+      if (p.k === 'fly') { var k = p.life / p.max, z = p.z + (p.tz - p.z) * k; list.push({ z: z, f: function () { var q = P(p.x * (1 - k), z, p.h + Math.sin(k * 3.14) * 2); if (q) runner(q, p.col, PAL.meD, 0, 0.8); } }); return; }
+      list.push({ z: p.z, f: function () {
+        var q = P(p.x, p.z, p.h); if (!q) return; var a = 1 - p.life / p.max;
+        if (p.k === 'runner') { ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(p.rot); ctx.translate(-q.x, -q.y); runner(q, p.col, PAL.meD, 0, 1, false, a); ctx.restore(); }
+        else { ctx.globalAlpha = a; ctx.fillStyle = p.col; var s = Math.max(2, q.s * 0.12); ctx.fillRect(q.x - s / 2, q.y - s / 2, s, s); ctx.globalAlpha = 1; }
+      } });
+    });
+    list.sort(function (a, b) { return b.z - a.z; });
+    list.forEach(function (it) { it.f(); });
+    // 人數泡泡
+    var head = P(g.cx, g.cz, 0.6 + Math.sqrt(Math.min(Math.abs(g.n), CAP)) * 0.06 + 0.9);
+    if (head && g.state !== 'end') {
+      var sc = 1 + g.bump * 0.35, fs = 26 * sc, label = fmt(Math.round(g.shown)) + (Math.abs(g.n) > CAP ? '' : ''), bw = Math.max(64, label.length * fs * 0.62 + 24), bh = fs * 1.45;
+      ctx.fillStyle = neg ? PAL.debt : PAL.me; rr(head.x - bw / 2, head.y - bh, bw, bh, bh / 2); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke();
+      text(label, head.x, head.y - bh / 2, fs, '#fff');
+      if (neg) text('欠債兵', head.x, head.y + 12, 13, PAL.debt, '#fff', 700);
+    }
+    // 跳出來的字
+    g.pops.forEach(function (p, i) {
+      var a = Math.max(0, 1 - p.t / (p.boss ? 0.6 : 1.5)), y = p.boss ? H * 0.3 - p.t * 60 : H * 0.42 - p.t * 30, x = W / 2 + (p.rx || 0);
+      var s = p.big ? 30 * (1 + Math.max(0, 0.3 - p.t) * 1.5) : 22;
+      ctx.globalAlpha = a; text(p.txt, x, y - i * 2, s, p.col, '#ffffff'); ctx.globalAlpha = 1;
+    });
+    if (g.flash) { ctx.fillStyle = 'rgba(255,230,120,' + g.flash * 0.25 + ')'; ctx.fillRect(0, 0, W, H); }
+    ctx.restore();
+  }
+  function loop(ts) {
+    if (!last) last = ts; var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+    if (G && G.state !== 'end') step(dt);
+    draw();
+    if (G && (G.state !== 'end' || G.parts.length)) raf = requestAnimationFrame(loop);
+  }
+
+  // ---------- 操作 ----------
+  var drag = null;
+  stage.addEventListener('pointerdown', function (e) {
+    ac();
+    if (!$('ov').hidden || !G || G.state === 'end') return;
+    drag = { x: e.clientX, tx: G.tx, moved: false }; try { stage.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!drag || !G) return; var dx = e.clientX - drag.x; if (Math.abs(dx) > 6) drag.moved = true;
+    G.tx = Math.max(-RW * 0.8, Math.min(RW * 0.8, drag.tx + dx / W * RW * 2.4));
+  });
+  stage.addEventListener('pointerup', function (e) {
+    if (!drag || !G) return;
+    if (!drag.moved) { var r = stage.getBoundingClientRect(); G.tx = (e.clientX - r.left) < r.width / 2 ? -RW * 0.5 : RW * 0.5; }
+    drag = null;
+  });
+  stage.addEventListener('pointercancel', function () { drag = null; });
+  document.addEventListener('keydown', function (e) {
+    ac(); if (!G || G.state === 'end' || !$('ov').hidden) return;
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { G.tx = -RW * 0.5; e.preventDefault(); }
+    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { G.tx = RW * 0.5; e.preventDefault(); }
+  });
+  function soundLabel() { $('soundBtn').textContent = muted ? '聲音：關' : '聲音：開'; }
+  $('soundBtn').onclick = function () { muted = !muted; save.muted = muted; store(); soundLabel(); if (!muted) SFX.same(); };
+  $('menuBtn').onclick = function () { if (G) G.state = 'end'; menu(); };
+  $('themeBtn').onclick = function () { var d = !document.documentElement.classList.contains('dark'); document.documentElement.classList.toggle('dark', d); try { localStorage.setItem('wc-color-theme', d ? 'dark' : 'light'); } catch (e) {} draw(); };
+  window.addEventListener('resize', resize);
+  function boot() {
+    palette(); soundLabel();
+    G = build(0, 1, 1); G.state = 'end'; syncRunners(0, true); G.cz = 4; hud(); resize();
+    show('<h2>人潮大門</h2><p>一大群小人會自己往前衝。你只要左右滑，選要穿過哪扇門。</p><p>門上的算式會讓人數暴增或縮水。刀片牆會扣人，但後面可能是好門。走到最後，人數比王的血多才打得倒。</p><div class="row"><button class="btn main" id="go" type="button">開始</button><button class="btn" id="pick" type="button">選世界</button></div>');
+    $('go').onclick = function () { start(0, (save.g5 || 0) + 1); }; $('pick').onclick = menu; $('go').focus();
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
