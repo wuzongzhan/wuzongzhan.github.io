@@ -1,0 +1,28 @@
+{{/* 精選考卷頁：依今天（台灣時間）標出「這次段考」那一列，上面加一行說明。
+     學期分段跟 scripts/daily-schedule.mjs 的今日一題一樣：8/30 上一、10/18 上二、12/6 上三、2/11 下一、4/4 下二、5/23 下三。
+     用在 content/handouts.md，表格第一欄要寫「國X上／下第N次段考」（國三下會考模擬那列寫「第三次段考代用」）。 */}}
+<p class="zz-examnow not-prose" data-exam-now hidden></p>
+<script>
+(function () {
+  var box = document.querySelector('[data-exam-now]');
+  if (!box) return;
+  var d = new Date(Date.now() + 8 * 3600000), md = (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
+  // 依日曆順序排；1/1～2/10 沒有一段符合，就落在最後一段（上學期第三次段考，12/6 開始）
+  var cuts = [[211, 2, 1], [404, 2, 2], [523, 2, 3], [830, 1, 1], [1018, 1, 2], [1206, 1, 3]];
+  var now = cuts[5];
+  cuts.forEach(function (c) { if (md >= c[0]) now = c; });
+  var sem = now[1], ex = now[2], semT = sem === 1 ? '上' : '下', exT = ['', '一', '二', '三'][ex];
+  var rows = 0;
+  document.querySelectorAll('table tr').forEach(function (tr) {
+    var c = tr.cells[0]; if (!c || tr.dataset.examNow) return;
+    var t = c.textContent;
+    if (t.indexOf(semT + '第' + exT + '次') > -1 || (sem === 2 && ex === 3 && t.indexOf('下') > -1 && t.indexOf('第三次段考代用') > -1)) {
+      tr.dataset.examNow = '1'; tr.classList.add('is-now');
+      c.insertAdjacentHTML('beforeend', ' <span class="zz-examnow__tag">這次段考</span>'); rows++;
+    }
+  });
+  if (!rows) return;
+  box.innerHTML = '這學期接下來是<b>' + semT + '學期第' + exT + '次段考' + (ex === 3 ? '（期末考）' : '') + '</b>，下面每個年級標出「這次段考」的那一列就是這次的範圍。';
+  box.hidden = false;
+})();
+</script>
