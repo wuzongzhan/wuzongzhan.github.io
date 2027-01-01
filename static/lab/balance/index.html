@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="天平神殿：拖砝碼解一元一次方程式。拿掉一邊的砝碼，另一邊會同時拿掉等重的，天平永遠平衡——等量公理就是操作規則。8 關從 x+a=b 到分數係數，適合國一上第三次段考。">
+<title>天平神殿：拖砝碼解一元一次方程式｜數學腦開發中</title>
+<meta name="claude:search" content="天平神殿是一個解一元一次方程式的遊戲：天平兩邊放著 x 方塊、數字砝碼和負數氣球，拖走一邊的砝碼，另一邊同時拿掉等重的，所以天平永遠平衡。下方方程式每步同步變形，8 關漸進到負數與分數係數，步數越少星級越高。適合國一等量公理與移項。">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('wc-color-theme');}catch(e){}var dark=t?t==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(dark)document.documentElement.classList.add('dark');var R=document.documentElement;function sync(){var v=R.getAttribute('data-theme');if(v==='dark')R.classList.add('dark');else if(v==='light')R.classList.remove('dark');}sync();new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['data-theme']});})();
+</script>
+<style>
+:root{--bg:#fbf8f0;--grid:rgba(30,64,175,.07);--card:#fff;--soft:#f3eee2;--line:#e2dac8;--ink:#1e2a4a;--muted:#56607a;
+--primary:#1d4ed8;--on-primary:#fff;--hl:#fde68a;--xcol:#2563eb;--wcol:#b45309;--bcol:#dc2626;--beam:#8a6d3b;--shadow:0 2px 0 rgba(30,42,74,.18)}
+html.dark{--bg:#0e1322;--grid:rgba(148,170,230,.05);--card:#161d30;--soft:#1c2439;--line:#2b3550;--ink:#e9edf6;--muted:#a3aec6;
+--primary:#9db4ff;--on-primary:#0b1020;--hl:#ffd66b;--xcol:#7aa2ff;--wcol:#fbbf24;--bcol:#ff7b7b;--beam:#c9a45c;--shadow:0 2px 0 rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:12px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.45rem;margin:4px 0}
+h1 small{font-size:.75rem;color:var(--muted);font-weight:400;margin-left:6px}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:.85rem;cursor:pointer;text-decoration:none}
+a{color:var(--primary)}
+.levels{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.levels button{flex:1;min-width:52px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 2px;cursor:pointer;font-size:.82rem;line-height:1.35}
+.levels button.cur{border-color:var(--primary);outline:2px solid var(--primary)}
+.levels .st{color:var(--wcol);letter-spacing:1px;font-size:.72rem}
+.hud{display:flex;gap:8px;margin:8px 0}
+.box{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 8px;text-align:center}
+.box b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.box span{font-size:.72rem;color:var(--muted)}
+.stage{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 8px 10px;overflow:hidden}
+.pillars{position:absolute;inset:0;display:flex;justify-content:space-between;padding:0 10px;pointer-events:none;opacity:.35}
+.pillars i{width:16px;background:repeating-linear-gradient(180deg,var(--line) 0 14px,transparent 14px 18px);border-radius:4px}
+.beamwrap{position:relative;height:26px;margin:0 6%}
+.beam{position:absolute;left:0;right:0;top:10px;height:7px;border-radius:4px;background:var(--beam)}
+.beam.wobble{animation:wob .5s ease}
+@keyframes wob{0%{transform:rotate(0)}25%{transform:rotate(1.6deg)}55%{transform:rotate(-1.2deg)}80%{transform:rotate(.5deg)}100%{transform:rotate(0)}}
+.pivot{position:absolute;left:50%;top:2px;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:18px solid var(--beam)}
+.pans{display:flex;gap:8px;position:relative}
+.pan{flex:1;min-height:132px;border:2px dashed var(--line);border-radius:0 0 60px 60px/0 0 26px 26px;background:var(--card);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:8px;padding:14px 8px;position:relative}
+.pan::before{content:"";position:absolute;top:-24px;left:18%;right:18%;height:24px;border-left:2px solid var(--beam);border-right:2px solid var(--beam)}
+.pan .empty{color:var(--muted);font-size:.85rem}
+.eqsign{align-self:center;font-family:"Noto Serif TC",serif;font-size:1.6rem;font-weight:700;color:var(--muted)}
+.token{border:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-family:inherit;font-weight:800;border-radius:12px;padding:10px 12px;font-size:1.05rem;box-shadow:var(--shadow);position:relative;z-index:2}
+.token:active{cursor:grabbing}
+.token.x{background:var(--xcol);color:#fff}
+.token.w{background:var(--wcol);color:#fff}
+.token.balloon{background:var(--bcol);color:#fff;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;padding:12px 14px}
+.token.balloon::after{content:"";position:absolute;left:50%;bottom:-9px;width:2px;height:9px;background:var(--bcol)}
+.token .sub{display:block;font-size:.68rem;font-weight:600;opacity:.85}
+.token.hintpulse{animation:pulse 1s ease infinite}
+@keyframes pulse{50%{outline:4px solid var(--hl);outline-offset:2px}}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;line-height:1.15}
+.frac .n{border-bottom:2px solid currentColor;padding:0 4px}
+.frac .d{padding:0 4px}
+.eqbar{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.eqbar .eq{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(1.5rem,6vw,2.1rem);font-weight:700;letter-spacing:1px}
+.eqbar .hist{margin-top:6px;color:var(--muted);font-size:.85rem;line-height:1.6;font-family:"Noto Serif TC",serif}
+.toast{min-height:44px;margin:10px 0 6px;padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.92rem;line-height:1.45}
+.toast b{background:var(--hl);color:#1e2a4a;padding:0 4px;border-radius:4px}
+.ops{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ops button{flex:1;min-width:140px;border:0;border-radius:12px;padding:11px;background:var(--primary);color:var(--on-primary);font-size:.98rem;font-weight:700;cursor:pointer;font-family:inherit}
+.ops button.hintpulse{animation:pulse 1s ease infinite}
+.tray{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.tray .lab{font-size:.82rem;color:var(--muted);width:100%}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.row button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer;font-family:inherit;font-size:.92rem}
+.note{margin-top:16px;color:var(--muted);font-size:.88rem;line-height:1.6}
+.overlay{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 82%,transparent);display:flex;align-items:center;justify-content:center;z-index:10;padding:14px;overflow:auto}
+.overlay[hidden]{display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;max-width:380px;width:100%;box-shadow:0 6px 24px rgba(0,0,0,.12);font-size:.95rem;line-height:1.55;text-align:center}
+.panel h2{margin:0 0 6px;font-size:1.2rem;font-family:"Noto Serif TC",serif}
+.panel .stars{font-size:2rem;color:var(--wcol);letter-spacing:4px}
+.big{display:block;width:100%;margin-top:10px;padding:11px;border:0;border-radius:12px;background:var(--primary);color:var(--on-primary);font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none;text-align:center}
+.big[hidden]{display:none}
+.big.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.beam.wobble,.token.hintpulse,.ops button.hintpulse{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>天平神殿<small>國一・一元一次方程式</small></h1>
+<a class="iconbtn" href="/lab/">小遊戲大廳</a>
+</header>
+
+<div class="levels" id="levels"></div>
+
+<div class="hud">
+<div class="box"><b id="steps">0</b><span>步數</span></div>
+<div class="box"><b id="par">1</b><span>三星步數</span></div>
+<div class="box"><b id="hintmark">—</b><span>提示</span></div>
+</div>
+
+<div class="stage">
+<div class="pillars"><i></i><i></i></div>
+<div class="beamwrap"><div class="beam" id="beam"></div><div class="pivot"></div></div>
+<div class="pans">
+<div class="pan" id="panL"></div>
+<div class="eqsign">=</div>
+<div class="pan" id="panR"></div>
+</div>
+</div>
+
+<div class="eqbar">
+<div class="eq" id="eq"></div>
+<div class="hist" id="hist"></div>
+</div>
+
+<div class="toast" id="toast">拖走（或點一下）一邊的砝碼，另一邊會<b>同時拿掉等重的</b>，天平永遠平衡。目標：讓 x 自己站一邊。</div>
+
+<div class="ops" id="ops"></div>
+
+<div class="tray">
+<span class="lab">補給盤：拖到任一邊（或點一下），兩邊會同時加上等重的</span>
+<button class="token x" data-add="x">x<span class="sub">x 方塊</span></button>
+<button class="token w" data-add="w">+1<span class="sub">砝碼</span></button>
+<button class="token balloon" data-add="b">−1<span class="sub">氣球</span></button>
+</div>
+
+<div class="row">
+<button id="hintBtn">提示</button>
+<button id="undoBtn">上一步</button>
+<button id="resetBtn">重來這關</button>
+</div>
+
+<p class="note">玩法：天平兩邊就是方程式兩邊。拿掉、加上、分成幾份、放大幾倍，永遠兩邊同時做——這就是等量公理，也是移項變號的原因。紅色氣球是負數，會往上拉；拖走氣球，等於兩邊同時加正數。步數不限，用最少步數過關拿三星；提示不扣星，只會標記。想練更多：<a href="/courses/g7-math/equation/">一元一次方程式單元</a>、<a href="/problems/">題庫</a>、<a href="/courses/adventure/">闖關冒險</a>。</p>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+<div class="panel">
+<h2 id="ovTitle">過關</h2>
+<div class="stars" id="ovStars"></div>
+<p id="ovText"></p>
+<button class="big" id="ovNext">下一關</button>
+<a class="big alt" id="ovPractice" href="/courses/g7-math/equation/" hidden>去練一元一次方程式類題 →</a>
+<button class="big alt" id="ovStay">留在這關看看</button>
+</div>
+</div>
+
+<script>
+'use strict';
+// 分數以 [分子, 分母] 表示，分母恆正、已約分
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
+function fr(n,d){d=d||1;if(d<0){n=-n;d=-d;}var g=gcd(n,d);return [n/g,d/g];}
+function fadd(a,b){return fr(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);}
+function fsub(a,b){return fr(a[0]*b[1]-b[0]*a[1],a[1]*b[1]);}
+function fmul(a,k){return fr(a[0]*k,a[1]);}
+function fdiv(a,k){return fr(a[0],a[1]*k);}
+function feq(a,b){return a[0]===b[0]&&a[1]===b[1];}
+function fis0(a){return a[0]===0;}
+var F0=[0,1],F1=[1,1];
+
+// 8 關：a x + b = c x + d；par 三星步數；hint 觀念層提示
+var LEVELS=[
+{a:F1,b:fr(3),c:F0,d:fr(8),par:1,hint:'x 旁邊黏著 +3。把 +3 拿走，x 就自己站一邊了。'},
+{a:fr(3),b:F0,c:F0,d:fr(12),par:1,hint:'3 個 x 一起等於 12。兩邊同時分成 3 份，一份就是一個 x。'},
+{a:fr(2),b:fr(3),c:F0,d:fr(11),par:2,hint:'先處理 x 旁邊的數字，再處理 x 前面的倍數。'},
+{a:fr(5),b:fr(-2),c:fr(3),d:fr(6),par:3,hint:'兩邊都有 x，先把 x 集中到一邊；氣球拖走等於兩邊加正數。'},
+{a:F1,b:fr(7),c:F0,d:fr(2),par:1,hint:'照樣拿走 +7，答案是負數也沒關係，氣球就是答案。'},
+{a:fr(3),b:fr(5),c:F1,d:fr(-7),par:3,hint:'x 集中到一邊、數字集中到另一邊，最後分成幾份。'},
+{a:fr(1,2),b:fr(3),c:F0,d:fr(7),par:2,hint:'先拿走 +3，再想：半個 x 等於 4，整個 x 是多少？兩邊同時放大。'},
+{a:fr(2,3),b:fr(-1),c:fr(1,3),d:fr(2),par:3,hint:'氣球先拖走，x 集中到一邊，最後兩邊同時放大成整數倍。'}
+];
+
+var cur=0,state=null,steps=0,hintLevel=0,histLog=[],undoStack=[],done=false;
+var saved={};
+try{saved=JSON.parse(localStorage.getItem('balance-temple-v1')||'{}');}catch(e){saved={};}
+function save(){try{localStorage.setItem('balance-temple-v1',JSON.stringify(saved));}catch(e){}}
+
+var $=function(id){return document.getElementById(id);};
+
+function fmtNum(f){ // 純數字（可負）
+  if(f[1]===1)return String(f[0]).replace('-','−');
+  var s=f[0]<0?'−':'';
+  return s+'<span class="frac"><span class="n">'+Math.abs(f[0])+'</span><span class="d">'+f[1]+'</span></span>';
+}
+function fmtTerm(coef,isX){ // 回傳 {html, sign}，coef 非零
+  var neg=coef[0]<0,abs=fr(Math.abs(coef[0]),coef[1]),html;
+  if(isX){
+    if(feq(abs,F1))html='x';
+    else if(abs[1]===1)html=abs[0]+'x';
+    else html='<span class="frac"><span class="n">'+abs[0]+'</span><span class="d">'+abs[1]+'</span></span>x';
+  }else html=fmtNum(abs);
+  return {html:html,neg:neg};
+}
+function fmtSide(coef,konst){
+  var parts=[];
+  if(!fis0(coef))parts.push(fmtTerm(coef,true));
+  if(!fis0(konst))parts.push(fmtTerm(konst,false));
+  if(!parts.length)return '0';
+  var s=(parts[0].neg?'−':'')+parts[0].html;
+  for(var i=1;i<parts.length;i++)s+=(parts[i].neg?' − ':' + ')+parts[i].html;
+  return s;
+}
+function fmtEq(st){return fmtSide(st.a,st.b)+' = '+fmtSide(st.c,st.d);}
+function fmtPlain(f){return f[1]===1?String(f[0]).replace('-','−'):(f[0]+'/'+f[1]).replace('-','−');}
+
+function tokenHTML(side,kind,val){
+  var cls,label,sub;
+  if(kind==='x'){cls='x';label=fmtTerm(val,true).html;if(val[0]<0)label='−'+label;sub='x 方塊';}
+  else if(val[0]>0){cls='w';label=fmtNum(val);sub='砝碼';}
+  else{cls='balloon';label=fmtNum(val);sub='氣球';}
+  return '<button class="token '+cls+'" data-side="'+side+'" data-kind="'+kind+'" aria-label="拖走'+sub+'">'+label+'<span class="sub">'+sub+'</span></button>';
+}
+function renderPan(el,side,coef,konst){
+  var h='';
+  if(!fis0(coef))h+=tokenHTML(side,'x',coef);
+  if(!fis0(konst))h+=tokenHTML(side,'k',konst);
+  el.innerHTML=h||'<span class="empty">空的（0）</span>';
+}
+function divisors(){
+  // 兩邊同時除以 k（k>1 整數）且除完仍是整數或簡單分數時才提供：要求所有非零項分子可被 k 整除
+  var vals=[state.a,state.b,state.c,state.d].filter(function(v){return !fis0(v);});
+  var out=[];
+  for(var k=2;k<=9;k++){
+    if(vals.every(function(v){return v[0]%k===0;}))out.push(k);
+  }
+  return out;
+}
+function multipliers(){
+  var dens=[state.a,state.b,state.c,state.d].map(function(v){return v[1];});
+  var l=dens.reduce(function(x,y){return x*y/gcd(x,y);},1);
+  return l>1&&l<=12?[l]:[];
+}
+function render(){
+  renderPan($('panL'),'L',state.a,state.b);
+  renderPan($('panR'),'R',state.c,state.d);
+  $('eq').innerHTML=fmtEq(state);
+  $('hist').innerHTML=histLog.map(function(h){return h;}).join('<br>');
+  $('steps').textContent=steps;
+  $('par').textContent=LEVELS[cur].par;
+  $('hintmark').textContent=hintLevel?('已用 '+hintLevel+' 層'):'—';
+  var ops='';
+  divisors().forEach(function(k){ops+='<button data-op="div" data-k="'+k+'">兩邊同時分成 '+k+' 份（÷'+k+'）</button>';});
+  multipliers().forEach(function(k){ops+='<button data-op="mul" data-k="'+k+'">兩邊同時放大 '+k+' 倍（×'+k+'）</button>';});
+  $('ops').innerHTML=ops;
+  bindTokens();bindOps();
+  renderLevels();
+}
+function renderLevels(){
+  var h='';
+  LEVELS.forEach(function(lv,i){
+    var st=saved[i]||0,stars='★★★'.slice(0,st)+'☆☆☆'.slice(0,3-st);
+    h+='<button data-lv="'+i+'" class="'+(i===cur?'cur':'')+'">第 '+(i+1)+' 關<br><span class="st">'+stars+'</span></button>';
+  });
+  $('levels').innerHTML=h;
+  Array.prototype.forEach.call($('levels').children,function(b){
+    b.onclick=function(){startLevel(+b.dataset.lv);};
+  });
+}
+function toast(html){$('toast').innerHTML=html;}
+function wobble(){var b=$('beam');b.classList.remove('wobble');void b.offsetWidth;b.classList.add('wobble');}
+
+function snapshot(){undoStack.push(JSON.stringify({state:state,steps:steps,histLog:histLog}));}
+function afterOp(desc){
+  steps++;histLog.push(fmtEq(state));
+  wobble();render();
+  toast(desc+'，兩邊同時做，天平還是平衡的。');
+  checkWin();
+}
+function removeToken(side,kind){
+  if(done)return;
+  snapshot();
+  var val=kind==='x'?(side==='L'?state.a:state.c):(side==='L'?state.b:state.d);
+  if(kind==='x'){state.a=fsub(state.a,val);state.c=fsub(state.c,val);}
+  else{state.b=fsub(state.b,val);state.d=fsub(state.d,val);}
+  var what=kind==='x'?('拿掉 '+fmtPlain(val)+'x'):('拿掉 '+(val[0]<0?'氣球 ':'砝碼 ')+fmtPlain(val));
+  afterOp(what);
+}
+function addToken(kind){
+  if(done)return;
+  snapshot();
+  if(kind==='x'){state.a=fadd(state.a,F1);state.c=fadd(state.c,F1);afterOp('兩邊同時放上一個 x 方塊');}
+  else if(kind==='w'){state.b=fadd(state.b,F1);state.d=fadd(state.d,F1);afterOp('兩邊同時放上 +1 砝碼');}
+  else{state.b=fsub(state.b,F1);state.d=fsub(state.d,F1);afterOp('兩邊同時綁上 −1 氣球');}
+}
+function applyOp(op,k){
+  if(done)return;
+  snapshot();
+  var f=op==='div'?fdiv:fmul;
+  state={a:f(state.a,k),b:f(state.b,k),c:f(state.c,k),d:f(state.d,k)};
+  afterOp(op==='div'?('兩邊同時分成 '+k+' 份，留下一份'):('兩邊同時放大 '+k+' 倍'));
+}
+function checkWin(){
+  var winL=feq(state.a,F1)&&fis0(state.b)&&fis0(state.c);
+  var winR=feq(state.c,F1)&&fis0(state.d)&&fis0(state.a);
+  if(!winL&&!winR)return;
+  done=true;
+  var ans=winL?state.d:state.b;
+  var par=LEVELS[cur].par;
+  var stars=steps<=par?3:(steps<=par+2?2:1);
+  if(!saved[cur]||stars>saved[cur]){saved[cur]=stars;save();}
+  renderLevels();
+  var allDone=LEVELS.every(function(_,i){return saved[i];});
+  $('ovTitle').textContent=allDone?'天平神殿全破！':'第 '+(cur+1)+' 關過關';
+  $('ovStars').textContent='★★★'.slice(0,stars)+'☆☆☆'.slice(0,3-stars);
+  $('ovText').innerHTML='x = <b>'+fmtNum(ans)+'</b>，用了 '+steps+' 步（三星 '+par+' 步）'+(hintLevel?'，用了 '+hintLevel+' 層提示（不扣星）':'')+'。'+(allDone?'8 關全過，去題庫練類題，把手感變成段考分數。':'');
+  $('ovNext').hidden=allDone||cur>=LEVELS.length-1;
+  $('ovPractice').hidden=!allDone;
+  $('overlay').hidden=false;
+}
+
+// 拖曳：拖離托盤（或點一下）= 拿掉；補給盤拖進任一托盤（或點一下）= 兩邊同時加上
+function makeDraggable(el,onDrop){
+  el.addEventListener('pointerdown',function(e){
+    e.preventDefault();
+    var sx=e.clientX,sy=e.clientY,moved=false;
+    el.setPointerCapture(e.pointerId);
+    function mv(ev){
+      var dx=ev.clientX-sx,dy=ev.clientY-sy;
+      if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
+      el.style.transform='translate('+dx+'px,'+dy+'px)';
+      el.style.zIndex=5;
+    }
+    function up(ev){
+      el.removeEventListener('pointermove',mv);
+      el.removeEventListener('pointerup',up);
+      el.removeEventListener('pointercancel',up);
+      el.style.transform='';el.style.zIndex='';
+      onDrop(ev.clientX,ev.clientY,moved);
+    }
+    el.addEventListener('pointermove',mv);
+    el.addEventListener('pointerup',up);
+    el.addEventListener('pointercancel',up);
+  });
+}
+function inPan(x,y){
+  return ['panL','panR'].some(function(id){
+    var r=$(id).getBoundingClientRect();
+    return x>=r.left-10&&x<=r.right+10&&y>=r.top-10&&y<=r.bottom+10;
+  });
+}
+function bindTokens(){
+  Array.prototype.forEach.call(document.querySelectorAll('.pan .token'),function(el){
+    makeDraggable(el,function(x,y,moved){
+      if(!moved||!inPan(x,y))removeToken(el.dataset.side,el.dataset.kind);
+      else toast('還在托盤上，沒有拿掉。把砝碼拖出托盤，兩邊會同時拿掉等重的。');
+    });
+  });
+}
+function bindOps(){
+  Array.prototype.forEach.call($('ops').children,function(b){
+    b.onclick=function(){applyOp(b.dataset.op,+b.dataset.k);};
+  });
+}
+Array.prototype.forEach.call(document.querySelectorAll('.tray .token'),function(el){
+  makeDraggable(el,function(x,y,moved){
+    if(!moved||inPan(x,y))addToken(el.dataset.add);
+  });
+});
+
+function suggest(){
+  // 示範一步：依目前狀態給下一步建議，回傳 {text, sel}
+  var a=state.a,b=state.b,c=state.c,d=state.d;
+  if(!fis0(a)&&!fis0(c)){
+    var side=Math.abs(a[0]/a[1])<=Math.abs(c[0]/c[1])?'L':'R';
+    return {text:'把 '+(side==='L'?'左':'右')+'邊的 x 方塊拖走，兩邊的 x 會同時減少，x 就集中到一邊了。',sel:'.pan .token[data-side="'+side+'"][data-kind="x"]'};
+  }
+  var xSide=!fis0(a)?'L':(!fis0(c)?'R':null);
+  if(xSide){
+    var konst=xSide==='L'?b:d,coef=xSide==='L'?a:c;
+    if(!fis0(konst))return {text:'把 x 旁邊的 '+(konst[0]<0?'氣球':'砝碼')+'拖走，讓 x 自己站一邊。',sel:'.pan .token[data-side="'+xSide+'"][data-kind="k"]'};
+    if(coef[1]>1)return {text:'x 的係數是分數，按「兩邊同時放大」把它變成整數個 x。',sel:'#ops button[data-op="mul"]'};
+    if(!feq(coef,F1))return {text:'按「兩邊同時分成 '+Math.abs(coef[0])+' 份」，一份就是一個 x。',sel:'#ops button[data-op="div"]'};
+  }
+  return {text:'看看哪一邊還黏著數字，先把數字拿走。',sel:null};
+}
+$('hintBtn').onclick=function(){
+  if(done)return;
+  if(hintLevel===0){
+    hintLevel=1;render();
+    toast('<b>提示一（觀念）</b>：'+LEVELS[cur].hint);
+  }else{
+    hintLevel=2;render();
+    var s=suggest();
+    toast('<b>提示二（示範一步）</b>：'+s.text);
+    if(s.sel){var el=document.querySelector(s.sel);if(el)el.classList.add('hintpulse');}
+  }
+};
+$('undoBtn').onclick=function(){
+  if(!undoStack.length){toast('已經是第一步了。');return;}
+  var s=JSON.parse(undoStack.pop());
+  state=s.state;histLog=s.histLog;done=false;
+  $('overlay').hidden=true;
+  render();toast('回到上一步（步數不退，星級看總步數）。');
+};
+$('resetBtn').onclick=function(){startLevel(cur);};
+$('ovNext').onclick=function(){$('overlay').hidden=true;startLevel(Math.min(cur+1,LEVELS.length-1));};
+$('ovStay').onclick=function(){$('overlay').hidden=true;};
+
+function startLevel(i){
+  cur=i;steps=0;hintLevel=0;histLog=[];undoStack=[];done=false;
+  var lv=LEVELS[i];
+  state={a:lv.a,b:lv.b,c:lv.c,d:lv.d};
+  histLog=[fmtEq(state)];
+  $('overlay').hidden=true;
+  render();
+  toast('第 '+(i+1)+' 關：拖走（或點一下）一邊的砝碼，另一邊會<b>同時拿掉等重的</b>。目標：讓 x 自己站一邊。');
+}
+startLevel(0);
+</script>
+</body>
+</html>

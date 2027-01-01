@@ -60,6 +60,16 @@
    ]
   },
   {
+   "id": "balance",
+   "name": "天平神殿",
+   "url": "/lab/balance/",
+   "stage": "國中",
+   "grade": "國一",
+   "topic": "一元一次方程式",
+   "desc": "拖砝碼解方程式：拿掉一邊，另一邊同時拿掉等重的，天平永遠平衡，8 關到分數係數。",
+   "chapters": []
+  },
+  {
    "id": "parabola",
    "name": "拋物線投石",
    "url": "/lab/parabola/",
