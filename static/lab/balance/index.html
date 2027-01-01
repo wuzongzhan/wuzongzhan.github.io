@@ -63,7 +63,7 @@ a{color:var(--primary)}
 .toast b{background:var(--hl);color:#1e2a4a;padding:0 4px;border-radius:4px}
 .ops{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .ops button{flex:1;min-width:140px;border:0;border-radius:12px;padding:11px;background:var(--primary);color:var(--on-primary);font-size:.98rem;font-weight:700;cursor:pointer;font-family:inherit}
-.ops button.hintpulse{animation:pulse 1s ease infinite}
+.ops button.hintpulse,.row button.hintpulse{animation:pulse 1s ease infinite}
 .tray{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
 .tray .lab{font-size:.82rem;color:var(--muted);width:100%}
 .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
@@ -127,7 +127,7 @@ a{color:var(--primary)}
 <button id="resetBtn">重來這關</button>
 </div>
 
-<p class="note">玩法：天平兩邊就是方程式兩邊。拿掉、加上、分成幾份、放大幾倍，永遠兩邊同時做——這就是等量公理，也是移項變號的原因。紅色氣球是負數，會往上拉；拖走氣球，等於兩邊同時加正數。步數不限，用最少步數過關拿三星；提示不扣星，只會標記。想練更多：<a href="/courses/g7-math/equation/">一元一次方程式單元</a>、<a href="/problems/">題庫</a>、<a href="/courses/adventure/">闖關冒險</a>。</p>
+<p class="note">玩法：天平兩邊就是方程式兩邊。拿掉、加上、分成幾份、同乘一個非零數，永遠兩邊同時做——這就是等量公理，也是移項變號的原因。紅色氣球是負數，會往上拉；拖走氣球，等於兩邊同時加正數。步數不限，用最少步數過關拿三星；提示不扣星，只會標記。想練更多：<a href="/courses/g7-math/equation/">一元一次方程式單元</a>、<a href="/problems/">題庫</a>、<a href="/courses/adventure/">闖關冒險</a>。</p>
 </div>
 
 <div class="overlay" id="overlay" hidden>
@@ -154,19 +154,19 @@ function feq(a,b){return a[0]===b[0]&&a[1]===b[1];}
 function fis0(a){return a[0]===0;}
 var F0=[0,1],F1=[1,1];
 
-// 8 關：a x + b = c x + d；par 三星步數；hint 觀念層提示
+// 8 關：a x + b = c x + d；par 三星步數；提示依目前狀態產生
 var LEVELS=[
-{a:F1,b:fr(3),c:F0,d:fr(8),par:1,hint:'x 旁邊黏著 +3。把 +3 拿走，x 就自己站一邊了。'},
-{a:fr(3),b:F0,c:F0,d:fr(12),par:1,hint:'3 個 x 一起等於 12。兩邊同時分成 3 份，一份就是一個 x。'},
-{a:fr(2),b:fr(3),c:F0,d:fr(11),par:2,hint:'先處理 x 旁邊的數字，再處理 x 前面的倍數。'},
-{a:fr(5),b:fr(-2),c:fr(3),d:fr(6),par:3,hint:'兩邊都有 x，先把 x 集中到一邊；氣球拖走等於兩邊加正數。'},
-{a:F1,b:fr(7),c:F0,d:fr(2),par:1,hint:'照樣拿走 +7，答案是負數也沒關係，氣球就是答案。'},
-{a:fr(3),b:fr(5),c:F1,d:fr(-7),par:3,hint:'x 集中到一邊、數字集中到另一邊，最後分成幾份。'},
-{a:fr(1,2),b:fr(3),c:F0,d:fr(7),par:2,hint:'先拿走 +3，再想：半個 x 等於 4，整個 x 是多少？兩邊同時放大。'},
-{a:fr(2,3),b:fr(-1),c:fr(1,3),d:fr(2),par:3,hint:'氣球先拖走，x 集中到一邊，最後兩邊同時放大成整數倍。'}
+{a:F1,b:fr(3),c:F0,d:fr(8),par:1},
+{a:fr(3),b:F0,c:F0,d:fr(12),par:1},
+{a:fr(2),b:fr(3),c:F0,d:fr(11),par:2},
+{a:fr(5),b:fr(-2),c:fr(3),d:fr(6),par:3},
+{a:F1,b:fr(7),c:F0,d:fr(2),par:1},
+{a:fr(3),b:fr(5),c:F1,d:fr(-7),par:3},
+{a:fr(1,2),b:fr(3),c:F0,d:fr(7),par:2},
+{a:fr(2,3),b:fr(-1),c:fr(1,3),d:fr(2),par:3}
 ];
 
-var cur=0,state=null,steps=0,hintLevel=0,histLog=[],undoStack=[],done=false;
+var cur=0,state=null,steps=0,hintLevel=0,hintPhase=0,histLog=[],undoStack=[],done=false;
 var saved={};
 try{saved=JSON.parse(localStorage.getItem('balance-temple-v1')||'{}');}catch(e){saved={};}
 function save(){try{localStorage.setItem('balance-temple-v1',JSON.stringify(saved));}catch(e){}}
@@ -226,6 +226,11 @@ function multipliers(){
   var l=dens.reduce(function(x,y){return x*y/gcd(x,y);},1);
   return l>1&&l<=12?[l]:[];
 }
+function canFlipSign(){
+  // x 已集中、且係數為負時，兩邊同乘 −1 可轉成正係數。
+  return (state.a[0]<0&&fis0(state.c)&&fis0(state.b))||
+    (state.c[0]<0&&fis0(state.a)&&fis0(state.d));
+}
 function render(){
   renderPan($('panL'),'L',state.a,state.b);
   renderPan($('panR'),'R',state.c,state.d);
@@ -237,6 +242,7 @@ function render(){
   var ops='';
   divisors().forEach(function(k){ops+='<button data-op="div" data-k="'+k+'">兩邊同時分成 '+k+' 份（÷'+k+'）</button>';});
   multipliers().forEach(function(k){ops+='<button data-op="mul" data-k="'+k+'">兩邊同時放大 '+k+' 倍（×'+k+'）</button>';});
+  if(canFlipSign())ops+='<button data-op="mul" data-k="-1">兩邊同乘 −1（×(−1)）</button>';
   $('ops').innerHTML=ops;
   bindTokens();bindOps();
   renderLevels();
@@ -257,7 +263,7 @@ function wobble(){var b=$('beam');b.classList.remove('wobble');void b.offsetWidt
 
 function snapshot(){undoStack.push(JSON.stringify({state:state,steps:steps,histLog:histLog}));}
 function afterOp(desc){
-  steps++;histLog.push(fmtEq(state));
+  steps++;hintPhase=0;histLog.push(fmtEq(state));
   wobble();render();
   toast(desc+'，兩邊同時做，天平還是平衡的。');
   checkWin();
@@ -283,7 +289,7 @@ function applyOp(op,k){
   snapshot();
   var f=op==='div'?fdiv:fmul;
   state={a:f(state.a,k),b:f(state.b,k),c:f(state.c,k),d:f(state.d,k)};
-  afterOp(op==='div'?('兩邊同時分成 '+k+' 份，留下一份'):('兩邊同時放大 '+k+' 倍'));
+  afterOp(op==='div'?('兩邊同時分成 '+k+' 份，留下一份'):(k===-1?'兩邊同時乘以 −1，正負號一起改變':('兩邊同時放大 '+k+' 倍')));
 }
 function checkWin(){
   var winL=feq(state.a,F1)&&fis0(state.b)&&fis0(state.c);
@@ -354,37 +360,41 @@ Array.prototype.forEach.call(document.querySelectorAll('.tray .token'),function(
 });
 
 function suggest(){
-  // 示範一步：依目前狀態給下一步建議，回傳 {text, sel}
+  // 兩層提示皆由目前方程式推導；第二層必須指向實際可用且等價的操作。
   var a=state.a,b=state.b,c=state.c,d=state.d;
   if(!fis0(a)&&!fis0(c)){
-    var side=Math.abs(a[0]/a[1])<=Math.abs(c[0]/c[1])?'L':'R';
-    return {text:'把 '+(side==='L'?'左':'右')+'邊的 x 方塊拖走，兩邊的 x 會同時減少，x 就集中到一邊了。',sel:'.pan .token[data-side="'+side+'"][data-kind="x"]'};
+    // 去掉較小的有號係數，讓留下來的 x 係數為正。
+    var side=a[0]*c[1]<=c[0]*a[1]?'L':'R';
+    var val=side==='L'?a:c;
+    return {concept:'兩邊都有 x。先把所有 x 集中到同一邊，兩邊同加或同減，等式仍成立。',text:'把 '+(side==='L'?'左':'右')+'邊的 x 方塊拖走，兩邊會'+(val[0]<0?'同時加上相反數':'同時減去相同的 x 項')+'，x 就集中到另一邊了。',sel:'.pan .token[data-side="'+side+'"][data-kind="x"]'};
   }
   var xSide=!fis0(a)?'L':(!fis0(c)?'R':null);
   if(xSide){
     var konst=xSide==='L'?b:d,coef=xSide==='L'?a:c;
-    if(!fis0(konst))return {text:'把 x 旁邊的 '+(konst[0]<0?'氣球':'砝碼')+'拖走，讓 x 自己站一邊。',sel:'.pan .token[data-side="'+xSide+'"][data-kind="k"]'};
-    if(coef[1]>1)return {text:'x 的係數是分數，按「兩邊同時放大」把它變成整數個 x。',sel:'#ops button[data-op="mul"]'};
-    if(!feq(coef,F1))return {text:'按「兩邊同時分成 '+Math.abs(coef[0])+' 份」，一份就是一個 x。',sel:'#ops button[data-op="div"]'};
+    if(!fis0(konst))return {concept:'x 和數字在同一邊。先讓含 x 的一邊只留下 x 項。',text:'把 x 旁邊的 '+(konst[0]<0?'氣球':'砝碼')+'拖走，兩邊同時'+(konst[0]<0?'加上相反數':'減去相同的數')+'。',sel:'.pan .token[data-side="'+xSide+'"][data-kind="k"]'};
+    if(coef[0]<0&&canFlipSign())return {concept:'x 的係數是負數。等式兩邊同乘相同非零數，等式仍成立，也能改變係數的正負。',text:'按「兩邊同乘 −1」，讓 x 的係數及另一邊的數字一起改變正負號。',sel:'#ops button[data-op="mul"][data-k="-1"]'};
+    var mult=multipliers()[0];
+    if(coef[1]>1&&mult)return {concept:'x 的係數是分數。想想兩邊同乘哪個數，可以讓 x 的係數變成整數。',text:'按「兩邊同時放大 '+mult+' 倍」，把 x 的係數變成整數。',sel:'#ops button[data-op="mul"][data-k="'+mult+'"]'};
+    if(coef[1]===1&&coef[0]>1&&divisors().indexOf(coef[0])!==-1)return {concept:'一邊只剩下幾個 x。兩邊同除以相同非零數，就能求出一個 x。',text:'按「兩邊同時分成 '+coef[0]+' 份」，一份就是一個 x。',sel:'#ops button[data-op="div"][data-k="'+coef[0]+'"]'};
   }
-  return {text:'看看哪一邊還黏著數字，先把數字拿走。',sel:null};
+  return {concept:'每一步都要讓等式兩邊做相同的運算。先回顧剛才的操作。',text:'按「上一步」，回到上一個等價的方程式，再選擇能將 x 單獨留下的操作。',sel:'#undoBtn'};
 }
 $('hintBtn').onclick=function(){
   if(done)return;
-  if(hintLevel===0){
-    hintLevel=1;render();
-    toast('<b>提示一（觀念）</b>：'+LEVELS[cur].hint);
+  var s=suggest();
+  if(hintPhase===0){
+    hintPhase=1;hintLevel=Math.max(hintLevel,1);render();
+    toast('<b>提示一（觀念）</b>：'+s.concept);
   }else{
-    hintLevel=2;render();
-    var s=suggest();
+    hintPhase=2;hintLevel=Math.max(hintLevel,2);render();
     toast('<b>提示二（示範一步）</b>：'+s.text);
-    if(s.sel){var el=document.querySelector(s.sel);if(el)el.classList.add('hintpulse');}
+    var el=document.querySelector(s.sel);if(el)el.classList.add('hintpulse');
   }
 };
 $('undoBtn').onclick=function(){
   if(!undoStack.length){toast('已經是第一步了。');return;}
   var s=JSON.parse(undoStack.pop());
-  state=s.state;histLog=s.histLog;done=false;
+  state=s.state;histLog=s.histLog;done=false;hintPhase=0;
   $('overlay').hidden=true;
   render();toast('回到上一步（步數不退，星級看總步數）。');
 };
@@ -393,7 +403,7 @@ $('ovNext').onclick=function(){$('overlay').hidden=true;startLevel(Math.min(cur+
 $('ovStay').onclick=function(){$('overlay').hidden=true;};
 
 function startLevel(i){
-  cur=i;steps=0;hintLevel=0;histLog=[];undoStack=[];done=false;
+  cur=i;steps=0;hintLevel=0;hintPhase=0;histLog=[];undoStack=[];done=false;
   var lv=LEVELS[i];
   state={a:lv.a,b:lv.b,c:lv.c,d:lv.d};
   histLog=[fmtEq(state)];
