@@ -686,3 +686,9 @@ details.zz-mine > .zz-mine__rule { margin: 0.6rem 0 0.4rem; color: var(--zz-mute
 .zz-pcta__btn { flex-direction: column; gap: 0.15rem; min-height: 4.5rem; padding: 0.7rem 1.2rem; border-radius: 1rem; text-align: center; }
 .zz-pcta__btn b { font-size: 1.15rem; }
 .zz-pcta__btn small { font-size: 0.82rem; font-weight: 600; opacity: 0.85; }
+
+/* 精選考卷頁：標出這次段考那一列（layouts/_shortcodes/exam-now.html） */
+.zz-examnow { margin: 0.5rem 0 1rem; padding: 0.75rem 1rem; border: 1.5px solid var(--zz-primary); border-radius: var(--zz-r); background: var(--zz-primary-soft); color: var(--zz-ink); }
+.zz-examnow b { color: var(--zz-primary); }
+tr.is-now td { background: var(--zz-primary-soft); font-weight: 700; }
+.zz-examnow__tag { display: inline-block; margin-left: 0.3rem; padding: 0 0.5rem; border-radius: 999px; background: var(--zz-primary); color: var(--zz-on-primary); font-size: 0.75rem; font-weight: 700; white-space: nowrap; }

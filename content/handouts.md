@@ -18,39 +18,41 @@ tags:
 
 每一份精選考卷第 1 頁是整份題目，第 2 頁挑 2～3 題示範「一題多解」。單元重點在前面，先看觀念再寫精選考卷。完整重點整理講義是付費教材，不直接附上。
 
+{{< exam-now >}}
+
 ## 國一
 
 | 段考 | 單元重點 | 精選考卷 |
 | --- | --- | --- |
-| 國一上第一次段考 | [單元重點](/courses/g7-math/#g7a-1) | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7a-1.pdf) |
-| 國一上第二次段考 | [單元重點](/courses/g7-math/#g7a-2) | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7a-2.pdf) |
-| 國一上第三次段考 | [單元重點](/courses/g7-math/#g7a-3) | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7a-3.pdf) |
-| 國一下第一次段考 | [單元重點](/courses/g7-math/#g7b-1) | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7b-1.pdf) |
-| 國一下第二次段考 | [單元重點](/courses/g7-math/#g7b-2) | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7b-2.pdf) |
-| 國一下第三次段考 | [單元重點](/courses/g7-math/#g7b-3) | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7b-3.pdf) |
+| 國一上第一次段考 | [單元重點](/notes/?g=g7&sem=1&exam=1) | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7a-1.pdf) |
+| 國一上第二次段考 | [單元重點](/notes/?g=g7&sem=1&exam=2) | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7a-2.pdf) |
+| 國一上第三次段考 | [單元重點](/notes/?g=g7&sem=1&exam=3) | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7a-3.pdf) |
+| 國一下第一次段考 | [單元重點](/notes/?g=g7&sem=2&exam=1) | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7b-1.pdf) |
+| 國一下第二次段考 | [單元重點](/notes/?g=g7&sem=2&exam=2) | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7b-2.pdf) |
+| 國一下第三次段考 | [單元重點](/notes/?g=g7&sem=2&exam=3) | [精選考卷（PDF）](/uploads/quiz-samples/g7/g7b-3.pdf) |
 
 
 ## 國二
 
 | 段考 | 單元重點 | 精選考卷 |
 | --- | --- | --- |
-| 國二上第一次段考 | [單元重點](/courses/g8-math/#g8a-1) | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8a-1.pdf) |
-| 國二上第二次段考 | [單元重點](/courses/g8-math/#g8a-2) | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8a-2.pdf) |
-| 國二上第三次段考 | [單元重點](/courses/g8-math/#g8a-3) | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8a-3.pdf) |
-| 國二下第一次段考 | [單元重點](/courses/g8-math/#g8b-1) | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8b-1.pdf) |
-| 國二下第二次段考 | [單元重點](/courses/g8-math/#g8b-2) | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8b-2.pdf) |
-| 國二下第三次段考 | [單元重點](/courses/g8-math/#g8b-3) | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8b-3.pdf) |
+| 國二上第一次段考 | [單元重點](/notes/?g=g8&sem=1&exam=1) | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8a-1.pdf) |
+| 國二上第二次段考 | [單元重點](/notes/?g=g8&sem=1&exam=2) | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8a-2.pdf) |
+| 國二上第三次段考 | [單元重點](/notes/?g=g8&sem=1&exam=3) | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8a-3.pdf) |
+| 國二下第一次段考 | [單元重點](/notes/?g=g8&sem=2&exam=1) | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8b-1.pdf) |
+| 國二下第二次段考 | [單元重點](/notes/?g=g8&sem=2&exam=2) | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8b-2.pdf) |
+| 國二下第三次段考 | [單元重點](/notes/?g=g8&sem=2&exam=3) | [精選考卷（PDF）](/uploads/quiz-samples/g8/g8b-3.pdf) |
 
 ## 國三
 
 | 段考 | 單元重點 | 精選考卷 |
 | --- | --- | --- |
-| 國三上第一次段考 | [單元重點](/courses/g9-math/#g9a-1) | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9a-1.pdf) |
-| 國三上第二次段考 | [單元重點](/courses/g9-math/#g9a-2) | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9a-2.pdf) |
-| 國三上第三次段考 | [單元重點](/courses/g9-math/#g9a-3) | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9a-3.pdf) |
-| 國三下第一次段考 | [單元重點](/courses/g9-math/#g9b-1) | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9b-1.pdf) |
-| 國三下第二次段考 | [單元重點](/courses/g9-math/#g9b-2) | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9b-2.pdf) |
-| 國三下會考模擬（第三次段考代用） | [單元重點](/courses/g9-math/#g9b-3) | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9b-3.pdf) |
+| 國三上第一次段考 | [單元重點](/notes/?g=g9&sem=1&exam=1) | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9a-1.pdf) |
+| 國三上第二次段考 | [單元重點](/notes/?g=g9&sem=1&exam=2) | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9a-2.pdf) |
+| 國三上第三次段考 | [單元重點](/notes/?g=g9&sem=1&exam=3) | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9a-3.pdf) |
+| 國三下第一次段考 | [單元重點](/notes/?g=g9&sem=2&exam=1) | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9b-1.pdf) |
+| 國三下第二次段考 | [單元重點](/notes/?g=g9&sem=2&exam=2) | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9b-2.pdf) |
+| 國三下會考模擬（第三次段考代用） | [單元重點](/notes/?g=g9&sem=2&exam=3) | [精選考卷（PDF）](/uploads/quiz-samples/g9/g9b-3.pdf) |
 
 18 份精選考卷也可以在[國中段考重點整理卡與精選考卷](/courses/exam-notes/)一頁全部看完，上面還有每日重點整理和常見陷阱。
 
@@ -62,4 +64,4 @@ tags:
 
 上面的 18 份精選考卷免費直接下載，不用加 LINE。想要一次整理好的完整版，可以買**本次段考完整版重點整理講義**：國一上、國二上、國三上第三次段考各一份，**單份 NT$199**，PDF 交付。
 
-下單方式：加 **[LINE 官方帳號（@922lwoae）](https://lin.ee/W6qez21)**，留言年級（例如「國二完整版」）；付款可用銀行轉帳或 LINE Pay，帳號細節在 LINE 下單時提供，確認付款後傳 PDF；傳檔前可取消退款，PDF 傳出後不退。輸入關鍵字「`考卷`」可以先領免費精選考卷。家長先看[給家長](/parents/)一頁說明。
+下單方式：加 **[LINE 官方帳號（@922lwoae）](https://lin.ee/W6qez21)**，留言年級（例如「國二完整版」）；付款可用銀行轉帳或 LINE Pay，帳號細節在 LINE 下單時提供，確認付款後傳 PDF；傳檔前可取消退款，PDF 傳出後不退。輸入關鍵字「考卷」可以先領免費精選考卷。家長先看[給家長](/parents/)一頁說明。

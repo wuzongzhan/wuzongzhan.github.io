@@ -1,4 +1,4 @@
-{{/* 闖關章節總覽：自動找出用了 {{< chapter >}} 的頁面，依 data/grades.yaml 的年級順序分組。新章節不用改這裡。 */}}
+{{/* 闖關章節總覽：自動找出用了 {{< chapter >}} 的頁面，依 data/grades.yaml 的年級順序分組，只列有章節的年級。新章節不用改這裡。 */}}
 {{ $quests := slice }}
 {{ range site.RegularPages }}{{ if .HasShortcode "chapter" }}{{ $quests = $quests | append . }}{{ end }}{{ end }}
 <div class="zz-quests">
@@ -6,9 +6,10 @@
   {{ $g := . }}
   {{ $mine := slice }}
   {{ range $quests }}{{ if and $g.url (eq (strings.TrimPrefix "/" .Parent.RelPermalink) $g.url) }}{{ $mine = $mine | append . }}{{ end }}{{ end }}
+  {{/* 還沒有章節的年級（例如 AMC）不列出來，頁面下方那段文字已經說明準備中 */}}
+  {{ with $mine }}
   <section class="zz-quests__grade">
-    <h2 class="zz-quests__h">{{ $g.label }}{{ if not $mine }}<small>闖關章節準備中，先去題庫挑這個年級的題目練</small>{{ end }}</h2>
-    {{ with $mine }}
+    <h2 class="zz-quests__h">{{ $g.label }}</h2>
     <div class="zz-quests__grid">
       {{ range sort . "Weight" }}
         {{ $name := index (split .Title "：") 0 }}
@@ -21,7 +22,7 @@
         </a>
       {{ end }}
     </div>
-    {{ end }}
   </section>
+  {{ end }}
 {{ end }}
 </div>
