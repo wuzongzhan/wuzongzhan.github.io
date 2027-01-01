@@ -1,0 +1,7 @@
+{{/* 給家長頁最上面的兩顆大按鈕：3 分鐘數感檢測、加 LINE 問老師。
+     LINE 連結讀 config/_default/params.yaml 的 zz.contact.line_url，沒填就只顯示檢測那顆。用在 content/parents.md。 */}}
+{{ $ct := site.Params.zz.contact | default dict }}
+<div class="zz-pcta not-prose">
+  <a class="zz-btn zz-btn--primary zz-pcta__btn" href="{{ "check/" | relURL }}"><b>3 分鐘測孩子的數感</b><small>小五到國三・6 題・免費・不用登入</small></a>
+  {{ with $ct.line_url }}<a class="zz-btn zz-btn--ghost zz-pcta__btn" href="{{ . }}" target="_blank" rel="noopener"><b>加 LINE 問老師</b><small>{{ with $ct.line }}{{ . }}・{{ end }}輸入「考卷」先領免費精選考卷</small></a>{{ end }}
+</div>
