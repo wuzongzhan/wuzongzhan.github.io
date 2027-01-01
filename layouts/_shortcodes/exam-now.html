@@ -4,6 +4,9 @@
 <p class="zz-examnow not-prose" data-exam-now hidden></p>
 <script>
 (function () {
+  // 這段在表格上面，要等整頁讀完再找表格
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  function run() {
   var box = document.querySelector('[data-exam-now]');
   if (!box) return;
   var d = new Date(Date.now() + 8 * 3600000), md = (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
@@ -24,5 +27,6 @@
   if (!rows) return;
   box.innerHTML = '這學期接下來是<b>' + semT + '學期第' + exT + '次段考' + (ex === 3 ? '（期末考）' : '') + '</b>，下面每個年級標出「這次段考」的那一列就是這次的範圍。';
   box.hidden = false;
+  }
 })();
 </script>
