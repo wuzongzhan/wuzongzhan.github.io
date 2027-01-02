@@ -222,7 +222,7 @@ sections:
         - text: 經歷
           url: experience/
         - text: 國中精選考卷
-          url: courses/exam-notes/
+          url: handouts/
       contact_title: 聯絡我
       contact_text: 想問孩子的學習狀況、題目卡關，或領取第三次段考免費精選考卷與預約完整版講義，都可以直接加 LINE 官方帳號（輸入「考卷」會自動傳送免費精選考卷）。隱私白話說：這個網站免費、不用登入；做題進度、錯題本和闖關紀錄只存在你這台裝置的瀏覽器裡，不會送到老師這裡，換裝置不會同步，清瀏覽器資料就會消失。網站有 Google Analytics 流量統計，預設不同意就不送資料，第一次進站時可以選「不用了」。
 ---
