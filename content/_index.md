@@ -192,7 +192,7 @@ sections:
       cta:
         text: 3 分鐘測孩子的數感
         url: check/
-        note: 小五到國三・6 題・免費・不用登入
+        note: 小五到高三・6 題・免費・不用登入
       compare:
         title: 同一題，兩種想法
         question: 1 + 2 + 3 + … + 100 等於多少？
